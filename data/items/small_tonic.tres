@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_item_data"]
+
+[resource]
+script = ExtResource("1_item_data")
+item_id = "item.consumable.small_tonic"
+display_name = "小还丹"
+category = "消耗品"
+description = "青溪村常备的温和药丸，暂时只作为背包验证物品。"
+max_stack = 20
+value = 12

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ActorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/actor_data.gd" id="1_actor"]
+
+[resource]
+script = ExtResource("1_actor")
+actor_id = "actor.player.debug_warrior_01"
+display_name = "调试战士"
+max_hp = 130
+max_mp = 50
+attack = 24
+defense = 12
+speed = 8
+role_id = "warrior"
+faction = "player"
+skill_ids = Array[String](["skill.warrior_break_armor"])

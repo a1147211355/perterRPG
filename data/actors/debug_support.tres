@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ActorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/actor_data.gd" id="1_actor"]
+
+[resource]
+script = ExtResource("1_actor")
+actor_id = "actor.player.debug_support_01"
+display_name = "调试辅助"
+max_hp = 110
+max_mp = 90
+attack = 12
+defense = 9
+speed = 9
+role_id = "support"
+faction = "player"
+skill_ids = Array[String](["skill.support_heal"])

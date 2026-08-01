@@ -1,0 +1,222 @@
+{
+	"ai_suggestion": {
+		"allowed_zone": [
+			"village",
+			"forest",
+			"riverbank"
+		],
+		"category": "reed",
+		"confidence": 0.48,
+		"explanation": "基于资源路径、名称和导入结构的可重复初筛；请在编辑器中确认。",
+		"needs_review": true,
+		"placement": [
+			"soft_ground",
+			"avoid_road"
+		],
+		"placement_rules": {
+			"avoid_overlap": true,
+			"avoid_road": true,
+			"flat_ground": false,
+			"near_road": false
+		},
+		"provider": "local_heuristic",
+		"style": "chinese_fantasy",
+		"tags": [
+			"chinese",
+			"nature",
+			"village"
+		],
+		"type": "tree"
+	},
+	"allowed_zone": [],
+	"analysis": {
+		"animation_count": 0,
+		"animations": [],
+		"bone_count": 0,
+		"bounds": {
+			"max": [
+				2.17577600479126,
+				2.28773760795593,
+				0.787713885307312
+			],
+			"min": [
+				-2.10368251800537,
+				-0.00244557857513428,
+				-0.765255093574524
+			],
+			"size": [
+				4.27945852279663,
+				2.29018306732178,
+				1.55296897888184
+			]
+		},
+		"collision_shape_count": 0,
+		"lod": {
+			"detected": false,
+			"levels": [],
+			"visibility_ranges_m": []
+		},
+		"material_count": 2,
+		"materials": [
+			"res://assets/3d/village/nature/CN_Village_Nature_Reed_A.glb::StandardMaterial3D_13d4g",
+			"res://assets/3d/village/nature/CN_Village_Nature_Reed_A.glb::StandardMaterial3D_16d87"
+		],
+		"mesh_count": 10,
+		"node_count": 11,
+		"pivot": [
+			0.0,
+			0.0,
+			0.0
+		],
+		"pivot_offset_m": [
+			2.10368251800537,
+			0.00244557857513428,
+			0.765255093574524
+		],
+		"skeletons": [],
+		"texture_count": 0,
+		"textures": [],
+		"triangle_count": 200
+	},
+	"animation_count": 0,
+	"asset_id": "art.asset.village.nature.reed_a",
+	"bone_count": 0,
+	"bounds_m": [
+		4.27945852279663,
+		2.29018306732178,
+		1.55296897888184
+	],
+	"category": "nature",
+	"classification_prompt": {
+		"asset": {
+			"animations": [],
+			"asset_id": "art.asset.village.nature.reed_a",
+			"bone_count": 0,
+			"dimensions_m": [
+				4.27945852279663,
+				2.29018306732178,
+				1.55296897888184
+			],
+			"lod": {
+				"detected": false,
+				"levels": [],
+				"visibility_ranges_m": []
+			},
+			"material_count": 2,
+			"materials": [
+				"res://assets/3d/village/nature/CN_Village_Nature_Reed_A.glb::StandardMaterial3D_13d4g",
+				"res://assets/3d/village/nature/CN_Village_Nature_Reed_A.glb::StandardMaterial3D_16d87"
+			],
+			"mesh_count": 10,
+			"name": "CN_Village_Nature_Reed_A",
+			"path": "res://assets/3d/village/nature/CN_Village_Nature_Reed_A.glb",
+			"textures": [],
+			"triangle_count": 200
+		},
+		"instructions": [
+			"Return JSON only.",
+			"Use one type from building/tree/rock/npc/decoration/terrain/water/effect.",
+			"Suggest style, category, tags, allowed_zone and conservative placement rules.",
+			"Do not invent file paths, scripts or runtime commands.",
+			"The result is a suggestion and requires human confirmation."
+		],
+		"task": "classify_game_asset_for_world_generation"
+	},
+	"collision_count": 0,
+	"dimensions_m": [
+		4.279,
+		1.553,
+		2.29
+	],
+	"editor_category": "Trees",
+	"error": "",
+	"format_version": 1,
+	"import_status": "ok",
+	"material_count": 2,
+	"mesh_count": 10,
+	"metadata_file": "res://data/world_editor/asset_metadata/art_asset_village_nature_reed_a_3125074999.json",
+	"name": "CN_Village_Nature_Reed_A",
+	"path": "res://assets/3d/village/nature/CN_Village_Nature_Reed_A.glb",
+	"pivot": [
+		0.0,
+		0.0,
+		0.0
+	],
+	"placement": [],
+	"placement_rules": {},
+	"preview_path": "res://data/world_editor/asset_previews/art_asset_village_nature_reed_a_3125074999.png",
+	"review_status": "pending",
+	"runtime_dimensions_m": [
+		4.27945852279663,
+		2.29018306732178,
+		1.55296897888184
+	],
+	"schema": "mmorpg_asset_metadata",
+	"selection_ready": false,
+	"source_manifest": {
+		"asset_id": "art.asset.village.nature.reed_a",
+		"category": "nature",
+		"dimensions_m": [
+			4.279,
+			1.553,
+			2.29
+		],
+		"name": "CN_Village_Nature_Reed_A",
+		"status": "validation",
+		"style": "WOW-inspired Chinese fantasy 3D, non-chibi, pure Chinese elements"
+	},
+	"source_signature": {
+		"modified_time": 1785305696,
+		"size": 20828
+	},
+	"source_type": "glb",
+	"status": "validation",
+	"style": "WOW-inspired Chinese fantasy 3D, non-chibi, pure Chinese elements",
+	"tags": [],
+	"texture_count": 0,
+	"triangle_count": 200,
+	"type": "tree",
+	"world_editor": {
+		"bounds_m": [
+			4.27945852279663,
+			2.29018306732178,
+			1.55296897888184
+		],
+		"connectors": [],
+		"cost": {
+			"collision_shape_count": 0,
+			"draw_call_estimate": 10,
+			"triangle_estimate": 200
+		},
+		"kind": "vegetation",
+		"lod": {
+			"distances_m": [
+				0.0,
+				80.0,
+				220.0
+			],
+			"lod_assets": [
+				"",
+				"",
+				""
+			]
+		},
+		"pivot": [
+			0.0,
+			0.0,
+			0.0
+		],
+		"placement": {
+			"allow_mirror": false,
+			"allow_overlap": false,
+			"allow_rotation_y": true,
+			"clearance_m": 0.0,
+			"ground_offset_m": 0.0,
+			"max_slope_deg": 35.0,
+			"snap": "ground",
+			"surface": "terrain"
+		},
+		"suitable_zones": [],
+		"tags": []
+	}
+}

@@ -1,0 +1,414 @@
+@tool
+extends RefCounted
+
+## Persistence boundary for the MMORPG World Editor.
+##
+## The JSON file is the portable source of truth. The Godot scene is a
+## preview/runtime-friendly snapshot rebuilt from the same object records.
+
+const FORMAT_VERSION := 1
+const ASSET_ROOTS := ["res://Assets", "res://assets/3d"]
+const SUPPORTED_ASSET_EXTENSIONS := ["glb", "gltf", "tscn"]
+const WORLD_DATA_COMPATIBILITY_SCRIPT := preload("res://addons/mmorpg_world_editor/data/world_data_compatibility.gd")
+const WORLD_DATA_SCHEMA_SCRIPT := preload("res://addons/mmorpg_world_editor/data/world_data_schema.gd")
+
+func save_world(map_name: String, objects: Array, scene_path: String, json_path: String) -> Dictionary:
+	var normalized_map_name := _sanitize_map_name(map_name)
+	if normalized_map_name == "":
+		return _failure("地图名称不能为空。")
+	var normalized_scene_path := _normalize_output_path(scene_path, "res://scenes/generated/validation/%s.tscn" % normalized_map_name)
+	var normalized_json_path := _normalize_output_path(json_path, "res://WorldData/%s.json" % normalized_map_name)
+	var world_data := build_world_data(normalized_map_name, objects)
+
+	var scene_root := _build_scene_root(world_data)
+	if scene_root == null:
+		return _failure("无法从地图对象建立 Godot 场景。")
+	if not _ensure_parent_directory(normalized_scene_path):
+		scene_root.free()
+		return _failure("无法创建场景目录：%s" % normalized_scene_path.get_base_dir())
+	var packed_scene := PackedScene.new()
+	var pack_error := packed_scene.pack(scene_root)
+	if pack_error != OK:
+		scene_root.free()
+		return _failure("Godot 场景打包失败，错误码：%d" % pack_error)
+	var scene_error := ResourceSaver.save(packed_scene, normalized_scene_path)
+	scene_root.free()
+	if scene_error != OK:
+		return _failure("Godot 场景保存失败，错误码：%d" % scene_error)
+
+	if not _ensure_parent_directory(normalized_json_path):
+		return _failure("场景已保存，但无法创建 JSON 目录：%s" % normalized_json_path.get_base_dir())
+	var json_file := FileAccess.open(normalized_json_path, FileAccess.WRITE)
+	if json_file == null:
+		return _failure("场景已保存，但无法写入 JSON：%s" % normalized_json_path)
+	json_file.store_string(JSON.stringify(world_data, "\t"))
+	json_file.close()
+	return {
+		"ok": true,
+		"map_name": normalized_map_name,
+		"scene_path": normalized_scene_path,
+		"json_path": normalized_json_path,
+		"object_count": world_data["objects"].size()
+	}
+
+## Explicit v2 JSON writer for the new world-production pipeline. The legacy
+## save_world() API intentionally remains v1 so existing editor workflows do
+## not silently change format.
+func save_world_v2_json(world_data: Dictionary, json_path: String) -> Dictionary:
+	var validation: Dictionary = WORLD_DATA_SCHEMA_SCRIPT.new().validate_world_data(world_data)
+	if not bool(validation.get("ok", false)):
+		return {"ok": false, "errors": validation.get("errors", []), "warnings": validation.get("warnings", [])}
+	var normalized_path := json_path.strip_edges()
+	if normalized_path == "":
+		return {"ok": false, "errors": [_issue("WORLD_V2_JSON_PATH_MISSING", "json_path", "WorldData v2 JSON 路径不能为空。"),]}
+	if not _ensure_parent_directory(normalized_path):
+		return {"ok": false, "errors": [_issue("WORLD_V2_JSON_DIRECTORY_FAILED", "json_path", "无法创建 WorldData v2 JSON 目录：%s。" % normalized_path.get_base_dir())]}
+	var json_file := FileAccess.open(normalized_path, FileAccess.WRITE)
+	if json_file == null:
+		return {"ok": false, "errors": [_issue("WORLD_V2_JSON_WRITE_FAILED", "json_path", "无法写入 WorldData v2 JSON：%s。" % normalized_path)]}
+	json_file.store_string(JSON.stringify(world_data, "\t"))
+	json_file.close()
+	return {
+		"ok": true,
+		"json_path": normalized_path,
+		"format_version": int(world_data.get("format_version", 2)),
+		"chunk_count": world_data.get("chunks", []).size() if world_data.get("chunks", []) is Array else 0,
+		"object_count": _world_object_count(world_data)
+	}
+
+func load_world_json(json_path: String) -> Dictionary:
+	var normalized_path := json_path.strip_edges()
+	if normalized_path == "":
+		return _failure("JSON 路径不能为空。")
+	var json_file := FileAccess.open(normalized_path, FileAccess.READ)
+	if json_file == null:
+		return _failure("无法读取 JSON：%s" % normalized_path)
+	var parsed = JSON.parse_string(json_file.get_as_text())
+	json_file.close()
+	if not parsed is Dictionary:
+		return _failure("JSON 根节点必须是对象。")
+	var compatibility_result: Dictionary = WORLD_DATA_COMPATIBILITY_SCRIPT.new().read_data(parsed)
+	if not bool(compatibility_result.get("ok", false)):
+		return {
+			"ok": false,
+			"message": str(compatibility_result.get("message", "WorldData 校验失败。")),
+			"errors": compatibility_result.get("errors", []),
+			"warnings": compatibility_result.get("warnings", [])
+		}
+	var objects = compatibility_result.get("objects", [])
+	return {
+		"ok": true,
+		"map_name": str(compatibility_result.get("map_id", parsed.get("map_name", normalized_path.get_file().get_basename()))),
+		"objects": objects,
+		"data": compatibility_result.get("data", parsed),
+		"format_version": int(compatibility_result.get("format_version", FORMAT_VERSION)),
+		"source_format_version": int(compatibility_result.get("source_format_version", FORMAT_VERSION)),
+		"warnings": compatibility_result.get("warnings", [])
+	}
+
+func build_world_data(map_name: String, objects: Array) -> Dictionary:
+	var normalized_objects: Array[Dictionary] = []
+	for object_data in objects:
+		if object_data is Dictionary:
+			normalized_objects.append(_normalize_object_record(object_data))
+	return {
+		"format_version": FORMAT_VERSION,
+		"map_name": _sanitize_map_name(map_name),
+		"objects": normalized_objects
+	}
+
+func resolve_asset_path(asset_path: String, asset_key: String) -> String:
+	var explicit_path := asset_path.strip_edges()
+	if explicit_path.begins_with("res://") and ResourceLoader.exists(explicit_path, "PackedScene"):
+		return explicit_path
+	var normalized_key := asset_key.strip_edges().trim_suffix(".glb").trim_suffix(".gltf").trim_suffix(".tscn")
+	var candidates: Array[String] = []
+	for root_path in ASSET_ROOTS:
+		for extension in SUPPORTED_ASSET_EXTENSIONS:
+			candidates.append(root_path.path_join(normalized_key + "." + extension))
+	for candidate in candidates:
+		if ResourceLoader.exists(candidate, "PackedScene"):
+			return candidate
+	return ""
+
+func _build_scene_root(world_data: Dictionary) -> Node3D:
+	var map_name := str(world_data.get("map_name", "GeneratedMap"))
+	var root := Node3D.new()
+	root.name = _scene_node_name(map_name)
+	root.set_meta("mmorpg_world_editor_format_version", FORMAT_VERSION)
+	root.set_meta("map_name", map_name)
+	root.set_meta("source", "MMORPG World Editor")
+	var object_index := 0
+	for object_data in world_data.get("objects", []):
+		if not object_data is Dictionary:
+			continue
+		object_index += 1
+		var wrapper := _build_scene_object(object_data, root, object_index)
+		if wrapper != null:
+			root.add_child(wrapper)
+			wrapper.owner = root
+			_assign_owner(wrapper, root)
+	return root
+
+func _build_scene_object(object_data: Dictionary, scene_root: Node3D, ordinal: int) -> Node3D:
+	var object_kind: String = str(object_data.get("kind", "asset"))
+	if object_kind == "primitive":
+		return _build_primitive_scene_object(object_data, ordinal)
+	if object_kind == "vegetation_multimesh":
+		return _build_vegetation_scene_object(object_data, ordinal)
+	var asset_path := resolve_asset_path(str(object_data.get("asset_path", "")), str(object_data.get("asset", "")))
+	if asset_path == "":
+		push_warning("MMORPG World Editor: 跳过无法解析的资产：%s" % str(object_data.get("asset", "")))
+		return null
+	var packed := ResourceLoader.load(asset_path, "PackedScene") as PackedScene
+	if packed == null:
+		push_warning("MMORPG World Editor: 无法加载资产：%s" % asset_path)
+		return null
+	var instance := packed.instantiate()
+	if instance == null:
+		push_warning("MMORPG World Editor: 无法实例化资产：%s" % asset_path)
+		return null
+	var wrapper := Node3D.new()
+	var asset_name := str(object_data.get("asset_name", object_data.get("asset", "Asset")))
+	wrapper.name = _scene_node_name("%s_%02d" % [asset_name, ordinal])
+	wrapper.set_meta("asset_id", str(object_data.get("asset_id", "")))
+	wrapper.set_meta("asset_path", asset_path)
+	wrapper.set_meta("asset_name", asset_name)
+	wrapper.set_meta("category", str(object_data.get("category", "Props")))
+	wrapper.set_meta("chunk_key", str(object_data.get("chunk_key", "")))
+	wrapper.set_meta("chunk_coordinate", object_data.get("chunk_coordinate", [0, 0]))
+	wrapper.set_meta("chunk_size_m", float(object_data.get("chunk_size_m", 256.0)))
+	wrapper.position = _vector3_from_value(object_data.get("position", [0.0, 0.0, 0.0]), Vector3.ZERO)
+	wrapper.rotation_degrees = _vector3_from_value(object_data.get("rotation", [0.0, 0.0, 0.0]), Vector3.ZERO)
+	wrapper.scale = _vector3_from_value(object_data.get("scale", [1.0, 1.0, 1.0]), Vector3.ONE)
+	wrapper.add_child(instance)
+	return wrapper
+
+func _build_primitive_scene_object(object_data: Dictionary, ordinal: int) -> Node3D:
+	var primitive_type: String = str(object_data.get("primitive_type", ""))
+	if primitive_type != "road":
+		push_warning("MMORPG World Editor: 跳过未知程序化对象：%s" % primitive_type)
+		return null
+	var wrapper := Node3D.new()
+	var object_name: String = str(object_data.get("asset_name", "Road"))
+	wrapper.name = _scene_node_name("%s_%02d" % [object_name, ordinal])
+	wrapper.set_meta("object_kind", "primitive")
+	wrapper.set_meta("primitive_type", primitive_type)
+	wrapper.set_meta("asset_id", str(object_data.get("asset_id", "generator.road")))
+	wrapper.set_meta("asset_path", "")
+	wrapper.set_meta("asset_name", object_name)
+	wrapper.set_meta("category", str(object_data.get("category", "Props")))
+	wrapper.set_meta("chunk_key", str(object_data.get("chunk_key", "")))
+	wrapper.set_meta("chunk_coordinate", object_data.get("chunk_coordinate", [0, 0]))
+	wrapper.set_meta("chunk_size_m", float(object_data.get("chunk_size_m", 256.0)))
+	wrapper.set_meta("dimensions", _vector_to_array(_vector3_from_value(object_data.get("dimensions", [1.0, 0.08, 1.0]), Vector3(1.0, 0.08, 1.0))))
+	wrapper.set_meta("color", _color_to_array(_color_from_value(object_data.get("color", [0.25, 0.19, 0.13, 1.0]), Color(0.25, 0.19, 0.13, 1.0))))
+	wrapper.position = _vector3_from_value(object_data.get("position", [0.0, 0.0, 0.0]), Vector3.ZERO)
+	wrapper.rotation_degrees = _vector3_from_value(object_data.get("rotation", [0.0, 0.0, 0.0]), Vector3.ZERO)
+	wrapper.scale = _vector3_from_value(object_data.get("scale", [1.0, 1.0, 1.0]), Vector3.ONE)
+	var mesh_instance := MeshInstance3D.new()
+	mesh_instance.name = "GeneratedRoadMesh"
+	var road_mesh := BoxMesh.new()
+	road_mesh.size = _vector3_from_value(object_data.get("dimensions", [1.0, 0.08, 1.0]), Vector3(1.0, 0.08, 1.0))
+	mesh_instance.mesh = road_mesh
+	var material := StandardMaterial3D.new()
+	material.albedo_color = _color_from_value(object_data.get("color", [0.25, 0.19, 0.13, 1.0]), Color(0.25, 0.19, 0.13, 1.0))
+	material.roughness = 0.95
+	mesh_instance.material_override = material
+	wrapper.add_child(mesh_instance)
+	return wrapper
+
+func _build_vegetation_scene_object(object_data: Dictionary, ordinal: int) -> Node3D:
+	var asset_path := resolve_asset_path(str(object_data.get("asset_path", "")), str(object_data.get("asset", "")))
+	if asset_path == "":
+		push_warning("MMORPG World Editor: 跳过无法解析的植被资产：%s" % str(object_data.get("asset", "")))
+		return null
+	var packed := ResourceLoader.load(asset_path, "PackedScene") as PackedScene
+	if packed == null:
+		push_warning("MMORPG World Editor: 无法加载植被资产：%s" % asset_path)
+		return null
+	var source_instance := packed.instantiate()
+	if source_instance == null:
+		push_warning("MMORPG World Editor: 无法实例化植被资产：%s" % asset_path)
+		return null
+	var source_mesh_instance: MeshInstance3D
+	if source_instance is MeshInstance3D:
+		source_mesh_instance = source_instance as MeshInstance3D
+	else:
+		var mesh_nodes: Array[Node] = source_instance.find_children("*", "MeshInstance3D", true, false)
+		for node in mesh_nodes:
+			var candidate := node as MeshInstance3D
+			if candidate != null and candidate.mesh != null:
+				source_mesh_instance = candidate
+				break
+	if source_mesh_instance == null or source_mesh_instance.mesh == null:
+		source_instance.free()
+		push_warning("MMORPG World Editor: 植被资产没有可用 Mesh：%s" % asset_path)
+		return null
+	var source_mesh: Mesh = source_mesh_instance.mesh
+	var source_material: Material = source_mesh_instance.material_override
+	var wrapper := Node3D.new()
+	var asset_name := str(object_data.get("asset_name", object_data.get("asset", "Vegetation")))
+	wrapper.name = _scene_node_name("%s_%02d" % [asset_name, ordinal])
+	wrapper.set_meta("object_kind", "vegetation_multimesh")
+	wrapper.set_meta("primitive_type", "vegetation")
+	wrapper.set_meta("asset_id", str(object_data.get("asset_id", "")))
+	wrapper.set_meta("asset_path", asset_path)
+	wrapper.set_meta("asset_name", asset_name)
+	wrapper.set_meta("category", str(object_data.get("category", "Trees")))
+	wrapper.set_meta("instance_count", int(object_data.get("instance_count", 0)))
+	wrapper.set_meta("instance_transforms", object_data.get("instance_transforms", []))
+	wrapper.set_meta("chunk_key", str(object_data.get("chunk_key", "")))
+	wrapper.set_meta("chunk_coordinate", object_data.get("chunk_coordinate", [0, 0]))
+	wrapper.set_meta("chunk_size_m", float(object_data.get("chunk_size_m", 256.0)))
+	wrapper.set_meta("density", float(object_data.get("density", 0.0)))
+	wrapper.set_meta("seed", int(object_data.get("seed", 0)))
+	wrapper.set_meta("vegetation_version", str(object_data.get("vegetation_version", "")))
+	wrapper.position = _vector3_from_value(object_data.get("position", [0.0, 0.0, 0.0]), Vector3.ZERO)
+	wrapper.rotation_degrees = _vector3_from_value(object_data.get("rotation", [0.0, 0.0, 0.0]), Vector3.ZERO)
+	wrapper.scale = _vector3_from_value(object_data.get("scale", [1.0, 1.0, 1.0]), Vector3.ONE)
+	var multimesh_instance := MultiMeshInstance3D.new()
+	multimesh_instance.name = "VegetationMultiMesh"
+	multimesh_instance.multimesh = _build_multimesh(source_mesh, object_data.get("instance_transforms", []))
+	if source_material != null:
+		multimesh_instance.material_override = source_material
+	wrapper.add_child(multimesh_instance)
+	source_instance.free()
+	return wrapper
+
+func _build_multimesh(source_mesh: Mesh, instance_values) -> MultiMesh:
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.use_colors = false
+	var values: Array = instance_values if instance_values is Array else []
+	multimesh.instance_count = values.size()
+	multimesh.mesh = source_mesh
+	for index in values.size():
+		multimesh.set_instance_transform(index, _transform_from_instance_value(values[index]))
+	return multimesh
+
+func _transform_from_instance_value(value) -> Transform3D:
+	if not value is Array or value.size() < 9:
+		return Transform3D.IDENTITY
+	var position := Vector3(float(value[0]), float(value[1]), float(value[2]))
+	var rotation := Vector3(deg_to_rad(float(value[3])), deg_to_rad(float(value[4])), deg_to_rad(float(value[5])))
+	var scale := Vector3(float(value[6]), float(value[7]), float(value[8]))
+	var basis := Basis.from_euler(rotation).scaled(scale)
+	return Transform3D(basis, position)
+
+func _assign_owner(node: Node, scene_root: Node) -> void:
+	for child in node.get_children():
+		child.owner = scene_root
+
+func _normalize_object_record(object_data: Dictionary) -> Dictionary:
+	var object_kind: String = str(object_data.get("kind", "asset"))
+	var asset_path := str(object_data.get("asset_path", "")).strip_edges()
+	var asset_key := str(object_data.get("asset", "")).strip_edges()
+	if asset_key == "" and asset_path != "":
+		asset_key = _asset_key_from_path(asset_path)
+	return {
+		"kind": object_kind,
+		"asset": asset_key,
+		"asset_path": asset_path,
+		"asset_id": str(object_data.get("asset_id", "")),
+		"asset_name": str(object_data.get("asset_name", asset_key.get_file().get_basename())),
+		"category": str(object_data.get("category", "Props")),
+		"position": _vector_to_array(_vector3_from_value(object_data.get("position", [0.0, 0.0, 0.0]), Vector3.ZERO)),
+		"rotation": _vector_to_array(_vector3_from_value(object_data.get("rotation", [0.0, 0.0, 0.0]), Vector3.ZERO)),
+		"scale": _vector_to_array(_vector3_from_value(object_data.get("scale", [1.0, 1.0, 1.0]), Vector3.ONE)),
+		"primitive_type": str(object_data.get("primitive_type", "")),
+		"dimensions": _vector_to_array(_vector3_from_value(object_data.get("dimensions", [1.0, 0.08, 1.0]), Vector3(1.0, 0.08, 1.0))),
+		"color": _color_to_array(_color_from_value(object_data.get("color", [0.25, 0.19, 0.13, 1.0]), Color(0.25, 0.19, 0.13, 1.0))),
+		"generator_role": str(object_data.get("generator_role", "")),
+		"generator_index": int(object_data.get("generator_index", -1)),
+		"generator_version": str(object_data.get("generator_version", "")),
+		"chunk_key": str(object_data.get("chunk_key", "")),
+		"chunk_coordinate": _int_pair_from_value(object_data.get("chunk_coordinate", [0, 0])),
+		"chunk_size_m": float(object_data.get("chunk_size_m", 256.0)),
+		"instance_count": int(object_data.get("instance_count", 0)),
+		"instance_transforms": object_data.get("instance_transforms", []),
+		"density": float(object_data.get("density", 0.0)),
+		"max_instances": int(object_data.get("max_instances", 0)),
+		"random_rotation": bool(object_data.get("random_rotation", false)),
+		"random_scale": bool(object_data.get("random_scale", false)),
+		"scale_variation": float(object_data.get("scale_variation", 0.0)),
+		"road_clearance_m": float(object_data.get("road_clearance_m", 0.0)),
+		"road_reduction_factor": float(object_data.get("road_reduction_factor", 1.0)),
+		"river_influence_m": float(object_data.get("river_influence_m", 0.0)),
+		"river_multiplier": float(object_data.get("river_multiplier", 1.0)),
+		"seed": int(object_data.get("seed", 0)),
+		"vegetation_version": str(object_data.get("vegetation_version", ""))
+	}
+
+func _asset_key_from_path(asset_path: String) -> String:
+	for root_path in ASSET_ROOTS:
+		var prefix: String = str(root_path) + "/"
+		if asset_path.begins_with(prefix):
+			return asset_path.trim_prefix(prefix).get_basename()
+	return asset_path.trim_prefix("res://").get_basename()
+
+func _vector3_from_value(value, fallback: Vector3) -> Vector3:
+	if value is Vector3:
+		return value
+	if value is Array and value.size() >= 3:
+		return Vector3(float(value[0]), float(value[1]), float(value[2]))
+	return fallback
+
+func _vector_to_array(value: Vector3) -> Array:
+	return [value.x, value.y, value.z]
+
+func _int_pair_from_value(value) -> Array:
+	if value is Vector2i:
+		return [value.x, value.y]
+	if value is Array and value.size() >= 2:
+		return [int(value[0]), int(value[1])]
+	return [0, 0]
+
+func _color_from_value(value, fallback: Color) -> Color:
+	if value is Color:
+		return value
+	if value is Array and value.size() >= 3:
+		var alpha: float = float(value[3]) if value.size() >= 4 else 1.0
+		return Color(float(value[0]), float(value[1]), float(value[2]), alpha)
+	return fallback
+
+func _color_to_array(value: Color) -> Array:
+	return [value.r, value.g, value.b, value.a]
+
+func _sanitize_map_name(value: String) -> String:
+	var output := value.strip_edges()
+	for invalid_character in ["/", "\\", ":", "*", "?", '"', "<", ">", "|"]:
+		output = output.replace(invalid_character, "_")
+	return output
+
+func _scene_node_name(value: String) -> String:
+	var output := value.strip_edges()
+	if output == "":
+		output = "GeneratedMap"
+	output = output.replace(" ", "_")
+	return output
+
+func _normalize_output_path(value: String, fallback: String) -> String:
+	var output := value.strip_edges()
+	return fallback if output == "" else output
+
+func _ensure_parent_directory(path: String) -> bool:
+	var parent_path := path.get_base_dir()
+	if parent_path == "" or parent_path == ".":
+		return true
+	return DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(parent_path)) == OK
+
+func _failure(message: String) -> Dictionary:
+	return {"ok": false, "message": message}
+
+func _world_object_count(world_data: Dictionary) -> int:
+	var count := 0
+	var chunks = world_data.get("chunks", [])
+	if chunks is Array:
+		for chunk in chunks:
+			if chunk is Dictionary and chunk.get("objects", []) is Array:
+				count += chunk.get("objects", []).size()
+	return count
+
+func _issue(code: String, path: String, message: String) -> Dictionary:
+	return {"code": code, "path": path, "message": message, "severity": "error"}

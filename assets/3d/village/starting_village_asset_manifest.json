@@ -1,0 +1,77 @@
+{
+  "asset_set_id": "art.asset.village.starting_village_a",
+  "status": "validation",
+  "style": "WOW-inspired Chinese fantasy 3D, non-chibi, pure Chinese elements",
+  "source": {
+    "master_blend": "res://assets/3d/village/CN_Village_Starter_Asset_Library.blend",
+    "house_manifest": "res://assets/3d/village/houses/CN_Village_Building_Residence_A.manifest.json",
+    "layout_preview_blend": "res://assets/3d/village/CN_Village_Starter_Layout_Preview_A.blend",
+    "layout_preview_image": "res://assets/3d/village/CN_Village_Starter_Layout_Preview_A.png"
+  },
+  "assets": [
+    {
+      "asset_id": "art.asset.village.terrain.base_a",
+      "name": "CN_Village_Terrain_Base_A",
+      "category": "terrain",
+      "export_file": "res://assets/3d/village/terrain/CN_Village_Terrain_Base_A.glb",
+      "dimensions_m": [30.0, 22.0, 0.68],
+      "reusable": true
+    },
+    {
+      "asset_id": "art.asset.village.structure.paifang_a",
+      "name": "CN_Village_Structure_Paifang_A",
+      "category": "structure",
+      "export_file": "res://assets/3d/village/structures/CN_Village_Structure_Paifang_A.glb",
+      "dimensions_m": [7.2, 2.15, 5.81],
+      "reusable": true
+    },
+    {
+      "asset_id": "art.asset.village.structure.stone_bridge_a",
+      "name": "CN_Village_Structure_StoneBridge_A",
+      "category": "structure",
+      "export_file": "res://assets/3d/village/structures/CN_Village_Structure_StoneBridge_A.glb",
+      "dimensions_m": [6.0, 5.2, 2.04],
+      "reusable": true
+    },
+    {
+      "asset_id": "art.asset.village.prop.well_a",
+      "name": "CN_Village_Prop_Well_A",
+      "category": "prop",
+      "export_file": "res://assets/3d/village/props/CN_Village_Prop_Well_A.glb",
+      "dimensions_m": [2.92, 2.5, 3.55],
+      "reusable": true,
+      "placement_note": "Root is lowered by 0.55m in the validation scene to seat the stone ring on the ground."
+    },
+    {
+      "asset_id": "art.asset.village.prop.lantern_a",
+      "name": "CN_Village_Prop_Lantern_A",
+      "category": "prop",
+      "export_file": "res://assets/3d/village/props/CN_Village_Prop_Lantern_A.glb",
+      "dimensions_m": [0.85, 0.85, 3.84],
+      "reusable": true
+    },
+    {
+      "asset_id": "art.asset.village.nature.bamboo_a",
+      "name": "CN_Village_Nature_Bamboo_A",
+      "category": "nature",
+      "export_file": "res://assets/3d/village/nature/CN_Village_Nature_Bamboo_A.glb",
+      "dimensions_m": [3.01, 1.95, 5.6],
+      "reusable": true
+    },
+    {
+      "asset_id": "art.asset.village.nature.tree_a",
+      "name": "CN_Village_Nature_Tree_A",
+      "category": "nature",
+      "export_file": "res://assets/3d/village/nature/CN_Village_Nature_Tree_A.glb",
+      "dimensions_m": [5.16, 3.5, 6.75],
+      "reusable": true
+    }
+  ],
+  "camera_contract": "fixed_approximately_45_degree_camera3d",
+  "godot_scene": "res://scenes/3d/starting_village.tscn",
+  "notes": [
+    "All GLB files are validation assets and remain separate for future reuse.",
+    "Collision is authored as auditable Godot StaticBody3D proxies in the assembly scene.",
+    "Do not promote the set to confirmed/final until the user reviews the in-game composition."
+  ]
+}

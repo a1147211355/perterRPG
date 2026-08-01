@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = "skill.warrior_break_armor"
+display_name = "破甲"
+description = "使一名敌人的有效防御降低 5"
+effect_type = 4
+power = 0
+mp_cost = 10
+target_type = 1
+duration = 2
+armor_break_amount = 5

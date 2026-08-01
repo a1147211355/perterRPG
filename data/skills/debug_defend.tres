@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = "skill.defend"
+display_name = "防御"
+description = "本回合受到的直接伤害暂时降低 50%"
+effect_type = 1
+power = 0
+mp_cost = 0
+target_type = 0
+damage_reduction_ratio = 0.5

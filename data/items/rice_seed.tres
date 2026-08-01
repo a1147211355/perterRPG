@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_item_data"]
+
+[resource]
+script = ExtResource("1_item_data")
+item_id = "item.material.rice_seed"
+display_name = "稻种"
+category = "任务物品"
+description = "青溪村田地使用的稻种，记录为任务内容验证物品。"
+max_stack = 99
+value = 0

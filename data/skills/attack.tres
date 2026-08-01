@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+skill_id = "attack"
+display_name = "攻击"
+description = "对敌人造成 5 点伤害"
+effect_type = 0
+value = 5

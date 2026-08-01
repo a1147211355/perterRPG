@@ -1,0 +1,20 @@
+extends Resource
+class_name SkillData
+
+enum EffectType { DAMAGE, DEFEND, HEAL, GUARD, BREAK_ARMOR, AREA_DAMAGE }
+enum TargetType { NONE, SINGLE_ENEMY, ALL_ENEMIES, SINGLE_ALLY }
+
+@export var skill_id: String = ""
+@export var display_name: String = ""
+@export var description: String = ""
+@export var effect_type: EffectType = EffectType.DAMAGE
+# 旧版原型使用 value；新战斗数据使用下面的字段。
+@export var value: int = 0
+@export var power: int = 0
+@export var mp_cost: int = 0
+@export var target_type: TargetType = TargetType.NONE
+@export var duration: int = 0
+@export var armor_break_amount: int = 0
+@export var protection_ratio: float = 0.0
+@export var transfer_ratio: float = 0.0
+@export var damage_reduction_ratio: float = 0.5

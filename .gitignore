@@ -1,0 +1,28 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Local agent/editor state and generated test output
+.codebuddy/
+.learnings/
+midscene_run/
+**/__pycache__/
+*.pyc
+*.pyo
+*.log
+*.blend1
+
+# Local Python/ML environments and nested repository metadata
+**/.venv/
+third_party/**/.git/
+
+# Large local ComfyUI runtime data
+third_party/comfyui_spar3d/logs/
+third_party/comfyui_spar3d/ComfyUI/output/
+third_party/comfyui_spar3d/ComfyUI/temp/
+third_party/comfyui_spar3d/ComfyUI/models/
+
+# External repositories checked out locally; keep them outside this project repo
+third_party/comfyui_spar3d/
+third_party/spar3d_official_source/
+third_party/open_rpg_candidates/

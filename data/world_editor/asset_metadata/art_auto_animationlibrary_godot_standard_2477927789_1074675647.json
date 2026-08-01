@@ -1,0 +1,364 @@
+{
+	"ai_suggestion": {
+		"allowed_zone": [
+			"village",
+			"town",
+			"dungeon"
+		],
+		"category": "npc",
+		"confidence": 0.78,
+		"explanation": "基于资源路径、名称和导入结构的可重复初筛；请在编辑器中确认。",
+		"needs_review": true,
+		"placement": [
+			"flat_ground",
+			"walkable"
+		],
+		"placement_rules": {
+			"avoid_overlap": true,
+			"flat_ground": true,
+			"near_road": true,
+			"walkable": true
+		},
+		"provider": "local_heuristic",
+		"style": "chinese_fantasy",
+		"tags": [
+			"chinese",
+			"character"
+		],
+		"type": "npc"
+	},
+	"allowed_zone": [],
+	"analysis": {
+		"animation_count": 46,
+		"animations": [
+			"A_TPose",
+			"Crouch_Fwd",
+			"Crouch_Idle",
+			"Dance",
+			"Death01",
+			"Driving",
+			"Fixing_Kneeling",
+			"Hit_Chest",
+			"Hit_Head",
+			"Idle",
+			"Idle_Talking",
+			"Idle_Torch",
+			"Interact",
+			"Jog_Fwd",
+			"Jump",
+			"Jump_Land",
+			"Jump_Start",
+			"PickUp_Table",
+			"Pistol_Aim_Down",
+			"Pistol_Aim_Neutral",
+			"Pistol_Aim_Up",
+			"Pistol_Idle",
+			"Pistol_Reload",
+			"Pistol_Shoot",
+			"Punch_Cross",
+			"Punch_Enter",
+			"Punch_Jab",
+			"Push",
+			"Roll",
+			"Roll_RM",
+			"Sitting_Enter",
+			"Sitting_Exit",
+			"Sitting_Idle",
+			"Sitting_Talking",
+			"Spell_Simple_Enter",
+			"Spell_Simple_Exit",
+			"Spell_Simple_Idle",
+			"Spell_Simple_Shoot",
+			"Sprint",
+			"Swim_Fwd",
+			"Swim_Idle",
+			"Sword_Attack",
+			"Sword_Attack_RM",
+			"Sword_Idle",
+			"Walk",
+			"Walk_Formal"
+		],
+		"bone_count": 53,
+		"bounds": {
+			"max": [
+				0.972227096557617,
+				1.8291779756546,
+				0.2054443359375
+			],
+			"min": [
+				-0.972227096557617,
+				0.000461440999060869,
+				-0.164154052734375
+			],
+			"size": [
+				1.94445419311523,
+				1.82871651649475,
+				0.369598388671875
+			]
+		},
+		"collision_shape_count": 0,
+		"lod": {
+			"detected": false,
+			"levels": [],
+			"visibility_ranges_m": []
+		},
+		"material_count": 2,
+		"materials": [
+			"res://assets/3d/characters/external/quaternius/standard/Animation Library[Standard]/Godot/AnimationLibrary_Godot_Standard.glb::StandardMaterial3D_cue5d",
+			"res://assets/3d/characters/external/quaternius/standard/Animation Library[Standard]/Godot/AnimationLibrary_Godot_Standard.glb::StandardMaterial3D_ub0v4"
+		],
+		"mesh_count": 1,
+		"node_count": 5,
+		"pivot": [
+			0.0,
+			0.0,
+			0.0
+		],
+		"pivot_offset_m": [
+			0.972227096557617,
+			-0.000461440999060869,
+			0.164154052734375
+		],
+		"skeletons": [
+			{
+				"bone_count": 53,
+				"bones": [
+					"root",
+					"DEF-hips",
+					"DEF-spine.001",
+					"DEF-spine.002",
+					"DEF-spine.003",
+					"DEF-neck",
+					"DEF-head",
+					"DEF-shoulder.L",
+					"DEF-upper_arm.L",
+					"DEF-forearm.L",
+					"DEF-hand.L",
+					"DEF-f_index.01.L",
+					"DEF-f_index.02.L",
+					"DEF-f_index.03.L",
+					"DEF-f_middle.01.L",
+					"DEF-f_middle.02.L",
+					"DEF-f_middle.03.L",
+					"DEF-f_pinky.01.L",
+					"DEF-f_pinky.02.L",
+					"DEF-f_pinky.03.L",
+					"DEF-f_ring.01.L",
+					"DEF-f_ring.02.L",
+					"DEF-f_ring.03.L",
+					"DEF-thumb.01.L",
+					"DEF-thumb.02.L",
+					"DEF-thumb.03.L",
+					"DEF-shoulder.R",
+					"DEF-upper_arm.R",
+					"DEF-forearm.R",
+					"DEF-hand.R",
+					"DEF-f_index.01.R",
+					"DEF-f_index.02.R",
+					"DEF-f_index.03.R",
+					"DEF-f_middle.01.R",
+					"DEF-f_middle.02.R",
+					"DEF-f_middle.03.R",
+					"DEF-f_pinky.01.R",
+					"DEF-f_pinky.02.R",
+					"DEF-f_pinky.03.R",
+					"DEF-f_ring.01.R",
+					"DEF-f_ring.02.R",
+					"DEF-f_ring.03.R",
+					"DEF-thumb.01.R",
+					"DEF-thumb.02.R",
+					"DEF-thumb.03.R",
+					"DEF-thigh.L",
+					"DEF-shin.L",
+					"DEF-foot.L",
+					"DEF-toe.L",
+					"DEF-thigh.R",
+					"DEF-shin.R",
+					"DEF-foot.R",
+					"DEF-toe.R"
+				],
+				"node": "Skeleton3D"
+			}
+		],
+		"texture_count": 0,
+		"textures": [],
+		"triangle_count": 13744
+	},
+	"animation_count": 46,
+	"asset_id": "art.auto.animationlibrary_godot_standard_2477927789",
+	"bone_count": 53,
+	"bounds_m": [
+		1.94445419311523,
+		1.82871651649475,
+		0.369598388671875
+	],
+	"category": "",
+	"classification_prompt": {
+		"asset": {
+			"animations": [
+				"A_TPose",
+				"Crouch_Fwd",
+				"Crouch_Idle",
+				"Dance",
+				"Death01",
+				"Driving",
+				"Fixing_Kneeling",
+				"Hit_Chest",
+				"Hit_Head",
+				"Idle",
+				"Idle_Talking",
+				"Idle_Torch",
+				"Interact",
+				"Jog_Fwd",
+				"Jump",
+				"Jump_Land",
+				"Jump_Start",
+				"PickUp_Table",
+				"Pistol_Aim_Down",
+				"Pistol_Aim_Neutral",
+				"Pistol_Aim_Up",
+				"Pistol_Idle",
+				"Pistol_Reload",
+				"Pistol_Shoot",
+				"Punch_Cross",
+				"Punch_Enter",
+				"Punch_Jab",
+				"Push",
+				"Roll",
+				"Roll_RM",
+				"Sitting_Enter",
+				"Sitting_Exit",
+				"Sitting_Idle",
+				"Sitting_Talking",
+				"Spell_Simple_Enter",
+				"Spell_Simple_Exit",
+				"Spell_Simple_Idle",
+				"Spell_Simple_Shoot",
+				"Sprint",
+				"Swim_Fwd",
+				"Swim_Idle",
+				"Sword_Attack",
+				"Sword_Attack_RM",
+				"Sword_Idle",
+				"Walk",
+				"Walk_Formal"
+			],
+			"asset_id": "art.auto.animationlibrary_godot_standard_2477927789",
+			"bone_count": 53,
+			"dimensions_m": [
+				1.94445419311523,
+				1.82871651649475,
+				0.369598388671875
+			],
+			"lod": {
+				"detected": false,
+				"levels": [],
+				"visibility_ranges_m": []
+			},
+			"material_count": 2,
+			"materials": [
+				"res://assets/3d/characters/external/quaternius/standard/Animation Library[Standard]/Godot/AnimationLibrary_Godot_Standard.glb::StandardMaterial3D_cue5d",
+				"res://assets/3d/characters/external/quaternius/standard/Animation Library[Standard]/Godot/AnimationLibrary_Godot_Standard.glb::StandardMaterial3D_ub0v4"
+			],
+			"mesh_count": 1,
+			"name": "AnimationLibrary_Godot_Standard",
+			"path": "res://assets/3d/characters/external/quaternius/standard/Animation Library[Standard]/Godot/AnimationLibrary_Godot_Standard.glb",
+			"textures": [],
+			"triangle_count": 13744
+		},
+		"instructions": [
+			"Return JSON only.",
+			"Use one type from building/tree/rock/npc/decoration/terrain/water/effect.",
+			"Suggest style, category, tags, allowed_zone and conservative placement rules.",
+			"Do not invent file paths, scripts or runtime commands.",
+			"The result is a suggestion and requires human confirmation."
+		],
+		"task": "classify_game_asset_for_world_generation"
+	},
+	"collision_count": 0,
+	"dimensions_m": [
+		1.94445419311523,
+		1.82871651649475,
+		0.369598388671875
+	],
+	"editor_category": "NPC",
+	"error": "",
+	"format_version": 1,
+	"import_status": "ok",
+	"material_count": 2,
+	"mesh_count": 1,
+	"metadata_file": "res://data/world_editor/asset_metadata/art_auto_animationlibrary_godot_standard_2477927789_1074675647.json",
+	"name": "AnimationLibrary_Godot_Standard",
+	"path": "res://assets/3d/characters/external/quaternius/standard/Animation Library[Standard]/Godot/AnimationLibrary_Godot_Standard.glb",
+	"pivot": [
+		0.0,
+		0.0,
+		0.0
+	],
+	"placement": [],
+	"placement_rules": {},
+	"preview_path": "res://data/world_editor/asset_previews/art_auto_animationlibrary_godot_standard_2477927789_1074675647.png",
+	"review_status": "pending",
+	"runtime_dimensions_m": [
+		1.94445419311523,
+		1.82871651649475,
+		0.369598388671875
+	],
+	"schema": "mmorpg_asset_metadata",
+	"selection_ready": false,
+	"source_manifest": {},
+	"source_signature": {
+		"modified_time": 1742900116,
+		"size": 6671104
+	},
+	"source_type": "glb",
+	"status": "unregistered",
+	"style": "",
+	"tags": [],
+	"texture_count": 0,
+	"triangle_count": 13744,
+	"type": "",
+	"world_editor": {
+		"bounds_m": [
+			1.94445419311523,
+			1.82871651649475,
+			0.369598388671875
+		],
+		"connectors": [],
+		"cost": {
+			"collision_shape_count": 0,
+			"draw_call_estimate": 1,
+			"triangle_estimate": 13744
+		},
+		"kind": "prop",
+		"lod": {
+			"distances_m": [
+				0.0,
+				80.0,
+				220.0
+			],
+			"lod_assets": [
+				"",
+				"",
+				""
+			]
+		},
+		"pivot": [
+			0.0,
+			0.0,
+			0.0
+		],
+		"placement": {
+			"allow_mirror": false,
+			"allow_overlap": false,
+			"allow_rotation_y": true,
+			"clearance_m": 0.0,
+			"ground_offset_m": 0.0,
+			"max_slope_deg": 35.0,
+			"snap": "ground",
+			"surface": "terrain"
+		},
+		"suitable_zones": [],
+		"tags": []
+	}
+}

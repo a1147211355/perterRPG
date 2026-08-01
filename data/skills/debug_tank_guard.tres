@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = "skill.tank_guard"
+display_name = "护卫"
+description = "保护一名队友，暂时分担其受到的伤害"
+effect_type = 3
+power = 0
+mp_cost = 10
+target_type = 3
+duration = 1
+protection_ratio = 0.5
+transfer_ratio = 0.5

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+skill_id = "heal"
+display_name = "治疗"
+description = "恢复 4 点生命值"
+effect_type = 2
+value = 4

@@ -1,0 +1,542 @@
+[gd_scene format=3 uid="uid://dvfx2qwskq8ju"]
+
+[ext_resource type="PackedScene" uid="uid://bfqojlci566os" path="res://assets/3d/village/terrain/CN_Village_Terrain_Extended_Base_A.glb" id="1_ext_terrain"]
+[ext_resource type="PackedScene" uid="uid://dj4rxlf67rmwp" path="res://assets/3d/village/terrain/CN_Village_Terrain_GrassPatch_A.glb" id="2_grass_patch"]
+[ext_resource type="PackedScene" uid="uid://cgjklh6lh8kxe" path="res://assets/3d/village/terrain/CN_Village_Water_StreamSegment_A.glb" id="3_stream"]
+[ext_resource type="PackedScene" uid="uid://b8b7lkhabx6xy" path="res://assets/3d/village/terrain/CN_Village_Water_Pond_A.glb" id="4_pond"]
+[ext_resource type="PackedScene" uid="uid://dt2fe6fldqy5k" path="res://assets/3d/village/structures/CN_Village_Structure_WoodBridge_A.glb" id="5_wood_bridge"]
+[ext_resource type="PackedScene" uid="uid://4yeem1ahkgr" path="res://assets/3d/village/structures/CN_Village_Structure_Paifang_A.glb" id="6_paifang"]
+[ext_resource type="PackedScene" uid="uid://brsm8ctbdoyrw" path="res://assets/3d/village/structures/CN_Village_Structure_StoneBridge_A.glb" id="7_stone_bridge"]
+[ext_resource type="PackedScene" uid="uid://dgf8bdxguk8m7" path="res://assets/3d/village/houses/CN_Village_Building_Residence_A.glb" id="8_residence_a"]
+[ext_resource type="PackedScene" uid="uid://db1u1nah71io8" path="res://assets/3d/village/houses/CN_Village_Building_Residence_B.glb" id="9_residence_b"]
+[ext_resource type="PackedScene" uid="uid://jaql0w12op1t" path="res://assets/3d/village/houses/CN_Village_Building_TeaHouse_A.glb" id="10_teahouse"]
+[ext_resource type="PackedScene" uid="uid://bpd0ml5e3t82t" path="res://assets/3d/village/houses/CN_Village_Building_Warehouse_A.glb" id="11_warehouse"]
+[ext_resource type="PackedScene" uid="uid://gm0t2jq7vqeu" path="res://assets/3d/village/houses/CN_Village_Building_Shrine_A.glb" id="12_shrine"]
+[ext_resource type="PackedScene" uid="uid://c166d50yfshvg" path="res://assets/3d/village/props/CN_Village_Prop_Well_A.glb" id="13_well"]
+[ext_resource type="PackedScene" uid="uid://bujbeqagx48x0" path="res://assets/3d/village/props/CN_Village_Prop_Lantern_A.glb" id="14_lantern"]
+[ext_resource type="PackedScene" uid="uid://b4tnwhcgbeqs2" path="res://assets/3d/village/nature/CN_Village_Nature_Tree_A.glb" id="15_tree"]
+[ext_resource type="PackedScene" uid="uid://bnvnncvj5nok0" path="res://assets/3d/village/nature/CN_Village_Nature_Bamboo_A.glb" id="16_bamboo"]
+[ext_resource type="PackedScene" uid="uid://dfniph7y38ojc" path="res://assets/3d/village/nature/CN_Village_Nature_Reed_A.glb" id="17_reed"]
+[ext_resource type="Script" uid="uid://bwg5ewx5058qv" path="res://scripts/3d/expanded_starting_village.gd" id="18_script"]
+[ext_resource type="PackedScene" path="res://scenes/3d/player.tscn" id="19_player"]
+[ext_resource type="Script" uid="uid://b2ry7y4p6oe24" path="res://scripts/3d/village_environment_details.gd" id="20_environment"]
+[ext_resource type="PackedScene" path="res://scenes/3d/village_npc.tscn" id="21_npc"]
+[ext_resource type="Script" uid="uid://kel645r6j1x5" path="res://scripts/3d/village_interaction.gd" id="22_interaction"]
+[ext_resource type="PackedScene" path="res://scenes/3d/village_dialogue.tscn" id="23_dialogue"]
+[ext_resource type="Script" uid="uid://dp7415ywosjuc" path="res://scripts/3d/village_quest_system.gd" id="24_quest_system"]
+[ext_resource type="PackedScene" path="res://scenes/3d/village_quest_tracker.tscn" id="25_quest_tracker"]
+[ext_resource type="PackedScene" path="res://scenes/3d/player_character_panel.tscn" id="26_character_panel"]
+[ext_resource type="PackedScene" path="res://scenes/3d/inventory_panel.tscn" id="27_inventory_panel"]
+[ext_resource type="PackedScene" path="res://scenes/3d/quest_log_panel.tscn" id="28_quest_log_panel"]
+
+[sub_resource type="Environment" id="Environment_expanded_village"]
+background_mode = 1
+background_color = Color(0.028, 0.052, 0.072, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.4, 0.52, 0.63, 1)
+ambient_light_energy = 0.82
+tonemap_mode = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape_ground"]
+size = Vector3(100, 0.5, 70)
+
+[sub_resource type="BoxShape3D" id="BoxShape_boundary_x"]
+size = Vector3(0.8, 5, 70)
+
+[sub_resource type="BoxShape3D" id="BoxShape_boundary_z"]
+size = Vector3(100, 5, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape_stream_west_left"]
+size = Vector3(14, 0.45, 4.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape_stream_west_middle"]
+size = Vector3(11, 0.45, 4.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape_stream_east_right"]
+size = Vector3(31, 0.45, 4.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape_pond"]
+size = Vector3(23, 0.45, 15)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexShape_bridge_approach"]
+points = PackedVector3Array(-3, -0.1, -3.6, 3, -0.1, -3.6, -3, -0.1, -2.6, 3, -0.1, -2.6, -3, 0, -3.6, 3, 0, -3.6, -3, 0.175, -2.6, 3, 0.175, -2.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape_bridge_deck"]
+size = Vector3(6, 0.35, 5.2)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexShape_bridge_exit"]
+points = PackedVector3Array(-3, -0.1, 2.6, 3, -0.1, 2.6, -3, -0.1, 3.6, 3, -0.1, 3.6, -3, 0.175, 2.6, 3, 0.175, 2.6, -3, 0, 3.6, 3, 0, 3.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape_house_a"]
+size = Vector3(2.55, 3, 4.15)
+
+[sub_resource type="BoxShape3D" id="BoxShape_house_large"]
+size = Vector3(3.9, 3.4, 5.8)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape_well"]
+height = 1.25
+radius = 1.25
+
+[sub_resource type="CylinderShape3D" id="CylinderShape_lantern"]
+height = 3.8
+radius = 0.38
+
+[node name="ExpandedStartingVillage" type="Node3D" unique_id=1562622095]
+script = ExtResource("18_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=148938039]
+environment = SubResource("Environment_expanded_village")
+
+[node name="ExtendedTerrain" parent="." unique_id=1417010653 instance=ExtResource("1_ext_terrain")]
+
+[node name="TerrainCollision" type="StaticBody3D" parent="." unique_id=1690804718]
+
+[node name="Ground" type="CollisionShape3D" parent="TerrainCollision" unique_id=997420765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("BoxShape_ground")
+
+[node name="BoundaryCollision" type="StaticBody3D" parent="." unique_id=1302537442]
+
+[node name="WestWall" type="CollisionShape3D" parent="BoundaryCollision" unique_id=1977862075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.4, 2.5, 0)
+shape = SubResource("BoxShape_boundary_x")
+
+[node name="EastWall" type="CollisionShape3D" parent="BoundaryCollision" unique_id=1449733776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.4, 2.5, 0)
+shape = SubResource("BoxShape_boundary_x")
+
+[node name="NorthWall" type="CollisionShape3D" parent="BoundaryCollision" unique_id=119225993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -35.4)
+shape = SubResource("BoxShape_boundary_z")
+
+[node name="SouthWall" type="CollisionShape3D" parent="BoundaryCollision" unique_id=2014088622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 35.4)
+shape = SubResource("BoxShape_boundary_z")
+
+[node name="VillageEnvironmentDetails" type="Node3D" parent="." unique_id=1306144881]
+script = ExtResource("20_environment")
+
+[node name="Waterways" type="Node3D" parent="." unique_id=426872653]
+
+[node name="StreamWest" parent="Waterways" unique_id=1420035603 instance=ExtResource("3_stream")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 15)
+
+[node name="StreamEast" parent="Waterways" unique_id=190551206 instance=ExtResource("3_stream")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 15)
+
+[node name="PondEast" parent="Waterways" unique_id=1615017131 instance=ExtResource("4_pond")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 15)
+
+[node name="PondSouthWest" parent="Waterways" unique_id=1699976299 instance=ExtResource("4_pond")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 0, -18)
+
+[node name="StreamWestCollisionLeft" type="StaticBody3D" parent="Waterways" unique_id=383709927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0.12, 15)
+
+[node name="Water" type="CollisionShape3D" parent="Waterways/StreamWestCollisionLeft" unique_id=1245440530]
+shape = SubResource("BoxShape_stream_west_left")
+
+[node name="StreamWestCollisionMiddle" type="StaticBody3D" parent="Waterways" unique_id=87148664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.12, 15)
+
+[node name="Water" type="CollisionShape3D" parent="Waterways/StreamWestCollisionMiddle" unique_id=836887886]
+shape = SubResource("BoxShape_stream_west_middle")
+
+[node name="StreamEastCollisionRight" type="StaticBody3D" parent="Waterways" unique_id=1614940048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 0.12, 15)
+
+[node name="Water" type="CollisionShape3D" parent="Waterways/StreamEastCollisionRight" unique_id=177140905]
+shape = SubResource("BoxShape_stream_east_right")
+
+[node name="PondEastCollision" type="StaticBody3D" parent="Waterways" unique_id=595682604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0.12, 15)
+
+[node name="Water" type="CollisionShape3D" parent="Waterways/PondEastCollision" unique_id=1987305835]
+shape = SubResource("BoxShape_pond")
+
+[node name="PondSouthWestCollision" type="StaticBody3D" parent="Waterways" unique_id=316213093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 0.12, -18)
+
+[node name="Water" type="CollisionShape3D" parent="Waterways/PondSouthWestCollision" unique_id=1437736822]
+shape = SubResource("BoxShape_pond")
+
+[node name="Structures" type="Node3D" parent="." unique_id=286215369]
+
+[node name="EntrancePaifang" parent="Structures" unique_id=1061533202 instance=ExtResource("6_paifang")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -29)
+
+[node name="StoneBridgeWest" parent="Structures" unique_id=295635749 instance=ExtResource("7_stone_bridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 15)
+
+[node name="WoodBridgeCenter" parent="Structures" unique_id=653169427 instance=ExtResource("5_wood_bridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
+
+[node name="StoneBridgeWestCollision" type="StaticBody3D" parent="Structures" unique_id=2035780538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 15)
+
+[node name="Approach" type="CollisionShape3D" parent="Structures/StoneBridgeWestCollision" unique_id=1732369227]
+shape = SubResource("ConvexShape_bridge_approach")
+
+[node name="Deck" type="CollisionShape3D" parent="Structures/StoneBridgeWestCollision" unique_id=600820794]
+shape = SubResource("BoxShape_bridge_deck")
+
+[node name="Exit" type="CollisionShape3D" parent="Structures/StoneBridgeWestCollision" unique_id=1498830074]
+shape = SubResource("ConvexShape_bridge_exit")
+
+[node name="WoodBridgeCenterCollision" type="StaticBody3D" parent="Structures" unique_id=44332334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
+
+[node name="Approach" type="CollisionShape3D" parent="Structures/WoodBridgeCenterCollision" unique_id=1318571667]
+shape = SubResource("ConvexShape_bridge_approach")
+
+[node name="Deck" type="CollisionShape3D" parent="Structures/WoodBridgeCenterCollision" unique_id=1149969331]
+shape = SubResource("BoxShape_bridge_deck")
+
+[node name="Exit" type="CollisionShape3D" parent="Structures/WoodBridgeCenterCollision" unique_id=684347105]
+shape = SubResource("ConvexShape_bridge_exit")
+
+[node name="Buildings" type="Node3D" parent="." unique_id=1440834941]
+
+[node name="ResidenceAWest" parent="Buildings" unique_id=1325163475 instance=ExtResource("8_residence_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -2)
+
+[node name="ResidenceAEast" parent="Buildings" unique_id=1245292585 instance=ExtResource("8_residence_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -2)
+
+[node name="ResidenceBWest" parent="Buildings" unique_id=902198720 instance=ExtResource("9_residence_b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -16)
+
+[node name="ResidenceBEast" parent="Buildings" unique_id=1518824830 instance=ExtResource("9_residence_b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -20)
+
+[node name="ResidenceBNorth" parent="Buildings" unique_id=1054559702 instance=ExtResource("9_residence_b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, 26)
+
+[node name="TeaHouse" parent="Buildings" unique_id=1401980335 instance=ExtResource("10_teahouse")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13)
+
+[node name="WarehouseWest" parent="Buildings" unique_id=1598655553 instance=ExtResource("11_warehouse")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -3)
+
+[node name="WarehouseEast" parent="Buildings" unique_id=185768885 instance=ExtResource("11_warehouse")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0, -3)
+
+[node name="VillageShrine" parent="Buildings" unique_id=1774306293 instance=ExtResource("12_shrine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -8)
+
+[node name="ResidenceAWestCollision" type="StaticBody3D" parent="Buildings" unique_id=545315588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -2)
+
+[node name="Left" type="CollisionShape3D" parent="Buildings/ResidenceAWestCollision" unique_id=784090069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 1.9, 0)
+shape = SubResource("BoxShape_house_a")
+
+[node name="Right" type="CollisionShape3D" parent="Buildings/ResidenceAWestCollision" unique_id=155396900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 1.9, 0)
+shape = SubResource("BoxShape_house_a")
+
+[node name="ResidenceAEastCollision" type="StaticBody3D" parent="Buildings" unique_id=33076329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -2)
+
+[node name="Left" type="CollisionShape3D" parent="Buildings/ResidenceAEastCollision" unique_id=1102744743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 1.9, 0)
+shape = SubResource("BoxShape_house_a")
+
+[node name="Right" type="CollisionShape3D" parent="Buildings/ResidenceAEastCollision" unique_id=2620405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 1.9, 0)
+shape = SubResource("BoxShape_house_a")
+
+[node name="ResidenceBWestCollision" type="StaticBody3D" parent="Buildings" unique_id=978539010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -16)
+
+[node name="Left" type="CollisionShape3D" parent="Buildings/ResidenceBWestCollision" unique_id=1251869323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 2, 0)
+shape = SubResource("BoxShape_house_large")
+
+[node name="Right" type="CollisionShape3D" parent="Buildings/ResidenceBWestCollision" unique_id=175542229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 2, 0)
+shape = SubResource("BoxShape_house_large")
+
+[node name="ResidenceBEastCollision" type="StaticBody3D" parent="Buildings" unique_id=667117012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -20)
+
+[node name="Left" type="CollisionShape3D" parent="Buildings/ResidenceBEastCollision" unique_id=1979493435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 2, 0)
+shape = SubResource("BoxShape_house_large")
+
+[node name="Right" type="CollisionShape3D" parent="Buildings/ResidenceBEastCollision" unique_id=464432266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 2, 0)
+shape = SubResource("BoxShape_house_large")
+
+[node name="ResidenceBNorthCollision" type="StaticBody3D" parent="Buildings" unique_id=379166894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, 26)
+
+[node name="Left" type="CollisionShape3D" parent="Buildings/ResidenceBNorthCollision" unique_id=1705212747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 2, 0)
+shape = SubResource("BoxShape_house_large")
+
+[node name="Right" type="CollisionShape3D" parent="Buildings/ResidenceBNorthCollision" unique_id=1699207601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 2, 0)
+shape = SubResource("BoxShape_house_large")
+
+[node name="TeaHouseCollision" type="StaticBody3D" parent="Buildings" unique_id=1060625153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13)
+
+[node name="Left" type="CollisionShape3D" parent="Buildings/TeaHouseCollision" unique_id=541084367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 2.1, 0)
+shape = SubResource("BoxShape_house_large")
+
+[node name="Right" type="CollisionShape3D" parent="Buildings/TeaHouseCollision" unique_id=349085529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 2.1, 0)
+shape = SubResource("BoxShape_house_large")
+
+[node name="WarehouseWestCollision" type="StaticBody3D" parent="Buildings" unique_id=1550357137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -3)
+
+[node name="Left" type="CollisionShape3D" parent="Buildings/WarehouseWestCollision" unique_id=1719859486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 2.2, 0)
+shape = SubResource("BoxShape_house_large")
+
+[node name="Right" type="CollisionShape3D" parent="Buildings/WarehouseWestCollision" unique_id=160913047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 2.2, 0)
+shape = SubResource("BoxShape_house_large")
+
+[node name="WarehouseEastCollision" type="StaticBody3D" parent="Buildings" unique_id=1219585466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0, -3)
+
+[node name="Left" type="CollisionShape3D" parent="Buildings/WarehouseEastCollision" unique_id=353414006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 2.2, 0)
+shape = SubResource("BoxShape_house_large")
+
+[node name="Right" type="CollisionShape3D" parent="Buildings/WarehouseEastCollision" unique_id=889708576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 2.2, 0)
+shape = SubResource("BoxShape_house_large")
+
+[node name="ShrineCollision" type="StaticBody3D" parent="Buildings" unique_id=1103315289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -8)
+
+[node name="Left" type="CollisionShape3D" parent="Buildings/ShrineCollision" unique_id=1813547591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 2.1, 0)
+shape = SubResource("BoxShape_house_large")
+
+[node name="Right" type="CollisionShape3D" parent="Buildings/ShrineCollision" unique_id=879260844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 2.1, 0)
+shape = SubResource("BoxShape_house_large")
+
+[node name="Props" type="Node3D" parent="." unique_id=28096932]
+
+[node name="WellCore" parent="Props" unique_id=748510914 instance=ExtResource("13_well")]
+transform = Transform3D(0.9999716, -0.00638592, 0.003990778, 0.006399818, 0.9999735, -0.0034797199, -0.003968451, 0.0035051608, 0.999986, 0, -0.55, -2)
+
+[node name="WellEast" parent="Props" unique_id=2092658704 instance=ExtResource("13_well")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, -0.55, -2)
+
+[node name="WellCoreCollision" type="StaticBody3D" parent="Props" unique_id=175158619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.55, -2)
+
+[node name="Ring" type="CollisionShape3D" parent="Props/WellCoreCollision" unique_id=2029867964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("CylinderShape_well")
+
+[node name="WellEastCollision" type="StaticBody3D" parent="Props" unique_id=1473722259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, -0.55, -2)
+
+[node name="Ring" type="CollisionShape3D" parent="Props/WellEastCollision" unique_id=206025198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("CylinderShape_well")
+
+[node name="Lantern01" parent="Props" unique_id=1067966445 instance=ExtResource("14_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -24)
+
+[node name="Lantern02" parent="Props" unique_id=1078642831 instance=ExtResource("14_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -24)
+
+[node name="Lantern03" parent="Props" unique_id=1561505728 instance=ExtResource("14_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -8)
+
+[node name="Lantern04" parent="Props" unique_id=1395066369 instance=ExtResource("14_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -8)
+
+[node name="Lantern05" parent="Props" unique_id=166842576 instance=ExtResource("14_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 8)
+
+[node name="Lantern06" parent="Props" unique_id=337701140 instance=ExtResource("14_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 8)
+
+[node name="Lantern07" parent="Props" unique_id=2035425526 instance=ExtResource("14_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 24)
+
+[node name="Lantern08" parent="Props" unique_id=801965453 instance=ExtResource("14_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 24)
+
+[node name="LanternCoreWestCollision" type="StaticBody3D" parent="Props" unique_id=1655298190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -8)
+
+[node name="Post" type="CollisionShape3D" parent="Props/LanternCoreWestCollision" unique_id=809408847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+shape = SubResource("CylinderShape_lantern")
+
+[node name="LanternCoreEastCollision" type="StaticBody3D" parent="Props" unique_id=1940738954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -8)
+
+[node name="Post" type="CollisionShape3D" parent="Props/LanternCoreEastCollision" unique_id=2132492639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+shape = SubResource("CylinderShape_lantern")
+
+[node name="TerrainDetails" type="Node3D" parent="." unique_id=275418342]
+
+[node name="GrassPatchWest" parent="TerrainDetails" unique_id=1047225930 instance=ExtResource("2_grass_patch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 0, -25)
+
+[node name="GrassPatchEast" parent="TerrainDetails" unique_id=1515650603 instance=ExtResource("2_grass_patch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, -25)
+
+[node name="GrassPatchNorthWest" parent="TerrainDetails" unique_id=1384710421 instance=ExtResource("2_grass_patch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 0, 25)
+
+[node name="GrassPatchNorthEast" parent="TerrainDetails" unique_id=546215825 instance=ExtResource("2_grass_patch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, 27)
+
+[node name="ReedsEast" parent="TerrainDetails" unique_id=1345208035 instance=ExtResource("17_reed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, 8.5)
+
+[node name="ReedsSouthWest" parent="TerrainDetails" unique_id=381098289 instance=ExtResource("17_reed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 0, -10)
+
+[node name="Trees" type="Node3D" parent="." unique_id=233812090]
+
+[node name="Tree01" parent="Trees" unique_id=68040982 instance=ExtResource("15_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 0, -28)
+
+[node name="Tree02" parent="Trees" unique_id=493811101 instance=ExtResource("15_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, -29)
+
+[node name="Tree03" parent="Trees" unique_id=1542207726 instance=ExtResource("15_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 0, -27)
+
+[node name="Tree04" parent="Trees" unique_id=1265167001 instance=ExtResource("15_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 28)
+
+[node name="Tree05" parent="Trees" unique_id=1158750112 instance=ExtResource("15_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 0, 27)
+
+[node name="Tree06" parent="Trees" unique_id=2143946681 instance=ExtResource("15_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 29)
+
+[node name="Tree07" parent="Trees" unique_id=205829059 instance=ExtResource("15_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 29)
+
+[node name="Tree08" parent="Trees" unique_id=1602719730 instance=ExtResource("15_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
+
+[node name="Bamboo" type="Node3D" parent="." unique_id=1223655998]
+
+[node name="Bamboo01" parent="Bamboo" unique_id=1214837507 instance=ExtResource("16_bamboo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 0, -10)
+
+[node name="Bamboo02" parent="Bamboo" unique_id=455306734 instance=ExtResource("16_bamboo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0, -22)
+
+[node name="Bamboo03" parent="Bamboo" unique_id=1009188603 instance=ExtResource("16_bamboo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 0, -5)
+
+[node name="Bamboo04" parent="Bamboo" unique_id=1408109167 instance=ExtResource("16_bamboo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 5)
+
+[node name="Bamboo05" parent="Bamboo" unique_id=887962562 instance=ExtResource("16_bamboo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 0, 20)
+
+[node name="Bamboo06" parent="Bamboo" unique_id=1106064319 instance=ExtResource("16_bamboo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0, 24)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=361196826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 60, -46)
+current = true
+fov = 38.0
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=593680291]
+transform = Transform3D(0.81915206, 0.45198438, -0.35312894, 0, 0.6156615, 0.7880107, 0.57357645, -0.6455006, 0.5043204, 0, 0, 0)
+light_color = Color(1, 0.86, 0.7, 1)
+light_energy = 1.4
+shadow_enabled = true
+
+[node name="Fill" type="OmniLight3D" parent="." unique_id=2129078531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 25, -30)
+light_color = Color(0.45, 0.62, 0.78, 1)
+light_energy = 38.0
+omni_range = 80.0
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=352687355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+
+[node name="Player" parent="." unique_id=235061024 instance=ExtResource("19_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+
+[node name="NPCs" type="Node3D" parent="." unique_id=618026399]
+
+[node name="VillageElder" parent="NPCs" unique_id=1174581729 instance=ExtResource("21_npc")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 7, 0, -8)
+npc_id = "npc.qingxi.village_elder"
+display_name = "村长"
+idle_yaw_degrees = 135.0
+dialogue_text = "山路和水桥都已经修整完毕。沿着田埂向东走，便能看到村外的青溪。"
+
+[node name="FieldKeeper" parent="NPCs" unique_id=772865123 instance=ExtResource("21_npc")]
+transform = Transform3D(0.82, 0, 0, 0, 0.82, 0, 0, 0, 0.82, -30, 0, -4)
+npc_id = "npc.qingxi.field_keeper"
+display_name = "田地管事"
+idle_yaw_degrees = -45.0
+dialogue_text = "今年的稻苗长得不错。小心别踩坏田埂，收成全靠这些水和土。"
+
+[node name="TeaHouseHost" parent="NPCs" unique_id=755818370 instance=ExtResource("21_npc")]
+transform = Transform3D(0.86, 0, 0, 0, 0.86, 0, 0, 0, 0.86, 8, 0, -11)
+npc_id = "npc.qingxi.tea_house_host"
+display_name = "茶馆掌柜"
+idle_yaw_degrees = 180.0
+dialogue_text = "客官若要歇脚，茶馆随时留着位置。村里的消息，也都在这一壶茶里。"
+
+[node name="BattleTrialMaster" parent="NPCs" unique_id=28139506 instance=ExtResource("21_npc")]
+transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, 0, 0, -2)
+npc_id = "npc.qingxi.battle_trial_master"
+display_name = "战斗试炼使"
+idle_yaw_degrees = 180.0
+dialogue_text = "想检验五人队伍的配合吗？我可以带你进入真人模型试炼战场。当前试炼为五人对三名普通敌人的 3D 调试战斗。"
+
+[node name="VillageInteraction" type="Node" parent="." unique_id=290048174]
+script = ExtResource("22_interaction")
+
+[node name="VillageDialogue" parent="." unique_id=119579257 instance=ExtResource("23_dialogue")]
+
+[node name="VillageQuestSystem" type="Node" parent="." unique_id=978237660]
+script = ExtResource("24_quest_system")
+
+[node name="VillageQuestTracker" parent="." unique_id=1984343755 instance=ExtResource("25_quest_tracker")]
+
+[node name="CharacterPanel" parent="." unique_id=1198970759 instance=ExtResource("26_character_panel")]
+
+[node name="InventoryPanel" parent="." unique_id=1297986804 instance=ExtResource("27_inventory_panel")]
+
+[node name="QuestLogPanel" parent="." unique_id=1257154574 instance=ExtResource("28_quest_log_panel")]
+
+[node name="BattleEntry" type="Marker3D" parent="." unique_id=1180012252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -2)
+
+[node name="VillageExit" type="Marker3D" parent="." unique_id=1974373075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -31)
+
+[node name="WaterfrontAnchor" type="Marker3D" parent="." unique_id=519408382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0.35, 8)
+
+[node name="GrasslandAnchor" type="Marker3D" parent="." unique_id=706937697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 0.35, -25)
+
+[node name="VillageLabelLayer" type="CanvasLayer" parent="." unique_id=116254030]
+
+[node name="ValidationLabel" type="Label" parent="VillageLabelLayer" unique_id=1759823843]
+offset_left = 28.0
+offset_top = 24.0
+offset_right = 900.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.9, 0.86, 0.72, 1)
+theme_override_font_sizes/font_size = 18
+text = "青溪村 · 扩展村镇  |  WASD 移动 · Z 走/跑 · Space 跳跃 · C 人物 · B 背包 · J 任务 · 左键点地 · 右键 NPC 对话/任务"

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ActorData" format=3]
+[ext_resource type="Script" path="res://scripts/data/actor_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+actor_id = "enemy"
+display_name = "敌人"
+max_hp = 20
+basic_attack_power = 3

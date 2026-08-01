@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ActorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/actor_data.gd" id="1_actor"]
+
+[resource]
+script = ExtResource("1_actor")
+actor_id = "actor.player.debug_mage_01"
+display_name = "调试法师"
+max_hp = 90
+max_mp = 100
+attack = 26
+defense = 7
+speed = 10
+role_id = "mage"
+faction = "player"
+skill_ids = Array[String](["skill.mage_area_spell"])

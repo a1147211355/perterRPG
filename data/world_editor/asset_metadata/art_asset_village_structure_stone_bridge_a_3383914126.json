@@ -1,0 +1,223 @@
+{
+	"ai_suggestion": {
+		"allowed_zone": [
+			"village_edge",
+			"forest",
+			"mountain",
+			"dungeon"
+		],
+		"category": "rock",
+		"confidence": 0.78,
+		"explanation": "基于资源路径、名称和导入结构的可重复初筛；请在编辑器中确认。",
+		"needs_review": true,
+		"placement": [
+			"rough_ground",
+			"avoid_road"
+		],
+		"placement_rules": {
+			"avoid_overlap": true,
+			"avoid_road": true,
+			"flat_ground": false,
+			"near_road": false
+		},
+		"provider": "local_heuristic",
+		"style": "chinese_fantasy",
+		"tags": [
+			"chinese",
+			"natural",
+			"village"
+		],
+		"type": "rock"
+	},
+	"allowed_zone": [],
+	"analysis": {
+		"animation_count": 0,
+		"animations": [],
+		"bone_count": 0,
+		"bounds": {
+			"max": [
+				3.0,
+				2.34999990463257,
+				2.59999990463257
+			],
+			"min": [
+				-3.0,
+				0.305000007152557,
+				-2.59999990463257
+			],
+			"size": [
+				6.0,
+				2.04499983787537,
+				5.19999980926514
+			]
+		},
+		"collision_shape_count": 0,
+		"lod": {
+			"detected": false,
+			"levels": [],
+			"visibility_ranges_m": []
+		},
+		"material_count": 2,
+		"materials": [
+			"res://assets/3d/village/structures/CN_Village_Structure_StoneBridge_A.glb::StandardMaterial3D_6kfty",
+			"res://assets/3d/village/structures/CN_Village_Structure_StoneBridge_A.glb::StandardMaterial3D_uaqhp"
+		],
+		"mesh_count": 12,
+		"node_count": 14,
+		"pivot": [
+			0.0,
+			0.0,
+			0.0
+		],
+		"pivot_offset_m": [
+			3.0,
+			-0.305000007152557,
+			2.59999990463257
+		],
+		"skeletons": [],
+		"texture_count": 0,
+		"textures": [],
+		"triangle_count": 1296
+	},
+	"animation_count": 0,
+	"asset_id": "art.asset.village.structure.stone_bridge_a",
+	"bone_count": 0,
+	"bounds_m": [
+		6.0,
+		2.04499983787537,
+		5.19999980926514
+	],
+	"category": "structure",
+	"classification_prompt": {
+		"asset": {
+			"animations": [],
+			"asset_id": "art.asset.village.structure.stone_bridge_a",
+			"bone_count": 0,
+			"dimensions_m": [
+				6.0,
+				2.04499983787537,
+				5.19999980926514
+			],
+			"lod": {
+				"detected": false,
+				"levels": [],
+				"visibility_ranges_m": []
+			},
+			"material_count": 2,
+			"materials": [
+				"res://assets/3d/village/structures/CN_Village_Structure_StoneBridge_A.glb::StandardMaterial3D_6kfty",
+				"res://assets/3d/village/structures/CN_Village_Structure_StoneBridge_A.glb::StandardMaterial3D_uaqhp"
+			],
+			"mesh_count": 12,
+			"name": "CN_Village_Structure_StoneBridge_A",
+			"path": "res://assets/3d/village/structures/CN_Village_Structure_StoneBridge_A.glb",
+			"textures": [],
+			"triangle_count": 1296
+		},
+		"instructions": [
+			"Return JSON only.",
+			"Use one type from building/tree/rock/npc/decoration/terrain/water/effect.",
+			"Suggest style, category, tags, allowed_zone and conservative placement rules.",
+			"Do not invent file paths, scripts or runtime commands.",
+			"The result is a suggestion and requires human confirmation."
+		],
+		"task": "classify_game_asset_for_world_generation"
+	},
+	"collision_count": 0,
+	"dimensions_m": [
+		6.0,
+		5.2,
+		2.04
+	],
+	"editor_category": "Rocks",
+	"error": "",
+	"format_version": 1,
+	"import_status": "ok",
+	"material_count": 2,
+	"mesh_count": 12,
+	"metadata_file": "res://data/world_editor/asset_metadata/art_asset_village_structure_stone_bridge_a_3383914126.json",
+	"name": "CN_Village_Structure_StoneBridge_A",
+	"path": "res://assets/3d/village/structures/CN_Village_Structure_StoneBridge_A.glb",
+	"pivot": [
+		0.0,
+		0.0,
+		0.0
+	],
+	"placement": [],
+	"placement_rules": {},
+	"preview_path": "res://data/world_editor/asset_previews/art_asset_village_structure_stone_bridge_a_3383914126.png",
+	"review_status": "pending",
+	"runtime_dimensions_m": [
+		6.0,
+		2.04499983787537,
+		5.19999980926514
+	],
+	"schema": "mmorpg_asset_metadata",
+	"selection_ready": false,
+	"source_manifest": {
+		"asset_id": "art.asset.village.structure.stone_bridge_a",
+		"category": "structure",
+		"dimensions_m": [
+			6.0,
+			5.2,
+			2.04
+		],
+		"name": "CN_Village_Structure_StoneBridge_A",
+		"status": "validation",
+		"style": "WOW-inspired Chinese fantasy 3D, non-chibi, pure Chinese elements"
+	},
+	"source_signature": {
+		"modified_time": 1785303827,
+		"size": 93712
+	},
+	"source_type": "glb",
+	"status": "validation",
+	"style": "WOW-inspired Chinese fantasy 3D, non-chibi, pure Chinese elements",
+	"tags": [],
+	"texture_count": 0,
+	"triangle_count": 1296,
+	"type": "decoration",
+	"world_editor": {
+		"bounds_m": [
+			6.0,
+			2.04499983787537,
+			5.19999980926514
+		],
+		"connectors": [],
+		"cost": {
+			"collision_shape_count": 0,
+			"draw_call_estimate": 12,
+			"triangle_estimate": 1296
+		},
+		"kind": "prop",
+		"lod": {
+			"distances_m": [
+				0.0,
+				80.0,
+				220.0
+			],
+			"lod_assets": [
+				"",
+				"",
+				""
+			]
+		},
+		"pivot": [
+			0.0,
+			0.0,
+			0.0
+		],
+		"placement": {
+			"allow_mirror": false,
+			"allow_overlap": false,
+			"allow_rotation_y": true,
+			"clearance_m": 0.0,
+			"ground_offset_m": 0.0,
+			"max_slope_deg": 35.0,
+			"snap": "ground",
+			"surface": "terrain"
+		},
+		"suitable_zones": [],
+		"tags": []
+	}
+}

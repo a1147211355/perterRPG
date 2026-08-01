@@ -1,0 +1,233 @@
+{
+	"ai_suggestion": {
+		"allowed_zone": [
+			"village",
+			"town"
+		],
+		"category": "inn",
+		"confidence": 0.78,
+		"explanation": "基于资源路径、名称和导入结构的可重复初筛；请在编辑器中确认。",
+		"needs_review": true,
+		"placement": [
+			"near_road",
+			"flat_ground"
+		],
+		"placement_rules": {
+			"avoid_overlap": true,
+			"flat_ground": true,
+			"near_road": true
+		},
+		"provider": "local_heuristic",
+		"style": "chinese_fantasy",
+		"tags": [
+			"chinese",
+			"architecture",
+			"commercial",
+			"village"
+		],
+		"type": "building"
+	},
+	"allowed_zone": [],
+	"analysis": {
+		"animation_count": 0,
+		"animations": [],
+		"bone_count": 0,
+		"bounds": {
+			"max": [
+				6.30000019073486,
+				5.4001727104187,
+				4.77499961853027
+			],
+			"min": [
+				-6.30000019073486,
+				0.0,
+				-4.54500007629395
+			],
+			"size": [
+				12.6000003814697,
+				5.4001727104187,
+				9.31999969482422
+			]
+		},
+		"collision_shape_count": 0,
+		"lod": {
+			"detected": false,
+			"levels": [],
+			"visibility_ranges_m": []
+		},
+		"material_count": 8,
+		"materials": [
+			"res://assets/3d/village/houses/CN_Village_Building_TeaHouse_A.glb::StandardMaterial3D_oggpx",
+			"res://assets/3d/village/houses/CN_Village_Building_TeaHouse_A.glb::StandardMaterial3D_hybu8",
+			"res://assets/3d/village/houses/CN_Village_Building_TeaHouse_A.glb::StandardMaterial3D_fte4q",
+			"res://assets/3d/village/houses/CN_Village_Building_TeaHouse_A.glb::StandardMaterial3D_643ca",
+			"res://assets/3d/village/houses/CN_Village_Building_TeaHouse_A.glb::StandardMaterial3D_kr8sp",
+			"res://assets/3d/village/houses/CN_Village_Building_TeaHouse_A.glb::StandardMaterial3D_tg3d5",
+			"res://assets/3d/village/houses/CN_Village_Building_TeaHouse_A.glb::StandardMaterial3D_vsuoi",
+			"res://assets/3d/village/houses/CN_Village_Building_TeaHouse_A.glb::StandardMaterial3D_3dpd6"
+		],
+		"mesh_count": 31,
+		"node_count": 32,
+		"pivot": [
+			0.0,
+			0.0,
+			0.0
+		],
+		"pivot_offset_m": [
+			6.30000019073486,
+			0.0,
+			4.54500007629395
+		],
+		"skeletons": [],
+		"texture_count": 0,
+		"textures": [],
+		"triangle_count": 500
+	},
+	"animation_count": 0,
+	"asset_id": "art.asset.village.building.teahouse_a",
+	"bone_count": 0,
+	"bounds_m": [
+		12.6000003814697,
+		5.4001727104187,
+		9.31999969482422
+	],
+	"category": "building",
+	"classification_prompt": {
+		"asset": {
+			"animations": [],
+			"asset_id": "art.asset.village.building.teahouse_a",
+			"bone_count": 0,
+			"dimensions_m": [
+				12.6000003814697,
+				5.4001727104187,
+				9.31999969482422
+			],
+			"lod": {
+				"detected": false,
+				"levels": [],
+				"visibility_ranges_m": []
+			},
+			"material_count": 8,
+			"materials": [
+				"res://assets/3d/village/houses/CN_Village_Building_TeaHouse_A.glb::StandardMaterial3D_oggpx",
+				"res://assets/3d/village/houses/CN_Village_Building_TeaHouse_A.glb::StandardMaterial3D_hybu8",
+				"res://assets/3d/village/houses/CN_Village_Building_TeaHouse_A.glb::StandardMaterial3D_fte4q",
+				"res://assets/3d/village/houses/CN_Village_Building_TeaHouse_A.glb::StandardMaterial3D_643ca",
+				"res://assets/3d/village/houses/CN_Village_Building_TeaHouse_A.glb::StandardMaterial3D_kr8sp",
+				"res://assets/3d/village/houses/CN_Village_Building_TeaHouse_A.glb::StandardMaterial3D_tg3d5",
+				"res://assets/3d/village/houses/CN_Village_Building_TeaHouse_A.glb::StandardMaterial3D_vsuoi",
+				"res://assets/3d/village/houses/CN_Village_Building_TeaHouse_A.glb::StandardMaterial3D_3dpd6"
+			],
+			"mesh_count": 31,
+			"name": "CN_Village_Building_TeaHouse_A",
+			"path": "res://assets/3d/village/houses/CN_Village_Building_TeaHouse_A.glb",
+			"textures": [],
+			"triangle_count": 500
+		},
+		"instructions": [
+			"Return JSON only.",
+			"Use one type from building/tree/rock/npc/decoration/terrain/water/effect.",
+			"Suggest style, category, tags, allowed_zone and conservative placement rules.",
+			"Do not invent file paths, scripts or runtime commands.",
+			"The result is a suggestion and requires human confirmation."
+		],
+		"task": "classify_game_asset_for_world_generation"
+	},
+	"collision_count": 0,
+	"dimensions_m": [
+		12.6,
+		9.32,
+		5.4
+	],
+	"editor_category": "Buildings",
+	"error": "",
+	"format_version": 1,
+	"import_status": "ok",
+	"material_count": 8,
+	"mesh_count": 31,
+	"metadata_file": "res://data/world_editor/asset_metadata/art_asset_village_building_teahouse_a_1256452020.json",
+	"name": "CN_Village_Building_TeaHouse_A",
+	"path": "res://assets/3d/village/houses/CN_Village_Building_TeaHouse_A.glb",
+	"pivot": [
+		0.0,
+		0.0,
+		0.0
+	],
+	"placement": [],
+	"placement_rules": {},
+	"preview_path": "res://data/world_editor/asset_previews/art_asset_village_building_teahouse_a_1256452020.png",
+	"review_status": "pending",
+	"runtime_dimensions_m": [
+		12.6000003814697,
+		5.4001727104187,
+		9.31999969482422
+	],
+	"schema": "mmorpg_asset_metadata",
+	"selection_ready": false,
+	"source_manifest": {
+		"asset_id": "art.asset.village.building.teahouse_a",
+		"category": "building",
+		"dimensions_m": [
+			12.6,
+			9.32,
+			5.4
+		],
+		"name": "CN_Village_Building_TeaHouse_A",
+		"status": "validation",
+		"style": "WOW-inspired Chinese fantasy 3D, non-chibi, pure Chinese elements"
+	},
+	"source_signature": {
+		"modified_time": 1785305696,
+		"size": 55360
+	},
+	"source_type": "glb",
+	"status": "validation",
+	"style": "WOW-inspired Chinese fantasy 3D, non-chibi, pure Chinese elements",
+	"tags": [],
+	"texture_count": 0,
+	"triangle_count": 500,
+	"type": "building",
+	"world_editor": {
+		"bounds_m": [
+			12.6000003814697,
+			5.4001727104187,
+			9.31999969482422
+		],
+		"connectors": [],
+		"cost": {
+			"collision_shape_count": 0,
+			"draw_call_estimate": 31,
+			"triangle_estimate": 500
+		},
+		"kind": "building",
+		"lod": {
+			"distances_m": [
+				0.0,
+				80.0,
+				220.0
+			],
+			"lod_assets": [
+				"",
+				"",
+				""
+			]
+		},
+		"pivot": [
+			0.0,
+			0.0,
+			0.0
+		],
+		"placement": {
+			"allow_mirror": false,
+			"allow_overlap": false,
+			"allow_rotation_y": true,
+			"clearance_m": 0.0,
+			"ground_offset_m": 0.0,
+			"max_slope_deg": 12.0,
+			"snap": "ground",
+			"surface": "terrain"
+		},
+		"suitable_zones": [],
+		"tags": []
+	}
+}

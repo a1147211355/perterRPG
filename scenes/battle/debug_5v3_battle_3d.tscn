@@ -1,0 +1,178 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/battle_3d_scene.gd" id="1_battle_3d"]
+[ext_resource type="Script" path="res://scripts/battle/battle_coordinator.gd" id="2_coordinator"]
+[ext_resource type="Script" path="res://scripts/ui/battle_3d_screen.gd" id="3_battle_screen"]
+[ext_resource type="PackedScene" path="res://assets/3d/village/props/CN_Village_Prop_Lantern_A.glb" id="4_lantern"]
+
+[sub_resource type="Environment" id="Environment_battle_3d"]
+background_mode = 1
+background_color = Color(0.025, 0.045, 0.072, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.46, 0.54, 0.68, 1)
+ambient_light_energy = 0.82
+tonemap_mode = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_arena_base"]
+top_radius = 11.5
+bottom_radius = 11.5
+height = 0.42
+radial_segments = 64
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial_arena_base"]
+albedo_color = Color(0.16, 0.19, 0.22, 1)
+metallic = 0.12
+roughness = 0.82
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_arena_floor"]
+top_radius = 9.7
+bottom_radius = 9.7
+height = 0.08
+radial_segments = 64
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial_arena_floor"]
+albedo_color = Color(0.24, 0.28, 0.25, 1)
+roughness = 0.94
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_center"]
+top_radius = 1.65
+bottom_radius = 1.65
+height = 0.06
+radial_segments = 48
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial_center"]
+albedo_color = Color(0.50, 0.35, 0.16, 1)
+metallic = 0.16
+roughness = 0.68
+
+[sub_resource type="BoxMesh" id="BoxMesh_border"]
+size = Vector3(0.34, 0.48, 15.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial_border"]
+albedo_color = Color(0.35, 0.25, 0.16, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_marker"]
+top_radius = 0.15
+bottom_radius = 0.15
+height = 1.4
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial_marker"]
+albedo_color = Color(0.55, 0.20, 0.12, 1)
+roughness = 0.72
+
+[node name="Debug5v3Battle3D" type="Node3D"]
+script = ExtResource("1_battle_3d")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_battle_3d")
+
+[node name="Arena" type="Node3D" parent="."]
+
+[node name="ArenaBase" type="MeshInstance3D" parent="Arena"]
+position = Vector3(0, -0.21, 0)
+mesh = SubResource("CylinderMesh_arena_base")
+material_override = SubResource("StandardMaterial_arena_base")
+
+[node name="ArenaFloor" type="MeshInstance3D" parent="Arena"]
+position = Vector3(0, 0.04, 0)
+mesh = SubResource("CylinderMesh_arena_floor")
+material_override = SubResource("StandardMaterial_arena_floor")
+
+[node name="CenterMark" type="MeshInstance3D" parent="Arena"]
+position = Vector3(0, 0.085, 0)
+mesh = SubResource("CylinderMesh_center")
+material_override = SubResource("StandardMaterial_center")
+
+[node name="BorderLeft" type="MeshInstance3D" parent="Arena"]
+position = Vector3(-8.2, 0.25, 0)
+mesh = SubResource("BoxMesh_border")
+material_override = SubResource("StandardMaterial_border")
+
+[node name="BorderRight" type="MeshInstance3D" parent="Arena"]
+position = Vector3(8.2, 0.25, 0)
+mesh = SubResource("BoxMesh_border")
+material_override = SubResource("StandardMaterial_border")
+
+[node name="LanternNorthLeft" parent="Arena" instance=ExtResource("4_lantern")]
+position = Vector3(-7.4, 0, -5.8)
+scale = Vector3(0.55, 0.55, 0.55)
+
+[node name="LanternNorthRight" parent="Arena" instance=ExtResource("4_lantern")]
+position = Vector3(7.4, 0, -5.8)
+scale = Vector3(0.55, 0.55, 0.55)
+
+[node name="LanternSouthLeft" parent="Arena" instance=ExtResource("4_lantern")]
+position = Vector3(-7.4, 0, 5.8)
+scale = Vector3(0.55, 0.55, 0.55)
+
+[node name="LanternSouthRight" parent="Arena" instance=ExtResource("4_lantern")]
+position = Vector3(7.4, 0, 5.8)
+scale = Vector3(0.55, 0.55, 0.55)
+
+[node name="BattleMarkers" type="Node3D" parent="Arena"]
+
+[node name="LeftMarker" type="MeshInstance3D" parent="Arena/BattleMarkers"]
+position = Vector3(-8.1, 0.7, 0)
+mesh = SubResource("CylinderMesh_marker")
+material_override = SubResource("StandardMaterial_marker")
+
+[node name="RightMarker" type="MeshInstance3D" parent="Arena/BattleMarkers"]
+position = Vector3(8.1, 0.7, 0)
+mesh = SubResource("CylinderMesh_marker")
+material_override = SubResource("StandardMaterial_marker")
+
+[node name="FormationAnchors" type="Node3D" parent="."]
+
+[node name="PlayerSlots" type="Node3D" parent="FormationAnchors"]
+
+[node name="Slot00" type="Marker3D" parent="FormationAnchors/PlayerSlots"]
+
+[node name="Slot01" type="Marker3D" parent="FormationAnchors/PlayerSlots"]
+
+[node name="Slot02" type="Marker3D" parent="FormationAnchors/PlayerSlots"]
+
+[node name="Slot03" type="Marker3D" parent="FormationAnchors/PlayerSlots"]
+
+[node name="Slot04" type="Marker3D" parent="FormationAnchors/PlayerSlots"]
+
+[node name="EnemySlots" type="Node3D" parent="FormationAnchors"]
+
+[node name="Slot00" type="Marker3D" parent="FormationAnchors/EnemySlots"]
+
+[node name="Slot01" type="Marker3D" parent="FormationAnchors/EnemySlots"]
+
+[node name="Slot02" type="Marker3D" parent="FormationAnchors/EnemySlots"]
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="BattleCamera" type="Camera3D" parent="."]
+position = Vector3(14, 18, 16)
+fov = 38.0
+current = true
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-52, -35, 0)
+light_color = Color(1, 0.86, 0.7, 1)
+light_energy = 1.45
+shadow_enabled = true
+
+[node name="Fill" type="OmniLight3D" parent="."]
+position = Vector3(-8, 10, -10)
+light_color = Color(0.42, 0.58, 0.82, 1)
+light_energy = 8.0
+omni_range = 24.0
+
+[node name="BattleCoordinator" type="Node" parent="."]
+script = ExtResource("2_coordinator")
+
+[node name="BattleScreen" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("3_battle_screen")

@@ -1,0 +1,74 @@
+{
+  "encounter_id": "encounter.debug_5v3.initial",
+  "party_control": "local_full_party",
+  "player_party": {
+    "party_id": "party.debug_5v3.initial",
+    "faction": "player",
+    "slots": [
+      {
+        "slot_index": 0,
+        "actor_id": "actor.player.debug_tank_01",
+        "resource_path": "res://data/actors/debug_tank.tres"
+      },
+      {
+        "slot_index": 1,
+        "actor_id": "actor.player.debug_warrior_01",
+        "resource_path": "res://data/actors/debug_warrior.tres"
+      },
+      {
+        "slot_index": 2,
+        "actor_id": "actor.player.debug_mage_01",
+        "resource_path": "res://data/actors/debug_mage.tres"
+      },
+      {
+        "slot_index": 3,
+        "actor_id": "actor.player.debug_mage_01",
+        "resource_path": "res://data/actors/debug_mage.tres"
+      },
+      {
+        "slot_index": 4,
+        "actor_id": "actor.player.debug_support_01",
+        "resource_path": "res://data/actors/debug_support.tres"
+      }
+    ]
+  },
+  "enemies": {
+    "party_id": "party.debug_enemy.initial",
+    "actor_id": "actor.enemy.normal_01",
+    "resource_path": "res://data/actors/debug_enemy_normal.tres",
+    "count": 3,
+    "slot_start": 0
+  },
+  "skills": [
+    {
+      "skill_id": "skill.basic_attack",
+      "resource_path": "res://data/skills/debug_basic_attack.tres"
+    },
+    {
+      "skill_id": "skill.defend",
+      "resource_path": "res://data/skills/debug_defend.tres"
+    },
+    {
+      "skill_id": "skill.tank_guard",
+      "resource_path": "res://data/skills/debug_tank_guard.tres"
+    },
+    {
+      "skill_id": "skill.warrior_break_armor",
+      "resource_path": "res://data/skills/debug_warrior_break_armor.tres"
+    },
+    {
+      "skill_id": "skill.mage_area_spell",
+      "resource_path": "res://data/skills/debug_mage_area_spell.tres"
+    },
+    {
+      "skill_id": "skill.support_heal",
+      "resource_path": "res://data/skills/debug_support_heal.tres"
+    }
+  ],
+  "debug_rules": {
+    "defense_damage_ratio": 0.5,
+    "guard_protection_ratio": 0.5,
+    "guard_transfer_ratio": 0.5,
+    "cross_side_tie_order": "player_then_enemy"
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "id": "d3e2e04d-c1bb-4e72-8d4c-1a2e3f7c9b50",
+  "revision": 0,
+  "last_node_id": 16,
+  "last_link_id": 28,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [-40, -20],
+      "size": [390, 650],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "# Pixal3D 游戏资产工作流\n\n1. Load Image 选择参考图。\n2. Pixal3D Game Preset 选择资产类别、质量档位、人物版本和贴图风格：默认是“东方WOW（非Q版）”与“材质清晰（低噪声）”，也可切换“原始细节”或“材质清晰（强约束）”做 A/B 对照。材质清晰模式只在 UV 贴图导出阶段压低同一材质内部的色彩噪声，保留明显的布料、皮革、金属边界。\n3. 默认使用“模型后自动贴图”，队列会继续执行 GLB 导出和 Game Ready Export；需要只看形体时再手动切换为“模型后停止（只生成模型）”。\n4. 人物选择“人物/角色”后，GameReady 的绑定方式可选“自动绑定（逐网格）”“手动绑定（只生成 Blender 工程）”或“不绑定骨骼（仅 GLB）”；动作包仍是独立选项。手动模式会输出 manual_bind.glb 和可刷权重的 project.blend。建筑/场景/地形/道具只生成静态交付资源。project_name 留空时会按 GLB 文件名创建唯一输出目录。\n5. 右侧“GameReady 模型（含动作）”预览连接的是最终游戏 GLB，可使用 Preview3D 的右键导出；“完整导出文件清单”会集中显示模型、碰撞、工程、manifest、动作、输出目录和实际生效参数。\n\n人物后续追加动作：加载另一个动作文件后，使用单独的“Pixal3D Append Character Actions”工作流，不需要重新建模。\n\n说明：人物最终外观仍由输入参考图决定；版本选择负责对应的比例/骨架/动作元数据。要得到真正非Q版或Q版形体，请分别使用匹配的 WOW 非Q版或 Q版参考图。\n\n建议：3060 12GB 使用 native_low_vram；先从质量测试 1 开始，再逐级提高；如日志或清单中的 pipeline、步数、面数、贴图尺寸或贴图风格没有变化，先重启 ComfyUI 后端。"
+      ],
+      "color": "#222",
+      "bgcolor": "#000"
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [390, 40],
+      "size": [300, 380],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [1, 2]},
+        {"name": "MASK", "type": "MASK", "links": null}
+      ],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.21.1", "Node name for S&R": "LoadImage"},
+      "widgets_values": ["", "image"]
+    },
+    {
+      "id": 3,
+      "type": "Pixal3DRemoveBackground",
+      "pos": [730, 40],
+      "size": [310, 280],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 1}],
+      "outputs": [
+        {"name": "image", "type": "IMAGE", "links": [3]},
+        {"name": "mask", "type": "MASK", "links": null}
+      ],
+      "properties": {"cnr_id": "pixal3d-comfyui", "ver": "game-ready", "Node name for S&R": "Pixal3DRemoveBackground"},
+      "widgets_values": []
+    },
+    {
+      "id": 4,
+      "type": "Pixal3DGameInput",
+      "pos": [1080, 40],
+      "size": [320, 220],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {"name": "source_image", "type": "IMAGE", "link": 2},
+        {"name": "cutout_image", "type": "IMAGE", "link": 3},
+        {"name": "preset", "type": "PIXAL3D_PRESET", "link": 4}
+      ],
+      "outputs": [
+        {"name": "image", "type": "IMAGE", "links": [5]},
+        {"name": "output_context", "type": "PIXAL3D_OUTPUT_CONTEXT", "links": [25, 26, 27, 28]}
+      ],
+      "properties": {"cnr_id": "pixal3d-comfyui", "ver": "game-ready", "Node name for S&R": "Pixal3DGameInput"},
+      "widgets_values": []
+    },
+    {
+      "id": 5,
+      "type": "Pixal3DGamePreset",
+      "pos": [1080, 310],
+      "size": [360, 340],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [{"name": "preset", "type": "PIXAL3D_PRESET", "links": [4, 6, 11, 13, 16, 24]}],
+      "properties": {"cnr_id": "pixal3d-comfyui", "ver": "game-ready", "Node name for S&R": "Pixal3DGamePreset"},
+      "widgets_values": ["人物/角色", "质量测试 1（1536/2K）", "前景主体（自动抠图）", "模型后自动贴图", "东方WOW（非Q版）", "材质清晰（低噪声）"]
+    },
+    {
+      "id": 6,
+      "type": "Pixal3DModelLoader",
+      "pos": [1480, 40],
+      "size": [430, 560],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [{"name": "model", "type": "PIXAL3D_MODEL", "links": [7]}],
+      "properties": {"cnr_id": "pixal3d-comfyui", "ver": "game-ready", "Node name for S&R": "Pixal3DModelLoader"},
+      "widgets_values": ["TencentARC/Pixal3D", "https://huggingface.co", "auto", "native_low_vram", false, true, false, "fallback_if_missing", "upstream", false, false]
+    },
+    {
+      "id": 7,
+      "type": "Pixal3DImageToGeometry",
+      "pos": [1980, 40],
+      "size": [380, 360],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {"name": "model", "type": "PIXAL3D_MODEL", "link": 7},
+        {"name": "image", "type": "IMAGE", "link": 5},
+        {"name": "preset", "type": "PIXAL3D_PRESET", "link": 6},
+        {"name": "output_context", "type": "PIXAL3D_OUTPUT_CONTEXT", "link": 25}
+      ],
+      "outputs": [
+        {"name": "geometry", "type": "PIXAL3D_GEOMETRY", "links": [8]},
+        {"name": "preview_glb", "type": "STRING", "links": null},
+        {"name": "preview_ref", "type": "STRING", "links": [10]},
+        {"name": "preprocessed_image", "type": "IMAGE", "links": null}
+      ],
+      "properties": {"cnr_id": "pixal3d-comfyui", "ver": "game-ready", "Node name for S&R": "Pixal3DImageToGeometry"},
+      "widgets_values": [42, "单模型", false]
+    },
+    {
+      "id": 8,
+      "type": "Preview3D",
+      "title": "原始几何诊断（可能开放，不用于最终交付）",
+      "pos": [2410, 40],
+      "size": [520, 520],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {"name": "camera_info", "shape": 7, "type": "PIXAL3D_CAMERA", "link": null},
+        {"name": "bg_image", "shape": 7, "type": "IMAGE", "link": null},
+        {"name": "model_file", "type": "STRING,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D", "link": 10}
+      ],
+      "outputs": [],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.21.0", "Node name for S&R": "Preview3D", "Model Config": {"upDirection": "original", "materialMode": "original", "showSkeleton": false}},
+      "widgets_values": ["", ""]
+    },
+    {
+      "id": 9,
+      "type": "Pixal3DTextureFromGeometry",
+      "pos": [2410, 620],
+      "size": [380, 300],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {"name": "geometry", "type": "PIXAL3D_GEOMETRY", "link": 8},
+        {"name": "preset", "type": "PIXAL3D_PRESET", "link": 11}
+      ],
+      "outputs": [
+        {"name": "pixal3d_result", "type": "PIXAL3D_RESULT", "links": [12]},
+        {"name": "preprocessed_image", "type": "IMAGE", "links": null}
+      ],
+      "properties": {"cnr_id": "pixal3d-comfyui", "ver": "game-ready", "Node name for S&R": "Pixal3DTextureFromGeometry"},
+      "widgets_values": [4242, true]
+    },
+    {
+      "id": 10,
+      "type": "Pixal3DExportGLB",
+      "pos": [2850, 620],
+      "size": [380, 330],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {"name": "pixal3d_result", "type": "PIXAL3D_RESULT", "link": 12},
+        {"name": "preset", "type": "PIXAL3D_PRESET", "link": 13},
+        {"name": "output_context", "type": "PIXAL3D_OUTPUT_CONTEXT", "link": 26}
+      ],
+      "outputs": [
+        {"name": "glb_path", "type": "STRING", "links": [15]},
+        {"name": "preview_ref", "type": "STRING", "links": [14]}
+      ],
+      "properties": {"cnr_id": "pixal3d-comfyui", "ver": "game-ready", "Node name for S&R": "Pixal3DExportGLB"},
+      "widgets_values": [30000, 2048, true, "pixal3d/final"]
+    },
+    {
+      "id": 11,
+      "type": "Preview3D",
+      "title": "封闭主模型预览（贴图 GLB）",
+      "pos": [3280, 620],
+      "size": [520, 520],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {"name": "camera_info", "shape": 7, "type": "PIXAL3D_CAMERA", "link": null},
+        {"name": "bg_image", "shape": 7, "type": "IMAGE", "link": null},
+        {"name": "model_file", "type": "STRING,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D", "link": 14}
+      ],
+      "outputs": [],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.21.0", "Node name for S&R": "Preview3D", "Model Config": {"upDirection": "original", "materialMode": "original", "showSkeleton": false}},
+      "widgets_values": ["", ""]
+    },
+    {
+      "id": 12,
+      "type": "Pixal3DGameReadyExport",
+      "pos": [3280, 40],
+      "size": [480, 520],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {"name": "glb_path", "type": "STRING", "link": 15},
+        {"name": "preset", "type": "PIXAL3D_PRESET", "link": 16},
+        {"name": "output_context", "type": "PIXAL3D_OUTPUT_CONTEXT", "link": 27}
+      ],
+      "outputs": [
+        {"name": "game_glb", "type": "STRING", "links": [20]},
+        {"name": "collision_glb", "type": "STRING", "links": [21]},
+        {"name": "project_file", "type": "STRING", "links": [22]},
+        {"name": "manifest", "type": "STRING", "links": [23]},
+        {"name": "game_preview_ref", "type": "STRING", "links": [18]},
+        {"name": "collision_preview_ref", "type": "STRING", "links": [19]}
+      ],
+      "properties": {"cnr_id": "pixal3d-comfyui", "ver": "game-ready", "Node name for S&R": "Pixal3DGameReadyExport"},
+      "widgets_values": ["", "通用 GLB", "自动盒体", "中性", "标准", "自动绑定（逐网格）", "完整动作包", "待机,走路,跑步,攻击,防御,施法,受伤,死亡,逃跑,跳跃", ""]
+    },
+    {
+      "id": 13,
+      "type": "Preview3D",
+      "title": "GameReady 模型（含动作，右键导出）",
+      "pos": [3810, 40],
+      "size": [520, 520],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {"name": "camera_info", "shape": 7, "type": "PIXAL3D_CAMERA", "link": null},
+        {"name": "bg_image", "shape": 7, "type": "IMAGE", "link": null},
+        {"name": "model_file", "type": "STRING,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D", "link": 18}
+      ],
+      "outputs": [],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.21.0", "Node name for S&R": "Preview3D", "Model Config": {"upDirection": "original", "materialMode": "original", "showSkeleton": false}},
+      "widgets_values": ["", ""]
+    },
+    {
+      "id": 14,
+      "type": "Pixal3DEnvironmentCheck",
+      "pos": [1450, 650],
+      "size": [420, 80],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [{"name": "report", "type": "STRING", "links": null}],
+      "properties": {"cnr_id": "pixal3d-comfyui", "ver": "game-ready", "Node name for S&R": "Pixal3DEnvironmentCheck"},
+      "widgets_values": []
+    },
+    {
+      "id": 15,
+      "type": "Preview3D",
+      "title": "静态碰撞预览（可选）",
+      "pos": [3810, 590],
+      "size": [520, 520],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {"name": "camera_info", "shape": 7, "type": "PIXAL3D_CAMERA", "link": null},
+        {"name": "bg_image", "shape": 7, "type": "IMAGE", "link": null},
+        {"name": "model_file", "type": "STRING,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D", "link": 19}
+      ],
+      "outputs": [],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.21.0", "Node name for S&R": "Preview3D", "Model Config": {"upDirection": "original", "materialMode": "original", "showSkeleton": false}},
+      "widgets_values": ["", ""]
+    },
+    {
+      "id": 16,
+      "type": "Pixal3DExportPackageIndex",
+      "title": "完整导出文件清单",
+      "pos": [4360, 40],
+      "size": [520, 520],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {"name": "game_glb", "type": "STRING", "link": 20},
+        {"name": "collision_glb", "type": "STRING", "link": 21},
+        {"name": "project_file", "type": "STRING", "link": 22},
+        {"name": "manifest", "type": "STRING", "link": 23},
+        {"name": "preset", "type": "PIXAL3D_PRESET", "link": 24},
+        {"name": "output_context", "type": "PIXAL3D_OUTPUT_CONTEXT", "link": 28}
+      ],
+      "outputs": [{"name": "package_index", "type": "STRING", "links": null}],
+      "properties": {"cnr_id": "pixal3d-comfyui", "ver": "game-ready", "Node name for S&R": "Pixal3DExportPackageIndex"},
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [1, 2, 0, 3, 0, "IMAGE"],
+    [2, 2, 0, 4, 0, "IMAGE"],
+    [3, 3, 0, 4, 1, "IMAGE"],
+    [4, 5, 0, 4, 2, "PIXAL3D_PRESET"],
+    [5, 4, 0, 7, 1, "IMAGE"],
+    [6, 5, 0, 7, 2, "PIXAL3D_PRESET"],
+    [7, 6, 0, 7, 0, "PIXAL3D_MODEL"],
+    [8, 7, 0, 9, 0, "PIXAL3D_GEOMETRY"],
+    [10, 7, 2, 8, 2, "STRING"],
+    [11, 5, 0, 9, 1, "PIXAL3D_PRESET"],
+    [12, 9, 0, 10, 0, "PIXAL3D_RESULT"],
+    [13, 5, 0, 10, 1, "PIXAL3D_PRESET"],
+    [14, 10, 1, 11, 2, "STRING"],
+    [15, 10, 0, 12, 0, "STRING"],
+    [16, 5, 0, 12, 1, "PIXAL3D_PRESET"],
+    [18, 12, 4, 13, 2, "STRING"],
+    [19, 12, 5, 15, 2, "STRING"],
+    [20, 12, 0, 16, 0, "STRING"],
+    [21, 12, 1, 16, 1, "STRING"],
+    [22, 12, 2, 16, 2, "STRING"],
+    [23, 12, 3, 16, 3, "STRING"],
+    [24, 5, 0, 16, 4, "PIXAL3D_PRESET"],
+    [25, 4, 1, 7, 3, "PIXAL3D_OUTPUT_CONTEXT"],
+    [26, 4, 1, 10, 2, "PIXAL3D_OUTPUT_CONTEXT"],
+    [27, 4, 1, 12, 2, "PIXAL3D_OUTPUT_CONTEXT"],
+    [28, 4, 1, 16, 5, "PIXAL3D_OUTPUT_CONTEXT"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {"ds": {"scale": 0.75, "offset": [0, 0]}},
+  "version": 0.4
+}

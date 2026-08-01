@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ActorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/actor_data.gd" id="1_actor"]
+
+[resource]
+script = ExtResource("1_actor")
+actor_id = "actor.player.debug_tank_01"
+display_name = "调试坦克"
+max_hp = 180
+max_mp = 60
+attack = 16
+defense = 20
+speed = 6
+role_id = "tank"
+faction = "player"
+skill_ids = Array[String](["skill.tank_guard"])

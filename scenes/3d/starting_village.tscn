@@ -1,0 +1,185 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/3d/village/terrain/CN_Village_Terrain_Base_A.glb" id="1_terrain"]
+[ext_resource type="PackedScene" path="res://assets/3d/village/houses/CN_Village_Building_Residence_A.glb" id="2_house"]
+[ext_resource type="PackedScene" path="res://assets/3d/village/structures/CN_Village_Structure_Paifang_A.glb" id="3_paifang"]
+[ext_resource type="PackedScene" path="res://assets/3d/village/structures/CN_Village_Structure_StoneBridge_A.glb" id="4_bridge"]
+[ext_resource type="PackedScene" path="res://assets/3d/village/props/CN_Village_Prop_Well_A.glb" id="5_well"]
+[ext_resource type="PackedScene" path="res://assets/3d/village/props/CN_Village_Prop_Lantern_A.glb" id="6_lantern"]
+[ext_resource type="PackedScene" path="res://assets/3d/village/nature/CN_Village_Nature_Bamboo_A.glb" id="7_bamboo"]
+[ext_resource type="PackedScene" path="res://assets/3d/village/nature/CN_Village_Nature_Tree_A.glb" id="8_tree"]
+[ext_resource type="Script" path="res://scripts/3d/starting_village.gd" id="9_script"]
+
+[sub_resource type="Environment" id="Environment_starting_village"]
+background_mode = 1
+background_color = Color(0.035, 0.055, 0.075, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.42, 0.52, 0.62, 1)
+ambient_light_energy = 0.78
+tonemap_mode = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape_ground"]
+size = Vector3(30, 0.4, 22)
+
+[sub_resource type="BoxShape3D" id="BoxShape_house_side"]
+size = Vector3(2.55, 3.0, 4.15)
+
+[sub_resource type="BoxShape3D" id="BoxShape_bridge"]
+size = Vector3(6.0, 0.5, 5.2)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape_well"]
+radius = 1.25
+height = 1.25
+
+[sub_resource type="CylinderShape3D" id="CylinderShape_lantern"]
+radius = 0.38
+height = 3.8
+
+[node name="StartingVillage" type="Node3D"]
+script = ExtResource("9_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_starting_village")
+
+[node name="Terrain" parent="." instance=ExtResource("1_terrain")]
+
+[node name="TerrainCollision" type="StaticBody3D" parent="."]
+
+[node name="Ground" type="CollisionShape3D" parent="TerrainCollision"]
+position = Vector3(0, -0.15, 0)
+shape = SubResource("BoxShape_ground")
+
+[node name="Architecture" type="Node3D" parent="."]
+
+[node name="PaifangA" parent="Architecture" instance=ExtResource("3_paifang")]
+position = Vector3(0, 0, -9)
+
+[node name="StoneBridgeA" parent="Architecture" instance=ExtResource("4_bridge")]
+position = Vector3(0, 0, 7.8)
+
+[node name="ResidenceA_Left" parent="Architecture" instance=ExtResource("2_house")]
+position = Vector3(-7.2, 0, 1.7)
+
+[node name="ResidenceA_Right" parent="Architecture" instance=ExtResource("2_house")]
+position = Vector3(7.2, 0, 1.7)
+
+[node name="ResidenceA_Left_Collision" type="StaticBody3D" parent="Architecture"]
+position = Vector3(-7.2, 0, 1.7)
+
+[node name="Left" type="CollisionShape3D" parent="Architecture/ResidenceA_Left_Collision"]
+position = Vector3(-1.85, 1.9, 0)
+shape = SubResource("BoxShape_house_side")
+
+[node name="Right" type="CollisionShape3D" parent="Architecture/ResidenceA_Left_Collision"]
+position = Vector3(1.85, 1.9, 0)
+shape = SubResource("BoxShape_house_side")
+
+[node name="ResidenceA_Right_Collision" type="StaticBody3D" parent="Architecture"]
+position = Vector3(7.2, 0, 1.7)
+
+[node name="Left" type="CollisionShape3D" parent="Architecture/ResidenceA_Right_Collision"]
+position = Vector3(-1.85, 1.9, 0)
+shape = SubResource("BoxShape_house_side")
+
+[node name="Right" type="CollisionShape3D" parent="Architecture/ResidenceA_Right_Collision"]
+position = Vector3(1.85, 1.9, 0)
+shape = SubResource("BoxShape_house_side")
+
+[node name="BridgeCollision" type="StaticBody3D" parent="Architecture"]
+position = Vector3(0, 0, 7.8)
+
+[node name="Deck" type="CollisionShape3D" parent="Architecture/BridgeCollision"]
+position = Vector3(0, 0.25, 0)
+shape = SubResource("BoxShape_bridge")
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="VillageWellA" parent="Props" instance=ExtResource("5_well")]
+position = Vector3(0, -0.55, 0.7)
+
+[node name="VillageWellCollision" type="StaticBody3D" parent="Props"]
+position = Vector3(0, -0.55, 0.7)
+
+[node name="WellRing" type="CollisionShape3D" parent="Props/VillageWellCollision"]
+position = Vector3(0, 0.95, 0)
+shape = SubResource("CylinderShape_well")
+
+[node name="LanternWest" parent="Props" instance=ExtResource("6_lantern")]
+position = Vector3(-2.25, 0, -2.8)
+
+[node name="LanternEast" parent="Props" instance=ExtResource("6_lantern")]
+position = Vector3(2.25, 0, -2.8)
+
+[node name="LanternWestFar" parent="Props" instance=ExtResource("6_lantern")]
+position = Vector3(-2.25, 0, 3.9)
+
+[node name="LanternEastFar" parent="Props" instance=ExtResource("6_lantern")]
+position = Vector3(2.25, 0, 3.9)
+
+[node name="LanternWestCollision" type="StaticBody3D" parent="Props"]
+position = Vector3(-2.25, 0, -2.8)
+
+[node name="Post" type="CollisionShape3D" parent="Props/LanternWestCollision"]
+position = Vector3(0, 1.9, 0)
+shape = SubResource("CylinderShape_lantern")
+
+[node name="LanternEastCollision" type="StaticBody3D" parent="Props"]
+position = Vector3(2.25, 0, -2.8)
+
+[node name="Post" type="CollisionShape3D" parent="Props/LanternEastCollision"]
+position = Vector3(0, 1.9, 0)
+shape = SubResource("CylinderShape_lantern")
+
+[node name="Nature" type="Node3D" parent="."]
+
+[node name="BambooWest" parent="Nature" instance=ExtResource("7_bamboo")]
+position = Vector3(-9.2, 0, -4.7)
+
+[node name="BambooEast" parent="Nature" instance=ExtResource("7_bamboo")]
+position = Vector3(9.2, 0, -4.7)
+
+[node name="TreeWest" parent="Nature" instance=ExtResource("8_tree")]
+position = Vector3(-9.0, 0, 3.9)
+
+[node name="TreeEast" parent="Nature" instance=ExtResource("8_tree")]
+position = Vector3(9.0, 0, 3.9)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(18, 26, -18)
+fov = 36.0
+current = true
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-52, -35, 0)
+light_color = Color(1, 0.86, 0.7, 1)
+light_energy = 1.35
+shadow_enabled = true
+
+[node name="Fill" type="OmniLight3D" parent="."]
+position = Vector3(-8, 8, -10)
+light_color = Color(0.45, 0.62, 0.78, 1)
+light_energy = 8.0
+omni_range = 24.0
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+position = Vector3(0, 0.35, -6.2)
+
+[node name="BattleEntry" type="Marker3D" parent="."]
+position = Vector3(0, 0.35, 2.7)
+
+[node name="VillageExit" type="Marker3D" parent="."]
+position = Vector3(0, 0.35, -10.4)
+
+[node name="NPCAnchor_Well" type="Marker3D" parent="."]
+position = Vector3(2.4, 0.35, 0.8)
+
+[node name="VillageLabelLayer" type="CanvasLayer" parent="."]
+
+[node name="ValidationLabel" type="Label" parent="VillageLabelLayer"]
+offset_left = 28.0
+offset_top = 24.0
+offset_right = 760.0
+offset_bottom = 58.0
+text = "青溪村 · 起始村镇  |  3D vertical slice · fixed 45° camera"
+theme_override_colors/font_color = Color(0.9, 0.86, 0.72, 1)
+theme_override_font_sizes/font_size = 18

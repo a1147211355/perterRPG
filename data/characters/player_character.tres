@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="PlayerCharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/player_character_data.gd" id="1_player_character_data"]
+
+[resource]
+script = ExtResource("1_player_character_data")
+character_id = "character.player.qingxi_warrior"
+display_name = "青溪行者"
+role_name = "重甲战士"
+portrait_path = "res://assets/3d/characters/player/CN_Player_Warrior_Brute_A_front.png"
+starting_level = 1
+starting_experience = 0
+starting_gold = 0
+starting_max_hp = 130
+starting_max_mp = 50
+starting_attack = 24
+starting_defense = 12
+starting_speed = 8
+first_level_experience = 100
+experience_growth = 1.25
+level_hp_growth = 20
+level_mp_growth = 5
+level_attack_growth = 3
+level_defense_growth = 2
+level_speed_growth = 1
