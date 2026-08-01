@@ -1,5 +1,7 @@
 # PROJECT STATUS
 
+2026-08-01 已初始化项目 Git 仓库并推送到 `https://github.com/a1147211355/perterRPG.git`：默认分支为 `main`，初始项目快照 commit 为 `1b74a8c`，当前本地 `main` 与 `origin/main` 同步。根目录 `.gitignore` 排除了 Godot 导入缓存、本地 Python/ComfyUI 虚拟环境、运行输出、临时目录和第三方嵌套仓库元数据；项目源码、Godot 场景、文档、任务记录、美术资源和 Mixamo 动作绑定资源已纳入首个远程快照。
+
 2026-08-01 `TASK_057_pixal3d_preview_reference_annotation_fix.md` completed: Preview3D now receives ComfyUI annotated relative resource references (`relative/path.glb [input|output|temp]`) while export and package outputs keep absolute paths. The updated Pixal3D custom node loads on port 8189; existing raw, textured, and GameReady GLBs remain readable.
 
 2026-08-01 `TASK_056_mixamo_ranged_shield_charge_actions.md` 已完成：在 TASK_054 基础上从已登录 Mixamo 下载男性 Peasant Man 与女性 Peasant Girl 各 6 个 action-only 动作，新增 `shoot`、`shield_attack`、`shield_defend`、`charge_attack`、`charge_cast`、`heavy_attack`；来源分别为 `Shooting Arrow`、`Sword And Shield Attack (High Attack)`、`Sword And Shield Block Idle`、`Standing Aim Overdraw`、`Standing 2H Magic Attack 03`、`Heavy Weapon Swing`。所有新增文件为 FBX Binary、Without Skin、30 FPS，扩展库 `mixamo_action_library_expanded.blend` 在 Blender 5.2.0 LTS 中重载校验通过，男女各 16 个动作、共 32 个唯一 Action 数据块，Mixamo Rig 1.2.2 控制绑定约束/驱动校验通过。该资源仍为 validation，未接入当前项目 19 骨骼角色，也未覆盖 TASK_054、Godot 场景或现有角色文件；后续需用户确认盾牌挂点、武器穿插、根骨位移、动作过渡和重定向质量后，才进入 Godot 接入或 final 资源生产。
@@ -402,7 +404,7 @@
 
 - `PROJECT_STATUS.md` 此前为空，项目真实状态缺少集中记录；本次已补齐。
 - `tasks/` 已登记 `TASK_001_five_member_battle_prototype.md`，当前状态为“开发中 / 规则层、数据层与占位 UI 第一切片”；后续实现不得扩大任务范围或破坏已保留的战斗核心。
-- 当前工作区存在 `.gitignore` 和 `.gitattributes`，但尚未初始化 `.git` 仓库；当前不创建虚假分支、提交或回滚记录。
+- 当前工作区已初始化 Git 仓库，默认分支为 `main`，远程为 `https://github.com/a1147211355/perterRPG.git`；首个项目快照 commit 为 `1b74a8c`，后续修改必须继续通过任务、验证和 commit 追踪。
 - `third_party/open_rpg_candidates/` 作为未接入项目的第三方源码/许可证存档保留；项目不加载、不引用，也不再以其作为后续设计输入。
 - 主项目仍使用 Godot 4.7.1；已删除的外部原型不再参与版本兼容或迁移评估。
 - 旧 2D/2.5D 地图验证包、历史地图数据和旧村庄运行时资源已删除；`TASK_004` 与 `docs/MAP_ASSET_PIPELINE.md` 仅保留当前 3D 模块化素材合同。
@@ -469,7 +471,7 @@
 | 内容数据库 | 首轮索引已更新 | GAME_CONTENT_DATABASE v1.4 已登记探索人物、3 个验证 NPC、1 个 prototype 战斗入口、1 条 prototype 任务和 2 个 prototype 物品；正式 NPC、任务链、装备和剧情仍后置 |
 | 编码规范 | 基线已确认 | CODING_STANDARD v1.2 已确定依赖方向、数据分层、3D 表现层边界、战斗编码边界、错误处理、测试要求和 AI 修改流程，旧原型暂不强制重构 |
 | AI 协作提示词 | 混合风格 3D 资源验证流程已确认 | AI_PROMPT_STANDARD v1.5 已确定 A 方案东方 WOW 风格人物、C 方案模块化手绘低多边形建筑/地形的 Prompt 方向，以及逐动作姿态与播放过渡验证、先 validation 后 final 的实机验证闭环 |
-| 版本管理 | 动作验证追踪已确认 | VERSION_CONTROL v1.3 已记录无 Git 仓库时的追踪方式、任务生命周期、动作验证矩阵、validation/final 资源版本、用户确认节点、实机测试和安全回滚规则 |
+| 版本管理 | Git 已初始化并推送，持续追踪 | VERSION_CONTROL v1.4 已记录 `main`、远程仓库、提交规则、动作验证矩阵、validation/final 资源版本、用户确认节点、实机测试和安全回滚规则 |
 | AI 团队管理 | WOW 风格 3D 方向与动作验证流程已确认 | AI_GAME_STUDIO_MANAGER v1.5 已同步角色职责、用户决策权、OpenCode/Codex 分工、WOW 风格纯中国元素基线、逐动作验证门槛、任务流程、后台调试默认方式和前台测试授权规则 |
 | 首轮战斗任务 | 开发中 | `TASK_001_five_member_battle_prototype.md` 已完成架构审核和 Codex 代码审核，规则层、数据层与占位 UI 第一切片已接入，后台规则/边界/旧场景回归通过，仍待用户操作确认和简单 validation 美术资源验证 |
 | 村庄镜头布局任务 | 已删除旧 2D 任务 | 旧 `TASK_002` 已随 2D 场景、地图数据和生产脚本一并删除；当前镜头由 `starting_village.tscn` 的固定 `Camera3D` 管理 |
