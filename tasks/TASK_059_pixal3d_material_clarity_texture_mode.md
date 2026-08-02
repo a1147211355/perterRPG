@@ -32,6 +32,20 @@
 - 贴图后处理只发生在导出纹理，不影响 raw geometry、网格面数、骨骼、动作和碰撞输出。
 - 契约测试、Python 语法检查和小尺寸后处理自检通过。
 
+## 实现结果
+
+- `Pixal3DGamePreset` 新增 `原始细节`、`材质清晰（低噪声）`、`材质清晰（强约束）` 三档，主工作流默认低噪声档。
+- UV 烘焙后的 base color 使用边缘保留滤波和轻度色阶收敛；metallic/roughness 使用更弱的边缘保留稳定化。
+- 贴图风格和实际强度会进入 mesh report、GameReady manifest 和 export index 的 `profile_parameters`。
+- 未改变 raw geometry、面数预算、骨骼、动作、碰撞或源母版分层导出。
+
+## 验证
+
+- Pixal3D `nodes.py`、runtime、postprocess 和 Blender 交付脚本 Python 编译通过。
+- 项目 workflow contract test 通过：`nodes=16 links=26 append_nodes=3`。
+- JSON 解析和小尺寸 RGB/单通道贴图后处理 smoke test 通过。
+- 8190 API 已加载新节点定义，确认选项和默认值为低噪声材质档。
+
 ## 状态
 
-In progress
+Completed; waiting for the user's visual A/B generation comparison

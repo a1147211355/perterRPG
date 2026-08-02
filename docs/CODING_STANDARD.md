@@ -11,6 +11,8 @@ v1.2（3D 项目方向同步稿）
 说明：
 本规范约束 Godot 项目的新代码、系统扩展、数据接入和 AI 协作修改。现有原型代码不要求立即全部重构，但所有新增功能必须逐步靠拢本规范。
 
+内容来源边界：产品和章节脉络读取 `docs/README.md`、`docs/GAME_DESIGN.md` 和 `docs/FIRST_CHAPTER_DESIGN.md`；角色、种族、职业、专精、副本和地图具体设定读取 `docs/CONTENT_INDEX.md` 指向的单体文档；稳定 ID、状态和运行时来源读取 `docs/GAME_CONTENT_DATABASE.md`。代码、场景和资源不得自行创造未登记的正式内容，也不得把单体设定隐藏在脚本注释或节点名称中。
+
 
 ---
 

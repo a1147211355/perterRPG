@@ -13,4 +13,4 @@ defense = 12
 speed = 8
 role_id = "warrior"
 faction = "player"
-skill_ids = Array[String](["skill.warrior_break_armor"])
+skill_ids = Array[String](["skill.warrior_break_armor", "skill.warrior_delayed_strike"])

@@ -1,0 +1,96 @@
+{
+  "id": "6b4b2c79-5a24-4d2d-9d9f-1f1ef8df4a61",
+  "revision": 0,
+  "last_node_id": 4,
+  "last_link_id": 5,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [-40, -20],
+      "size": [560, 470],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "# 手动骨骼绑定最终化\n\n这是主资产工作流之后的第二阶段，不会重新生成模型或贴图。\n\n1. 在主工作流的 GameReady Export 中选择“手动绑定（只生成 Blender 工程）”。\n2. 打开输出目录里的 `*_project.blend`，使用 Blender/Mixamo 插件完成骨骼绑定、父子关系和权重绘制。\n3. 建议使用“另存为”保存为 `*_manual_bound.blend`，保留原始工程作为回退。\n4. 播放一个动作并确认服装、头发、武器和脚底没有明显穿插后保存。\n5. 将保存后的 `.blend` 绝对路径填入下方节点，再执行本工作流。\n6. 节点会检查每个可变形网格的骨骼权重；检查失败时不会生成最终 GLB，并写出 `*_manual_binding_report.json`。\n7. 成功后使用右侧 Preview3D 查看并右键导出，完整文件清单会记录最终 GLB、Manifest、工程和绑定报告。\n\nMixamo 插件可以创建新的骨架；最终化节点会优先选择实际被模型 Armature Modifier 引用的骨架。人物不生成静态碰撞体。动作不会由最终化节点自动伪造，工程中现有动作会原样导出并标记为需要人工验收。"
+      ],
+      "color": "#222",
+      "bgcolor": "#000"
+    },
+    {
+      "id": 2,
+      "type": "Pixal3DManualBindingFinalize",
+      "title": "手动绑定后最终导出",
+      "pos": [620, 40],
+      "size": [560, 420],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "game_glb", "type": "STRING", "links": [1, 5]},
+        {"name": "collision_glb", "type": "STRING", "links": [2]},
+        {"name": "project_file", "type": "STRING", "links": [3]},
+        {"name": "manifest", "type": "STRING", "links": [4]},
+        {"name": "game_preview_ref", "type": "STRING", "links": [5]},
+        {"name": "binding_report", "type": "STRING", "links": null}
+      ],
+      "properties": {"cnr_id": "pixal3d-comfyui", "ver": "game-ready", "Node name for S&R": "Pixal3DManualBindingFinalize"},
+      "widgets_values": ["", "通用 GLB", "", ""]
+    },
+    {
+      "id": 3,
+      "type": "Pixal3DExportPackageIndex",
+      "title": "手动绑定完整文件清单",
+      "pos": [1280, 40],
+      "size": [520, 420],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {"name": "game_glb", "type": "STRING", "link": 1},
+        {"name": "collision_glb", "type": "STRING", "link": 2},
+        {"name": "project_file", "type": "STRING", "link": 3},
+        {"name": "manifest", "type": "STRING", "link": 4}
+      ],
+      "outputs": [
+        {"name": "package_index", "type": "STRING", "links": null}
+      ],
+      "properties": {"cnr_id": "pixal3d-comfyui", "ver": "game-ready", "Node name for S&R": "Pixal3DExportPackageIndex"},
+      "widgets_values": []
+    },
+    {
+      "id": 4,
+      "type": "Preview3D",
+      "title": "手动绑定最终模型（右键导出）",
+      "pos": [1860, 40],
+      "size": [580, 580],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {"name": "camera_info", "shape": 7, "type": "PIXAL3D_CAMERA", "link": null},
+        {"name": "bg_image", "shape": 7, "type": "IMAGE", "link": null},
+        {"name": "model_file", "type": "STRING,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D", "link": 5}
+      ],
+      "outputs": [],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.21.0", "Node name for S&R": "Preview3D", "Model Config": {"upDirection": "original", "materialMode": "original", "showSkeleton": false}},
+      "widgets_values": ["", ""]
+    }
+  ],
+  "links": [
+    [1, 2, 0, 3, 0, "STRING"],
+    [2, 2, 1, 3, 1, "STRING"],
+    [3, 2, 2, 3, 2, "STRING"],
+    [4, 2, 3, 3, 3, "STRING"],
+    [5, 2, 4, 4, 2, "STRING"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {"ds": {"scale": 0.85, "offset": [0, 0]}},
+  "version": 0.4
+}

@@ -9,6 +9,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = PROJECT_ROOT / "workflow" / "pixal3d_game_asset_workflow.json"
 APPEND_WORKFLOW = PROJECT_ROOT / "workflow" / "pixal3d_character_actions_append_workflow.json"
+MANUAL_BINDING_WORKFLOW = PROJECT_ROOT / "workflow" / "pixal3d_manual_binding_finalize_workflow.json"
 CUSTOM_NODE = Path(r"C:\Users\peter\AppData\Local\Comfy-Desktop\ComfyUI-Installs\ComfyUI\ComfyUI\custom_nodes\Pixal3D-ComfyUI\nodes.py")
 BLENDER_SCRIPT = CUSTOM_NODE.parent / "blender" / "game_asset_package.py"
 RUNTIME = CUSTOM_NODE.parent / "pixal3d_comfy" / "runtime.py"
@@ -32,6 +33,8 @@ def main() -> None:
     assert nodes[11]["title"] == "封闭主模型预览（贴图 GLB）", "textured preview must be labelled as the closed master"
     assert nodes[15]["inputs"][2]["link"] == 19, "collision Preview3D must receive collision GLB"
     assert nodes[16]["type"] == "Pixal3DExportPackageIndex", "package index node is missing"
+    assert nodes[4]["inputs"][3]["name"] == "source_directory", "GameInput must expose the original source directory hint"
+    assert nodes[4]["widgets_values"][0] == r"E:\godot\assets\pngs", "main workflow must default source output to the project image directory"
     assert nodes[7]["outputs"][1]["links"] is None, "raw GLB path must remain available without feeding Preview3D"
     assert nodes[7]["outputs"][2]["links"] == [10], "raw Preview3D must receive the managed resource reference"
     assert nodes[10]["outputs"][0]["links"] == [15], "textured GLB path must feed GameReady"
@@ -66,8 +69,26 @@ def main() -> None:
     assert append_nodes[3]["inputs"][2]["link"] == 1, "append-actions preview must receive updated GLB"
     assert append_nodes[2]["outputs"][3]["name"] == "preview_ref", "append-actions preview must use a managed resource reference"
 
+    manual_data = json.loads(MANUAL_BINDING_WORKFLOW.read_text(encoding="utf-8"))
+    manual_nodes = {int(node["id"]): node for node in manual_data["nodes"]}
+    assert manual_nodes[2]["type"] == "Pixal3DManualBindingFinalize", "manual binding finalizer workflow is missing"
+    assert manual_nodes[2]["widgets_values"][0] == "", "manual binding finalizer must start with an empty bound project path"
+    assert manual_nodes[2]["outputs"][0]["links"] == [1, 5], "manual final GLB must feed package index and Preview3D"
+    assert manual_nodes[3]["inputs"][0]["link"] == 1, "manual final GLB must feed the package index"
+    assert manual_nodes[4]["inputs"][2]["link"] == 5, "manual final preview must use the managed preview reference"
+    manual_links = {int(link[0]): link for link in manual_data["links"]}
+    for link_id, link in manual_links.items():
+        _, source_id, source_slot, target_id, target_slot, _ = link
+        assert source_id in manual_nodes and target_id in manual_nodes, f"manual link {link_id} points to a missing node"
+        assert source_slot < len(manual_nodes[source_id].get("outputs", [])), f"manual link {link_id} source slot is invalid"
+        assert target_slot < len(manual_nodes[target_id].get("inputs", [])), f"manual link {link_id} target slot is invalid"
+
     custom_node_text = CUSTOM_NODE.read_text(encoding="utf-8")
     assert "class Pixal3DExportPackageIndex" in custom_node_text, "package index node is not installed"
+    assert "class Pixal3DManualBindingFinalize" in custom_node_text, "manual binding finalizer node is not installed"
+    assert '"finalize_manual"' in custom_node_text, "manual binding finalizer mode is missing"
+    assert "bound_project_file" in custom_node_text, "manual binding finalizer input is missing"
+    assert "binding_report" in custom_node_text, "manual binding report output is missing"
     assert '"process_mode": "模型后自动贴图"' in custom_node_text, "custom-node default still stops after geometry"
     assert '"candidate_label": (["单模型", False], {"default": "单模型"' in custom_node_text, "candidate_label must default to single-model text and accept legacy false"
     for profile in (
@@ -104,6 +125,10 @@ def main() -> None:
     assert 'return f"{relative.as_posix()} [temp]"' in custom_node_text, "cached Preview3D references must use the temp annotation"
     assert 'preview_ref' in custom_node_text, "export nodes must expose separate preview references"
     assert '_allocate_source_output_context' in custom_node_text, "source output version allocator is missing"
+    assert 'DEFAULT_SOURCE_IMAGE_DIRECTORIES' in custom_node_text, "project source-image directory fallback is missing"
+    assert 'PIXAL3D_SOURCE_IMAGE_DIRS' in custom_node_text, "source-image directory override is missing"
+    assert 'def _external_source_candidates' in custom_node_text, "external source-image lookup is missing"
+    assert 'source_directory' in custom_node_text and 'E:\\godot\\assets\\pngs' in custom_node_text, "GameInput source directory hint is missing"
     assert 'version_label' in custom_node_text, "versioned source output metadata is missing"
     assert 'source_image_path' in custom_node_text and 'output_directory' in custom_node_text, "source output metadata is incomplete"
     assert '"remesh": True' in custom_node_text, "quality profiles must keep final assets on the closed-volume path"
@@ -140,6 +165,11 @@ def main() -> None:
     assert "def action_motion_diagnostics" in blender_text, "motion diagnostics are missing"
     assert "def create_runtime_action_aliases" in blender_text, "Godot runtime action aliases are missing"
     assert '"manual_binding_required"' in blender_text, "manual binding status is missing"
+    assert "def finalize_manual_asset" in blender_text, "manual binding finalization script is missing"
+    assert "def choose_manual_armature" in blender_text, "manual armature selection is missing"
+    assert "def manual_binding_report" in blender_text, "manual binding validation report is missing"
+    assert "manual_final.glb" in blender_text, "manual final GLB output is missing"
+    assert "manual_binding_confirmed" in blender_text, "manual binding confirmation is missing"
     assert '"static_unbound"' in blender_text, "static character binding status is missing"
     assert '"collision_mode": args.collision_mode if not character else "none"' in blender_text, "characters must not receive collision output"
     assert "--binding-mode" in blender_text or "binding-mode" in blender_text, "Blender package script must accept binding mode"

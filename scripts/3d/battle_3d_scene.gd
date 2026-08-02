@@ -271,10 +271,19 @@ func _on_event_emitted(event: Dictionary) -> void:
 	var actor_id := str(event.get("actor_runtime_id", ""))
 	var target_id := str(event.get("target_runtime_id", ""))
 	match event_type:
-		"action", "break_armor":
+		"action", "break_armor", "delayed_action":
 			_play_attack_action(actor_id, target_id)
 		"defend":
 			_play_defend_action(actor_id)
+		"guard":
+			_play_protection_effect(target_id, Color(0.96, 0.70, 0.22, 1.0))
+		"group_guard":
+			for player in coordinator.get_player_actors():
+				_play_protection_effect(player.runtime_id, Color(0.43, 0.72, 1.0, 1.0))
+		"delayed_started":
+			_show_timed_action_label(actor_id, "蓄势", Color(0.82, 0.54, 1.0, 1.0), 0.72)
+		"delayed_interrupted":
+			_show_timed_action_label(target_id, "施法中断", Color(1.0, 0.34, 0.28, 1.0), 0.82)
 		"damage":
 			_play_hit_reaction(target_id)
 	_sync_actor_views()
@@ -385,6 +394,50 @@ func _play_hit_reaction(target_id: String) -> void:
 	var tween := create_tween()
 	tween.tween_property(view, "scale", original_scale * 1.08, 0.08)
 	tween.tween_property(view, "scale", original_scale, 0.14)
+
+
+func _play_protection_effect(runtime_id: String, color: Color) -> void:
+	var view := actor_views.get(runtime_id) as Node3D
+	if view == null:
+		return
+	var ring := MeshInstance3D.new()
+	ring.name = "ProtectionValidationFx"
+	var ring_mesh := CylinderMesh.new()
+	ring_mesh.top_radius = 0.92
+	ring_mesh.bottom_radius = 0.92
+	ring_mesh.height = 0.045
+	ring_mesh.radial_segments = 32
+	ring.mesh = ring_mesh
+	ring.position = Vector3(0.0, 0.06, 0.0)
+	var ring_material := _make_material(color, 1.4)
+	ring_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	ring.material_override = ring_material
+	ring.scale = Vector3(0.35, 1.0, 0.35)
+	view.add_child(ring)
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_QUAD)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(ring, "scale", Vector3(1.2, 1.0, 1.2), 0.28)
+	tween.parallel().tween_property(ring_material, "albedo_color", Color(color.r, color.g, color.b, 0.0), 0.72)
+	tween.tween_callback(Callable(ring, "queue_free"))
+
+
+func _show_timed_action_label(runtime_id: String, text_value: String, color: Color, duration: float) -> void:
+	var view := actor_views.get(runtime_id) as Node3D
+	if view == null:
+		return
+	var label := view.get_node_or_null("ActionLabel") as Label3D
+	if label == null:
+		return
+	label.text = text_value
+	label.modulate = color
+	label.visible = true
+	var tween := create_tween()
+	tween.tween_interval(maxf(0.1, duration))
+	tween.tween_callback(func() -> void:
+		if is_instance_valid(label) and label.text == text_value:
+			label.visible = false
+	)
 
 
 func _begin_action(actor_id: String, action_name: String) -> bool:

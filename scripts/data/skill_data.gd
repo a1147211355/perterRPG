@@ -1,8 +1,8 @@
 extends Resource
 class_name SkillData
 
-enum EffectType { DAMAGE, DEFEND, HEAL, GUARD, BREAK_ARMOR, AREA_DAMAGE }
-enum TargetType { NONE, SINGLE_ENEMY, ALL_ENEMIES, SINGLE_ALLY }
+enum EffectType { DAMAGE, DEFEND, HEAL, GUARD, BREAK_ARMOR, AREA_DAMAGE, GROUP_GUARD }
+enum TargetType { NONE, SINGLE_ENEMY, ALL_ENEMIES, SINGLE_ALLY, ALL_ALLIES }
 
 @export var skill_id: String = ""
 @export var display_name: String = ""
@@ -18,3 +18,12 @@ enum TargetType { NONE, SINGLE_ENEMY, ALL_ENEMIES, SINGLE_ALLY }
 @export var protection_ratio: float = 0.0
 @export var transfer_ratio: float = 0.0
 @export var damage_reduction_ratio: float = 0.5
+@export var resource_cost: int = 0
+@export var resource_gain: int = 1
+@export var delay_rounds: int = 0
+@export var cooldown_rounds: int = 0
+@export var interrupts_player_delayed_actions: bool = false
+@export var cast_time_seconds: float = 0.0
+@export var can_be_interrupted: bool = false
+@export var danger_level: int = 1
+@export var response_hint: String = ""

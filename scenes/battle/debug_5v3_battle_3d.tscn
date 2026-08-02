@@ -1,9 +1,10 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/3d/battle_3d_scene.gd" id="1_battle_3d"]
 [ext_resource type="Script" path="res://scripts/battle/battle_coordinator.gd" id="2_coordinator"]
 [ext_resource type="Script" path="res://scripts/ui/battle_3d_screen.gd" id="3_battle_screen"]
 [ext_resource type="PackedScene" path="res://assets/3d/village/props/CN_Village_Prop_Lantern_A.glb" id="4_lantern"]
+[ext_resource type="PackedScene" path="res://assets/3d/battle/CN_Battle_Altar_WitheredLocust_Validation.tscn" id="5_altar"]
 
 [sub_resource type="Environment" id="Environment_battle_3d"]
 background_mode = 1
@@ -111,6 +112,10 @@ scale = Vector3(0.55, 0.55, 0.55)
 position = Vector3(7.4, 0, 5.8)
 scale = Vector3(0.55, 0.55, 0.55)
 
+[node name="WitheredLocustAltarValidation" parent="Arena" instance=ExtResource("5_altar")]
+position = Vector3(0, 0.0, -5.1)
+scale = Vector3(0.72, 0.72, 0.72)
+
 [node name="BattleMarkers" type="Node3D" parent="Arena"]
 
 [node name="LeftMarker" type="MeshInstance3D" parent="Arena/BattleMarkers"]
@@ -166,6 +171,9 @@ omni_range = 24.0
 
 [node name="BattleCoordinator" type="Node" parent="."]
 script = ExtResource("2_coordinator")
+reaction_window_enabled = true
+reaction_window_seconds = 3.0
+randomize_speed_ties = true
 
 [node name="BattleScreen" type="Control" parent="."]
 layout_mode = 3

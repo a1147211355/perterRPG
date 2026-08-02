@@ -13,4 +13,4 @@ defense = 8
 speed = 7
 role_id = "normal_enemy"
 faction = "enemy"
-skill_ids = Array[String](["skill.basic_attack"])
+skill_ids = Array[String](["skill.basic_attack", "skill.enemy_heavy_strike"])

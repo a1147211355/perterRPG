@@ -3,13 +3,13 @@
 AI 协作提示词规范
 
 版本：
-v1.5（A 人物 + C 建筑/地形混合基调同步稿）
+v1.8（主文档/单体文档分层；A 人物 + C 建筑/地形混合基调）
 
 状态：
-协作与资源生成基线，已同步用户确认的混合美术基调；动作、比例、碰撞、遮挡和模块化资源仍需实机验证
+协作与资源生成基线，已同步用户确认的混合美术基调、人物空手约束和建筑/地形/道具建模优先约束；动作、比例、碰撞、遮挡和模块化资源仍需实机验证
 
 说明：
-本文件统一项目中 Codex、OpenCode、设计 AI、美术生成 AI 和测试 AI 的工作上下文与输出要求。提示词中的视角、比例和画风属于当前首轮测试基线，不等于最终美术定稿。
+本文件统一项目中 Codex、OpenCode、设计 AI、美术生成 AI 和测试 AI 的工作上下文与输出要求。提示词中的视角、比例和画风属于当前首轮测试基线，不等于最终美术定稿。所有 AI 必须遵守 `docs/README.md` 和 `CONTENT_DOCUMENTATION_STANDARD.md` 的主文档/单体文档分层，不能用 Prompt 复制一套独立设定。
 
 
 ---
@@ -46,6 +46,9 @@ AI 输出必须同时考虑当前需求、已有项目状态、文档约束、�
 - `AGENTS.md`：项目协作和文件修改规则。
 - `AI_GAME_STUDIO_MANAGER.md`：AI 团队角色和交接方式。
 - `PROJECT_STATUS.md`：当前真实状态和已知问题。
+- `docs/README.md`：文档层级、职责和推荐阅读顺序。
+- `docs/CONTENT_DOCUMENTATION_STANDARD.md`：主文档、专项文档、单体文档和登记文档的分工。
+- `docs/CONTENT_INDEX.md`：内容 ID、状态和单体文档入口。
 
 
 ## 2.2 按任务类型读取
@@ -55,8 +58,10 @@ AI 输出必须同时考虑当前需求、已有项目状态、文档约束、�
 
 
 - `docs/GAME_DESIGN.md`
+- `docs/FIRST_CHAPTER_DESIGN.md`（如果属于第一章）
 - `docs/BATTLE_DESIGN.md`
 - `docs/NUMERICAL_DESIGN.md`
+- 任务涉及的职业/专精单体文档
 
 
 美术或资源任务：
@@ -64,6 +69,7 @@ AI 输出必须同时考虑当前需求、已有项目状态、文档约束、�
 
 - `docs/ART_GUIDE.md`
 - `docs/GAME_CONTENT_DATABASE.md`
+- 任务涉及的角色、种族、地图或副本单体文档
 
 
 代码或系统任务：
@@ -72,6 +78,8 @@ AI 输出必须同时考虑当前需求、已有项目状态、文档约束、�
 - `docs/SYSTEM_ARCHITECTURE.md`
 - `docs/CODING_STANDARD.md`
 - `docs/GAME_CONTENT_DATABASE.md`
+- `docs/CONTENT_DOCUMENTATION_STANDARD.md`
+- 任务涉及的内容单体文档
 
 
 测试或审核任务：
@@ -93,13 +101,14 @@ AI 输出必须同时考虑当前需求、已有项目状态、文档约束、�
 
 
 1. **识别任务类型**：设计、代码、美术、内容或测试。
-2. **理解用户目标**：说明要解决的玩家体验或项目问题。
-3. **检查项目上下文**：读取相关状态、设计和架构文档。
-4. **分析影响范围**：列出涉及的模块、数据、资源和潜在冲突。
-5. **区分确认与假设**：明确哪些内容已锁定，哪些内容需要用户确认或实机验证。
-6. **提出最小可行方案**：说明方案、优点、风险和验收方式。
-7. **执行或交接**：只在授权范围内修改文件或生成任务交接内容。
-8. **验证并更新状态**：根据结果更新文档、任务状态和已知问题。
+2. **判断文档层级**：单体设定、跨内容规则、产品/章节总览、登记信息或流程规范。
+3. **理解用户目标**：说明要解决的玩家体验或项目问题。
+4. **检查项目上下文**：读取相关状态、主文档、专项文档和单体文档。
+5. **分析影响范围**：列出涉及的模块、数据、资源和潜在冲突。
+6. **区分确认与假设**：明确哪些内容已锁定，哪些内容需要用户确认或实机验证。
+7. **提出最小可行方案**：说明方案、优点、风险和验收方式。
+8. **执行或交接**：只在授权范围内修改文件或生成任务交接内容。
+9. **验证并更新状态**：根据结果更新文档、任务状态和已知问题。
 
 
 纯设计讨论可以直接更新设计文档；进入代码实现前必须创建 `tasks/` 任务文档。
@@ -201,15 +210,15 @@ AI 输出必须同时考虑当前需求、已有项目状态、文档约束、�
 ## 5.3 当前战斗上下文
 
 
-初始战斗采用：
+当前战斗共同规则以 [`BATTLE_DESIGN.md`](BATTLE_DESIGN.md) 为准，主要包括：
 
+- 同步指令、倒计时锁定和锁定后不可修改。
+- 按有效 SPD 结算，同速随机并记录事件。
+- 敌方攻击意图、明确读条、反应窗口和独立回合打断冷却。
+- 主动单体/群体保护、5 格承伤资源和延迟技能。
+- 三职业六专精，详细职责和输出节奏以 `CONTENT_INDEX.md` 指向的专精文档为准。
 
-- 五名玩家角色对三名普通敌人。
-- 玩家先为所有存活角色提交行动。
-- 敌方 AI 再提交行动。
-- 锁定后按 SPD 从高到低结算，同速按固定位置排序。
-- 初始不使用随机行动顺序和技能冷却。
-- 初始状态只包括护卫保护和破甲减防。
+不要在新的 Prompt 中重新复制完整技能表或旧四职业规则。
 
 
 ---
@@ -236,6 +245,7 @@ AI 输出必须同时考虑当前需求、已有项目状态、文档约束、�
 - 动作验证必须逐项覆盖待机、移动/跑步、攻击、技能、受击和倒地/死亡，并检查关键姿态、动画衔接、播放速度、循环方式、结束状态、脚底接地和遮挡关系。
 - 模型根节点、骨骼、材质、碰撞、导航和统一导入比例。
 - 角色材质细节必须与模块化环境的尺度、光照和手绘色块语言统一，不能回到照片级写实立绘。
+- 建筑、地形和道具默认以建模友好的单体或模块化套件生成，清楚展示主体轮廓、底部接地、连接接口、碰撞和遮挡边界。
 
 
 源模型和材质可以高于运行时规格制作，但美术生成必须分为两个阶段：先生成低成本的 `validation` 简单验证资源，按动作验证矩阵逐项确认关键姿态、动画衔接、播放速度、循环方式、结束状态、根节点、脚底接地、比例、碰撞、导航和可读性；用户确认全部必需动作的验证结果后，才允许生成 `final` 最终资源。验证资源和最终资源必须使用不同的 manifest 或目录，不得混为同一批成果。
@@ -275,6 +285,7 @@ fixed 45-degree oblique Camera3D
 consistent world scale and grounded feet
 strong silhouette, volumetric forms and layered materials
 stylized WOW-like East Asian Chinese fantasy character for character assets
+empty hands, no weapons and no held props for base character validation assets
 modular hand-painted low-poly Chinese environment for building and terrain assets
 Godot compatible GLB/glTF or PackedScene
 modular mesh, material, collision and occlusion ready
@@ -295,6 +306,11 @@ modular mesh, material, collision and occlusion ready
 - UI 文字、Logo、水印和版权角色。
 - 失控的发光、金属化、黑紫高饱和风格。
 - 改变角色身份、服装轮廓或脚底锚点的随机变体。
+- 人物基础建模参考图中出现剑、刀、枪、弓、盾、法杖、暗器或其他手持武器。
+- 人物双手被武器、道具、交叉姿势或复杂挂饰遮挡。
+- 建筑、地形或道具被复杂场景、植被、雾气、前景装饰或其他模块遮挡。
+- 极端透视、鱼眼、过度俯视、悬浮主体、无法闭合的底部、互相穿插的模块和无法单独建模的装饰堆叠。
+- 过薄、过长、透明或脆弱的结构，以及密集到无法拆分的细小装饰。
 
 
 ---
@@ -324,9 +340,11 @@ Clear walkable roads, open activity areas, NPC positions,
 building entrances, battle approach space and readable exits.
 
 Asset requirements:
-Playable 3D game asset, Godot compatible, modular meshes and PackedScenes,
-collision/navigation-friendly layout, occlusion-ready, no concept art,
-no logo, no watermark.
+Playable 3D game asset, modeling-friendly modular meshes and PackedScenes,
+single asset or clearly separated modular kit, readable ground contact,
+connection interfaces, collision/navigation-friendly layout,
+occlusion-ready, no concept art unless explicitly requested,
+no hidden structural parts, no logo, no watermark.
 ```
 
 
@@ -360,7 +378,8 @@ Pose validation: idle weight and grounded feet; walk/run contact, support,
 pass, ending pose and stable root/feet contact.
 Requirements: consistent model scale, clean skeleton and materials,
 Godot-compatible GLB/glTF or PackedScene, collision-ready,
-no concept art.
+no concept art, empty hands, no weapons, no held props,
+separate and readable body/clothing parts for modeling and rigging.
 Runtime target: standardize world-unit height and validate
 in the Godot 3D village scene.
 ```
@@ -383,7 +402,9 @@ Action validation: attack anticipation/contact/recovery; skill
 preparation/release/recovery; hit recoil; down/death landing and grounded pose.
 Requirements: readable silhouette, grounded root and feet,
 consistent model scale, Godot compatible, collision/occlusion ready,
-clear action silhouette, no long cinematic effect.
+clear action silhouette, no long cinematic effect, empty hands and no
+weapons or held props by default; weapons must be separate assets and only
+appear when explicitly requested.
 ```
 
 
@@ -404,6 +425,8 @@ AI 创建角色、技能、敌人、地图、NPC、装备或任务前必须：
 - 标记 `debug`、`prototype`、`confirmed`、`planned` 或 `deprecated` 状态。
 - 指明内容服务的玩家体验和系统用途。
 - 指明对应的设计、数值、美术和架构来源。
+- 判断内容属于主文档还是单体文档；单个角色、种族、职业、专精、副本和地图必须写入对应单体文档。
+- 主文档只补充范围、脉络和链接，不复制新建单体文档的完整背景。
 - 不把剧情示例、临时名称或模型随机生成内容当作正式设定。
 
 
@@ -426,6 +449,8 @@ AI 创建角色、技能、敌人、地图、NPC、装备或任务前必须：
 5. 如何测试：如何证明规则和体验成立。
 6. 如何扩展：未来联网或内容扩展时哪些边界可以替换。
 7. 哪些内容尚未确定：不能用假设掩盖设计空白。
+
+如果系统设计会改变某个单体内容，先更新单体文档；如果只是共同规则，则更新专项文档并让单体文档引用它。不要把同一规则分别复制到产品总览、章节总览和每个单体文档中。
 
 
 ---

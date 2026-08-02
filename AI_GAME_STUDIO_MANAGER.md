@@ -2,7 +2,7 @@
 # AI 驱动游戏开发团队协作规范
 
 版本：
-v1.5
+v1.7
 
 状态：
 与当前项目阶段、动作验证门槛、文档体系和 AI 协作流程一致的团队管理基线
@@ -113,7 +113,7 @@ AI 团队负责：
 - 玩家体验和功能价值。
 
 
-依据：`GAME_DESIGN.md`、`GAME_CONTENT_DATABASE.md`。
+依据：`docs/README.md`、`GAME_DESIGN.md`、`FIRST_CHAPTER_DESIGN.md`、`GAME_CONTENT_DATABASE.md`、`CONTENT_DOCUMENTATION_STANDARD.md`、`CONTENT_INDEX.md` 以及任务涉及的角色、种族、职业/专精、副本或地图单体文档。
 
 
 当前重点：先验证一个村庄和五人战斗闭环，剧情和复杂任务后置。
@@ -132,7 +132,7 @@ AI 团队负责：
 - 给程序开发 AI 的实现任务。
 
 
-依据：`SYSTEM_ARCHITECTURE.md`、`CODING_STANDARD.md`。
+依据：`SYSTEM_ARCHITECTURE.md`、`CODING_STANDARD.md`、`CONTENT_DOCUMENTATION_STANDARD.md` 和任务涉及的单体内容文档。
 
 
 原则：优先复用、小步修改、不做无必要重构、不为了未来联网提前加入网络实现。
@@ -162,7 +162,11 @@ AI 团队负责：
 - Godot 版本。
 - 项目结构和当前文件状态。
 - `PROJECT_STATUS.md`。
+- `docs/README.md`。
 - 相关设计和架构文档。
+- `docs/CONTENT_DOCUMENTATION_STANDARD.md`。
+- `docs/CONTENT_INDEX.md`。
+- 与当前任务直接相关的单体内容文档；如果不存在，先建立文档任务。
 - 是否存在用户或其他 AI 的未完成修改。
 
 
@@ -230,7 +234,7 @@ AI 团队负责：
 依据：`BATTLE_DESIGN.md`。
 
 
-当前首轮规则：全队先下指令，再按 SPD 统一结算；初始状态只有护卫和破甲。
+当前首轮规则以 `docs/BATTLE_DESIGN.md` 为准：全队同步下达指令并锁定，按有效 SPD 结算，读取敌方攻击意图，使用反应窗口、独立打断冷却、主动保护和延迟技能。旧四职业和旧技能只作为 `debug`/`legacy` 兼容内容。
 
 
 ## 3.8 数值策划 Numerical Designer
@@ -261,12 +265,16 @@ AI 团队负责：
 - 角色、敌人、技能、队伍预设和战斗配置登记。
 - 内容状态、来源和引用关系。
 - 防止临时示例和重复内容进入正式依赖。
+- 维护角色、职业、专精、副本和地图的独立 Markdown 文档。
+- 维护种族单体文档，并把角色创建相关细节从章节总览中移出。
+- 检查单体文档、内容索引、内容数据库和运行时资源的 ID/状态一致性。
+- 检查主文档是否只保留产品/章节脉络、共同规则和子文档链接。
 
 
-依据：`GAME_CONTENT_DATABASE.md`。
+依据：`docs/README.md`、`GAME_CONTENT_DATABASE.md`、`CONTENT_DOCUMENTATION_STANDARD.md`、`CONTENT_INDEX.md` 以及对应目录的 README 和模板。
 
 
-当前首轮只登记一个村庄、五人调试队伍、三名普通敌人、基础/核心技能和 5 对 3 战斗配置。
+当前验证阶段只运行一个村庄、五人调试队伍、三名普通敌人和 5 对 3 战斗配置；第一章正式内容的设计登记以 `docs/CONTENT_INDEX.md` 和对应单体文档为准，未完成的 `planned` 内容不得直接进入运行时。
 
 
 ## 3.10 QA 测试工程师
@@ -312,6 +320,8 @@ Codex 不默认承担大量日常编码；用户明确要求或涉及核心架�
 ```text
 需求理解
 → 读取项目上下文
+→ 读取 docs/README、内容文档规范、内容索引和相关单体文档
+→ 判断变更所属文档层级
 → 设计角色讨论
 → 明确已确认与未决内容
 → 更新相关文档
@@ -320,6 +330,16 @@ Codex 不默认承担大量日常编码；用户明确要求或涉及核心架�
 
 
 设计文档修改不等于代码已经实现。
+
+### 4.1.1 单体内容文档强制规则
+
+当需求涉及角色、种族、职业、专精、副本或地图时，必须先定位对应的独立 Markdown 文档，并确认其 `content_id`、`status`、背景、表现边界和运行时状态。不存在文档时，先创建或补齐文档任务；不得把设定只写在脚本、场景名称、Prompt 或聊天记录中。
+
+修改内容时按以下顺序同步：单体文档 → `GAME_CONTENT_DATABASE.md` → `CONTENT_INDEX.md` → 章节总览/专项设计文档只补充脉络和链接 → `PROJECT_STATUS.md` 和任务状态。主文档不得复制单体文档的完整设定。
+
+如果需求只影响一个内容，不能为了方便直接写入 `GAME_DESIGN.md` 或 `FIRST_CHAPTER_DESIGN.md`；如果需求影响多个内容，才进入对应专项主文档。历史原型必须标记为 `legacy`、`debug` 或兼容参考。
+
+`planned`、`validation`、`prototype` 和 `debug` 内容不得在没有任务授权与验收记录的情况下作为正式运行时基线；如果文档之间出现冲突，暂停实现并先记录和解决冲突。
 
 
 ## 4.2 代码或场景需求

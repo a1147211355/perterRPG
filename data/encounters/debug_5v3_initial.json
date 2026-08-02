@@ -53,8 +53,20 @@
       "resource_path": "res://data/skills/debug_tank_guard.tres"
     },
     {
+      "skill_id": "skill.tank_single_guard",
+      "resource_path": "res://data/skills/debug_tank_single_guard.tres"
+    },
+    {
+      "skill_id": "skill.tank_group_guard",
+      "resource_path": "res://data/skills/debug_tank_group_guard.tres"
+    },
+    {
       "skill_id": "skill.warrior_break_armor",
       "resource_path": "res://data/skills/debug_warrior_break_armor.tres"
+    },
+    {
+      "skill_id": "skill.warrior_delayed_strike",
+      "resource_path": "res://data/skills/debug_warrior_delayed_strike.tres"
     },
     {
       "skill_id": "skill.mage_area_spell",
@@ -63,6 +75,10 @@
     {
       "skill_id": "skill.support_heal",
       "resource_path": "res://data/skills/debug_support_heal.tres"
+    },
+    {
+      "skill_id": "skill.enemy_heavy_strike",
+      "resource_path": "res://data/skills/debug_enemy_heavy_strike.tres"
     }
   ],
   "debug_rules": {

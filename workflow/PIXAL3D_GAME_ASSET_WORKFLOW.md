@@ -50,6 +50,7 @@ Pixal3DModelLoader ─> ImageToGeometry ─> Preview3D（原始几何诊断）
 - `Pixal3DTextureFromGeometry`：根据 `process_mode` 决定贴图；主工作流默认自动贴图，模型后停止仍作为显式预览模式保留。
 - `Pixal3DExportGLB`：把贴图模型导出为封闭实体的 `textured_master.glb`，并按照类别使用贴图尺寸预算；此文件是进入 Blender 前的贴图源母版，不是最后交给 Godot 的游戏 GLB。
 - `Pixal3DGameReadyExport`：先保存 geometry master、textured master 和外部贴图，再从贴图母版执行尺寸统一、减面、平滑、角色绑定、动作生成和碰撞输出，最后生成 `game_ready.glb`。
+- `Pixal3DManualBindingFinalize`：读取用户在 Blender/Mixamo 中保存的绑定工程，验证实际引用的骨架、Armature Modifier 和顶点权重覆盖，成功后只导出最终手动绑定 GLB、Manifest、绑定报告和最终工程；不会重新生成模型或贴图。
 - `Pixal3DExportPackageIndex`：读取 GameReadyExport 的输出和 manifest，生成包含最终 GLB、源母版、贴图、碰撞和动作信息的完整文件清单及 `_export_index.json`，避免只依赖一个散落的路径链接。
 - `Pixal3DAppendCharacterActions`：读取已有 `.blend` 工程并追加同骨骼动作。
 
@@ -166,19 +167,42 @@ GameReady 的归一化、减面、骨骼、动作和碰撞只作用于最终转�
 - `不绑定骨骼（仅 GLB）`：人物默认模式，只导出未绑定的 `<项目名>_game_ready.glb`，manifest 标记 `static_unbound` 和 `manual_binding_required`，不生成骨骼、动作或人物碰撞体。
 
 - `自动绑定（逐网格）`：自动权重、包络权重和受身体区域约束的兜底权重按网格分别尝试；只有通过完整覆盖和动作诊断才会将 `motion_ready` 标为 true。
-- `手动绑定（只生成 Blender 工程）`：不写入自动权重，保留标准骨架、动作和原始网格到 `<项目名>_project.blend`，交付 GLB 会命名为 `<项目名>_manual_bind.glb` 并明确标记 `manual_binding_required`。在 Blender 中完成 Armature Modifier、父子关系和权重绘制后，再从工程导出最终 GLB。
+- `手动绑定（只生成 Blender 工程）`：不写入自动权重，保留标准骨架、动作和原始网格到 `<项目名>_project.blend`，交付 GLB 会命名为 `<项目名>_manual_bind.glb` 并明确标记 `manual_binding_required`。它是绑定前的检查副本，不是最终游戏角色。
 
-手动绑定最短流程：打开 `*_project.blend` → 选中模型网格、再以 `PIXAL3D_Humanoid` 为活动对象 → `Ctrl+P > Armature Deform > With Empty Groups` → 在网格的 Vertex Groups/Weight Paint 中按 `pelvis`、`spine.*`、`thigh.*`、`shin.*`、`foot.*`、`upper_arm.*`、`forearm.*` 等标准骨骼名称刷权重 → 在 Pose Mode 依次检查 `ACT_Walk`、`ACT_Run`、`ACT_Attack` → 确认无穿插后从该工程导出最终 GLB。不要把 `*_manual_bind.glb` 当作最终游戏文件；它只是绑定前的预览和备份。
+手动绑定现在分为两个可恢复阶段：
+
+1. 打开 `*_project.blend`，使用 Mixamo 插件完成骨骼、父子关系和权重绘制；建议另存为同目录的 `*_manual_bound.blend`，不要覆盖原始工程。
+2. 打开 `workflow/pixal3d_manual_binding_finalize_workflow.json`，把 `*_manual_bound.blend` 填入“手动绑定后最终导出”的 `bound_project_file`；如果原始 manifest 不在同一目录，再填入 `source_manifest`。
+3. 执行后，节点会选择实际被网格 Armature Modifier 引用的骨架，检查每个可变形网格的权重覆盖率。未通过时不会生成最终 GLB，并输出 `*_manual_binding_report.json` 指出具体网格。
+4. 通过后生成 `*_manual_final.glb`、`*_manual_final_manifest.json`、`*_manual_final_project.blend` 和绑定报告；右侧 Preview3D 可直接右键导出，完整清单节点会生成 `_export_index.json`。
+
+最终化节点不会自动伪造动作；已保存工程中的动作会原样导出，但 Manifest 会标记动作仍需在 Blender/Godot 前台验收。人物不生成静态碰撞体。
 
 ## 四、游戏交付输出合同
 
-输出根目录由 ComfyUI 的 `folder_paths.get_output_directory()` 决定，当前为：
+主工作流优先使用源图片目录归档。`Pixal3DGameInput` 的 `source_directory` 默认是：
+
+```text
+E:\godot\assets\pngs
+```
+
+当 LoadImage 只提供 ComfyUI 上传副本的文件名时，节点会先在 `source_directory` 中按原文件名查找，再回退到环境变量 `PIXAL3D_SOURCE_IMAGE_DIRS` 指定的目录，最后才使用 ComfyUI input 副本。Windows 环境变量使用分号分隔多个目录。
+
+例如源图 `E:\godot\assets\pngs\人物1.png` 的输出为：
+
+```text
+E:\godot\assets\pngs\人物1\
+E:\godot\assets\pngs\人物1_v2\
+E:\godot\assets\pngs\人物1_v3\
+```
+
+每个版本目录内包含 raw geometry、贴图母版、最终 GameReady GLB、碰撞（非人物）、Blender 工程、外部贴图、manifest、mesh report 和 export index。只有在源目录不可用时，才回退到：
 
 ```text
 C:\Users\peter\AppData\Local\Comfy-Desktop\ComfyUI-Shared\output\pixal3d\game_assets\<项目名>\
 ```
 
-主工作流的 `project_name` 默认留空；GameReadyExport 会从导出 GLB 文件名派生唯一项目目录，避免多个生成任务都写入同一个 `pixal3d_asset` 目录。需要长期维护的资产可以手动填写稳定名称。
+主工作流的 `project_name` 默认留空；GameReadyExport 会从导出 GLB 文件名派生唯一项目目录。需要长期维护的资产可以手动填写稳定名称，但不会覆盖源图片目录的版本分配。
 
 ### 4.1 人物输出
 
@@ -189,10 +213,20 @@ C:\Users\peter\AppData\Local\Comfy-Desktop\ComfyUI-Shared\output\pixal3d\game_as
 <项目名>_manifest.json
 <项目名>_mesh_report.json
 <项目名>_export_index.json
+
+# 完成人工绑定后由最终化工作流新增
+<项目名>_manual_final.glb
+<项目名>_manual_final_project.blend
+<项目名>_manual_final_manifest.json
+<项目名>_manual_final_mesh_report.json
+<项目名>_manual_binding_report.json
+<项目名>_manual_final_export_index.json
 ```
 
 - `game_ready.glb`：主工作流默认使用东方 WOW 非Q版配置；绑定方式和动作包由选项决定，启用绑定/动作时包含 `ACT_*`/Godot 小写运行时别名，选择静态模式时输出未绑定 GLB。
 - `manual_bind.glb`：手动绑定模式的预览交付，不应直接作为最终游戏角色；最终源文件是同目录的 `project.blend`。
+- `manual_final.glb`：通过手动绑定报告后生成的最终角色 GLB；它只来自用户保存的 Blender 工程，不会重新运行图生模型或贴图。
+- `manual_binding_report.json`：记录实际采用的骨架、每个网格的 Armature Modifier、骨骼权重覆盖率和未通过对象。
 - `project.blend`：封闭主模型、材质、场景和（若启用）绑定数据的唯一工程源文件；不要只保存 GLB 而丢弃它。
 - `manifest.json`：记录资产类型、面数、骨骼、动作、运行时别名、动作诊断、绑定方式、角色配置（`chibi_q_v1`/`standard_v1`）和本次生成档位的 `generation` 参数。
 - `mesh_report.json`：记录最终 Blender GameReady 模型的顶点、三角面、开放边界、非流形边和 `watertight` 状态。
@@ -335,6 +369,7 @@ $comfyPython = Join-Path $comfyInstall 'ComfyUI\.venv\Scripts\python.exe'
 GET http://127.0.0.1:8188/system_stats
 GET http://127.0.0.1:8188/object_info/Pixal3DGamePreset
 GET http://127.0.0.1:8188/object_info/Pixal3DGameReadyExport
+GET http://127.0.0.1:8188/object_info/Pixal3DManualBindingFinalize
 GET http://127.0.0.1:8188/object_info/Pixal3DAppendCharacterActions
 ```
 
@@ -392,7 +427,7 @@ E:\godot\project\peter-rpg
 每次修改工作流或自定义节点后，至少完成：
 
 - JSON 可以被 `json.loads` 解析，所有 link 的源输出和目标输入一致。
-- ComfyUI `/object_info` 能看到 `Pixal3DGamePreset`、`Pixal3DGameReadyExport`、`Pixal3DExportPackageIndex`、`Pixal3DAppendCharacterActions`。
+- ComfyUI `/object_info` 能看到 `Pixal3DGamePreset`、`Pixal3DGameReadyExport`、`Pixal3DManualBindingFinalize`、`Pixal3DExportPackageIndex`、`Pixal3DAppendCharacterActions`。
 - 3060 12GB 下 `native_low_vram` 可以完成一次形体生成。
 - 模型后停止模式不会触发贴图推理，并仍能看到形体预览。
 - 自动贴图模式可以输出最终 GLB。
@@ -400,6 +435,7 @@ E:\godot\project\peter-rpg
 - 静态资产至少输出 `game_ready.glb`、`collision.glb` 和 `manifest.json`。
 - 人物至少输出 `game_ready.glb`、`geometry_master.blend`、`textured_master.blend`、`manifest.json`，并能看到所选动作。
 - 追加动作不会重新生成几何，并能输出 updated GLB 和 updated Blend。
+- 手动绑定最终化在没有绑定工程时只显示等待提示；绑定工程校验通过后输出 `manual_final.glb`、Manifest、绑定报告和最终工程，校验失败时不输出伪造的最终 GLB。
 - Godot 无界面启动通过；前台检查人物比例、底部接地、动作播放和静态碰撞。
 
 ## 十、已知限制

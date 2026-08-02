@@ -40,6 +40,8 @@ func _run_test() -> void:
 	if not coordinator.submit_action(players[4].runtime_id, BattleCommand.ActionType.SKILL, "skill.support_heal", players[0].runtime_id):
 		_fail("辅助指令提交失败")
 		return
+	coordinator.force_resolve_reaction_window()
+	await process_frame
 
 	var active_actions: Dictionary = scene.get("_active_actions")
 	if not active_actions.has(players[0].runtime_id) or not active_actions.has(players[1].runtime_id):

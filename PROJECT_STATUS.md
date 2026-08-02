@@ -1,5 +1,117 @@
 # PROJECT STATUS
 
+## 2026-08-02 第一章后续工作排程
+
+本轮已完成后续工作的依赖排程，形成第一章“创建角色 → 开放世界任务 → 枯蝗祭坛副本 → 结算奖励 → 返回世界”的最小垂直切片目标。
+
+- 新增 `tasks/TASK_073_first_chapter_next_work_roadmap.md`，登记 P0/P1/P2 工作包、依赖图、阶段验收门和范围边界。
+- 当前最优先继续收口 `TASK_069` 和 `TASK_070`；二者可以并行，但开放世界和副本整合必须等待基础战斗接口、美术比例和战斗可读性稳定。
+- `TASK_069` 完成后再创建角色创建/阵营入口任务；随后依次接入开放世界任务框架、第一章地图壳、枯蝗祭坛副本和最小成长奖励。
+- 本轮仅更新排程文档和项目状态，没有新增第二章内容，也没有修改 Godot 代码、场景或运行时数据。
+
+排程完成状态：
+
+- `TASK_073_first_chapter_next_work_roadmap.md`：已完成（仅完成工作安排，不代表工作包已经实现）。
+- 当前开发任务仍为 `TASK_069`、`TASK_070`；二者均为进行中。
+
+## 2026-08-02 主文档与子文档层级整理
+
+本轮正在执行 `TASK_072_main_document_hierarchy_refactor.md`，目标是让主文档只保留产品/章节脉络、跨内容规则、开发边界和子文档入口。
+
+已完成：
+
+- 新增 `docs/README.md`，作为项目文档阅读入口和层级说明。
+- 更新 `docs/CONTENT_DOCUMENTATION_STANDARD.md`，增加主文档、专项文档、单体文档、登记文档和流程文档的职责边界。
+- 新增 `docs/races/`，将人类、玄胄族、羽祀族和沧鳞族从章节总览拆成独立文档。
+- 精简重排 `GAME_DESIGN.md`、`FIRST_CHAPTER_DESIGN.md`、`BATTLE_DESIGN.md`、`ART_GUIDE.md`、`NUMERICAL_DESIGN.md`、`SYSTEM_ARCHITECTURE.md`、`GAME_CONTENT_DATABASE.md` 和 `DEVELOPMENT_PLAN.md`。
+- 更新 `AI_PROMPT_STANDARD.md`、`CODING_STANDARD.md`、`MAP_ASSET_PIPELINE.md`、`WORLD_EDITOR_ARCHITECTURE.md` 和 `VERSION_CONTROL.md`，要求未来文档按层级维护。
+
+当前任务状态：
+
+- `TASK_072_main_document_hierarchy_refactor.md`：已完成；主文档重排、链接、内容数据库、ID 和层级一致性检查均通过。
+- 未新增第二章内容，未修改 Godot 代码、场景、资源和运行时数据。
+
+一致性检查结果：
+
+- 主文档已收敛为产品/章节脉络、跨内容规则、开发边界和子文档入口。
+- 角色、种族、职业、专精、副本和地图单体文档的 ID、文件名、状态、内容索引和内容数据库登记一致。
+- 所有 Markdown 相对路径可解析，主文档层级必需章节检查通过。
+- 旧四职业和旧战斗内容只保留为 `debug`/`legacy` 兼容说明，不再作为当前第一章基线。
+
+## 2026-08-02 内容设定独立文档体系
+
+本次已完成内容设定的工程规范落地：
+
+- 新增 `docs/CONTENT_DOCUMENTATION_STANDARD.md`，规定角色、职业、专精、副本和单个地图的目录、文件命名、稳定 ID、状态、权威关系、AI 读取流程和变更流程。
+- 新增 `docs/CONTENT_INDEX.md`，登记第一章单体内容的 ID、状态和文档路径。
+- 新增 `docs/characters/`、`docs/classes/`、`docs/classes/specs/`、`docs/dungeons/` 和 `docs/maps/` 的 README、模板及第一章单体文档。
+- 已将玩家角色规则、三位核心精神导师、三名黄巾首领、无告君、三职业六专精、枯蝗祭坛副本和第一章地图分别落到独立 Markdown 文件。
+- 更新 `AGENTS.md`、`AI_GAME_STUDIO_MANAGER.md`、`docs/GAME_DESIGN.md`、`docs/FIRST_CHAPTER_DESIGN.md` 和 `docs/GAME_CONTENT_DATABASE.md`，要求后续 AI 开发先读取内容规范、索引和相关单体文档。
+
+当前任务状态：
+
+- `TASK_071_content_setting_documentation_standard.md`：已完成；文档目录、模板、第一章单体内容、链接、ID 和状态一致性检查均通过。
+- 未新增第二章内容，未修改第一章战斗代码和美术资源实现。
+
+一致性检查结果：
+
+- 角色、职业、专精、副本和地图单体文档的文件名与 `content_id` 一致。
+- `CONTENT_INDEX.md` 与单体文档 ID 一致，关键新 ID 已登记到 `GAME_CONTENT_DATABASE.md`。
+- 所有单体 Markdown 相对链接可解析，状态值符合 `debug`、`prototype`、`validation`、`confirmed`、`planned`、`deprecated` 枚举。
+- 各类单体文档均包含元数据、背景、表现/运行时边界、来源和变更记录。
+
+## 2026-08-02 当前范围重置与文档同步
+
+用户已确认当前先停止第二章讨论，开发范围收窄为第一章《枯蝗之年》、基础战斗和第一批美术 validation 资源。
+
+本次已完成：
+
+- 新增 `docs/FIRST_CHAPTER_DESIGN.md`，记录第一章世界观、三方地方势力、种族、职业、开放世界任务、副本边界、Boss 铺垫和第一章结尾。
+- 更新 `docs/GAME_DESIGN.md`，明确第一章文档为当前内容权威来源，并标记旧四职业原型摘要不再覆盖当前设计。
+- 更新 `docs/ART_GUIDE.md`，明确阵营和种族主要通过角色本体、体态和体型区分，装备模型和装备表现全阵营通用。
+- 更新 `docs/BATTLE_DESIGN.md`，补充同步指令、攻击意图、反应窗口、打断、延迟技能和坦克保护的第一章目标规则。
+- 更新 `docs/SYSTEM_ARCHITECTURE.md`，登记敌方意图、反应窗口、延迟行动、保护状态和资源状态的架构边界。
+- 更新 `docs/GAME_CONTENT_DATABASE.md` 和 `docs/DEVELOPMENT_PLAN.md`，登记第一章内容 ID 和基础实现顺序。
+- 更新 `docs/NUMERICAL_DESIGN.md`，区分第一章数值边界和旧四职业调试数值。
+- 创建 `TASK_068`、`TASK_069`、`TASK_070`，分别管理文档同步、基础战斗升级和第一批美术 validation 资源。
+
+当前任务状态：
+
+- `TASK_068_first_chapter_design_and_content_sync.md`：已完成文档同步和本轮一致性检查。
+- `TASK_069_first_chapter_battle_foundation.md`：进行中；第一至四切片已完成首轮实现并通过战斗回归，正式六专精数据和最终表现仍待实现。
+- `TASK_070_first_chapter_art_validation_resources.md`：进行中；枯蝗祭坛战斗环境 validation 模块已接入 5 对 3 场景，角色本体、敌人和技能表现资源仍待补齐。
+
+2026-08-02 战斗基础首轮验证：
+
+- 已接入敌方攻击意图、反应窗口、打断独立冷却和 3D 战斗界面显示。
+- `battle_headless_test.gd`、`battle_edge_cases_test.gd`、`battle_reaction_window_headless_test.gd`、`battle_protection_delayed_headless_test.gd`、`battle_3d_scene_headless_test.gd`、`battle_3d_action_headless_test.gd`、`battle_3d_protection_visual_headless_test.gd` 均通过 Godot 4.7.1 无界面回归。
+- 当前战斗实现仍属于第一章基础切片，不能视为完整六专精或最终职业系统。
+
+2026-08-02 美术 validation 首轮：
+
+- 新增 `CN_Battle_Altar_WitheredLocust_Validation.tscn`，包含祭坛地台、黑水、压制符文、石柱、枯芦苇、枯麦和基础碰撞。
+- 通过 `assets/manifests/chapter01_art_validation_manifest.json` 登记，状态为 `validation`；不生产最终资源，不创建阵营专属装备变体。
+
+第二章及后续资料片没有进入当前开发计划。现有 Godot 代码和旧 5 对 3 调试内容保留为技术基线，不能把旧四职业和旧确定性规则误当作第一章正式实现。
+
+2026-08-01 用户确认后续建筑、地形、植被、装饰和交互道具素材也默认采用“建模优先”规则：遵守 C 方案模块化手绘低多边形中国环境风格，以单体或清晰分离的模块套件生成，保持主体轮廓、底部接地、连接接口、可行走面、碰撞和遮挡边界可读；除非明确要求风格板，不生成用复杂场景遮挡结构的概念图。
+
+2026-08-01 用户确认后续人物素材默认采用“建模优先、双手空置、无武器”规则：人物基础建模/`validation` 参考图使用正常比例、正面或近正交、轻微 A-Pose、完整全身和清晰关节分件；剑、刀、枪、弓、盾、法杖等武器改为独立资源，只有用户明确要求战斗或装备展示时才合成。此次仅更新美术与提示词规范，不替换已有角色素材。
+
+2026-08-01 `TASK_065_hy20_mini_turbo_high_quality.md` completed: the stored Gen Mesh Only with Hy20 workflow now uses the installed Hunyuan3D 2 Mini Turbo loader with a 50-step, Guidance 8.0, octree-512, one-million-face, offload-safe quality profile.
+
+2026-08-01 `TASK_064_hy20_turbo_steps_20.md` completed: the stored Hunyuan3D 2.0 standard Turbo workflow now uses 20 steps with Guidance 7.5; the currently running TRELLIS2 task was left untouched.
+
+2026-08-01 `TASK_063_hy20_turbo_safe_quality_profile.md` completed: Hunyuan3D 2.0 standard Turbo now uses 100 steps and guidance 7.5 while retaining the RTX 3060 12 GB tested offload, octree, and decode chunking safeguards; stored workflow persistence was verified against the 3D Gen Studio startup path.
+
+2026-08-01 `TASK_062_hy20_turbo_max_steps.md` completed: local 3D Gen Studio workflow `Gen Mesh Only with Hy20` now uses 100 generation steps for Hunyuan3D 2.0 Turbo quality comparison; model, seed, guidance, scheduler, preprocessing, and mesh decode settings were preserved.
+
+2026-08-01 `TASK_061_pixal3d_manual_rig_finalize_workflow.md` 已完成：人物主工作流的“手动绑定（只生成 Blender 工程）”现在有完整后续闭环。新增 `Pixal3DManualBindingFinalize` 节点与 `workflow/pixal3d_manual_binding_finalize_workflow.json`；用户可在 Blender/Mixamo 中保存 `*_manual_bound.blend` 后再次执行最终化工作流。最终化会选择实际被网格引用的骨架，检查 Armature Modifier、顶点权重覆盖和动作数据，成功输出 `*_manual_final.glb`、最终工程、Manifest、绑定报告和完整导出清单；校验失败不会生成伪造的最终 GLB。人物仍不生成静态碰撞体。Python 编译、工作流契约、空路径节点、Blender 5.2 实际 GLB 烟测和 8190 API 注册均通过。
+
+2026-08-01 `TASK_060_pixal3d_source_image_folder_resolution.md` 已完成：修复 ComfyUI LoadImage 外部图片被复制到共享 input 后，Pixal3D 误把副本目录当作源图片目录的问题。`Pixal3DGameInput` 新增 `source_directory`，主工作流默认使用 `E:\godot\assets\pngs`；解析顺序为绝对/指定源目录、`PIXAL3D_SOURCE_IMAGE_DIRS` 配置目录、项目默认目录，最后才回退到 ComfyUI input。支持 `人物1 (1).png` 等上传副本名称回溯到 `人物1.png`，版本目录恢复为 `人物1`、`人物1_v2`、`人物1_v3`。上一版最新完整资产包已安全复制到 `E:\godot\assets\pngs\人物1`，共享 input 原文件保留；源图解析、版本分配、workflow contract、Python 编译和 8190 API 回归通过。
+
+2026-08-01 `TASK_059_pixal3d_material_clarity_texture_mode.md` 已完成：针对当前贴图局部色彩和纹理变化过密的问题，Pixal3D 主工作流新增“原始细节”“材质清晰（低噪声）”“材质清晰（强约束）”三档，默认使用低噪声材质档。UV 烘焙完成后的 CPU 导出阶段对 base color 使用边缘保留滤波与轻度色阶收敛，对 metallic/roughness 使用更弱的稳定化；明显的布料、皮革、金属材质边界保留，局部随机色斑减少。贴图风格、ID、平滑和色彩压缩参数会写入 mesh report、GameReady manifest 与 export index 的 profile_parameters；模型面数、骨骼、动作、碰撞和源母版分层导出不变。主 workflow、任务文档和契约测试已更新；Python 编译、JSON/contract、贴图后处理 smoke test 均通过，8190 API 已确认新选项和低噪声默认值。尚未替用户执行完整 GPU 生成，下一步用同一张源图比较“原始细节”与“材质清晰（低噪声）”，必要时再试强约束档。
+
 2026-08-01 已初始化项目 Git 仓库并推送到 `https://github.com/a1147211355/perterRPG.git`：默认分支为 `main`，初始项目快照 commit 为 `1b74a8c`，当前本地 `main` 与 `origin/main` 同步。根目录 `.gitignore` 排除了 Godot 导入缓存、本地 Python/ComfyUI 虚拟环境、运行输出、临时目录和第三方嵌套仓库元数据；项目源码、Godot 场景、文档、任务记录、美术资源和 Mixamo 动作绑定资源已纳入首个远程快照。
 
 2026-08-01 `TASK_057_pixal3d_preview_reference_annotation_fix.md` completed: Preview3D now receives ComfyUI annotated relative resource references (`relative/path.glb [input|output|temp]`) while export and package outputs keep absolute paths. The updated Pixal3D custom node loads on port 8189; existing raw, textured, and GameReady GLBs remain readable.

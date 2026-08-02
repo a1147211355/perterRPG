@@ -14,3 +14,7 @@ class_name ActorData
 @export var role_id: String = ""
 @export var faction: String = ""
 @export var skill_ids: Array[String] = []
+@export var interrupt_cooldown_rounds: int = 2
+@export var protection_resource_name: String = ""
+@export var protection_resource_max: int = 0
+@export var protection_resource_start: int = 0

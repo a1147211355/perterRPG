@@ -15,6 +15,9 @@ var submit_button: Button
 var restart_button: Button
 var command_hint: Label
 var battle_log: RichTextLabel
+var reaction_label: Label
+var intent_list: VBoxContainer
+var interrupt_actor_option: OptionButton
 
 var _player_rows: Dictionary = {}
 var _enemy_rows: Dictionary = {}
@@ -71,6 +74,21 @@ func _build_ui() -> void:
 
 	action_order_label = _make_label("行动顺序：等待双方指令", 16)
 	root_box.add_child(action_order_label)
+
+	var intent_panel := _make_panel("敌方攻击意图 / 反应窗口")
+	root_box.add_child(intent_panel)
+	reaction_label = _make_label("等待敌方攻击意图", 15)
+	intent_panel.add_child(reaction_label)
+	intent_list = VBoxContainer.new()
+	intent_list.add_theme_constant_override("separation", 3)
+	intent_panel.add_child(intent_list)
+	var interrupt_row := HBoxContainer.new()
+	interrupt_row.add_theme_constant_override("separation", 6)
+	intent_panel.add_child(interrupt_row)
+	interrupt_actor_option = OptionButton.new()
+	interrupt_actor_option.custom_minimum_size = Vector2(210, 30)
+	interrupt_actor_option.tooltip_text = "选择执行打断的玩家角色"
+	interrupt_row.add_child(interrupt_actor_option)
 
 	var combat_row := HBoxContainer.new()
 	combat_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -157,6 +175,7 @@ func _refresh_all() -> void:
 		return
 	_refresh_actor_rows(player_list, coordinator.get_player_actors(), _player_rows)
 	_refresh_actor_rows(enemy_list, coordinator.get_enemy_actors(), _enemy_rows)
+	_refresh_intent_panel()
 	_refresh_actor_options()
 	_refresh_phase_and_round()
 
@@ -180,6 +199,7 @@ func _refresh_phase_and_round() -> void:
 		BattleSession.Phase.COMMAND: "玩家指令",
 		BattleSession.Phase.ENEMY_COMMAND: "敌方选指令",
 		BattleSession.Phase.LOCKED: "指令锁定",
+		BattleSession.Phase.REACTION: "反应窗口",
 		BattleSession.Phase.RESOLVE: "行动结算",
 		BattleSession.Phase.ROUND_END: "回合结束",
 		BattleSession.Phase.CHECK_RESULT: "胜负判断",
@@ -188,12 +208,58 @@ func _refresh_phase_and_round() -> void:
 	phase_label.text = "战斗阶段：" + str(phase_names.get(coordinator.session.phase, "未知"))
 	round_label.text = "回合：" + str(coordinator.session.round_number)
 	var in_command := coordinator.session.phase == BattleSession.Phase.COMMAND
-	command_hint.text = "已提交 %d/%d 名角色" % [coordinator.session.player_commands.size(), coordinator.get_player_actors().size()] if in_command else "结算中，请观察日志和行动顺序"
+	var in_reaction := coordinator.session.phase == BattleSession.Phase.REACTION
+	command_hint.text = "已提交 %d/%d 名角色" % [coordinator.session.player_commands.size(), coordinator.get_player_actors().size()] if in_command else ("选择玩家并点击打断" if in_reaction else "结算中，请观察日志和行动顺序")
 	submit_button.disabled = not in_command or actor_option.item_count == 0
 	actor_option.disabled = not in_command or actor_option.item_count == 0
 	action_option.disabled = not in_command or actor_option.item_count == 0
 	target_option.disabled = not in_command or actor_option.item_count == 0 or target_option.item_count == 0
+	if interrupt_actor_option != null:
+		interrupt_actor_option.disabled = not in_reaction or interrupt_actor_option.item_count == 0
 	restart_button.disabled = false
+
+
+func _refresh_intent_panel() -> void:
+	if coordinator == null or coordinator.session == null or intent_list == null:
+		return
+	for child in intent_list.get_children():
+		child.queue_free()
+	interrupt_actor_option.clear()
+	for actor in coordinator.get_player_actors():
+		if not actor.is_alive():
+			continue
+		var actor_index := interrupt_actor_option.item_count
+		interrupt_actor_option.add_item(actor.data.display_name + "（打断）")
+		interrupt_actor_option.set_item_metadata(actor_index, actor.runtime_id)
+	if interrupt_actor_option.item_count > 0:
+		interrupt_actor_option.select(0)
+
+	var intents := coordinator.get_enemy_intent_snapshots()
+	if intents.is_empty():
+		reaction_label.text = "当前没有已登记的敌方攻击意图"
+		return
+	reaction_label.text = "反应窗口剩余：%.1f 秒" % float(coordinator.session.reaction_window_remaining_seconds) if coordinator.session.phase == BattleSession.Phase.REACTION else "敌方本回合攻击意图"
+	for intent in intents:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 5)
+		intent_list.add_child(row)
+		var enemy := coordinator.get_actor(str(intent.get("actor_runtime_id", "")))
+		var target := coordinator.get_actor(str(intent.get("target_runtime_id", "")))
+		var enemy_name := enemy.data.display_name if enemy != null else str(intent.get("actor_runtime_id", "敌人"))
+		var target_name := target.data.display_name if target != null else "未知目标"
+		var interruptible := bool(intent.get("can_be_interrupted", false))
+		var interrupted := bool(intent.get("interrupted", false))
+		var status_text := "已打断" if interrupted else ("可打断" if interruptible else "不可打断")
+		var line := _make_label("%s：%s → %s（%s）" % [enemy_name, str(intent.get("display_name", "攻击")), target_name, status_text], 14)
+		line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(line)
+		if interruptible:
+			var interrupt_button := Button.new()
+			interrupt_button.text = "打断"
+			interrupt_button.custom_minimum_size = Vector2(72, 28)
+			interrupt_button.disabled = coordinator.session.phase != BattleSession.Phase.REACTION or interrupted or interrupt_actor_option.item_count == 0
+			interrupt_button.pressed.connect(_on_interrupt_pressed.bind(str(intent.get("intent_id", ""))))
+			row.add_child(interrupt_button)
 
 
 func _refresh_actor_options() -> void:
@@ -271,6 +337,9 @@ func _update_target_options() -> void:
 		SkillData.TargetType.ALL_ENEMIES:
 			target_option.add_item("全部敌人")
 			target_option.disabled = true
+		SkillData.TargetType.ALL_ALLIES:
+			target_option.add_item("全部队友")
+			target_option.disabled = true
 		SkillData.TargetType.SINGLE_ENEMY:
 			for target in coordinator.get_enemy_actors():
 				if target.is_alive():
@@ -319,6 +388,13 @@ func _on_submit_pressed() -> void:
 	if not target_option.disabled and target_option.selected >= 0:
 		target_id = str(target_option.get_item_metadata(target_option.selected))
 	coordinator.submit_action(_selected_actor_runtime_id, _action_types[action_index], _action_skill_ids[action_index], target_id)
+
+
+func _on_interrupt_pressed(intent_id: String) -> void:
+	if interrupt_actor_option == null or interrupt_actor_option.selected < 0:
+		return
+	var actor_id := str(interrupt_actor_option.get_item_metadata(interrupt_actor_option.selected))
+	coordinator.submit_interrupt(actor_id, intent_id)
 
 
 func _on_restart_pressed() -> void:

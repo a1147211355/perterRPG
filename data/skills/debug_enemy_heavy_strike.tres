@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = "skill.enemy_heavy_strike"
+display_name = "蓄力重击"
+description = "敌人读条后对一名玩家造成高额伤害，可被可靠打断。"
+effect_type = 0
+power = 10
+mp_cost = 0
+target_type = 1
+cast_time_seconds = 3.0
+can_be_interrupted = true
+danger_level = 3
+response_hint = "打断或使用保护"
+interrupts_player_delayed_actions = true

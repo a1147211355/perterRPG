@@ -1,0 +1,44 @@
+{
+  "asset_id": "art.validation.chapter01.withered_locust_arena",
+  "status": "validation",
+  "chapter": "chapter.01.withered_locust_year",
+  "kind": "battle_environment_module",
+  "display_name": "枯蝗祭坛战斗场景验证模块",
+  "style": "hand-painted low-poly Chinese fantasy environment",
+  "source_scene": "res://assets/3d/battle/CN_Battle_Altar_WitheredLocust_Validation.tscn",
+  "runtime_scene": "res://scenes/battle/debug_5v3_battle_3d.tscn",
+  "components": [
+    "altar_platform",
+    "black_water_suppression_pool",
+    "suppressed_rune",
+    "three_stone_pillars",
+    "withered_reed",
+    "dry_wheat_beds",
+    "static_collision",
+    "suppression_light",
+    "protection_ring_validation_fx",
+    "delayed_cast_label_validation_fx"
+  ],
+  "validation_contract": {
+    "camera": "fixed_45_degree_approximation",
+    "reference_resolution": "1280x720",
+    "combat_layout": "enemy_left_player_right_staggered_depth",
+    "must_remain_readable": [
+      "five_player_models",
+      "three_enemy_models",
+      "enemy_intents",
+      "reaction_window",
+      "action_labels",
+      "battle_log"
+    ],
+    "collision": "altar_base_box_proxy",
+    "navigation": "not_yet_baked",
+    "occlusion": "background_module_only"
+  },
+  "notes": [
+    "This is a low-cost first-chapter validation module, not final dungeon art.",
+    "The altar is suppressed rather than destroyed; the ancient entity has no direct body in Chapter 1.",
+    "Existing unified equipment and character body silhouettes remain unchanged.",
+    "Do not create faction-specific equipment variants for this scene."
+  ]
+}

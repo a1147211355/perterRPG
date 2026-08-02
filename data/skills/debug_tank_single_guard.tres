@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = "skill.tank_single_guard"
+display_name = "镇岳·护脉"
+description = "以刀盾承担主要伤害，并将少量伤害转移至自身。"
+effect_type = 3
+mp_cost = 8
+target_type = 3
+duration = 1
+protection_ratio = 0.72
+transfer_ratio = 0.18
+resource_cost = 1
+resource_gain = 1

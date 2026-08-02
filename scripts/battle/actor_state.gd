@@ -8,6 +8,10 @@ var slot_index: int = 0
 
 var current_hp: int = 0
 var current_mp: int = 0
+var interrupt_cooldown_remaining_rounds: int = 0
+var protection_resource_current: int = 0
+var skill_cooldowns: Dictionary = {}
+var active_delayed_action_id: String = ""
 
 var defending: bool = false
 var defense_damage_ratio: float = 0.5
@@ -34,6 +38,10 @@ func _init(actor_data: ActorData, actor_runtime_id: String, actor_faction: Strin
 func reset_for_battle() -> void:
 	current_hp = data.max_hp
 	current_mp = data.max_mp
+	interrupt_cooldown_remaining_rounds = 0
+	protection_resource_current = clampi(data.protection_resource_start, 0, data.protection_resource_max)
+	skill_cooldowns.clear()
+	active_delayed_action_id = ""
 	defending = false
 	defense_damage_ratio = 0.5
 	guard_target_runtime_id = ""
@@ -48,6 +56,41 @@ func reset_for_battle() -> void:
 
 func is_alive() -> bool:
 	return current_hp > 0
+
+
+func has_active_delayed_action() -> bool:
+	return active_delayed_action_id != ""
+
+
+func has_skill_cooldown(skill_id: String) -> bool:
+	return int(skill_cooldowns.get(skill_id, 0)) > 0
+
+
+func set_skill_cooldown(skill_id: String, rounds: int) -> void:
+	if skill_id == "" or rounds <= 0:
+		return
+	skill_cooldowns[skill_id] = maxi(int(skill_cooldowns.get(skill_id, 0)), rounds)
+
+
+func get_skill_cooldown(skill_id: String) -> int:
+	return maxi(0, int(skill_cooldowns.get(skill_id, 0)))
+
+
+func can_spend_protection_resource(amount: int) -> bool:
+	return amount <= 0 or protection_resource_current >= amount
+
+
+func spend_protection_resource(amount: int) -> bool:
+	if not can_spend_protection_resource(amount):
+		return false
+	protection_resource_current = maxi(0, protection_resource_current - maxi(0, amount))
+	return true
+
+
+func gain_protection_resource(amount: int) -> void:
+	if data.protection_resource_max <= 0:
+		return
+	protection_resource_current = mini(data.protection_resource_max, protection_resource_current + maxi(0, amount))
 
 
 func get_effective_defense() -> int:
@@ -96,6 +139,14 @@ func advance_round_end(round_number: int) -> void:
 
 	defending = false
 	defense_damage_ratio = 0.5
+	if interrupt_cooldown_remaining_rounds > 0:
+		interrupt_cooldown_remaining_rounds -= 1
+	for skill_id in skill_cooldowns.keys():
+		var remaining := int(skill_cooldowns.get(skill_id, 0))
+		if remaining <= 1:
+			skill_cooldowns.erase(skill_id)
+		else:
+			skill_cooldowns[skill_id] = remaining - 1
 
 
 func get_status_text() -> String:
@@ -106,6 +157,16 @@ func get_status_text() -> String:
 		statuses.append("护卫")
 	if armor_break_remaining_rounds > 0:
 		statuses.append("破甲(-" + str(armor_break_amount) + ")")
+	if interrupt_cooldown_remaining_rounds > 0:
+		statuses.append("打断冷却 " + str(interrupt_cooldown_remaining_rounds))
+	if data.protection_resource_max > 0 and data.protection_resource_name != "":
+		statuses.append(data.protection_resource_name + " %d/%d" % [protection_resource_current, data.protection_resource_max])
+	for skill_id in skill_cooldowns.keys():
+		var remaining := int(skill_cooldowns.get(skill_id, 0))
+		if remaining > 0:
+			statuses.append("技能冷却 " + str(remaining))
+	if active_delayed_action_id != "":
+		statuses.append("延迟施法")
 	if not is_alive():
 		statuses.append("倒地")
 	return ", ".join(statuses)

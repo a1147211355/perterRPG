@@ -16,7 +16,7 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "# Pixal3D 游戏资产工作流\n\n1. Load Image 选择参考图。\n2. Pixal3D Game Preset 选择资产类别、质量档位、人物版本和贴图风格：默认是“东方WOW（非Q版）”与“材质清晰（低噪声）”，也可切换“原始细节”或“材质清晰（强约束）”做 A/B 对照。材质清晰模式只在 UV 贴图导出阶段压低同一材质内部的色彩噪声，保留明显的布料、皮革、金属边界。\n3. 默认使用“模型后自动贴图”，队列会继续执行 GLB 导出和 Game Ready Export；需要只看形体时再手动切换为“模型后停止（只生成模型）”。\n4. 人物选择“人物/角色”后，GameReady 的绑定方式可选“自动绑定（逐网格）”“手动绑定（只生成 Blender 工程）”或“不绑定骨骼（仅 GLB）”；动作包仍是独立选项。手动模式会输出 manual_bind.glb 和可刷权重的 project.blend。建筑/场景/地形/道具只生成静态交付资源。project_name 留空时会按 GLB 文件名创建唯一输出目录。\n5. 右侧“GameReady 模型（含动作）”预览连接的是最终游戏 GLB，可使用 Preview3D 的右键导出；“完整导出文件清单”会集中显示模型、碰撞、工程、manifest、动作、输出目录和实际生效参数。\n\n人物后续追加动作：加载另一个动作文件后，使用单独的“Pixal3D Append Character Actions”工作流，不需要重新建模。\n\n说明：人物最终外观仍由输入参考图决定；版本选择负责对应的比例/骨架/动作元数据。要得到真正非Q版或Q版形体，请分别使用匹配的 WOW 非Q版或 Q版参考图。\n\n建议：3060 12GB 使用 native_low_vram；先从质量测试 1 开始，再逐级提高；如日志或清单中的 pipeline、步数、面数、贴图尺寸或贴图风格没有变化，先重启 ComfyUI 后端。"
+        "# Pixal3D 游戏资产工作流\n\n1. Load Image 选择参考图。\n2. Pixal3D GameInput 的源图片目录默认是 `E:\\godot\\assets\\pngs`；即使 LoadImage 使用了 ComfyUI 上传副本，节点也会优先回溯原图并把生成包保存到图片同目录下的版本文件夹。\n3. Pixal3D Game Preset 选择资产类别、质量档位、人物版本和贴图风格：默认是“东方WOW（非Q版）”与“材质清晰（低噪声）”，也可切换“原始细节”或“材质清晰（强约束）”做 A/B 对照。材质清晰模式只在 UV 贴图导出阶段压低同一材质内部的色彩噪声，保留明显的布料、皮革、金属边界。\n4. 默认使用“模型后自动贴图”，队列会继续执行 GLB 导出和 Game Ready Export；需要只看形体时再手动切换为“模型后停止（只生成模型）”。\n5. 人物选择“人物/角色”后，GameReady 的绑定方式可选“自动绑定（逐网格）”“手动绑定（只生成 Blender 工程）”或“不绑定骨骼（仅 GLB）”；动作包仍是独立选项。手动模式会输出 manual_bind.glb 和可刷权重的 project.blend；完成 Blender/Mixamo 绑定后，使用 `pixal3d_manual_binding_finalize_workflow.json` 读取已保存工程并导出最终 GLB。建筑/场景/地形/道具只生成静态交付资源。project_name 留空时会按 GLB 文件名创建唯一输出目录。\n6. 右侧“GameReady 模型（含动作）”预览连接的是最终游戏 GLB，可使用 Preview3D 的右键导出；“完整导出文件清单”会集中显示模型、碰撞、工程、manifest、动作、输出目录和实际生效参数。\n\n人物后续追加动作：加载另一个动作文件后，使用单独的“Pixal3D Append Character Actions”工作流，不需要重新建模。\n\n说明：人物最终外观仍由输入参考图决定；版本选择负责对应的比例/骨架/动作元数据。要得到真正非Q版或Q版形体，请分别使用匹配的 WOW 非Q版或 Q版参考图。\n\n建议：3060 12GB 使用 native_low_vram；先从质量测试 1 开始，再逐级提高；如日志或清单中的 pipeline、步数、面数、贴图尺寸或贴图风格没有变化，先重启 ComfyUI 后端。"
       ],
       "color": "#222",
       "bgcolor": "#000"
@@ -57,27 +57,28 @@
       "id": 4,
       "type": "Pixal3DGameInput",
       "pos": [1080, 40],
-      "size": [320, 220],
+      "size": [420, 260],
       "flags": {},
       "order": 4,
       "mode": 0,
       "inputs": [
         {"name": "source_image", "type": "IMAGE", "link": 2},
         {"name": "cutout_image", "type": "IMAGE", "link": 3},
-        {"name": "preset", "type": "PIXAL3D_PRESET", "link": 4}
+        {"name": "preset", "type": "PIXAL3D_PRESET", "link": 4},
+        {"name": "source_directory", "type": "STRING", "link": null}
       ],
       "outputs": [
         {"name": "image", "type": "IMAGE", "links": [5]},
         {"name": "output_context", "type": "PIXAL3D_OUTPUT_CONTEXT", "links": [25, 26, 27, 28]}
       ],
       "properties": {"cnr_id": "pixal3d-comfyui", "ver": "game-ready", "Node name for S&R": "Pixal3DGameInput"},
-      "widgets_values": []
+      "widgets_values": ["E:\\godot\\assets\\pngs"]
     },
     {
       "id": 5,
       "type": "Pixal3DGamePreset",
       "pos": [1080, 310],
-      "size": [360, 340],
+      "size": [390, 410],
       "flags": {},
       "order": 3,
       "mode": 0,

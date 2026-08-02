@@ -120,6 +120,21 @@ func _build_ui() -> void:
 	arena_hint.add_theme_color_override("font_color", Color(0.82, 0.76, 0.58, 0.95))
 	add_child(arena_hint)
 
+	var intent_panel := _make_overlay_panel(0.32, 0.19, 0.68, 0.43, "敌方攻击意图")
+	intent_panel.name = "IntentPanel"
+	reaction_label = _make_label("等待敌方攻击意图", 13)
+	reaction_label.add_theme_color_override("font_color", Color(0.96, 0.82, 0.48, 1.0))
+	intent_panel.add_child(reaction_label)
+	intent_list = VBoxContainer.new()
+	intent_list.name = "IntentList"
+	intent_list.add_theme_constant_override("separation", 3)
+	intent_panel.add_child(intent_list)
+	interrupt_actor_option = OptionButton.new()
+	interrupt_actor_option.name = "InterruptActorOption"
+	interrupt_actor_option.custom_minimum_size = Vector2(150.0, 28.0)
+	interrupt_actor_option.tooltip_text = "选择执行打断的玩家角色"
+	intent_panel.add_child(interrupt_actor_option)
+
 
 func _make_overlay_panel(left: float, top: float, right: float, bottom: float, title: String) -> VBoxContainer:
 	var panel := PanelContainer.new()

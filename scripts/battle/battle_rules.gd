@@ -2,10 +2,14 @@ extends RefCounted
 class_name BattleRules
 
 var skills: Dictionary = {}
+var randomize_speed_ties: bool = false
+var _speed_rng := RandomNumberGenerator.new()
 
 
-func _init(skill_library: Dictionary) -> void:
+func _init(skill_library: Dictionary, randomize_ties: bool = false) -> void:
 	skills = skill_library
+	randomize_speed_ties = randomize_ties
+	_speed_rng.randomize()
 
 
 func validate_player_command(session: BattleSession, command: BattleCommand) -> Dictionary:
@@ -28,6 +32,12 @@ func validate_player_command(session: BattleSession, command: BattleCommand) -> 
 		return _invalid("缺少技能数据: " + command.skill_id)
 	if skill.mp_cost > actor.current_mp:
 		return _invalid("MP 不足: " + actor.data.display_name)
+	if actor.has_skill_cooldown(command.skill_id):
+		return _invalid("技能冷却中: " + skill.display_name)
+	if skill.resource_cost > 0 and not actor.can_spend_protection_resource(skill.resource_cost):
+		return _invalid("保护资源不足: " + actor.data.display_name)
+	if skill.delay_rounds > 0 and actor.has_active_delayed_action():
+		return _invalid("同一角色同时只能维持一个延迟技能")
 
 	match command.action_type:
 		BattleCommand.ActionType.NORMAL_ATTACK:
@@ -56,6 +66,8 @@ func _validate_target(session: BattleSession, actor: ActorState, skill: SkillDat
 			return {"valid": true, "reason": ""}
 		SkillData.TargetType.ALL_ENEMIES:
 			return {"valid": true, "reason": ""}
+		SkillData.TargetType.ALL_ALLIES:
+			return {"valid": true, "reason": ""}
 		SkillData.TargetType.SINGLE_ENEMY:
 			var enemy_target := session.get_actor(target_id)
 			if enemy_target == null or enemy_target.faction != "enemy" or not enemy_target.is_alive():
@@ -78,14 +90,18 @@ func build_action_order(session: BattleSession) -> Array[BattleCommand]:
 		if actor == null:
 			continue
 		var stable_order := actor.slot_index if actor.faction == "player" else 5 + actor.slot_index
+		var effective_speed := actor.data.speed if command.speed_override < 0 else command.speed_override
 		entries.append({
 			"command": command,
-			"speed": actor.data.speed,
+			"speed": effective_speed,
 			"stable_order": stable_order,
+			"tie_breaker": _speed_rng.randf() if randomize_speed_ties else float(stable_order),
 		})
 	entries.sort_custom(func(left, right):
 		if int(left["speed"]) != int(right["speed"]):
 			return int(left["speed"]) > int(right["speed"])
+		if randomize_speed_ties:
+			return float(left["tie_breaker"]) < float(right["tie_breaker"])
 		return int(left["stable_order"]) < int(right["stable_order"])
 	)
 
