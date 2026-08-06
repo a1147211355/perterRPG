@@ -146,6 +146,7 @@ func _read_v2(raw_data: Dictionary) -> Dictionary:
 	if not bool(validation.get("ok", false)):
 		return _failure(validation, 2)
 	var normalized := raw_data.duplicate(true)
+	normalized["schema_version"] = int(normalized.get("schema_version", 2))
 	return {
 		"ok": true,
 		"data": normalized,

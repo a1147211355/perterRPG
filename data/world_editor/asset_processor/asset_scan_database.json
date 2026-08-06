@@ -1,0 +1,6849 @@
+{
+	"errors": [],
+	"models": [
+		{
+			"analysis": {
+				"animation_count": 21,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 68,
+				"bounds": {
+					"max": [
+						0.673804998397827,
+						1.14804972742595,
+						0.211113817989826
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						0.673804998397827,
+						1.14804972742595,
+						0.211113817989826
+					]
+				},
+				"budget": {
+					"max_triangles": 10000,
+					"recommendation": "decimate_to_10000_triangles",
+					"recommended_ratio": 0.2,
+					"texture_max": 1024
+				},
+				"category": "prop",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 50000,
+				"faces": 50000,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 6850676.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": false,
+					"reason": "该类别没有固定高度目标。",
+					"recommended_scale": 1.0,
+					"target_height_m": 0.0
+				},
+				"skeletons": [
+					"embedded_skin"
+				],
+				"source_file_size_bytes": 35631996,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 6850676,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 13122350,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 8493878,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 6850676,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 13122350,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 8493878,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 50000,
+				"triangles": 50000,
+				"vertex_count": 33594,
+				"vertices": 33594
+			},
+			"analysis_status": "ok",
+			"animation_count": 21,
+			"animations": [],
+			"asset_id": "raw.3130510225",
+			"asset_kind": "model",
+			"bone_count": 68,
+			"category": "prop",
+			"collision_count": 0,
+			"dimensions_m": [
+				0.673804998397827,
+				1.14804972742595,
+				0.211113817989826
+			],
+			"embedded_textures": [
+				{
+					"bytes": 6850676,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 13122350,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 8493878,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 50000,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_106_human_body_base",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_106_human_body_base.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_106_human_body_base.glb",
+			"skeletons": [
+				"embedded_skin"
+			],
+			"source_file_size_bytes": 35631996,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "a1c7f9b854836896d052ba0fd9ca8f8038192303db05230722dca20019484205",
+				"size": 35631996
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 50000,
+			"type": "prop",
+			"vertex_count": 33594,
+			"warnings": [
+				{
+					"code": "EXTERNAL_INSPECTOR_SKINNED_ASSET",
+					"message": "检测到骨骼蒙皮；当前内置降面后端会保守阻止该资产自动导出。",
+					"path": "res://Assets_RAW/Source_GLB/TASK_106_human_body_base.glb",
+					"severity": "warning"
+				},
+				{
+					"code": "EXTERNAL_INSPECTOR_ANIMATED_ASSET",
+					"message": "检测到动画；当前内置降面后端会保守阻止该资产自动导出。",
+					"path": "res://Assets_RAW/Source_GLB/TASK_106_human_body_base.glb",
+					"severity": "warning"
+				}
+			]
+		},
+		{
+			"analysis": {
+				"animation_count": 21,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 68,
+				"bounds": {
+					"max": [
+						0.876462996006012,
+						1.17128981887825,
+						0.225129827857018
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						0.876462996006012,
+						1.17128981887825,
+						0.225129827857018
+					]
+				},
+				"budget": {
+					"max_triangles": 50000,
+					"recommendation": "within_budget",
+					"recommended_ratio": 1.0,
+					"texture_max": 2048
+				},
+				"category": "character",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 49976,
+				"faces": 49976,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 6234630.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": true,
+					"reason": "按 Godot 1 unit = 1 meter 的类别尺寸合同给出建议；不会自动覆盖源模型。",
+					"recommended_scale": 1.54,
+					"source_height_m": 1.17128981887825,
+					"target_height_m": 1.8
+				},
+				"skeletons": [
+					"embedded_skin"
+				],
+				"source_file_size_bytes": 33783852,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 6234630,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 12710120,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 7692116,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 6234630,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 12710120,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 7692116,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 49976,
+				"triangles": 49976,
+				"vertex_count": 33305,
+				"vertices": 33305
+			},
+			"analysis_status": "ok",
+			"animation_count": 21,
+			"animations": [],
+			"asset_id": "raw.1818109384",
+			"asset_kind": "model",
+			"bone_count": 68,
+			"category": "character",
+			"collision_count": 0,
+			"dimensions_m": [
+				0.876462996006012,
+				1.17128981887825,
+				0.225129827857018
+			],
+			"embedded_textures": [
+				{
+					"bytes": 6234630,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 12710120,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 7692116,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 49976,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_107_fixed_outfit_player_a",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_107_fixed_outfit_player_a.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_107_fixed_outfit_player_a.glb",
+			"skeletons": [
+				"embedded_skin"
+			],
+			"source_file_size_bytes": 33783852,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "dbeb28b4779bfa17727d1eec9752042dfbaa8864712fffd2101c302334f65557",
+				"size": 33783852
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 49976,
+			"type": "character",
+			"vertex_count": 33305,
+			"warnings": [
+				{
+					"code": "EXTERNAL_INSPECTOR_SKINNED_ASSET",
+					"message": "检测到骨骼蒙皮；当前内置降面后端会保守阻止该资产自动导出。",
+					"path": "res://Assets_RAW/Source_GLB/TASK_107_fixed_outfit_player_a.glb",
+					"severity": "warning"
+				},
+				{
+					"code": "EXTERNAL_INSPECTOR_ANIMATED_ASSET",
+					"message": "检测到动画；当前内置降面后端会保守阻止该资产自动导出。",
+					"path": "res://Assets_RAW/Source_GLB/TASK_107_fixed_outfit_player_a.glb",
+					"severity": "warning"
+				}
+			]
+		},
+		{
+			"analysis": {
+				"animation_count": 0,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 0,
+				"bounds": {
+					"max": [
+						0.311387002468109,
+						0.824008971452713,
+						0.878323018550873
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						0.311387002468109,
+						0.824008971452713,
+						0.878323018550873
+					]
+				},
+				"budget": {
+					"max_triangles": 10000,
+					"recommendation": "decimate_to_10000_triangles",
+					"recommended_ratio": 0.2,
+					"texture_max": 1024
+				},
+				"category": "prop",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 50000,
+				"faces": 50000,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 8662335.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": false,
+					"reason": "该类别没有固定高度目标。",
+					"recommended_scale": 1.0,
+					"target_height_m": 0.0
+				},
+				"skeletons": [],
+				"source_file_size_bytes": 34079820,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 8662335,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 13998266,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 10059902,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 8662335,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 13998266,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 10059902,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 50000,
+				"triangles": 50000,
+				"vertex_count": 33042,
+				"vertices": 33042
+			},
+			"analysis_status": "ok",
+			"animation_count": 0,
+			"animations": [],
+			"asset_id": "raw.1208889786",
+			"asset_kind": "model",
+			"bone_count": 0,
+			"category": "prop",
+			"collision_count": 0,
+			"dimensions_m": [
+				0.311387002468109,
+				0.824008971452713,
+				0.878323018550873
+			],
+			"embedded_textures": [
+				{
+					"bytes": 8662335,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 13998266,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 10059902,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 50000,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_107_shared_armor_set_a_boots",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_boots.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_107_shared_armor_set_a_boots.glb",
+			"skeletons": [],
+			"source_file_size_bytes": 34079820,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "7d5fd6faa9eb42fdcdee8ff919676ddb520484eeb4c8aa45f3f3677d392668aa",
+				"size": 34079820
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 50000,
+			"type": "prop",
+			"vertex_count": 33042,
+			"warnings": []
+		},
+		{
+			"analysis": {
+				"animation_count": 0,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 0,
+				"bounds": {
+					"max": [
+						0.445934996008873,
+						0.856464982032776,
+						1.04371500015259
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						0.445934996008873,
+						0.856464982032776,
+						1.04371500015259
+					]
+				},
+				"budget": {
+					"max_triangles": 10000,
+					"recommendation": "decimate_to_10000_triangles",
+					"recommended_ratio": 0.199984001279898,
+					"texture_max": 1024
+				},
+				"category": "prop",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 50004,
+				"faces": 50004,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 6706566.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": false,
+					"reason": "该类别没有固定高度目标。",
+					"recommended_scale": 1.0,
+					"target_height_m": 0.0
+				},
+				"skeletons": [],
+				"source_file_size_bytes": 32194820,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 6706566,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 12049077,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 12075998,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 6706566,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 12049077,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 12075998,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 50004,
+				"triangles": 50004,
+				"vertex_count": 33162,
+				"vertices": 33162
+			},
+			"analysis_status": "ok",
+			"animation_count": 0,
+			"animations": [],
+			"asset_id": "raw.3942296821",
+			"asset_kind": "model",
+			"bone_count": 0,
+			"category": "prop",
+			"collision_count": 0,
+			"dimensions_m": [
+				0.445934996008873,
+				0.856464982032776,
+				1.04371500015259
+			],
+			"embedded_textures": [
+				{
+					"bytes": 6706566,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 12049077,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 12075998,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 50004,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_107_shared_armor_set_a_bracers",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_bracers.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_107_shared_armor_set_a_bracers.glb",
+			"skeletons": [],
+			"source_file_size_bytes": 32194820,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "5f49e822e2fde74b72646bfe8d0e6e3c67de4c068c72ac28cc29f68333b2a162",
+				"size": 32194820
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 50004,
+			"type": "prop",
+			"vertex_count": 33162,
+			"warnings": []
+		},
+		{
+			"analysis": {
+				"animation_count": 0,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 0,
+				"bounds": {
+					"max": [
+						0.224082998931408,
+						0.0410139989107847,
+						1.18457305431366
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						0.224082998931408,
+						0.0410139989107847,
+						1.18457305431366
+					]
+				},
+				"budget": {
+					"max_triangles": 10000,
+					"recommendation": "decimate_to_10000_triangles",
+					"recommended_ratio": 0.2,
+					"texture_max": 1024
+				},
+				"category": "prop",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 50000,
+				"faces": 50000,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 10258443.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": false,
+					"reason": "该类别没有固定高度目标。",
+					"recommended_scale": 1.0,
+					"target_height_m": 0.0
+				},
+				"skeletons": [],
+				"source_file_size_bytes": 38983040,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 10258443,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 16224190,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 11110048,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 10258443,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 16224190,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 11110048,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 50000,
+				"triangles": 50000,
+				"vertex_count": 34012,
+				"vertices": 34012
+			},
+			"analysis_status": "ok",
+			"animation_count": 0,
+			"animations": [],
+			"asset_id": "raw.460136666",
+			"asset_kind": "model",
+			"bone_count": 0,
+			"category": "prop",
+			"collision_count": 0,
+			"dimensions_m": [
+				0.224082998931408,
+				0.0410139989107847,
+				1.18457305431366
+			],
+			"embedded_textures": [
+				{
+					"bytes": 10258443,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 16224190,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 11110048,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 50000,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_107_shared_armor_set_a_cape_or_sash",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_cape_or_sash.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_107_shared_armor_set_a_cape_or_sash.glb",
+			"skeletons": [],
+			"source_file_size_bytes": 38983040,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "a54b5ed38147fa5d7c9fee4224f928582d14250e2337c9bfc8dc610cc91ed9cf",
+				"size": 38983040
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 50000,
+			"type": "prop",
+			"vertex_count": 34012,
+			"warnings": []
+		},
+		{
+			"analysis": {
+				"animation_count": 0,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 0,
+				"bounds": {
+					"max": [
+						0.898532003164291,
+						0.426512002944946,
+						1.09800899028778
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						0.898532003164291,
+						0.426512002944946,
+						1.09800899028778
+					]
+				},
+				"budget": {
+					"max_triangles": 10000,
+					"recommendation": "decimate_to_10000_triangles",
+					"recommended_ratio": 0.200024002880346,
+					"texture_max": 1024
+				},
+				"category": "prop",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 49994,
+				"faces": 49994,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 3901474.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": false,
+					"reason": "该类别没有固定高度目标。",
+					"recommended_scale": 1.0,
+					"target_height_m": 0.0
+				},
+				"skeletons": [],
+				"source_file_size_bytes": 21933092,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 3901474,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 9827891,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 6850271,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 3901474,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 9827891,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 6850271,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 49994,
+				"triangles": 49994,
+				"vertex_count": 32860,
+				"vertices": 32860
+			},
+			"analysis_status": "ok",
+			"animation_count": 0,
+			"animations": [],
+			"asset_id": "raw.125253823",
+			"asset_kind": "model",
+			"bone_count": 0,
+			"category": "prop",
+			"collision_count": 0,
+			"dimensions_m": [
+				0.898532003164291,
+				0.426512002944946,
+				1.09800899028778
+			],
+			"embedded_textures": [
+				{
+					"bytes": 3901474,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 9827891,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 6850271,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 49994,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_107_shared_armor_set_a_cloth_top",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_cloth_top.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_107_shared_armor_set_a_cloth_top.glb",
+			"skeletons": [],
+			"source_file_size_bytes": 21933092,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "20c273bde2178907ed8ef1c4adca9a0e1b1a94006f2a121f89db7b77f0edf5c7",
+				"size": 21933092
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 49994,
+			"type": "prop",
+			"vertex_count": 32860,
+			"warnings": []
+		},
+		{
+			"analysis": {
+				"animation_count": 0,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 0,
+				"bounds": {
+					"max": [
+						0.82558199763298,
+						0.827778995037079,
+						0.93021297454834
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						0.82558199763298,
+						0.827778995037079,
+						0.93021297454834
+					]
+				},
+				"budget": {
+					"max_triangles": 10000,
+					"recommendation": "decimate_to_10000_triangles",
+					"recommended_ratio": 0.200032005120819,
+					"texture_max": 1024
+				},
+				"category": "prop",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 49992,
+				"faces": 49992,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 10970107.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": false,
+					"reason": "该类别没有固定高度目标。",
+					"recommended_scale": 1.0,
+					"target_height_m": 0.0
+				},
+				"skeletons": [],
+				"source_file_size_bytes": 44510736,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 10970107,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 18127402,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 14039557,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 10970107,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 18127402,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 14039557,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 49992,
+				"triangles": 49992,
+				"vertex_count": 33492,
+				"vertices": 33492
+			},
+			"analysis_status": "ok",
+			"animation_count": 0,
+			"animations": [],
+			"asset_id": "raw.1759946499",
+			"asset_kind": "model",
+			"bone_count": 0,
+			"category": "prop",
+			"collision_count": 0,
+			"dimensions_m": [
+				0.82558199763298,
+				0.827778995037079,
+				0.93021297454834
+			],
+			"embedded_textures": [
+				{
+					"bytes": 10970107,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 18127402,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 14039557,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 49992,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_107_shared_armor_set_a_shoulder_left",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_shoulder_left.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_107_shared_armor_set_a_shoulder_left.glb",
+			"skeletons": [],
+			"source_file_size_bytes": 44510736,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "94a04093204a196f690666bcb758f6baa64d4bb0b049bce03b536d0f6654bd00",
+				"size": 44510736
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 49992,
+			"type": "prop",
+			"vertex_count": 33492,
+			"warnings": []
+		},
+		{
+			"analysis": {
+				"animation_count": 0,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 0,
+				"bounds": {
+					"max": [
+						0.948909997940064,
+						0.967510014772415,
+						0.724680006504059
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						0.948909997940064,
+						0.967510014772415,
+						0.724680006504059
+					]
+				},
+				"budget": {
+					"max_triangles": 10000,
+					"recommendation": "decimate_to_10000_triangles",
+					"recommended_ratio": 0.200240288346015,
+					"texture_max": 1024
+				},
+				"category": "prop",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 49940,
+				"faces": 49940,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 10222842.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": false,
+					"reason": "该类别没有固定高度目标。",
+					"recommended_scale": 1.0,
+					"target_height_m": 0.0
+				},
+				"skeletons": [],
+				"source_file_size_bytes": 40892640,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 10222842,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 16696716,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 12575919,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 10222842,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 16696716,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 12575919,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 49940,
+				"triangles": 49940,
+				"vertex_count": 34236,
+				"vertices": 34236
+			},
+			"analysis_status": "ok",
+			"animation_count": 0,
+			"animations": [],
+			"asset_id": "raw.662516790",
+			"asset_kind": "model",
+			"bone_count": 0,
+			"category": "prop",
+			"collision_count": 0,
+			"dimensions_m": [
+				0.948909997940064,
+				0.967510014772415,
+				0.724680006504059
+			],
+			"embedded_textures": [
+				{
+					"bytes": 10222842,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 16696716,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 12575919,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 49940,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_107_shared_armor_set_a_shoulder_right",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_shoulder_right.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_107_shared_armor_set_a_shoulder_right.glb",
+			"skeletons": [],
+			"source_file_size_bytes": 40892640,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "770ce5fc55dd07f4ec6148804878385166849e77047dc667ed33a9bceab19325",
+				"size": 40892640
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 49940,
+			"type": "prop",
+			"vertex_count": 34236,
+			"warnings": []
+		},
+		{
+			"analysis": {
+				"animation_count": 0,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 0,
+				"bounds": {
+					"max": [
+						0.517127007246017,
+						0.316962003707886,
+						1.12862694263458
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						0.517127007246017,
+						0.316962003707886,
+						1.12862694263458
+					]
+				},
+				"budget": {
+					"max_triangles": 10000,
+					"recommendation": "decimate_to_10000_triangles",
+					"recommended_ratio": 0.2,
+					"texture_max": 1024
+				},
+				"category": "prop",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 50000,
+				"faces": 50000,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 7064481.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": false,
+					"reason": "该类别没有固定高度目标。",
+					"recommended_scale": 1.0,
+					"target_height_m": 0.0
+				},
+				"skeletons": [],
+				"source_file_size_bytes": 27450992,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 7064481,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 11232545,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 7782616,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 7064481,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 11232545,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 7782616,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 50000,
+				"triangles": 50000,
+				"vertex_count": 33418,
+				"vertices": 33418
+			},
+			"analysis_status": "ok",
+			"animation_count": 0,
+			"animations": [],
+			"asset_id": "raw.705784250",
+			"asset_kind": "model",
+			"bone_count": 0,
+			"category": "prop",
+			"collision_count": 0,
+			"dimensions_m": [
+				0.517127007246017,
+				0.316962003707886,
+				1.12862694263458
+			],
+			"embedded_textures": [
+				{
+					"bytes": 7064481,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 11232545,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 7782616,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 50000,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_107_shared_armor_set_a_trousers",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_trousers.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_107_shared_armor_set_a_trousers.glb",
+			"skeletons": [],
+			"source_file_size_bytes": 27450992,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "fc7087e9abbf71c1a82c7e1ce1b655835d26fca99259bc46691ea1e6087c2b3e",
+				"size": 27450992
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 50000,
+			"type": "prop",
+			"vertex_count": 33418,
+			"warnings": []
+		},
+		{
+			"analysis": {
+				"animation_count": 0,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 0,
+				"bounds": {
+					"max": [
+						1.09268397092819,
+						1.09925097227097,
+						0.336057990789413
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						1.09268397092819,
+						1.09925097227097,
+						0.336057990789413
+					]
+				},
+				"budget": {
+					"max_triangles": 10000,
+					"recommendation": "decimate_to_10000_triangles",
+					"recommended_ratio": 0.2,
+					"texture_max": 1024
+				},
+				"category": "prop",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 50000,
+				"faces": 50000,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 9728635.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": false,
+					"reason": "该类别没有固定高度目标。",
+					"recommended_scale": 1.0,
+					"target_height_m": 0.0
+				},
+				"skeletons": [],
+				"source_file_size_bytes": 36281100,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 9728635,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 14525406,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 10698653,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 9728635,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 14525406,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 10698653,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 50000,
+				"triangles": 50000,
+				"vertex_count": 32076,
+				"vertices": 32076
+			},
+			"analysis_status": "ok",
+			"animation_count": 0,
+			"animations": [],
+			"asset_id": "raw.282244321",
+			"asset_kind": "model",
+			"bone_count": 0,
+			"category": "prop",
+			"collision_count": 0,
+			"dimensions_m": [
+				1.09268397092819,
+				1.09925097227097,
+				0.336057990789413
+			],
+			"embedded_textures": [
+				{
+					"bytes": 9728635,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 14525406,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 10698653,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 50000,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_107_shared_armor_set_a_waist_belt",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_waist_belt.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_107_shared_armor_set_a_waist_belt.glb",
+			"skeletons": [],
+			"source_file_size_bytes": 36281100,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "26cc5bb67539e28cb8c36d625aa0159ca310d9e3c9cb73b2c3b184a0d3b3d210",
+				"size": 36281100
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 50000,
+			"type": "prop",
+			"vertex_count": 32076,
+			"warnings": []
+		},
+		{
+			"analysis": {
+				"animation_count": 0,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 0,
+				"bounds": {
+					"max": [
+						0.817432016134262,
+						0.197129003703594,
+						1.0422910451889
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						0.817432016134262,
+						0.197129003703594,
+						1.0422910451889
+					]
+				},
+				"budget": {
+					"max_triangles": 10000,
+					"recommendation": "decimate_to_10000_triangles",
+					"recommended_ratio": 0.199984001279898,
+					"texture_max": 1024
+				},
+				"category": "prop",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 50004,
+				"faces": 50004,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 8826237.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": false,
+					"reason": "该类别没有固定高度目标。",
+					"recommended_scale": 1.0,
+					"target_height_m": 0.0
+				},
+				"skeletons": [],
+				"source_file_size_bytes": 40900148,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 8826237,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 15705484,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 14930974,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 8826237,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 15705484,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 14930974,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 50004,
+				"triangles": 50004,
+				"vertex_count": 35483,
+				"vertices": 35483
+			},
+			"analysis_status": "ok",
+			"animation_count": 0,
+			"animations": [],
+			"asset_id": "raw.1800932595",
+			"asset_kind": "model",
+			"bone_count": 0,
+			"category": "prop",
+			"collision_count": 0,
+			"dimensions_m": [
+				0.817432016134262,
+				0.197129003703594,
+				1.0422910451889
+			],
+			"embedded_textures": [
+				{
+					"bytes": 8826237,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 15705484,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 14930974,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 50004,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_108_xuange_shield_a",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_108_xuange_shield_a.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_108_xuange_shield_a.glb",
+			"skeletons": [],
+			"source_file_size_bytes": 40900148,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "3cbd77b5d84507af82cae0fbcc89756a453e1f1a4633ab8f8fddf0df2ef8e931",
+				"size": 40900148
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 50004,
+			"type": "prop",
+			"vertex_count": 35483,
+			"warnings": []
+		}
+	],
+	"ok": true,
+	"records": [
+		{
+			"asset_id": "raw.3028492953",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1536,
+			"load_status": "ok",
+			"name": "TASK_107_fixed_outfit_player_a",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_107_fixed_outfit_player_a.png",
+			"relative_path": "Source_Images/TASK_107_fixed_outfit_player_a.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1801628,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3274642155",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1536,
+			"load_status": "ok",
+			"name": "TASK_107_shared_armor_set_a_boots",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_boots.png",
+			"relative_path": "Source_Images/TASK_107_shared_armor_set_a_boots.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 2047052,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.2973022822",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1536,
+			"load_status": "ok",
+			"name": "TASK_107_shared_armor_set_a_bracers",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_bracers.png",
+			"relative_path": "Source_Images/TASK_107_shared_armor_set_a_bracers.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1734743,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1017094891",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1536,
+			"load_status": "ok",
+			"name": "TASK_107_shared_armor_set_a_cape_or_sash",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_cape_or_sash.png",
+			"relative_path": "Source_Images/TASK_107_shared_armor_set_a_cape_or_sash.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1487868,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1137082992",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1536,
+			"load_status": "ok",
+			"name": "TASK_107_shared_armor_set_a_cloth_top",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_cloth_top.png",
+			"relative_path": "Source_Images/TASK_107_shared_armor_set_a_cloth_top.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 2508195,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.2959382836",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1254,
+			"load_status": "ok",
+			"name": "TASK_107_shared_armor_set_a_shoulder_left",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_shoulder_left.png",
+			"relative_path": "Source_Images/TASK_107_shared_armor_set_a_shoulder_left.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1721557,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1254
+		},
+		{
+			"asset_id": "raw.1588894343",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1254,
+			"load_status": "ok",
+			"name": "TASK_107_shared_armor_set_a_shoulder_right",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_shoulder_right.png",
+			"relative_path": "Source_Images/TASK_107_shared_armor_set_a_shoulder_right.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1938735,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1254
+		},
+		{
+			"asset_id": "raw.3079164747",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1536,
+			"load_status": "ok",
+			"name": "TASK_107_shared_armor_set_a_trousers",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_trousers.png",
+			"relative_path": "Source_Images/TASK_107_shared_armor_set_a_trousers.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 2053035,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3607519922",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_107_shared_armor_set_a_waist_belt",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_waist_belt.png",
+			"relative_path": "Source_Images/TASK_107_shared_armor_set_a_waist_belt.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1965668,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1536
+		},
+		{
+			"asset_id": "raw.116239620",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1536,
+			"load_status": "ok",
+			"name": "TASK_108_xuange_shield_a",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_108_xuange_shield_a.png",
+			"relative_path": "Source_Images/TASK_108_xuange_shield_a.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 2023413,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3631139208",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1448,
+			"load_status": "ok",
+			"name": "TASK_109_talisman_book_a",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_109_talisman_book_a.png",
+			"relative_path": "Source_Images/TASK_109_talisman_book_a.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 2747090,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1086
+		},
+		{
+			"asset_id": "raw.2354680159",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_111_ciyou_a_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_111_ciyou_a_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_111_ciyou_a_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1624484,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.4007954274",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_111_pojun_a_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_111_pojun_a_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_111_pojun_a_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1520138,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.311524124",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_111_wulei_a_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_111_wulei_a_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_111_wulei_a_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1547698,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1910548420",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "linear",
+			"error": "",
+			"godot_import": "data",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_111_xuanzhao_a_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_111_xuanzhao_a_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_111_xuanzhao_a_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "ao",
+			"role_confidence": "low",
+			"role_source": "filename_suggestion",
+			"semantic_role": "ao",
+			"semantic_status": "suggestion",
+			"source_file_size_bytes": 1407877,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1263034051",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_111_zhenjie_a_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_111_zhenjie_a_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_111_zhenjie_a_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1608314,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.329698910",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_111_zhenyue_a_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_111_zhenyue_a_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_111_zhenyue_a_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1602201,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1480212989",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "linear",
+			"error": "",
+			"godot_import": "data",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_113_cao_cao_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_113_cao_cao_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_113_cao_cao_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "ao",
+			"role_confidence": "low",
+			"role_source": "filename_suggestion",
+			"semantic_role": "ao",
+			"semantic_status": "suggestion",
+			"source_file_size_bytes": 1595438,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.2773568273",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_113_liu_bei_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_113_liu_bei_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_113_liu_bei_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1500641,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.355943695",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_113_sun_jian_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_113_sun_jian_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_113_sun_jian_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1592446,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.129280908",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_115_yellow_scarf_common_a_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_115_yellow_scarf_common_a_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_115_yellow_scarf_common_a_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1520297,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3708053822",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "linear",
+			"error": "",
+			"godot_import": "data",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_117_gao_ning_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_117_gao_ning_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_117_gao_ning_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "ao",
+			"role_confidence": "low",
+			"role_source": "filename_suggestion",
+			"semantic_role": "ao",
+			"semantic_status": "suggestion",
+			"source_file_size_bytes": 1587691,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1332224853",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_118_bai_he_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_118_bai_he_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_118_bai_he_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1503543,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.529522468",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_119_liang_si_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_119_liang_si_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_119_liang_si_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1503738,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3021524752",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_121_locust_swarm_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_121_locust_swarm_reference.png",
+			"relative_path": "Source_Images/TASK_121_locust_swarm_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1644048,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3717980981",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_122_corrupted_wildlife_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_122_corrupted_wildlife_reference.png",
+			"relative_path": "Source_Images/TASK_122_corrupted_wildlife_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1511577,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.2275840917",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_123_xuanzhou_race_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_123_xuanzhou_race_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_123_xuanzhou_race_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1512769,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.2990408454",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_124_yushi_race_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_124_yushi_race_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_124_yushi_race_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1500339,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.2516110673",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_125_canglin_race_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_125_canglin_race_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_125_canglin_race_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1577098,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.2410460491",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_bamboo_cluster_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_bamboo_cluster_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_bamboo_cluster_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1799270,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1170719145",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_broadleaf_tree_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_broadleaf_tree_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_broadleaf_tree_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1925447,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.352100669",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_grain_warehouse_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_grain_warehouse_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_grain_warehouse_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1662127,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3104577894",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_guesthouse_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_guesthouse_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_guesthouse_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1640258,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.107287148",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_residence_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_residence_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_residence_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1673167,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3963929135",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_stone_bridge_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_stone_bridge_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_stone_bridge_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1585920,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3389082777",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_stream_bend_bank_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_stream_bend_bank_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_stream_bend_bank_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1594473,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3540068376",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_stream_segment_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_stream_segment_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_stream_segment_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1722917,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3308014647",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_tea_house_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_tea_house_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_tea_house_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1684270,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1449558416",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_waterfall_edge_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_waterfall_edge_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_waterfall_edge_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1720740,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1963529415",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_willow_tree_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_willow_tree_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_willow_tree_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 2048580,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1644678309",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_withered_tree_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_withered_tree_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_withered_tree_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1716597,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.2682045535",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_wood_bridge_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_wood_bridge_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_wood_bridge_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1503404,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1633440462",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1536,
+			"load_status": "ok",
+			"name": "chapter01_background_human_reference_01",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/legacy/TASK_106/chapter01_background_human_reference_01.png",
+			"relative_path": "legacy/TASK_106/chapter01_background_human_reference_01.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1705598,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"analysis": {
+				"animation_count": 21,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 68,
+				"bounds": {
+					"max": [
+						0.673804998397827,
+						1.14804972742595,
+						0.211113817989826
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						0.673804998397827,
+						1.14804972742595,
+						0.211113817989826
+					]
+				},
+				"budget": {
+					"max_triangles": 10000,
+					"recommendation": "decimate_to_10000_triangles",
+					"recommended_ratio": 0.2,
+					"texture_max": 1024
+				},
+				"category": "prop",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 50000,
+				"faces": 50000,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 6850676.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": false,
+					"reason": "该类别没有固定高度目标。",
+					"recommended_scale": 1.0,
+					"target_height_m": 0.0
+				},
+				"skeletons": [
+					"embedded_skin"
+				],
+				"source_file_size_bytes": 35631996,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 6850676,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 13122350,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 8493878,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 6850676,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 13122350,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 8493878,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 50000,
+				"triangles": 50000,
+				"vertex_count": 33594,
+				"vertices": 33594
+			},
+			"analysis_status": "ok",
+			"animation_count": 21,
+			"animations": [],
+			"asset_id": "raw.3130510225",
+			"asset_kind": "model",
+			"bone_count": 68,
+			"category": "prop",
+			"collision_count": 0,
+			"dimensions_m": [
+				0.673804998397827,
+				1.14804972742595,
+				0.211113817989826
+			],
+			"embedded_textures": [
+				{
+					"bytes": 6850676,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 13122350,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 8493878,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 50000,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_106_human_body_base",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_106_human_body_base.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_106_human_body_base.glb",
+			"skeletons": [
+				"embedded_skin"
+			],
+			"source_file_size_bytes": 35631996,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "a1c7f9b854836896d052ba0fd9ca8f8038192303db05230722dca20019484205",
+				"size": 35631996
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 50000,
+			"type": "prop",
+			"vertex_count": 33594,
+			"warnings": [
+				{
+					"code": "EXTERNAL_INSPECTOR_SKINNED_ASSET",
+					"message": "检测到骨骼蒙皮；当前内置降面后端会保守阻止该资产自动导出。",
+					"path": "res://Assets_RAW/Source_GLB/TASK_106_human_body_base.glb",
+					"severity": "warning"
+				},
+				{
+					"code": "EXTERNAL_INSPECTOR_ANIMATED_ASSET",
+					"message": "检测到动画；当前内置降面后端会保守阻止该资产自动导出。",
+					"path": "res://Assets_RAW/Source_GLB/TASK_106_human_body_base.glb",
+					"severity": "warning"
+				}
+			]
+		},
+		{
+			"analysis": {
+				"animation_count": 21,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 68,
+				"bounds": {
+					"max": [
+						0.876462996006012,
+						1.17128981887825,
+						0.225129827857018
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						0.876462996006012,
+						1.17128981887825,
+						0.225129827857018
+					]
+				},
+				"budget": {
+					"max_triangles": 50000,
+					"recommendation": "within_budget",
+					"recommended_ratio": 1.0,
+					"texture_max": 2048
+				},
+				"category": "character",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 49976,
+				"faces": 49976,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 6234630.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": true,
+					"reason": "按 Godot 1 unit = 1 meter 的类别尺寸合同给出建议；不会自动覆盖源模型。",
+					"recommended_scale": 1.54,
+					"source_height_m": 1.17128981887825,
+					"target_height_m": 1.8
+				},
+				"skeletons": [
+					"embedded_skin"
+				],
+				"source_file_size_bytes": 33783852,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 6234630,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 12710120,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 7692116,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 6234630,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 12710120,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 7692116,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 49976,
+				"triangles": 49976,
+				"vertex_count": 33305,
+				"vertices": 33305
+			},
+			"analysis_status": "ok",
+			"animation_count": 21,
+			"animations": [],
+			"asset_id": "raw.1818109384",
+			"asset_kind": "model",
+			"bone_count": 68,
+			"category": "character",
+			"collision_count": 0,
+			"dimensions_m": [
+				0.876462996006012,
+				1.17128981887825,
+				0.225129827857018
+			],
+			"embedded_textures": [
+				{
+					"bytes": 6234630,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 12710120,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 7692116,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 49976,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_107_fixed_outfit_player_a",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_107_fixed_outfit_player_a.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_107_fixed_outfit_player_a.glb",
+			"skeletons": [
+				"embedded_skin"
+			],
+			"source_file_size_bytes": 33783852,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "dbeb28b4779bfa17727d1eec9752042dfbaa8864712fffd2101c302334f65557",
+				"size": 33783852
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 49976,
+			"type": "character",
+			"vertex_count": 33305,
+			"warnings": [
+				{
+					"code": "EXTERNAL_INSPECTOR_SKINNED_ASSET",
+					"message": "检测到骨骼蒙皮；当前内置降面后端会保守阻止该资产自动导出。",
+					"path": "res://Assets_RAW/Source_GLB/TASK_107_fixed_outfit_player_a.glb",
+					"severity": "warning"
+				},
+				{
+					"code": "EXTERNAL_INSPECTOR_ANIMATED_ASSET",
+					"message": "检测到动画；当前内置降面后端会保守阻止该资产自动导出。",
+					"path": "res://Assets_RAW/Source_GLB/TASK_107_fixed_outfit_player_a.glb",
+					"severity": "warning"
+				}
+			]
+		},
+		{
+			"analysis": {
+				"animation_count": 0,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 0,
+				"bounds": {
+					"max": [
+						0.311387002468109,
+						0.824008971452713,
+						0.878323018550873
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						0.311387002468109,
+						0.824008971452713,
+						0.878323018550873
+					]
+				},
+				"budget": {
+					"max_triangles": 10000,
+					"recommendation": "decimate_to_10000_triangles",
+					"recommended_ratio": 0.2,
+					"texture_max": 1024
+				},
+				"category": "prop",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 50000,
+				"faces": 50000,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 8662335.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": false,
+					"reason": "该类别没有固定高度目标。",
+					"recommended_scale": 1.0,
+					"target_height_m": 0.0
+				},
+				"skeletons": [],
+				"source_file_size_bytes": 34079820,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 8662335,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 13998266,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 10059902,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 8662335,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 13998266,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 10059902,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 50000,
+				"triangles": 50000,
+				"vertex_count": 33042,
+				"vertices": 33042
+			},
+			"analysis_status": "ok",
+			"animation_count": 0,
+			"animations": [],
+			"asset_id": "raw.1208889786",
+			"asset_kind": "model",
+			"bone_count": 0,
+			"category": "prop",
+			"collision_count": 0,
+			"dimensions_m": [
+				0.311387002468109,
+				0.824008971452713,
+				0.878323018550873
+			],
+			"embedded_textures": [
+				{
+					"bytes": 8662335,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 13998266,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 10059902,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 50000,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_107_shared_armor_set_a_boots",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_boots.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_107_shared_armor_set_a_boots.glb",
+			"skeletons": [],
+			"source_file_size_bytes": 34079820,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "7d5fd6faa9eb42fdcdee8ff919676ddb520484eeb4c8aa45f3f3677d392668aa",
+				"size": 34079820
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 50000,
+			"type": "prop",
+			"vertex_count": 33042,
+			"warnings": []
+		},
+		{
+			"analysis": {
+				"animation_count": 0,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 0,
+				"bounds": {
+					"max": [
+						0.445934996008873,
+						0.856464982032776,
+						1.04371500015259
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						0.445934996008873,
+						0.856464982032776,
+						1.04371500015259
+					]
+				},
+				"budget": {
+					"max_triangles": 10000,
+					"recommendation": "decimate_to_10000_triangles",
+					"recommended_ratio": 0.199984001279898,
+					"texture_max": 1024
+				},
+				"category": "prop",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 50004,
+				"faces": 50004,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 6706566.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": false,
+					"reason": "该类别没有固定高度目标。",
+					"recommended_scale": 1.0,
+					"target_height_m": 0.0
+				},
+				"skeletons": [],
+				"source_file_size_bytes": 32194820,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 6706566,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 12049077,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 12075998,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 6706566,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 12049077,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 12075998,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 50004,
+				"triangles": 50004,
+				"vertex_count": 33162,
+				"vertices": 33162
+			},
+			"analysis_status": "ok",
+			"animation_count": 0,
+			"animations": [],
+			"asset_id": "raw.3942296821",
+			"asset_kind": "model",
+			"bone_count": 0,
+			"category": "prop",
+			"collision_count": 0,
+			"dimensions_m": [
+				0.445934996008873,
+				0.856464982032776,
+				1.04371500015259
+			],
+			"embedded_textures": [
+				{
+					"bytes": 6706566,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 12049077,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 12075998,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 50004,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_107_shared_armor_set_a_bracers",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_bracers.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_107_shared_armor_set_a_bracers.glb",
+			"skeletons": [],
+			"source_file_size_bytes": 32194820,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "5f49e822e2fde74b72646bfe8d0e6e3c67de4c068c72ac28cc29f68333b2a162",
+				"size": 32194820
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 50004,
+			"type": "prop",
+			"vertex_count": 33162,
+			"warnings": []
+		},
+		{
+			"analysis": {
+				"animation_count": 0,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 0,
+				"bounds": {
+					"max": [
+						0.224082998931408,
+						0.0410139989107847,
+						1.18457305431366
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						0.224082998931408,
+						0.0410139989107847,
+						1.18457305431366
+					]
+				},
+				"budget": {
+					"max_triangles": 10000,
+					"recommendation": "decimate_to_10000_triangles",
+					"recommended_ratio": 0.2,
+					"texture_max": 1024
+				},
+				"category": "prop",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 50000,
+				"faces": 50000,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 10258443.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": false,
+					"reason": "该类别没有固定高度目标。",
+					"recommended_scale": 1.0,
+					"target_height_m": 0.0
+				},
+				"skeletons": [],
+				"source_file_size_bytes": 38983040,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 10258443,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 16224190,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 11110048,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 10258443,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 16224190,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 11110048,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 50000,
+				"triangles": 50000,
+				"vertex_count": 34012,
+				"vertices": 34012
+			},
+			"analysis_status": "ok",
+			"animation_count": 0,
+			"animations": [],
+			"asset_id": "raw.460136666",
+			"asset_kind": "model",
+			"bone_count": 0,
+			"category": "prop",
+			"collision_count": 0,
+			"dimensions_m": [
+				0.224082998931408,
+				0.0410139989107847,
+				1.18457305431366
+			],
+			"embedded_textures": [
+				{
+					"bytes": 10258443,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 16224190,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 11110048,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 50000,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_107_shared_armor_set_a_cape_or_sash",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_cape_or_sash.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_107_shared_armor_set_a_cape_or_sash.glb",
+			"skeletons": [],
+			"source_file_size_bytes": 38983040,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "a54b5ed38147fa5d7c9fee4224f928582d14250e2337c9bfc8dc610cc91ed9cf",
+				"size": 38983040
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 50000,
+			"type": "prop",
+			"vertex_count": 34012,
+			"warnings": []
+		},
+		{
+			"analysis": {
+				"animation_count": 0,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 0,
+				"bounds": {
+					"max": [
+						0.898532003164291,
+						0.426512002944946,
+						1.09800899028778
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						0.898532003164291,
+						0.426512002944946,
+						1.09800899028778
+					]
+				},
+				"budget": {
+					"max_triangles": 10000,
+					"recommendation": "decimate_to_10000_triangles",
+					"recommended_ratio": 0.200024002880346,
+					"texture_max": 1024
+				},
+				"category": "prop",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 49994,
+				"faces": 49994,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 3901474.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": false,
+					"reason": "该类别没有固定高度目标。",
+					"recommended_scale": 1.0,
+					"target_height_m": 0.0
+				},
+				"skeletons": [],
+				"source_file_size_bytes": 21933092,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 3901474,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 9827891,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 6850271,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 3901474,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 9827891,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 6850271,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 49994,
+				"triangles": 49994,
+				"vertex_count": 32860,
+				"vertices": 32860
+			},
+			"analysis_status": "ok",
+			"animation_count": 0,
+			"animations": [],
+			"asset_id": "raw.125253823",
+			"asset_kind": "model",
+			"bone_count": 0,
+			"category": "prop",
+			"collision_count": 0,
+			"dimensions_m": [
+				0.898532003164291,
+				0.426512002944946,
+				1.09800899028778
+			],
+			"embedded_textures": [
+				{
+					"bytes": 3901474,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 9827891,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 6850271,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 49994,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_107_shared_armor_set_a_cloth_top",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_cloth_top.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_107_shared_armor_set_a_cloth_top.glb",
+			"skeletons": [],
+			"source_file_size_bytes": 21933092,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "20c273bde2178907ed8ef1c4adca9a0e1b1a94006f2a121f89db7b77f0edf5c7",
+				"size": 21933092
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 49994,
+			"type": "prop",
+			"vertex_count": 32860,
+			"warnings": []
+		},
+		{
+			"analysis": {
+				"animation_count": 0,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 0,
+				"bounds": {
+					"max": [
+						0.82558199763298,
+						0.827778995037079,
+						0.93021297454834
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						0.82558199763298,
+						0.827778995037079,
+						0.93021297454834
+					]
+				},
+				"budget": {
+					"max_triangles": 10000,
+					"recommendation": "decimate_to_10000_triangles",
+					"recommended_ratio": 0.200032005120819,
+					"texture_max": 1024
+				},
+				"category": "prop",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 49992,
+				"faces": 49992,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 10970107.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": false,
+					"reason": "该类别没有固定高度目标。",
+					"recommended_scale": 1.0,
+					"target_height_m": 0.0
+				},
+				"skeletons": [],
+				"source_file_size_bytes": 44510736,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 10970107,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 18127402,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 14039557,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 10970107,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 18127402,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 14039557,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 49992,
+				"triangles": 49992,
+				"vertex_count": 33492,
+				"vertices": 33492
+			},
+			"analysis_status": "ok",
+			"animation_count": 0,
+			"animations": [],
+			"asset_id": "raw.1759946499",
+			"asset_kind": "model",
+			"bone_count": 0,
+			"category": "prop",
+			"collision_count": 0,
+			"dimensions_m": [
+				0.82558199763298,
+				0.827778995037079,
+				0.93021297454834
+			],
+			"embedded_textures": [
+				{
+					"bytes": 10970107,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 18127402,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 14039557,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 49992,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_107_shared_armor_set_a_shoulder_left",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_shoulder_left.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_107_shared_armor_set_a_shoulder_left.glb",
+			"skeletons": [],
+			"source_file_size_bytes": 44510736,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "94a04093204a196f690666bcb758f6baa64d4bb0b049bce03b536d0f6654bd00",
+				"size": 44510736
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 49992,
+			"type": "prop",
+			"vertex_count": 33492,
+			"warnings": []
+		},
+		{
+			"analysis": {
+				"animation_count": 0,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 0,
+				"bounds": {
+					"max": [
+						0.948909997940064,
+						0.967510014772415,
+						0.724680006504059
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						0.948909997940064,
+						0.967510014772415,
+						0.724680006504059
+					]
+				},
+				"budget": {
+					"max_triangles": 10000,
+					"recommendation": "decimate_to_10000_triangles",
+					"recommended_ratio": 0.200240288346015,
+					"texture_max": 1024
+				},
+				"category": "prop",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 49940,
+				"faces": 49940,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 10222842.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": false,
+					"reason": "该类别没有固定高度目标。",
+					"recommended_scale": 1.0,
+					"target_height_m": 0.0
+				},
+				"skeletons": [],
+				"source_file_size_bytes": 40892640,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 10222842,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 16696716,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 12575919,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 10222842,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 16696716,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 12575919,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 49940,
+				"triangles": 49940,
+				"vertex_count": 34236,
+				"vertices": 34236
+			},
+			"analysis_status": "ok",
+			"animation_count": 0,
+			"animations": [],
+			"asset_id": "raw.662516790",
+			"asset_kind": "model",
+			"bone_count": 0,
+			"category": "prop",
+			"collision_count": 0,
+			"dimensions_m": [
+				0.948909997940064,
+				0.967510014772415,
+				0.724680006504059
+			],
+			"embedded_textures": [
+				{
+					"bytes": 10222842,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 16696716,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 12575919,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 49940,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_107_shared_armor_set_a_shoulder_right",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_shoulder_right.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_107_shared_armor_set_a_shoulder_right.glb",
+			"skeletons": [],
+			"source_file_size_bytes": 40892640,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "770ce5fc55dd07f4ec6148804878385166849e77047dc667ed33a9bceab19325",
+				"size": 40892640
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 49940,
+			"type": "prop",
+			"vertex_count": 34236,
+			"warnings": []
+		},
+		{
+			"analysis": {
+				"animation_count": 0,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 0,
+				"bounds": {
+					"max": [
+						0.517127007246017,
+						0.316962003707886,
+						1.12862694263458
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						0.517127007246017,
+						0.316962003707886,
+						1.12862694263458
+					]
+				},
+				"budget": {
+					"max_triangles": 10000,
+					"recommendation": "decimate_to_10000_triangles",
+					"recommended_ratio": 0.2,
+					"texture_max": 1024
+				},
+				"category": "prop",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 50000,
+				"faces": 50000,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 7064481.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": false,
+					"reason": "该类别没有固定高度目标。",
+					"recommended_scale": 1.0,
+					"target_height_m": 0.0
+				},
+				"skeletons": [],
+				"source_file_size_bytes": 27450992,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 7064481,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 11232545,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 7782616,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 7064481,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 11232545,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 7782616,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 50000,
+				"triangles": 50000,
+				"vertex_count": 33418,
+				"vertices": 33418
+			},
+			"analysis_status": "ok",
+			"animation_count": 0,
+			"animations": [],
+			"asset_id": "raw.705784250",
+			"asset_kind": "model",
+			"bone_count": 0,
+			"category": "prop",
+			"collision_count": 0,
+			"dimensions_m": [
+				0.517127007246017,
+				0.316962003707886,
+				1.12862694263458
+			],
+			"embedded_textures": [
+				{
+					"bytes": 7064481,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 11232545,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 7782616,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 50000,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_107_shared_armor_set_a_trousers",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_trousers.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_107_shared_armor_set_a_trousers.glb",
+			"skeletons": [],
+			"source_file_size_bytes": 27450992,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "fc7087e9abbf71c1a82c7e1ce1b655835d26fca99259bc46691ea1e6087c2b3e",
+				"size": 27450992
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 50000,
+			"type": "prop",
+			"vertex_count": 33418,
+			"warnings": []
+		},
+		{
+			"analysis": {
+				"animation_count": 0,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 0,
+				"bounds": {
+					"max": [
+						1.09268397092819,
+						1.09925097227097,
+						0.336057990789413
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						1.09268397092819,
+						1.09925097227097,
+						0.336057990789413
+					]
+				},
+				"budget": {
+					"max_triangles": 10000,
+					"recommendation": "decimate_to_10000_triangles",
+					"recommended_ratio": 0.2,
+					"texture_max": 1024
+				},
+				"category": "prop",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 50000,
+				"faces": 50000,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 9728635.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": false,
+					"reason": "该类别没有固定高度目标。",
+					"recommended_scale": 1.0,
+					"target_height_m": 0.0
+				},
+				"skeletons": [],
+				"source_file_size_bytes": 36281100,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 9728635,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 14525406,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 10698653,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 9728635,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 14525406,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 10698653,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 50000,
+				"triangles": 50000,
+				"vertex_count": 32076,
+				"vertices": 32076
+			},
+			"analysis_status": "ok",
+			"animation_count": 0,
+			"animations": [],
+			"asset_id": "raw.282244321",
+			"asset_kind": "model",
+			"bone_count": 0,
+			"category": "prop",
+			"collision_count": 0,
+			"dimensions_m": [
+				1.09268397092819,
+				1.09925097227097,
+				0.336057990789413
+			],
+			"embedded_textures": [
+				{
+					"bytes": 9728635,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 14525406,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 10698653,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 50000,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_107_shared_armor_set_a_waist_belt",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_waist_belt.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_107_shared_armor_set_a_waist_belt.glb",
+			"skeletons": [],
+			"source_file_size_bytes": 36281100,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "26cc5bb67539e28cb8c36d625aa0159ca310d9e3c9cb73b2c3b184a0d3b3d210",
+				"size": 36281100
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 50000,
+			"type": "prop",
+			"vertex_count": 32076,
+			"warnings": []
+		},
+		{
+			"analysis": {
+				"animation_count": 0,
+				"animations": [],
+				"asset_kind": "model",
+				"bone_count": 0,
+				"bounds": {
+					"max": [
+						0.817432016134262,
+						0.197129003703594,
+						1.0422910451889
+					],
+					"min": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"size": [
+						0.817432016134262,
+						0.197129003703594,
+						1.0422910451889
+					]
+				},
+				"budget": {
+					"max_triangles": 10000,
+					"recommendation": "decimate_to_10000_triangles",
+					"recommended_ratio": 0.199984001279898,
+					"texture_max": 1024
+				},
+				"category": "prop",
+				"collision_shape_count": 0,
+				"external_inspector": true,
+				"face_count": 50004,
+				"faces": 50004,
+				"has_normals": true,
+				"has_uv": true,
+				"largest_texture": {
+					"bytes": 8826237.0,
+					"height": 4096.0,
+					"width": 4096.0
+				},
+				"lod": {
+					"detected": false,
+					"levels": [],
+					"visibility_ranges_m": []
+				},
+				"material_count": 1,
+				"materials": [
+					"embedded_material_0"
+				],
+				"mesh_count": 1,
+				"node_count": 1,
+				"pivot": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"pivot_offset_m": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"scale_suggestion": {
+					"needed": false,
+					"reason": "该类别没有固定高度目标。",
+					"recommended_scale": 1.0,
+					"target_height_m": 0.0
+				},
+				"skeletons": [],
+				"source_file_size_bytes": 40900148,
+				"source_format": "glb",
+				"surface_count": 1,
+				"texture_count": 3,
+				"texture_details": [
+					{
+						"bytes": 8826237,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 15705484,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 14930974,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"textures": [
+					{
+						"bytes": 8826237,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_normal",
+						"role": "normal",
+						"width": 4096
+					},
+					{
+						"bytes": 15705484,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901",
+						"role": "base_color",
+						"width": 4096
+					},
+					{
+						"bytes": 14930974,
+						"format": "PNG",
+						"height": 4096,
+						"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+						"role": "roughness",
+						"width": 4096
+					}
+				],
+				"triangle_count": 50004,
+				"triangles": 50004,
+				"vertex_count": 35483,
+				"vertices": 35483
+			},
+			"analysis_status": "ok",
+			"animation_count": 0,
+			"animations": [],
+			"asset_id": "raw.1800932595",
+			"asset_kind": "model",
+			"bone_count": 0,
+			"category": "prop",
+			"collision_count": 0,
+			"dimensions_m": [
+				0.817432016134262,
+				0.197129003703594,
+				1.0422910451889
+			],
+			"embedded_textures": [
+				{
+					"bytes": 8826237,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"role": "normal",
+					"width": 4096
+				},
+				{
+					"bytes": 15705484,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901",
+					"role": "base_color",
+					"width": 4096
+				},
+				{
+					"bytes": 14930974,
+					"format": "PNG",
+					"height": 4096,
+					"path": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+					"role": "roughness",
+					"width": 4096
+				}
+			],
+			"errors": [],
+			"face_count": 50004,
+			"material_count": 1,
+			"materials": [
+				"embedded_material_0"
+			],
+			"name": "TASK_108_xuange_shield_a",
+			"optimization_status": "not_processed",
+			"output_paths": {},
+			"path": "res://Assets_RAW/Source_GLB/TASK_108_xuange_shield_a.glb",
+			"related_texture_paths": [],
+			"relative_path": "Source_GLB/TASK_108_xuange_shield_a.glb",
+			"skeletons": [],
+			"source_file_size_bytes": 40900148,
+			"source_format": "glb",
+			"source_root": "res://Assets_RAW",
+			"source_signature": {
+				"sha256": "3cbd77b5d84507af82cae0fbcc89756a453e1f1a4633ab8f8fddf0df2ef8e931",
+				"size": 40900148
+			},
+			"texture_count": 3,
+			"texture_summary": {
+				"count": 3,
+				"largest": {
+					"height": 4096,
+					"path": "texture_pbr_20250901_normal",
+					"width": 4096
+				},
+				"roles": {
+					"base_color": 1,
+					"normal": 1,
+					"roughness": 1
+				}
+			},
+			"textures": [],
+			"triangle_count": 50004,
+			"type": "prop",
+			"vertex_count": 35483,
+			"warnings": []
+		}
+	],
+	"root": "res://Assets_RAW",
+	"schema": "mmorpg_asset_processor_scan",
+	"summary": {
+		"embedded_texture_bytes": 359955805,
+		"embedded_texture_count": 33,
+		"largest_texture": {
+			"bytes": 6850676,
+			"format": "PNG",
+			"height": 4096,
+			"path": "texture_pbr_20250901_normal",
+			"width": 4096
+		},
+		"material_count": 11,
+		"model_count": 11,
+		"referenced_texture_count": 33,
+		"source_model_bytes": 386642236,
+		"texture_file_count": 43,
+		"triangle_count": 549910
+	},
+	"textures": [
+		{
+			"asset_id": "raw.3028492953",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1536,
+			"load_status": "ok",
+			"name": "TASK_107_fixed_outfit_player_a",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_107_fixed_outfit_player_a.png",
+			"relative_path": "Source_Images/TASK_107_fixed_outfit_player_a.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1801628,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3274642155",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1536,
+			"load_status": "ok",
+			"name": "TASK_107_shared_armor_set_a_boots",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_boots.png",
+			"relative_path": "Source_Images/TASK_107_shared_armor_set_a_boots.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 2047052,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.2973022822",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1536,
+			"load_status": "ok",
+			"name": "TASK_107_shared_armor_set_a_bracers",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_bracers.png",
+			"relative_path": "Source_Images/TASK_107_shared_armor_set_a_bracers.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1734743,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1017094891",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1536,
+			"load_status": "ok",
+			"name": "TASK_107_shared_armor_set_a_cape_or_sash",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_cape_or_sash.png",
+			"relative_path": "Source_Images/TASK_107_shared_armor_set_a_cape_or_sash.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1487868,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1137082992",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1536,
+			"load_status": "ok",
+			"name": "TASK_107_shared_armor_set_a_cloth_top",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_cloth_top.png",
+			"relative_path": "Source_Images/TASK_107_shared_armor_set_a_cloth_top.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 2508195,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.2959382836",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1254,
+			"load_status": "ok",
+			"name": "TASK_107_shared_armor_set_a_shoulder_left",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_shoulder_left.png",
+			"relative_path": "Source_Images/TASK_107_shared_armor_set_a_shoulder_left.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1721557,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1254
+		},
+		{
+			"asset_id": "raw.1588894343",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1254,
+			"load_status": "ok",
+			"name": "TASK_107_shared_armor_set_a_shoulder_right",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_shoulder_right.png",
+			"relative_path": "Source_Images/TASK_107_shared_armor_set_a_shoulder_right.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1938735,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1254
+		},
+		{
+			"asset_id": "raw.3079164747",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1536,
+			"load_status": "ok",
+			"name": "TASK_107_shared_armor_set_a_trousers",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_trousers.png",
+			"relative_path": "Source_Images/TASK_107_shared_armor_set_a_trousers.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 2053035,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3607519922",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_107_shared_armor_set_a_waist_belt",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_waist_belt.png",
+			"relative_path": "Source_Images/TASK_107_shared_armor_set_a_waist_belt.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1965668,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1536
+		},
+		{
+			"asset_id": "raw.116239620",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1536,
+			"load_status": "ok",
+			"name": "TASK_108_xuange_shield_a",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_108_xuange_shield_a.png",
+			"relative_path": "Source_Images/TASK_108_xuange_shield_a.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 2023413,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3631139208",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1448,
+			"load_status": "ok",
+			"name": "TASK_109_talisman_book_a",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_109_talisman_book_a.png",
+			"relative_path": "Source_Images/TASK_109_talisman_book_a.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 2747090,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1086
+		},
+		{
+			"asset_id": "raw.2354680159",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_111_ciyou_a_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_111_ciyou_a_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_111_ciyou_a_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1624484,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.4007954274",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_111_pojun_a_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_111_pojun_a_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_111_pojun_a_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1520138,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.311524124",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_111_wulei_a_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_111_wulei_a_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_111_wulei_a_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1547698,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1910548420",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "linear",
+			"error": "",
+			"godot_import": "data",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_111_xuanzhao_a_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_111_xuanzhao_a_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_111_xuanzhao_a_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "ao",
+			"role_confidence": "low",
+			"role_source": "filename_suggestion",
+			"semantic_role": "ao",
+			"semantic_status": "suggestion",
+			"source_file_size_bytes": 1407877,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1263034051",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_111_zhenjie_a_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_111_zhenjie_a_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_111_zhenjie_a_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1608314,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.329698910",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_111_zhenyue_a_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_111_zhenyue_a_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_111_zhenyue_a_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1602201,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1480212989",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "linear",
+			"error": "",
+			"godot_import": "data",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_113_cao_cao_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_113_cao_cao_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_113_cao_cao_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "ao",
+			"role_confidence": "low",
+			"role_source": "filename_suggestion",
+			"semantic_role": "ao",
+			"semantic_status": "suggestion",
+			"source_file_size_bytes": 1595438,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.2773568273",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_113_liu_bei_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_113_liu_bei_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_113_liu_bei_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1500641,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.355943695",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_113_sun_jian_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_113_sun_jian_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_113_sun_jian_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1592446,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.129280908",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_115_yellow_scarf_common_a_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_115_yellow_scarf_common_a_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_115_yellow_scarf_common_a_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1520297,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3708053822",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "linear",
+			"error": "",
+			"godot_import": "data",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_117_gao_ning_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_117_gao_ning_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_117_gao_ning_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "ao",
+			"role_confidence": "low",
+			"role_source": "filename_suggestion",
+			"semantic_role": "ao",
+			"semantic_status": "suggestion",
+			"source_file_size_bytes": 1587691,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1332224853",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_118_bai_he_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_118_bai_he_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_118_bai_he_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1503543,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.529522468",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_119_liang_si_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_119_liang_si_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_119_liang_si_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1503738,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3021524752",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_121_locust_swarm_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_121_locust_swarm_reference.png",
+			"relative_path": "Source_Images/TASK_121_locust_swarm_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1644048,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3717980981",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_122_corrupted_wildlife_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_122_corrupted_wildlife_reference.png",
+			"relative_path": "Source_Images/TASK_122_corrupted_wildlife_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1511577,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.2275840917",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_123_xuanzhou_race_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_123_xuanzhou_race_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_123_xuanzhou_race_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1512769,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.2990408454",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_124_yushi_race_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_124_yushi_race_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_124_yushi_race_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1500339,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.2516110673",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_125_canglin_race_tpose_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/TASK_125_canglin_race_tpose_reference.png",
+			"relative_path": "Source_Images/TASK_125_canglin_race_tpose_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1577098,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.2410460491",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_bamboo_cluster_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_bamboo_cluster_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_bamboo_cluster_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1799270,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1170719145",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_broadleaf_tree_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_broadleaf_tree_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_broadleaf_tree_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1925447,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.352100669",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_grain_warehouse_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_grain_warehouse_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_grain_warehouse_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1662127,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3104577894",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_guesthouse_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_guesthouse_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_guesthouse_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1640258,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.107287148",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_residence_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_residence_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_residence_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1673167,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3963929135",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_stone_bridge_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_stone_bridge_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_stone_bridge_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1585920,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3389082777",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_stream_bend_bank_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_stream_bend_bank_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_stream_bend_bank_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1594473,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3540068376",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_stream_segment_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_stream_segment_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_stream_segment_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1722917,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.3308014647",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_tea_house_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_tea_house_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_tea_house_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1684270,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1449558416",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_waterfall_edge_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_waterfall_edge_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_waterfall_edge_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1720740,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1963529415",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_willow_tree_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_willow_tree_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_willow_tree_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 2048580,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1644678309",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_withered_tree_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_withered_tree_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_withered_tree_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1716597,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.2682045535",
+			"asset_kind": "texture",
+			"channels": 4,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": true,
+			"height": 1024,
+			"load_status": "ok",
+			"name": "TASK_ENV_wood_bridge_a_reference",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/Source_Images/env/TASK_ENV_wood_bridge_a_reference.png",
+			"relative_path": "Source_Images/env/TASK_ENV_wood_bridge_a_reference.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1503404,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		},
+		{
+			"asset_id": "raw.1633440462",
+			"asset_kind": "texture",
+			"channels": 3,
+			"color_space": "unknown",
+			"error": "",
+			"godot_import": "review_required",
+			"has_alpha": false,
+			"height": 1536,
+			"load_status": "ok",
+			"name": "chapter01_background_human_reference_01",
+			"normal_convention": "",
+			"path": "res://Assets_RAW/legacy/TASK_106/chapter01_background_human_reference_01.png",
+			"relative_path": "legacy/TASK_106/chapter01_background_human_reference_01.png",
+			"requires_lossless": true,
+			"role": "unknown",
+			"role_confidence": "none",
+			"role_source": "unknown",
+			"semantic_role": "unknown",
+			"semantic_status": "review_required",
+			"source_file_size_bytes": 1705598,
+			"source_format": "png",
+			"source_root": "res://Assets_RAW",
+			"width": 1024
+		}
+	],
+	"version": "1.4.0",
+	"warnings": []
+}

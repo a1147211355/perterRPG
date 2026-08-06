@@ -1,0 +1,549 @@
+{
+	"asset_id": "art.validation.environment.building.tea_house_a",
+	"backend": [
+		{
+			"backend_report": {
+				"copied_from_lod0": false,
+				"errors": [],
+				"geometry_method": "",
+				"input": "E:\\godot\\project\\peter-rpg\\assets\\source\\environment\\validation\\task_076\\source_glb\\building_tea_house_a_validation_01.glb",
+				"material_policy": {},
+				"max_texture_size": 2048.0,
+				"output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\_task084_task076\\building_tea_house_a_validation_01\\building_tea_house_a_validation_01_game.glb",
+				"output_sha256": "d121ff71336aff2e8f0ab1a43b60fd1466e02f5bee6324a6410227994074af9c",
+				"preserve_geometry": false,
+				"record": {
+					"category": "building",
+					"cluster_cell_size": 0.0185360746531938,
+					"geometry_mode": "legacy_vertex_cluster_uncontracted",
+					"input": "building_tea_house_a_validation_01.glb",
+					"material_gate": {
+						"corrections": [],
+						"materials": [],
+						"status": "not_requested",
+						"violations": []
+					},
+					"output": "building_tea_house_a_validation_01_game.glb",
+					"output_bytes": 11939348.0,
+					"output_sha256": "d121ff71336aff2e8f0ab1a43b60fd1466e02f5bee6324a6410227994074af9c",
+					"output_triangles": 28600.0,
+					"output_vertices": 8961.0,
+					"source_bytes": 76313264.0,
+					"source_sha256": "5d8aa2d4667d14b2129ffbc8d342e56b743d05fdb692bc2eaa3f8db980c6044f",
+					"source_triangles": 999522.0,
+					"source_vertices": 633770.0,
+					"status": "pending_godot_validation",
+					"target_triangles": 50000.0,
+					"texture_records": [
+						{
+							"changed": true,
+							"color_space": "linear",
+							"format_after": "image/png",
+							"format_before": "image/png",
+							"has_alpha": false,
+							"image_index": 0.0,
+							"name": "texture_pbr_20250901_normal",
+							"normal_convention": "tangent_space_open_gl",
+							"output_bytes": 3851727.0,
+							"output_size": [
+								2048.0,
+								2048.0
+							],
+							"requires_lossless": true,
+							"role": "normal",
+							"role_source": "material_binding",
+							"semantic_role": "normal",
+							"semantic_status": "resolved",
+							"source_bytes": 12238530.0,
+							"source_size": [
+								4096.0,
+								4096.0
+							]
+						},
+						{
+							"changed": true,
+							"color_space": "srgb",
+							"format_after": "image/png",
+							"format_before": "image/png",
+							"has_alpha": false,
+							"image_index": 1.0,
+							"name": "texture_pbr_20250901",
+							"normal_convention": "",
+							"output_bytes": 5419695.0,
+							"output_size": [
+								2048.0,
+								2048.0
+							],
+							"requires_lossless": false,
+							"role": "base_color",
+							"role_source": "material_binding",
+							"semantic_role": "base_color",
+							"semantic_status": "resolved",
+							"source_bytes": 21888453.0,
+							"source_size": [
+								4096.0,
+								4096.0
+							]
+						},
+						{
+							"changed": true,
+							"channel_packing": {
+								"metallic_after": {
+									"max": 43.0,
+									"mean": 0.0437984812493418,
+									"min": 0.0
+								},
+								"metallic_before": {
+									"max": 43.0,
+									"mean": 0.0437984812493418,
+									"min": 0.0
+								},
+								"packing": {
+									"metallic": "B",
+									"roughness": "G"
+								},
+								"roughness_after": {
+									"max": 230.0,
+									"mean": 0.85737200905295,
+									"min": 27.0
+								},
+								"roughness_before": {
+									"max": 230.0,
+									"mean": 0.85737200905295,
+									"min": 27.0
+								}
+							},
+							"color_space": "linear",
+							"format_after": "image/png",
+							"format_before": "image/png",
+							"has_alpha": false,
+							"image_index": 2.0,
+							"name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+							"normal_convention": "",
+							"output_bytes": 2035752.0,
+							"output_size": [
+								2048.0,
+								2048.0
+							],
+							"requires_lossless": true,
+							"role": "metallic_roughness",
+							"role_source": "material_binding",
+							"semantic_role": "metallic_roughness",
+							"semantic_status": "resolved",
+							"source_bytes": 9909389.0,
+							"source_size": [
+								4096.0,
+								4096.0
+							]
+						}
+					],
+					"texture_warnings": []
+				},
+				"rig_safe_character": false,
+				"source_sha256": "5d8aa2d4667d14b2129ffbc8d342e56b743d05fdb692bc2eaa3f8db980c6044f",
+				"source_triangles_before": 999522.0,
+				"status": "completed",
+				"target_triangles": 50000.0,
+				"texture_quality": 0.82,
+				"timing": {
+					"level_ms": 24873.0,
+					"texture_optimize_ms": 24199.0
+				},
+				"tool": "scripts/tools/asset_processor_backend.py",
+				"warnings": []
+			},
+			"cache_hit": false,
+			"copied_from_lod0": false,
+			"errors": [],
+			"level": "lod0",
+			"ok": true,
+			"output_path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game.glb",
+			"report_path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_backend_lod0.json",
+			"source_path": "res://assets/source/environment/validation/task_076/source_glb/building_tea_house_a_validation_01.glb",
+			"status": "completed",
+			"warnings": []
+		},
+		{
+			"backend_report": {
+				"copied_from_lod0": false,
+				"errors": [],
+				"geometry_method": "",
+				"input": "E:\\godot\\project\\peter-rpg\\assets\\source\\environment\\validation\\task_076\\source_glb\\building_tea_house_a_validation_01.glb",
+				"material_policy": {},
+				"max_texture_size": 2048.0,
+				"output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\_task084_task076\\building_tea_house_a_validation_01\\building_tea_house_a_validation_01_lod1.glb",
+				"output_sha256": "8eedeb274d4dcebb66245da7ff8233707ab1058cd34b88b6f6cc28117524d3fd",
+				"preserve_geometry": false,
+				"record": {
+					"category": "building",
+					"cluster_cell_size": 0.0233539906379817,
+					"geometry_mode": "legacy_vertex_cluster_uncontracted",
+					"input": "building_tea_house_a_validation_01.glb",
+					"material_gate": {
+						"corrections": [],
+						"materials": [],
+						"status": "not_requested",
+						"violations": []
+					},
+					"output": "building_tea_house_a_validation_01_lod1.glb",
+					"output_bytes": 11693912.0,
+					"output_sha256": "8eedeb274d4dcebb66245da7ff8233707ab1058cd34b88b6f6cc28117524d3fd",
+					"output_triangles": 16434.0,
+					"output_vertices": 5853.0,
+					"source_bytes": 76313264.0,
+					"source_sha256": "5d8aa2d4667d14b2129ffbc8d342e56b743d05fdb692bc2eaa3f8db980c6044f",
+					"source_triangles": 999522.0,
+					"source_vertices": 633770.0,
+					"status": "pending_godot_validation",
+					"target_triangles": 25000.0,
+					"texture_records": [
+						{
+							"changed": true,
+							"color_space": "linear",
+							"format_after": "image/png",
+							"format_before": "image/png",
+							"has_alpha": false,
+							"image_index": 0.0,
+							"name": "texture_pbr_20250901_normal",
+							"normal_convention": "tangent_space_open_gl",
+							"output_bytes": 3851727.0,
+							"output_size": [
+								2048.0,
+								2048.0
+							],
+							"requires_lossless": true,
+							"role": "normal",
+							"role_source": "material_binding",
+							"semantic_role": "normal",
+							"semantic_status": "resolved",
+							"source_bytes": 12238530.0,
+							"source_size": [
+								4096.0,
+								4096.0
+							]
+						},
+						{
+							"changed": true,
+							"color_space": "srgb",
+							"format_after": "image/png",
+							"format_before": "image/png",
+							"has_alpha": false,
+							"image_index": 1.0,
+							"name": "texture_pbr_20250901",
+							"normal_convention": "",
+							"output_bytes": 5419695.0,
+							"output_size": [
+								2048.0,
+								2048.0
+							],
+							"requires_lossless": false,
+							"role": "base_color",
+							"role_source": "material_binding",
+							"semantic_role": "base_color",
+							"semantic_status": "resolved",
+							"source_bytes": 21888453.0,
+							"source_size": [
+								4096.0,
+								4096.0
+							]
+						},
+						{
+							"changed": true,
+							"channel_packing": {
+								"metallic_after": {
+									"max": 43.0,
+									"mean": 0.0437984812493418,
+									"min": 0.0
+								},
+								"metallic_before": {
+									"max": 43.0,
+									"mean": 0.0437984812493418,
+									"min": 0.0
+								},
+								"packing": {
+									"metallic": "B",
+									"roughness": "G"
+								},
+								"roughness_after": {
+									"max": 230.0,
+									"mean": 0.85737200905295,
+									"min": 27.0
+								},
+								"roughness_before": {
+									"max": 230.0,
+									"mean": 0.85737200905295,
+									"min": 27.0
+								}
+							},
+							"color_space": "linear",
+							"format_after": "image/png",
+							"format_before": "image/png",
+							"has_alpha": false,
+							"image_index": 2.0,
+							"name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+							"normal_convention": "",
+							"output_bytes": 2035752.0,
+							"output_size": [
+								2048.0,
+								2048.0
+							],
+							"requires_lossless": true,
+							"role": "metallic_roughness",
+							"role_source": "material_binding",
+							"semantic_role": "metallic_roughness",
+							"semantic_status": "resolved",
+							"source_bytes": 9909389.0,
+							"source_size": [
+								4096.0,
+								4096.0
+							]
+						}
+					],
+					"texture_warnings": []
+				},
+				"rig_safe_character": false,
+				"source_sha256": "5d8aa2d4667d14b2129ffbc8d342e56b743d05fdb692bc2eaa3f8db980c6044f",
+				"source_triangles_before": 999522.0,
+				"status": "completed",
+				"target_triangles": 25000.0,
+				"texture_quality": 0.82,
+				"timing": {
+					"level_ms": 24889.0,
+					"texture_optimize_ms": 48396.0
+				},
+				"tool": "scripts/tools/asset_processor_backend.py",
+				"warnings": []
+			},
+			"cache_hit": false,
+			"copied_from_lod0": false,
+			"errors": [],
+			"level": "lod1",
+			"ok": true,
+			"output_path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod1.glb",
+			"report_path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_backend_lod1.json",
+			"source_path": "res://assets/source/environment/validation/task_076/source_glb/building_tea_house_a_validation_01.glb",
+			"status": "completed",
+			"warnings": []
+		},
+		{
+			"backend_report": {
+				"copied_from_lod0": false,
+				"errors": [],
+				"geometry_method": "",
+				"input": "E:\\godot\\project\\peter-rpg\\assets\\source\\environment\\validation\\task_076\\source_glb\\building_tea_house_a_validation_01.glb",
+				"material_policy": {},
+				"max_texture_size": 2048.0,
+				"output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\_task084_task076\\building_tea_house_a_validation_01\\building_tea_house_a_validation_01_lod2.glb",
+				"output_sha256": "ca1949dcf49d18e342ab72228c4a3508ad42e61cdd29c8d552fc6ac16ceff09f",
+				"preserve_geometry": false,
+				"record": {
+					"category": "building",
+					"cluster_cell_size": 0.0354997908190968,
+					"geometry_mode": "legacy_vertex_cluster_uncontracted",
+					"input": "building_tea_house_a_validation_01.glb",
+					"material_gate": {
+						"corrections": [],
+						"materials": [],
+						"status": "not_requested",
+						"violations": []
+					},
+					"output": "building_tea_house_a_validation_01_lod2.glb",
+					"output_bytes": 11458028.0,
+					"output_sha256": "ca1949dcf49d18e342ab72228c4a3508ad42e61cdd29c8d552fc6ac16ceff09f",
+					"output_triangles": 6420.0,
+					"output_vertices": 2237.0,
+					"source_bytes": 76313264.0,
+					"source_sha256": "5d8aa2d4667d14b2129ffbc8d342e56b743d05fdb692bc2eaa3f8db980c6044f",
+					"source_triangles": 999522.0,
+					"source_vertices": 633770.0,
+					"status": "pending_godot_validation",
+					"target_triangles": 10000.0,
+					"texture_records": [
+						{
+							"changed": true,
+							"color_space": "linear",
+							"format_after": "image/png",
+							"format_before": "image/png",
+							"has_alpha": false,
+							"image_index": 0.0,
+							"name": "texture_pbr_20250901_normal",
+							"normal_convention": "tangent_space_open_gl",
+							"output_bytes": 3851727.0,
+							"output_size": [
+								2048.0,
+								2048.0
+							],
+							"requires_lossless": true,
+							"role": "normal",
+							"role_source": "material_binding",
+							"semantic_role": "normal",
+							"semantic_status": "resolved",
+							"source_bytes": 12238530.0,
+							"source_size": [
+								4096.0,
+								4096.0
+							]
+						},
+						{
+							"changed": true,
+							"color_space": "srgb",
+							"format_after": "image/png",
+							"format_before": "image/png",
+							"has_alpha": false,
+							"image_index": 1.0,
+							"name": "texture_pbr_20250901",
+							"normal_convention": "",
+							"output_bytes": 5419695.0,
+							"output_size": [
+								2048.0,
+								2048.0
+							],
+							"requires_lossless": false,
+							"role": "base_color",
+							"role_source": "material_binding",
+							"semantic_role": "base_color",
+							"semantic_status": "resolved",
+							"source_bytes": 21888453.0,
+							"source_size": [
+								4096.0,
+								4096.0
+							]
+						},
+						{
+							"changed": true,
+							"channel_packing": {
+								"metallic_after": {
+									"max": 43.0,
+									"mean": 0.0437984812493418,
+									"min": 0.0
+								},
+								"metallic_before": {
+									"max": 43.0,
+									"mean": 0.0437984812493418,
+									"min": 0.0
+								},
+								"packing": {
+									"metallic": "B",
+									"roughness": "G"
+								},
+								"roughness_after": {
+									"max": 230.0,
+									"mean": 0.85737200905295,
+									"min": 27.0
+								},
+								"roughness_before": {
+									"max": 230.0,
+									"mean": 0.85737200905295,
+									"min": 27.0
+								}
+							},
+							"color_space": "linear",
+							"format_after": "image/png",
+							"format_before": "image/png",
+							"has_alpha": false,
+							"image_index": 2.0,
+							"name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+							"normal_convention": "",
+							"output_bytes": 2035752.0,
+							"output_size": [
+								2048.0,
+								2048.0
+							],
+							"requires_lossless": true,
+							"role": "metallic_roughness",
+							"role_source": "material_binding",
+							"semantic_role": "metallic_roughness",
+							"semantic_status": "resolved",
+							"source_bytes": 9909389.0,
+							"source_size": [
+								4096.0,
+								4096.0
+							]
+						}
+					],
+					"texture_warnings": []
+				},
+				"rig_safe_character": false,
+				"source_sha256": "5d8aa2d4667d14b2129ffbc8d342e56b743d05fdb692bc2eaa3f8db980c6044f",
+				"source_triangles_before": 999522.0,
+				"status": "completed",
+				"target_triangles": 10000.0,
+				"texture_quality": 0.82,
+				"timing": {
+					"level_ms": 24848.0,
+					"texture_optimize_ms": 72674.0
+				},
+				"tool": "scripts/tools/asset_processor_backend.py",
+				"warnings": []
+			},
+			"cache_hit": false,
+			"copied_from_lod0": false,
+			"errors": [],
+			"level": "lod2",
+			"ok": true,
+			"output_path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod2.glb",
+			"report_path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_backend_lod2.json",
+			"source_path": "res://assets/source/environment/validation/task_076/source_glb/building_tea_house_a_validation_01.glb",
+			"status": "completed",
+			"warnings": []
+		}
+	],
+	"backend_calls": 1,
+	"backend_timing": {
+		"backend_total_ms": 74863,
+		"call_wall_ms": 75096
+	},
+	"cache": {
+		"hit": false,
+		"source_sha256": "5d8aa2d4667d14b2129ffbc8d342e56b743d05fdb692bc2eaa3f8db980c6044f",
+		"spec_sha256": "390b5c58cdb8821212d562556e544b050dd24b4f0a67b053f22fc24b62e09af9"
+	},
+	"collision": {
+		"body_type": "StaticBody3D",
+		"faces_used": 12,
+		"mode": "mesh",
+		"shape_path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_collision.tres",
+		"shape_type": "ConcavePolygonShape3D",
+		"wrapper_scene": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game.tscn"
+	},
+	"errors": [],
+	"metadata_path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/asset_metadata.json",
+	"ok": true,
+	"output_directory": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01",
+	"output_paths": {
+		"lod0": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game.glb",
+		"lod1": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod1.glb",
+		"lod2": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod2.glb"
+	},
+	"report_path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/optimization_report.json",
+	"source_path": "res://assets/source/environment/validation/task_076/source_glb/building_tea_house_a_validation_01.glb",
+	"status": "review_required",
+	"texture_semantic_summary": {},
+	"textures": [],
+	"warnings": [
+		{
+			"code": "LOD_QUALITY_BELOW_CONTRACT_BUDGET",
+			"message": "lod0 output 28600 triangles is below the 80% quality floor for target 50000",
+			"path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game.glb",
+			"severity": "review"
+		},
+		{
+			"code": "LOD_QUALITY_BELOW_CONTRACT_BUDGET",
+			"message": "lod1 output 16434 triangles is below the 80% quality floor for target 25000",
+			"path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod1.glb",
+			"severity": "review"
+		},
+		{
+			"code": "LOD_QUALITY_BELOW_CONTRACT_BUDGET",
+			"message": "lod2 output 6420 triangles is below the 80% quality floor for target 10000",
+			"path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod2.glb",
+			"severity": "review"
+		},
+		{
+			"code": "COLLISION_MESH_SIMPLIFIED",
+			"message": "原始网格碰撞面数超过 5000，已改用尺寸包围盒降低碰撞开销。",
+			"path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game.glb",
+			"severity": "warning"
+		}
+	]
+}

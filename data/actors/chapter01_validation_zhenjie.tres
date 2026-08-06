@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ActorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/actor_data.gd" id="1_actor"]
+
+[resource]
+script = ExtResource("1_actor")
+actor_id = "actor.chapter01.validation.zhenjie_01"
+display_name = "镇劫·验证"
+max_hp = 180
+max_mp = 80
+attack = 17
+defense = 20
+speed = 6
+role_id = "tank"
+faction = "player"
+skill_ids = Array[String](["skill.chapter01.zhenjie.contract_guard", "skill.chapter01.zhenjie.shared_guard", "skill.chapter01.zhenjie.contract_reversal"])
+content_status = "validation"
+class_id = "class.lingqi"
+specialization_id = "spec.lingqi.zhenjie"
+spec_resource_name = "契力"
+spec_resource_max = 5
+spec_resource_start = 2

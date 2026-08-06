@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ActorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/actor_data.gd" id="1_actor"]
+
+[resource]
+script = ExtResource("1_actor")
+actor_id = "actor.chapter01.validation.pojun_01"
+display_name = "破军·验证"
+max_hp = 145
+max_mp = 65
+attack = 27
+defense = 13
+speed = 9
+role_id = "warrior"
+faction = "player"
+skill_ids = Array[String](["skill.chapter01.pojun.pressure_strike", "skill.chapter01.pojun.sweeping_slash", "skill.chapter01.pojun.mountain_break"])
+content_status = "validation"
+class_id = "class.xuange"
+specialization_id = "spec.xuange.pojun"
+spec_resource_name = "战意"
+spec_resource_max = 5
+spec_resource_start = 0

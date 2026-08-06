@@ -25,7 +25,7 @@ v1.2（3D 项目方向同步稿）
 
 - 当前单机五人队伍调试。
 - 一个村庄和独立战斗场景的玩法闭环。
-- 3D 场景、固定约 45° `Camera3D` 和 WOW 风格纯中国元素表现层的逐步迁移。
+- 中国元素风格化 3D 表现层，以及独立 Exploration/Battle 固定斜俯视 Camera Rig 的逐步迁移。
 - 后续多人在线和服务器权威扩展。
 - Godot 场景、Resource、JSON 和运行时状态的清晰分工。
 
@@ -740,3 +740,27 @@ Codex 或 QA 审核至少检查：
 
 
 END
+
+## 十、输入动作规范（2026-08-06 新增，对照 input-systems）
+
+输入统一通过 `project.godot` 的 InputMap 动作（`Input.get_vector`/`Input.is_action_pressed`），禁止在表现脚本中直接读 `InputEventKey`/`InputEventMouseButton` 原始键值：
+
+| 动作 | 默认键位 | 用途 | 读取方式 |
+|---|---|---|---|
+| `move_forward/back/left/right` | W/S/A/D + 方向键 | 探索移动（镜头相对） | `Input.get_vector` |
+| `jump` | 空格 | 跳跃 | `is_action_pressed`（沿边检测） |
+| `toggle_run` | Z | 走/跑切换 | 沿边检测（按下沿） |
+| `mouse_left` | 左键 | 点地移动/交互 | `_unhandled_input` 过滤 |
+| `mouse_right` | 右键 | NPC 对话/交互 | `_unhandled_input` 过滤 |
+| `ui_*`（内置） | 标准 | 面板开合（C 人物/B 背包/J 任务） | 内置动作 |
+
+- 输入处理只存在于表现层（控制器/UI），不得进入规则层或数据层（对照 SYSTEM_ARCHITECTURE 分层）。
+- 键位重绑定：首轮固定默认键位，不做重绑定 UI；后续若做，登记独立任务，不改变动作语义。
+- 相机相对移动：W/S/A/D 映射到当前 Camera3D 水平 forward/right（对照 player_controller `_get_move_direction`），禁止用世界轴硬编码。
+- 新增动作必须先登记 `project.godot` InputMap 再在代码引用；禁止在脚本中 `Input.is_key_pressed` 硬编码键位。
+
+## 十一、Autoload 边界（2026-08-06 新增）
+
+- 当前单机阶段不注册 Autoload 单例；角色/任务/背包等系统挂载在所属场景根下（Player/CharacterSystem、VillageQuestSystem 等），由场景组合。
+- 若后续需要全局会话（如 GameFlow、PartySystem 跨场景存活），登记独立任务并明确 Autoload 清单与生命周期；禁止未登记即注册 Autoload。
+- 场景切换时跨场景状态（任务/背包/角色成长）通过持久化数据层传递，不通过 Autoload 全局变量（对照 SYSTEM_ARCHITECTURE 数据分层）。

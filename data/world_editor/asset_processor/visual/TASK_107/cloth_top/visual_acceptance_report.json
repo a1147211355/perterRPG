@@ -1,0 +1,37 @@
+{
+	"asset_id": "art.validation.chapter01.shared_armor_set_a.cloth_top",
+	"body_fit_status": "not_run_isolated_component_view_only",
+	"camera_profile": {
+		"downward_pitch_degrees": 35.0,
+		"fov_degrees": 35.0,
+		"horizontal_diagonal_degrees": 45.0,
+		"projection": "perspective",
+		"resolution": [
+			1280,
+			720
+		]
+	},
+	"component_id": "cloth_top",
+	"lod0_path": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/cloth_top_source_game.glb",
+	"manual_visual_acceptance_required": true,
+	"notes": [
+		"The source GLB remains read-only.",
+		"This standalone view proves Godot import and fixed-oblique readability only; TASK_106 body fitting and action playback remain pending until skin binding is available.",
+		"The generated Game Asset is validation/review_required and is not registered as a final runtime equipment asset."
+	],
+	"physics_collision_generated": false,
+	"schema": "task_107_component_fixed_oblique_evidence_v1",
+	"screenshots": [
+		"res://data/world_editor/asset_processor/visual/TASK_107/cloth_top/cloth_top_lod0_exploration_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_107/cloth_top/cloth_top_lod0_battle_45deg.png"
+	],
+	"skinning_required": true,
+	"skinning_status": "pending_binding",
+	"status": "waiting_user_acceptance",
+	"task_id": "TASK_107",
+	"wearable_bounds_m": [
+		0.680000007152557,
+		0.779999971389771,
+		0.419999986886978
+	]
+}

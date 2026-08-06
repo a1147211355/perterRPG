@@ -7,7 +7,7 @@ extends RefCounted
 ## preview/runtime-friendly snapshot rebuilt from the same object records.
 
 const FORMAT_VERSION := 1
-const ASSET_ROOTS := ["res://Assets", "res://assets/3d"]
+const ASSET_ROOTS := ["res://Assets_Game", "res://Assets", "res://assets/3d"]
 const SUPPORTED_ASSET_EXTENSIONS := ["glb", "gltf", "tscn"]
 const WORLD_DATA_COMPATIBILITY_SCRIPT := preload("res://addons/mmorpg_world_editor/data/world_data_compatibility.gd")
 const WORLD_DATA_SCHEMA_SCRIPT := preload("res://addons/mmorpg_world_editor/data/world_data_schema.gd")
@@ -60,14 +60,12 @@ func save_world_v2_json(world_data: Dictionary, json_path: String) -> Dictionary
 		return {"ok": false, "errors": validation.get("errors", []), "warnings": validation.get("warnings", [])}
 	var normalized_path := json_path.strip_edges()
 	if normalized_path == "":
-		return {"ok": false, "errors": [_issue("WORLD_V2_JSON_PATH_MISSING", "json_path", "WorldData v2 JSON 路径不能为空。"),]}
+		return {"ok": false, "errors": [_issue("WORLD_V2_JSON_PATH_MISSING", "json_path", "WorldData v2 JSON 路径不能为空。")]}
 	if not _ensure_parent_directory(normalized_path):
 		return {"ok": false, "errors": [_issue("WORLD_V2_JSON_DIRECTORY_FAILED", "json_path", "无法创建 WorldData v2 JSON 目录：%s。" % normalized_path.get_base_dir())]}
-	var json_file := FileAccess.open(normalized_path, FileAccess.WRITE)
-	if json_file == null:
-		return {"ok": false, "errors": [_issue("WORLD_V2_JSON_WRITE_FAILED", "json_path", "无法写入 WorldData v2 JSON：%s。" % normalized_path)]}
-	json_file.store_string(JSON.stringify(world_data, "\t"))
-	json_file.close()
+	var atomic_result := _write_json_atomic(normalized_path, world_data)
+	if not bool(atomic_result.get("ok", false)):
+		return atomic_result
 	return {
 		"ok": true,
 		"json_path": normalized_path,
@@ -75,6 +73,76 @@ func save_world_v2_json(world_data: Dictionary, json_path: String) -> Dictionary
 		"chunk_count": world_data.get("chunks", []).size() if world_data.get("chunks", []) is Array else 0,
 		"object_count": _world_object_count(world_data)
 	}
+
+## Replaces only generated objects in one Chunk. Authored or locked objects
+## remain untouched so a later AI/local regeneration cannot overwrite edits.
+func regenerate_chunk_locally(world_data: Dictionary, chunk_key: String, generated_objects: Array, generation_batch_id: String = "") -> Dictionary:
+	var validation: Dictionary = WORLD_DATA_SCHEMA_SCRIPT.new().validate_world_data(world_data)
+	if not bool(validation.get("ok", false)):
+		return {"ok": false, "errors": validation.get("errors", []), "warnings": validation.get("warnings", [])}
+	var key := chunk_key.strip_edges()
+	if key == "":
+		return {"ok": false, "errors": [_issue("WORLD_REGENERATE_CHUNK_MISSING", "chunk_key", "Chunk key cannot be empty.")]}
+	var updated: Dictionary = world_data.duplicate(true)
+	var chunks_value = updated.get("chunks", [])
+	var chunks: Array = chunks_value if chunks_value is Array else []
+	var found := false
+	var errors: Array[Dictionary] = []
+	for index in chunks.size():
+		if not chunks[index] is Dictionary:
+			continue
+		var chunk: Dictionary = chunks[index]
+		if str(chunk.get("key", "")) != key:
+			continue
+		found = true
+		var retained: Array = []
+		var retained_ids: Dictionary = {}
+		var existing_objects: Array = chunk.get("objects", []) if chunk.get("objects", []) is Array else []
+		for value in existing_objects:
+			if not value is Dictionary:
+				continue
+			var object: Dictionary = value
+			var object_id := str(object.get("object_id", ""))
+			if str(object.get("source", "generated")) == "authored" or bool(object.get("locked", false)):
+				if object_id != "":
+					retained_ids[object_id] = true
+				retained.append(object.duplicate(true))
+		for value in generated_objects:
+			if not value is Dictionary:
+				continue
+			var generated: Dictionary = value.duplicate(true)
+			var generated_id := str(generated.get("object_id", ""))
+			if generated_id == "":
+				errors.append(_issue("WORLD_REGENERATE_OBJECT_ID_MISSING", key, "Generated replacement object is missing object_id."))
+				continue
+			if retained_ids.has(generated_id):
+				errors.append(_issue("WORLD_REGENERATE_LOCKED_ID_COLLISION", key, "Generated object ID collides with an authored/locked object: %s." % generated_id))
+				continue
+			var generated_transform_value = generated.get("transform", {})
+			var generated_transform: Dictionary = generated_transform_value if generated_transform_value is Dictionary else {}
+			generated["transform"] = {
+				"position": _vector_to_array(_vector3_from_value(generated_transform.get("position", generated.get("position", [0.0, 0.0, 0.0])), Vector3.ZERO)),
+				"rotation": _vector_to_array(_vector3_from_value(generated_transform.get("rotation", generated.get("rotation", [0.0, 0.0, 0.0])), Vector3.ZERO)),
+				"scale": _vector_to_array(_vector3_from_value(generated_transform.get("scale", generated.get("scale", [1.0, 1.0, 1.0])), Vector3.ONE))
+			}
+			generated["source"] = "generated"
+			generated["locked"] = false
+			generated["chunk_key"] = key
+			retained.append(generated)
+		chunk["objects"] = retained
+		chunk["object_count"] = retained.size()
+		chunks[index] = chunk
+	updated["chunks"] = chunks
+	if not found:
+		return {"ok": false, "errors": [_issue("WORLD_REGENERATE_CHUNK_NOT_FOUND", "chunk_key", "Chunk does not exist: %s." % key)]}
+	var generation_value = updated.get("generation", {})
+	var generation: Dictionary = generation_value if generation_value is Dictionary else {}
+	generation["last_local_regeneration"] = {"chunk_key": key, "generation_batch_id": generation_batch_id, "preserved_locked": true}
+	updated["generation"] = generation
+	var updated_validation: Dictionary = WORLD_DATA_SCHEMA_SCRIPT.new().validate_world_data(updated)
+	errors.append_array(updated_validation.get("errors", []))
+	var warnings: Array = updated_validation.get("warnings", [])
+	return {"ok": errors.is_empty(), "data": updated, "errors": errors, "warnings": warnings}
 
 func load_world_json(json_path: String) -> Dictionary:
 	var normalized_path := json_path.strip_edges()
@@ -105,6 +173,151 @@ func load_world_json(json_path: String) -> Dictionary:
 		"source_format_version": int(compatibility_result.get("source_format_version", FORMAT_VERSION)),
 		"warnings": compatibility_result.get("warnings", [])
 	}
+
+## WorldData v2 bundle persistence. The bundle is composed into the existing
+## in-memory v2 structure so the editor, validator and stream manager keep one
+## runtime contract while files remain Chunk-addressable.
+func save_world_v2_bundle(world_data: Dictionary, bundle_root: String) -> Dictionary:
+	var validation: Dictionary = WORLD_DATA_SCHEMA_SCRIPT.new().validate_world_data(world_data)
+	if not bool(validation.get("ok", false)):
+		return {"ok": false, "errors": validation.get("errors", []), "warnings": validation.get("warnings", [])}
+	var root := bundle_root.strip_edges().trim_suffix("/").trim_suffix("\\")
+	if root == "":
+		return {"ok": false, "errors": [_issue("WORLD_BUNDLE_ROOT_MISSING", "bundle_root", "WorldData bundle root cannot be empty.")]}
+	var chunk_descriptors: Array[Dictionary] = []
+	var chunks_value = world_data.get("chunks", [])
+	var chunks: Array = chunks_value if chunks_value is Array else []
+	for chunk_value in chunks:
+		if not chunk_value is Dictionary:
+			continue
+		var chunk: Dictionary = chunk_value
+		var key := str(chunk.get("key", "Chunk_0_0"))
+		var coordinate := _chunk_coordinate(chunk.get("coordinate", [0, 0]), key)
+		var relative_path := "chunks/%d_%d.json" % [coordinate[0], coordinate[1]]
+		var sidecar := _build_chunk_sidecar(chunk, key, coordinate)
+		var chunk_write := _write_json_atomic(root.path_join(relative_path), sidecar)
+		if not bool(chunk_write.get("ok", false)):
+			return {"ok": false, "errors": chunk_write.get("errors", []), "warnings": []}
+		var terrain_path := "terrain/%d_%d.json" % [coordinate[0], coordinate[1]]
+		var terrain_value = chunk.get("terrain", world_data.get("terrain", {}))
+		var terrain: Dictionary = terrain_value if terrain_value is Dictionary else {}
+		var terrain_write := _write_json_atomic(root.path_join(terrain_path), {"schema_version": 2, "chunk_key": key, "terrain": terrain})
+		if not bool(terrain_write.get("ok", false)):
+			return {"ok": false, "errors": terrain_write.get("errors", []), "warnings": []}
+		chunk_descriptors.append({"key": key, "coordinate": coordinate, "path": relative_path, "terrain_path": terrain_path})
+	var zones_value = world_data.get("zones", [])
+	var zones: Array = zones_value if zones_value is Array else []
+	var zones_write := _write_json_atomic(root.path_join("zones.json"), {"schema_version": 2, "zones": zones})
+	if not bool(zones_write.get("ok", false)):
+		return {"ok": false, "errors": zones_write.get("errors", []), "warnings": []}
+	var gameplay_value = world_data.get("gameplay", {})
+	var gameplay: Dictionary = gameplay_value if gameplay_value is Dictionary else {}
+	var gameplay_write := _write_json_atomic(root.path_join("gameplay.json"), {"schema_version": 2, "gameplay": gameplay})
+	if not bool(gameplay_write.get("ok", false)):
+		return {"ok": false, "errors": gameplay_write.get("errors", []), "warnings": []}
+	var manifest := {
+		"schema": "mmorpg_world_bundle",
+		"schema_version": 2,
+		"format_version": 2,
+		"map_id": str(world_data.get("map_id", "")),
+		"environment": world_data.get("environment", "spring"),
+		"asset_catalog_path": str(world_data.get("asset_catalog_path", "res://data/world_editor/asset_database.json")),
+		"world": world_data.get("world", {}),
+		"generation": world_data.get("generation", {}),
+		"files": {"zones": "zones.json", "gameplay": "gameplay.json", "chunks": chunk_descriptors},
+		"edit_policy": {"generated_authored_separated": true, "locked_objects_protected": true, "local_regeneration": true},
+		"migration": {"source_format_version": int(world_data.get("format_version", 2)), "compatibility": "world_data_compatibility.gd"}
+	}
+	var manifest_write := _write_json_atomic(root.path_join("world.json"), manifest)
+	if not bool(manifest_write.get("ok", false)):
+		return {"ok": false, "errors": manifest_write.get("errors", []), "warnings": []}
+	return {"ok": true, "bundle_root": root, "manifest_path": root.path_join("world.json"), "chunk_count": chunk_descriptors.size(), "object_count": _world_object_count(world_data)}
+
+func load_world_v2_bundle(bundle_root: String) -> Dictionary:
+	var root := bundle_root.strip_edges().trim_suffix("/").trim_suffix("\\")
+	var manifest_result := _read_json_file(root.path_join("world.json"))
+	if not bool(manifest_result.get("ok", false)):
+		return manifest_result
+	var manifest: Dictionary = manifest_result.get("data", {})
+	if int(manifest.get("format_version", 2)) != 2 or int(manifest.get("schema_version", 2)) != 2:
+		return _failure("WorldData bundle version is not v2.")
+	var schema = WORLD_DATA_SCHEMA_SCRIPT.new()
+	var data: Dictionary = schema.create_empty_world(str(manifest.get("map_id", "bundle_map")))
+	data["schema_version"] = 2
+	data["format_version"] = 2
+	data["environment"] = manifest.get("environment", "spring")
+	data["asset_catalog_path"] = str(manifest.get("asset_catalog_path", "res://data/world_editor/asset_database.json"))
+	data["world"] = manifest.get("world", data["world"])
+	data["generation"] = manifest.get("generation", data["generation"])
+	var files_value = manifest.get("files", {})
+	var files: Dictionary = files_value if files_value is Dictionary else {}
+	var zones_result := _read_json_file(root.path_join(str(files.get("zones", "zones.json"))))
+	if not bool(zones_result.get("ok", false)):
+		return zones_result
+	var zones_data_value = zones_result.get("data", {})
+	var zones_data: Dictionary = zones_data_value if zones_data_value is Dictionary else {}
+	data["zones"] = zones_data.get("zones", [])
+	var gameplay_result := _read_json_file(root.path_join(str(files.get("gameplay", "gameplay.json"))))
+	if not bool(gameplay_result.get("ok", false)):
+		return gameplay_result
+	var gameplay_data_value = gameplay_result.get("data", {})
+	var gameplay_data: Dictionary = gameplay_data_value if gameplay_data_value is Dictionary else {}
+	data["gameplay"] = gameplay_data.get("gameplay", data["gameplay"])
+	var chunk_descriptors = files.get("chunks", [])
+	if not chunk_descriptors is Array:
+		return _failure("WorldData bundle chunks manifest is invalid.")
+	data["chunks"] = []
+	for descriptor in chunk_descriptors:
+		if not descriptor is Dictionary:
+			continue
+		var chunk_result := _read_json_file(root.path_join(str(descriptor.get("path", ""))))
+		if not bool(chunk_result.get("ok", false)):
+			return chunk_result
+		var sidecar: Dictionary = chunk_result.get("data", {})
+		var key := str(sidecar.get("chunk_key", descriptor.get("key", "Chunk_0_0")))
+		var coordinate: Array = sidecar.get("coordinate", descriptor.get("coordinate", [0, 0])) if sidecar.get("coordinate", descriptor.get("coordinate", [0, 0])) is Array else [0, 0]
+		var objects: Array = sidecar.get("objects", []) if sidecar.get("objects", []) is Array else []
+		var terrain_result := _read_json_file(root.path_join(str(descriptor.get("terrain_path", ""))))
+		if not bool(terrain_result.get("ok", false)):
+			return terrain_result
+		var terrain_file_value = terrain_result.get("data", {})
+		var terrain_file: Dictionary = terrain_file_value if terrain_file_value is Dictionary else {}
+		var terrain_value = terrain_file.get("terrain", {})
+		var terrain_data: Dictionary = terrain_value if terrain_value is Dictionary else {}
+		data["chunks"].append({"key": key, "coordinate": coordinate, "file": str(descriptor.get("path", "")), "terrain_file": str(descriptor.get("terrain_path", "")), "objects": objects, "object_count": objects.size(), "gameplay_ids": [], "gameplay_count": 0, "terrain": terrain_data})
+	var validation: Dictionary = schema.validate_world_data(data)
+	if not bool(validation.get("ok", false)):
+		return {"ok": false, "errors": validation.get("errors", []), "warnings": validation.get("warnings", [])}
+	var compatibility := WORLD_DATA_COMPATIBILITY_SCRIPT.new().read_data(data)
+	return {"ok": true, "data": data, "objects": compatibility.get("objects", []) if bool(compatibility.get("ok", false)) else [], "format_version": 2, "source_format_version": 2, "manifest": manifest, "warnings": validation.get("warnings", [])}
+
+func _build_chunk_sidecar(chunk: Dictionary, key: String, coordinate: Array) -> Dictionary:
+	var source_objects: Array = chunk.get("objects", []) if chunk.get("objects", []) is Array else []
+	var objects: Array = []
+	var generated_ids: Array = []
+	var authored_ids: Array = []
+	var locks: Array = []
+	for value in source_objects:
+		if not value is Dictionary:
+			continue
+		var object: Dictionary = value.duplicate(true)
+		object["source"] = str(object.get("source", "generated"))
+		object["locked"] = bool(object.get("locked", object["source"] == "authored"))
+		objects.append(object)
+		var object_id := str(object.get("object_id", ""))
+		if object["source"] == "authored":
+			authored_ids.append(object_id)
+		else:
+			generated_ids.append(object_id)
+		if bool(object["locked"]):
+			locks.append(object_id)
+	return {"schema_version": 2, "format_version": 2, "chunk_key": key, "coordinate": coordinate, "objects": objects, "generated_object_ids": generated_ids, "authored_object_ids": authored_ids, "locks": locks}
+
+func _chunk_coordinate(value, key: String) -> Array:
+	if value is Array and value.size() >= 2:
+		return [int(value[0]), int(value[1])]
+	var parts := key.trim_prefix("Chunk_").split("_")
+	return [int(parts[0]), int(parts[1])] if parts.size() == 2 else [0, 0]
 
 func build_world_data(map_name: String, objects: Array) -> Dictionary:
 	var normalized_objects: Array[Dictionary] = []
@@ -339,6 +552,40 @@ func _normalize_object_record(object_data: Dictionary) -> Dictionary:
 		"seed": int(object_data.get("seed", 0)),
 		"vegetation_version": str(object_data.get("vegetation_version", ""))
 	}
+
+func _read_json_file(path: String) -> Dictionary:
+	var normalized_path := path.strip_edges()
+	if normalized_path == "":
+		return {"ok": false, "errors": [_issue("JSON_PATH_MISSING", "path", "JSON path cannot be empty.")]}
+	var file := FileAccess.open(normalized_path, FileAccess.READ)
+	if file == null:
+		return {"ok": false, "errors": [_issue("JSON_READ_FAILED", normalized_path, "Unable to read JSON file.")]}
+	var parsed = JSON.parse_string(file.get_as_text())
+	file.close()
+	if not parsed is Dictionary:
+		return {"ok": false, "errors": [_issue("JSON_ROOT_INVALID", normalized_path, "JSON root must be an object.")]}
+	return {"ok": true, "data": parsed}
+
+func _write_json_atomic(path: String, data: Dictionary) -> Dictionary:
+	var normalized_path := path.strip_edges()
+	if normalized_path == "":
+		return {"ok": false, "errors": [_issue("JSON_PATH_MISSING", "path", "JSON path cannot be empty.")]}
+	var absolute_path := ProjectSettings.globalize_path(normalized_path)
+	var parent := absolute_path.get_base_dir()
+	if DirAccess.make_dir_recursive_absolute(parent) != OK and not DirAccess.dir_exists_absolute(parent):
+		return {"ok": false, "errors": [_issue("JSON_DIRECTORY_FAILED", normalized_path, "Unable to create JSON directory.")]}
+	var temp_path := absolute_path + ".tmp"
+	var file := FileAccess.open(temp_path, FileAccess.WRITE)
+	if file == null:
+		return {"ok": false, "errors": [_issue("JSON_WRITE_FAILED", normalized_path, "Unable to write temporary JSON file.")]}
+	file.store_string(JSON.stringify(data, "\t") + "\n")
+	file.close()
+	if FileAccess.file_exists(absolute_path) and DirAccess.remove_absolute(absolute_path) != OK:
+		DirAccess.remove_absolute(temp_path)
+		return {"ok": false, "errors": [_issue("JSON_REPLACE_FAILED", normalized_path, "Unable to replace existing JSON file.")]}
+	if DirAccess.rename_absolute(temp_path, absolute_path) != OK:
+		return {"ok": false, "errors": [_issue("JSON_RENAME_FAILED", normalized_path, "Unable to publish JSON file atomically.")]}
+	return {"ok": true, "path": normalized_path}
 
 func _asset_key_from_path(asset_path: String) -> String:
 	for root_path in ASSET_ROOTS:

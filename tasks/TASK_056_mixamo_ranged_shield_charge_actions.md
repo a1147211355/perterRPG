@@ -84,3 +84,9 @@ Action 数据块使用 `male_<canonical_name>` / `female_<canonical_name>`，避
 - 构建脚本：`scripts/3d/blender_build_mixamo_action_library_task056.py`
 
 最终结果：男女各新增远程射击、盾牌攻击、盾牌防御、蓄力攻击、蓄力施法、重攻击 6 个动作，已合并进独立 Blender validation 动作库；当前仍未重定向到项目现有 19 骨骼角色。
+
+## TASK_132 源目录迁移说明（2026-08-05）
+
+- 本任务正文中的 `Assets_RAW/TASK_###/` 混合目录路径是迁移前历史记录，保留用于追溯，机器不得继续依赖旧路径。
+- TASK_132 已执行统一源资产目录迁移（SHA-256 前后一致）：源图片 → `Assets_RAW/Source_Images/`，未修改源 GLB → `Assets_RAW/Source_GLB/`（canonical 同 basename `TASK_###_<content_slug>.<ext>`），PBR 材质贴图 → `Assets_PROCESSING/Textures/`，可变加工副本 → `Assets_PROCESSING/GLB/TASK_###/<content_slug>/`，合同 → `data/asset_pipeline/contracts/TASK_###/`，HANDOFF/README → `data/asset_pipeline/handoffs/TASK_###/`。
+- 新源资产一律按上述统一目录投放，禁止再创建混合 `Assets_RAW/TASK_###/` 目录；完整 old→new 映射见 `data/asset_pipeline/manifests/task132_source_asset_migration_manifest.json`。

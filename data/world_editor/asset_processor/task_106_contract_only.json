@@ -1,0 +1,536 @@
+{
+	"asset_request_path": "res://Assets_RAW/TASK_106/contracts/art.validation.chapter01.human_body_base/asset_request.json",
+	"asset_request_validation": {
+		"asset_id": "art.validation.chapter01.human_body_base",
+		"contract": {
+			"acceptance_questions": [
+				"建模参考图是否严格正面、完整无遮挡、正常成人比例、轻微 A-Pose（或合同明确的 T-Pose），且无武器/法器焊接在身体上？",
+				"1.70m 身高、脚底 Y=0、肩宽约 0.45m 是否在 Godot 中正确接地并与 1.55m 参照可比？",
+				"idle/walk/run/attack/hit 是否能正确导入、播放、落脚；cast 是否按 skill 别名解析、death/die 是否按 down 别名解析，且没有根骨漂移或穿插？",
+				"固定斜俯视探索/战斗镜头下，轮廓、手脚、脸部和身体材质是否清晰可读？",
+				"源 GLB 未被覆盖，Normal/ORM/Roughness/Metallic/AO/Mask/Opacity 保持无损线性语义，且没有制作变体？"
+			],
+			"accepted_pose_alternatives": [
+				"t_pose"
+			],
+			"action_aliases": {
+				"attack": [
+					"attack",
+					"attack_Slot",
+					"attack_remap_Slot 1"
+				],
+				"down": [
+					"down",
+					"die",
+					"death",
+					"death_Slot",
+					"death_remap_Slot 1"
+				],
+				"hit": [
+					"hit",
+					"hit_Slot",
+					"hit_remap_Slot 1"
+				],
+				"idle": [
+					"idle",
+					"idle_Slot",
+					"idle_remap_Slot 1"
+				],
+				"run": [
+					"run",
+					"run_Slot",
+					"run_remap_Slot 1"
+				],
+				"skill": [
+					"skill",
+					"cast",
+					"cast_Slot",
+					"cast_remap_Slot 1"
+				],
+				"walk": [
+					"walk",
+					"walk_Slot",
+					"walk_remap_Slot 1"
+				]
+			},
+			"actions": [
+				"idle",
+				"walk",
+				"run",
+				"attack",
+				"skill",
+				"hit",
+				"down"
+			],
+			"asset_id": "art.validation.chapter01.human_body_base",
+			"asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
+			"base_reference_requirements": {
+				"adult_proportions": true,
+				"clothing_weapons_artifacts_separate_assets": true,
+				"front_view": true,
+				"full_body_visible": true,
+				"hands_empty": true,
+				"light_a_pose": true,
+				"simple_background": true
+			},
+			"camera_profile": {
+				"battle": {
+					"downward_pitch_degrees": 35.0,
+					"fov_degrees": 35.0,
+					"horizontal_heading_degrees": 45.0,
+					"id": "fixed_45_degree_oblique_battle",
+					"projection": "perspective"
+				},
+				"exploration": {
+					"downward_pitch_degrees": 35.0,
+					"fov_degrees": 35.0,
+					"horizontal_heading_degrees": 45.0,
+					"id": "fixed_45_degree_oblique",
+					"projection": "perspective"
+				}
+			},
+			"collision_profile": "capsule",
+			"content_id": "character.player_avatar",
+			"contract_schema": "mmorpg_asset_request_character_humanoid_v1",
+			"contract_status": "in_progress",
+			"contract_version": 1.0,
+			"dimensions_m": [
+				0.45,
+				1.7,
+				0.35
+			],
+			"display_name": "第一章人类/玩家空手身体母版",
+			"execution_gate": "blocked_character_humanoid_profile_and_rig_backend",
+			"expected_output_dir": "res://Assets_Game/TASK_106/art.validation.chapter01.human_body_base/",
+			"foot_ground_y": 0.0,
+			"generation_settings_path": "res://Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/human_body_base_generation_settings.png",
+			"height_m": 1.7,
+			"height_tolerance_m": 0.05,
+			"hunyuan_option": "5万",
+			"lod_simplification_method": "rig_safe_character_preserve",
+			"lod_triangles": {
+				"lod0": 35000.0,
+				"lod1": 18000.0,
+				"lod2": 7000.0
+			},
+			"material_class": "character_pbr",
+			"metallic_policy": "source_material_semantics",
+			"model_generation_by_codex": false,
+			"mount_points_status": "cancelled_for_task_106",
+			"optional_actions": [
+				"defend",
+				"jump",
+				"escape"
+			],
+			"processing_profile": "character_humanoid",
+			"profile": "character_humanoid",
+			"reference_image_path": "res://assets/source/characters/character.player_avatar/references/character_player_avatar_reference_background_01.png",
+			"reference_pose": "light_a_pose",
+			"reference_projection": "orthographic_like_minimal_perspective",
+			"reference_role": "background_human_model_reference_not_formal_npc_registration",
+			"reference_view": "front",
+			"semantic_category": "character/humanoid",
+			"shoulder_width_m": 0.45,
+			"skeleton_id": "rig.humanoid.chapter01.v1",
+			"source_dir": "res://Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/",
+			"source_face_budget": 50000.0,
+			"source_glb_filename": "human_body_base_source.glb",
+			"source_glb_path": "res://Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source.glb",
+			"source_read_only": true,
+			"status": "in_progress",
+			"target_dimensions_m": [
+				0.45,
+				1.7,
+				0.35
+			],
+			"task_id": "TASK_106",
+			"texture_budget": {
+				"format": "PNG",
+				"max_size": 2048.0,
+				"normal_map_convention": "tangent_space_open_gl"
+			},
+			"texture_semantics": [
+				{
+					"allowed_formats": [
+						"PNG",
+						"WebP_after_visual_gate"
+					],
+					"color_space": "srgb",
+					"lossless_required": false,
+					"max_size": 2048.0,
+					"role": "base_color"
+				},
+				{
+					"allowed_formats": [
+						"PNG"
+					],
+					"color_space": "linear",
+					"lossless_required": true,
+					"max_size": 2048.0,
+					"normal_convention": "tangent_space_open_gl",
+					"role": "normal"
+				},
+				{
+					"allowed_formats": [
+						"PNG"
+					],
+					"color_space": "linear",
+					"lossless_required": true,
+					"max_size": 2048.0,
+					"role": "roughness"
+				},
+				{
+					"allowed_formats": [
+						"PNG"
+					],
+					"color_space": "linear",
+					"lossless_required": true,
+					"max_size": 2048.0,
+					"role": "metallic"
+				},
+				{
+					"allowed_formats": [
+						"PNG"
+					],
+					"color_space": "linear",
+					"lossless_required": true,
+					"max_size": 2048.0,
+					"role": "ao"
+				},
+				{
+					"allowed_formats": [
+						"PNG"
+					],
+					"channel_packing": {
+						"ao": "R",
+						"metallic": "B",
+						"roughness": "G"
+					},
+					"color_space": "linear",
+					"lossless_required": true,
+					"max_size": 2048.0,
+					"role": "orm"
+				},
+				{
+					"allowed_formats": [
+						"PNG"
+					],
+					"color_space": "linear",
+					"lossless_required": true,
+					"max_size": 1024.0,
+					"role": "mask"
+				},
+				{
+					"allowed_formats": [
+						"PNG"
+					],
+					"color_space": "linear",
+					"lossless_required": true,
+					"max_size": 1024.0,
+					"role": "opacity"
+				}
+			],
+			"three_quarter_only_forbidden": true,
+			"user_action": "Select or export a rigged human body GLB with the required action set or the declared aliases, rotate-check it, and replace the source file; mount points are cancelled and not part of TASK_106. Do not edit the current GLB or manually edit GLB/JSON/LOD/rig/Godot nodes.",
+			"variants_allowed": false
+		},
+		"contract_hash": "1314202601",
+		"contract_path": "res://Assets_RAW/TASK_106/contracts/art.validation.chapter01.human_body_base/asset_request.json",
+		"errors": [],
+		"material_policy": {},
+		"ok": true,
+		"processing_profile": "character_humanoid",
+		"status": "valid",
+		"warnings": []
+	},
+	"errors": [],
+	"ok": true,
+	"post_generation_gate": {
+		"blocked": 0,
+		"completed": 1,
+		"output_root": "res://Assets_Game/TASK_106",
+		"processed_assets": 1,
+		"report_path": "res://data/world_editor/asset_processor/task_106_contract_only.json",
+		"required": true,
+		"schema": "asset_processor_post_glb_gate_v1",
+		"source_root": "res://Assets_RAW/TASK_106",
+		"status": "passed"
+	},
+	"processed": [
+		{
+			"asset_id": "art.validation.chapter01.human_body_base",
+			"backend": [],
+			"category_suggestion": "prop",
+			"collision": {},
+			"contract_asset_id": "art.validation.chapter01.human_body_base",
+			"contract_path": "res://Assets_RAW/TASK_106/contracts/art.validation.chapter01.human_body_base/asset_request.json",
+			"contract_validation": {
+				"asset_id": "art.validation.chapter01.human_body_base",
+				"contract": {
+					"acceptance_questions": [
+						"建模参考图是否严格正面、完整无遮挡、正常成人比例、轻微 A-Pose（或合同明确的 T-Pose），且无武器/法器焊接在身体上？",
+						"1.70m 身高、脚底 Y=0、肩宽约 0.45m 是否在 Godot 中正确接地并与 1.55m 参照可比？",
+						"idle/walk/run/attack/hit 是否能正确导入、播放、落脚；cast 是否按 skill 别名解析、death/die 是否按 down 别名解析，且没有根骨漂移或穿插？",
+						"固定斜俯视探索/战斗镜头下，轮廓、手脚、脸部和身体材质是否清晰可读？",
+						"源 GLB 未被覆盖，Normal/ORM/Roughness/Metallic/AO/Mask/Opacity 保持无损线性语义，且没有制作变体？"
+					],
+					"accepted_pose_alternatives": [
+						"t_pose"
+					],
+					"action_aliases": {
+						"attack": [
+							"attack",
+							"attack_Slot",
+							"attack_remap_Slot 1"
+						],
+						"down": [
+							"down",
+							"die",
+							"death",
+							"death_Slot",
+							"death_remap_Slot 1"
+						],
+						"hit": [
+							"hit",
+							"hit_Slot",
+							"hit_remap_Slot 1"
+						],
+						"idle": [
+							"idle",
+							"idle_Slot",
+							"idle_remap_Slot 1"
+						],
+						"run": [
+							"run",
+							"run_Slot",
+							"run_remap_Slot 1"
+						],
+						"skill": [
+							"skill",
+							"cast",
+							"cast_Slot",
+							"cast_remap_Slot 1"
+						],
+						"walk": [
+							"walk",
+							"walk_Slot",
+							"walk_remap_Slot 1"
+						]
+					},
+					"actions": [
+						"idle",
+						"walk",
+						"run",
+						"attack",
+						"skill",
+						"hit",
+						"down"
+					],
+					"asset_id": "art.validation.chapter01.human_body_base",
+					"asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
+					"base_reference_requirements": {
+						"adult_proportions": true,
+						"clothing_weapons_artifacts_separate_assets": true,
+						"front_view": true,
+						"full_body_visible": true,
+						"hands_empty": true,
+						"light_a_pose": true,
+						"simple_background": true
+					},
+					"camera_profile": {
+						"battle": {
+							"downward_pitch_degrees": 35.0,
+							"fov_degrees": 35.0,
+							"horizontal_heading_degrees": 45.0,
+							"id": "fixed_45_degree_oblique_battle",
+							"projection": "perspective"
+						},
+						"exploration": {
+							"downward_pitch_degrees": 35.0,
+							"fov_degrees": 35.0,
+							"horizontal_heading_degrees": 45.0,
+							"id": "fixed_45_degree_oblique",
+							"projection": "perspective"
+						}
+					},
+					"collision_profile": "capsule",
+					"content_id": "character.player_avatar",
+					"contract_schema": "mmorpg_asset_request_character_humanoid_v1",
+					"contract_status": "in_progress",
+					"contract_version": 1.0,
+					"dimensions_m": [
+						0.45,
+						1.7,
+						0.35
+					],
+					"display_name": "第一章人类/玩家空手身体母版",
+					"execution_gate": "blocked_character_humanoid_profile_and_rig_backend",
+					"expected_output_dir": "res://Assets_Game/TASK_106/art.validation.chapter01.human_body_base/",
+					"foot_ground_y": 0.0,
+					"generation_settings_path": "res://Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/human_body_base_generation_settings.png",
+					"height_m": 1.7,
+					"height_tolerance_m": 0.05,
+					"hunyuan_option": "5万",
+					"lod_simplification_method": "rig_safe_character_preserve",
+					"lod_triangles": {
+						"lod0": 35000.0,
+						"lod1": 18000.0,
+						"lod2": 7000.0
+					},
+					"material_class": "character_pbr",
+					"metallic_policy": "source_material_semantics",
+					"model_generation_by_codex": false,
+					"mount_points_status": "cancelled_for_task_106",
+					"optional_actions": [
+						"defend",
+						"jump",
+						"escape"
+					],
+					"processing_profile": "character_humanoid",
+					"profile": "character_humanoid",
+					"reference_image_path": "res://assets/source/characters/character.player_avatar/references/character_player_avatar_reference_background_01.png",
+					"reference_pose": "light_a_pose",
+					"reference_projection": "orthographic_like_minimal_perspective",
+					"reference_role": "background_human_model_reference_not_formal_npc_registration",
+					"reference_view": "front",
+					"semantic_category": "character/humanoid",
+					"shoulder_width_m": 0.45,
+					"skeleton_id": "rig.humanoid.chapter01.v1",
+					"source_dir": "res://Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/",
+					"source_face_budget": 50000.0,
+					"source_glb_filename": "human_body_base_source.glb",
+					"source_glb_path": "res://Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source.glb",
+					"source_read_only": true,
+					"status": "in_progress",
+					"target_dimensions_m": [
+						0.45,
+						1.7,
+						0.35
+					],
+					"task_id": "TASK_106",
+					"texture_budget": {
+						"format": "PNG",
+						"max_size": 2048.0,
+						"normal_map_convention": "tangent_space_open_gl"
+					},
+					"texture_semantics": [
+						{
+							"allowed_formats": [
+								"PNG",
+								"WebP_after_visual_gate"
+							],
+							"color_space": "srgb",
+							"lossless_required": false,
+							"max_size": 2048.0,
+							"role": "base_color"
+						},
+						{
+							"allowed_formats": [
+								"PNG"
+							],
+							"color_space": "linear",
+							"lossless_required": true,
+							"max_size": 2048.0,
+							"normal_convention": "tangent_space_open_gl",
+							"role": "normal"
+						},
+						{
+							"allowed_formats": [
+								"PNG"
+							],
+							"color_space": "linear",
+							"lossless_required": true,
+							"max_size": 2048.0,
+							"role": "roughness"
+						},
+						{
+							"allowed_formats": [
+								"PNG"
+							],
+							"color_space": "linear",
+							"lossless_required": true,
+							"max_size": 2048.0,
+							"role": "metallic"
+						},
+						{
+							"allowed_formats": [
+								"PNG"
+							],
+							"color_space": "linear",
+							"lossless_required": true,
+							"max_size": 2048.0,
+							"role": "ao"
+						},
+						{
+							"allowed_formats": [
+								"PNG"
+							],
+							"channel_packing": {
+								"ao": "R",
+								"metallic": "B",
+								"roughness": "G"
+							},
+							"color_space": "linear",
+							"lossless_required": true,
+							"max_size": 2048.0,
+							"role": "orm"
+						},
+						{
+							"allowed_formats": [
+								"PNG"
+							],
+							"color_space": "linear",
+							"lossless_required": true,
+							"max_size": 1024.0,
+							"role": "mask"
+						},
+						{
+							"allowed_formats": [
+								"PNG"
+							],
+							"color_space": "linear",
+							"lossless_required": true,
+							"max_size": 1024.0,
+							"role": "opacity"
+						}
+					],
+					"three_quarter_only_forbidden": true,
+					"user_action": "Select or export a rigged human body GLB with the required action set or the declared aliases, rotate-check it, and replace the source file; mount points are cancelled and not part of TASK_106. Do not edit the current GLB or manually edit GLB/JSON/LOD/rig/Godot nodes.",
+					"variants_allowed": false
+				},
+				"contract_hash": "1314202601",
+				"contract_path": "res://Assets_RAW/TASK_106/contracts/art.validation.chapter01.human_body_base/asset_request.json",
+				"errors": [],
+				"material_policy": {},
+				"ok": true,
+				"processing_profile": "character_humanoid",
+				"status": "valid",
+				"warnings": []
+			},
+			"errors": [],
+			"metadata_path": "res://Assets_Game/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source/asset_metadata.json",
+			"ok": true,
+			"output_directory": "res://Assets_Game/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source",
+			"output_paths": {},
+			"report_path": "res://Assets_Game/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source/optimization_report.json",
+			"source_path": "res://Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source.glb",
+			"status": "completed",
+			"textures": [],
+			"warnings": []
+		}
+	],
+	"root": "res://Assets_RAW/TASK_106",
+	"summary": {
+		"asset_count": 1,
+		"blocked": 0,
+		"bytes_reduction_percent": 100.0,
+		"completed": 1,
+		"output_bytes": 0,
+		"output_triangles": 0,
+		"review_required": 0,
+		"source_bytes": 35631996,
+		"source_triangles": 50000,
+		"triangles_reduction_percent": 100.0
+	},
+	"warnings": []
+}

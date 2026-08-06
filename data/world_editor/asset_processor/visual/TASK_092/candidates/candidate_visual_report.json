@@ -1,0 +1,36 @@
+{
+	"camera": {
+		"fov_deg": 35.0,
+		"offset": [
+			14.0,
+			15.0,
+			14.0
+		],
+		"resolution": [
+			1280,
+			720
+		],
+		"semantic_scale": 10.5
+	},
+	"manual_review_required": true,
+	"records": [
+		{
+			"id": "lod0_60000_normals",
+			"materials": {
+				"bindings": [
+					{
+						"base_color": true,
+						"normal": true,
+						"roughness": true
+					}
+				],
+				"material_count": 1,
+				"mesh_count": 1
+			},
+			"path": "res://data/world_editor/asset_processor/TASK_092_candidates/tea_house_lod0_60000_normals.glb",
+			"screenshot": "res://data/world_editor/asset_processor/visual/TASK_092/candidates/lod0_60000_normals_45deg.png"
+		}
+	],
+	"stage": "candidate_selection",
+	"task_id": "TASK_092"
+}

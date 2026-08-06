@@ -1,0 +1,49 @@
+{
+	"schema": "task_107_component_godot_import_check_v1",
+	"task_id": "TASK_107",
+	"component_id": "cloth_top",
+	"asset_id": "art.validation.chapter01.shared_armor_set_a.cloth_top",
+	"status": "completed_headless_scene_import",
+	"source_glb": "res://Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cloth_top_source.glb",
+	"game_asset_dir": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/",
+	"imported_outputs": [
+		{
+			"glb": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/cloth_top_source_game.glb",
+			"packed_scene": "res://.godot/imported/cloth_top_source_game.glb-991386ce9d424c6416487e72a46d4fb9.scn",
+			"status": "resolved"
+		},
+		{
+			"glb": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/cloth_top_source_lod1.glb",
+			"packed_scene": "res://.godot/imported/cloth_top_source_lod1.glb-9b6bd797d3a5c2dd833104657e6ae964.scn",
+			"status": "resolved"
+		},
+		{
+			"glb": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/cloth_top_source_lod2.glb",
+			"packed_scene": "res://.godot/imported/cloth_top_source_lod2.glb-496e78857dbb751931e86793cf64ec78.scn",
+			"status": "resolved"
+		}
+	],
+	"collision": {
+		"physics_collision_generated": false,
+		"policy": "wearable_bounds_only_no_independent_game_collision",
+		"wearable_bounds_m": [0.68, 0.78, 0.42],
+		"status": "verified_from_processor_report"
+	},
+	"skinning": {
+		"required": true,
+		"source_skins": 0,
+		"source_bones": 0,
+		"status": "pending_binding",
+		"note": "The isolated Hunyuan clothing GLB is preserved for validation; it is not registered as a final runtime wearable until bound to rig.humanoid.chapter01.v1."
+	},
+	"fixed_oblique_evidence": {
+		"status": "waiting_user_acceptance",
+		"directory": "res://data/world_editor/asset_processor/visual/TASK_107/cloth_top/",
+		"screenshots": [
+			"res://data/world_editor/asset_processor/visual/TASK_107/cloth_top/cloth_top_lod0_exploration_45deg.png",
+			"res://data/world_editor/asset_processor/visual/TASK_107/cloth_top/cloth_top_lod0_battle_45deg.png"
+		],
+		"body_fit_status": "not_run_isolated_component_view_only",
+		"manual_user_acceptance_required": true
+	}
+}

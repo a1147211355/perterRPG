@@ -1,0 +1,135 @@
+{
+  "contract_schema": "mmorpg_asset_request_fixed_outfit_character_v1",
+  "contract_version": 1,
+  "task_id": "TASK_107",
+  "contract_status": "completed",
+  "status": "completed",
+  "asset_id": "art.validation.chapter01.fixed_outfit_player_a",
+  "content_id": "character.player_avatar",
+  "display_name": "第一版固定服装玩家角色母版 A",
+  "source_dir": "res://Assets_RAW/Source_GLB/",
+  "source_glb_path": "res://Assets_RAW/Source_GLB/TASK_107_fixed_outfit_player_a.glb",
+  "source_glb_filename": "TASK_107_fixed_outfit_player_a.glb",
+  "source_status": "source_glb_received",
+  "reference_image_path": "res://Assets_RAW/Source_Images/TASK_107_fixed_outfit_player_a.png",
+  "reference_image_status": "approved_fixed_outfit_image_to_3d_input",
+  "reference_role": "fixed_outfit_character_t_pose",
+  "reference_view": "front",
+  "reference_projection": "orthographic_like_minimal_perspective",
+  "reference_pose": "t_pose",
+  "rig_rest_pose": "t_pose",
+  "outfit_strategy": "merged_fixed_outfit",
+  "equipment_visual_policy": "stats_only_except_weapon",
+  "weapons_embedded": false,
+  "hands_empty": true,
+  "action_model": true,
+  "profile": "character_humanoid",
+  "processing_profile": "character_humanoid",
+  "target_skeleton_id": "rig.humanoid.chapter01.v1",
+  "skeleton_binding_status": "source_verified_action_set",
+  "skeleton_id": "rig.humanoid.chapter01.v1",
+  "actions": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "skill",
+    "hit",
+    "down"
+  ],
+  "action_aliases": {
+    "idle": [
+      "idle_Slot",
+      "idle_remap_Slot 1"
+    ],
+    "walk": [
+      "walk_Slot",
+      "walk_remap_Slot 1"
+    ],
+    "run": [
+      "run_Slot",
+      "run_remap_Slot 1"
+    ],
+    "attack": [
+      "attack_Slot",
+      "attack_remap_Slot 1"
+    ],
+    "skill": [
+      "cast_Slot",
+      "cast_remap_Slot 1"
+    ],
+    "hit": [
+      "hit_Slot",
+      "hit_remap_Slot 1"
+    ],
+    "down": [
+      "death_Slot",
+      "death_remap_Slot 1"
+    ]
+  },
+  "hunyuan_option": "5万",
+  "height_m": 1.7,
+  "height_tolerance_m": 0.05,
+  "shoulder_width_m": 0.45,
+  "full_bounds_policy": "height_first_preserve_source_width_depth_ratio",
+  "dimensions_m": [
+    0.876463,
+    1.17129,
+    0.22513
+  ],
+  "target_dimensions_m": [
+    1.272091,
+    1.7,
+    0.326752
+  ],
+  "foot_ground_y": 0.0,
+  "source_face_budget": 50000,
+  "lod_triangles": {
+    "lod0": 35000,
+    "lod1": 18000,
+    "lod2": 8000
+  },
+  "lod_simplification_method": "character_deformation_safe_preserve",
+  "collision_profile": "character_capsule_single_runtime_collision",
+  "independent_clothing_collision": false,
+  "modular_outfit_runtime_allowed": false,
+  "texture_budget": {
+    "max_size": 2048,
+    "main_size": 2048,
+    "format": "PNG",
+    "normal_map_convention": "tangent_space_open_gl"
+  },
+  "texture_semantics": [
+    "base_color_srgb",
+    "normal_linear_lossless",
+    "roughness_metallic_ao_orm_linear_lossless"
+  ],
+  "camera_profile": {
+    "exploration": "fixed_45_degree_oblique",
+    "battle": "fixed_45_degree_oblique_battle"
+  },
+  "acceptance_questions": [
+    "模型是否为完整固定服装人物、标准 T-Pose、空手且没有嵌入武器？",
+    "脸、头发、双手、双脚、衣摆、背面和接地是否完整无破洞黑点？",
+    "身高归一化后是否保留正常肩宽和身体宽深比例？",
+    "布料、皮革和金属材质在固定斜俯视镜头下是否清楚且不过度发亮？",
+    "报告是否如实记录骨骼、动作和 LOD 的完成或 review_required 状态？"
+  ],
+  "asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
+  "expected_output_dir": "res://Assets_Game/TASK_107/art.validation.chapter01.fixed_outfit_player_a/",
+  "source_read_only": true,
+  "variants_allowed": false,
+  "model_generation_by_codex": false,
+  "base_reference_requirements": {
+    "hands_empty": true,
+    "full_body_visible": true,
+    "adult_proportions": true,
+    "t_pose": true,
+    "front_view": true,
+    "simple_background": true,
+    "clothing_weapons_artifacts_separate_assets": true
+  },
+  "three_quarter_only_forbidden": true,
+  "execution_gate": "completed_user_acceptance",
+  "user_action": "Use the approved full-character reference, choose Hunyuan 5万, generate one complete fixed-outfit empty-handed T-Pose character GLB, rotate-check it, and place the untouched file in source_dir. Do not separate clothing or edit GLB, skeleton, LOD, collision, JSON, or Godot nodes."
+}

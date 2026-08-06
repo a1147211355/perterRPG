@@ -40,7 +40,13 @@
 ## 运行时场景与资源
 
 - 正式 Godot 场景：`planned`。
-- 当前青溪村场景是独立的验证地图，不等同于三河集正式落地。
+- 当前由 TASK_080 生成的三河集场景是独立的 validation 地图壳，不等同于正式运行时地图已完成。
+
+## 资源验证包
+
+- 空间参考图：`art.validation.environment.map.chapter01.sanhe_market.overview_01`。
+- 参考图只用于建模和场景结构讨论；三河集仍保持 `planned`，不得直接作为正式运行时地图。
+- 归档入口：[`assets/source/environment/validation/task_075/`](../../assets/source/environment/validation/task_075/)。
 
 ## 来源文档
 

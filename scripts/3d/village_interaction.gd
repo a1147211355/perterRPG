@@ -4,7 +4,7 @@ extends Node
 ## into a request for the local dialogue presentation node.
 
 const NPC_COLLISION_MASK := 4
-const BATTLE_TRIAL_NPC_ID := "npc.qingxi.battle_trial_master"
+const BATTLE_TRIAL_NPC_ID := "npc.sanhe_market.battle_trial_master"
 
 @onready var _world: Node3D = get_parent() as Node3D
 @onready var _camera: Camera3D = _world.get_node_or_null("Camera3D") as Camera3D

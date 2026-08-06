@@ -1,3 +1,5 @@
+# PAUSED（2026-08-06）：本测试引用的 res://scenes/battle/debug_5v3_battle_3d.tscn 已被 TASK_074 清理，旧 3D 战斗表现层回归待新场景重建后恢复（见 PROJECT_STATUS）；当前不运行不删除，保留恢复路径。
+# 不视为活动回归：运行会因场景缺失失败，属预期。
 extends SceneTree
 
 

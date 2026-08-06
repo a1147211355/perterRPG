@@ -1,6 +1,6 @@
 # TASK_070：第一章第一批美术 validation 资源
 
-状态：进行中（战斗场景验证模块已接入，角色/敌人资源待补齐）
+状态：已暂停（旧 validation 美术与场景已由 TASK_074 清理，等待新 3D 美术资源任务）
 
 类型：角色本体 / 敌人 / 环境模块 / 战斗场景 / 动作与特效验证
 
@@ -70,7 +70,7 @@ docs/ART_GUIDE.md
 docs/GAME_CONTENT_DATABASE.md
 ```
 
-如果资源生产需要修改 Pixal3D、Blender 或 ComfyUI 工作流，必须另建子任务，不在本任务中扩大工作流范围。
+如果资源生产需要修改 Blender 或 ComfyUI 工作流，必须另建子任务，不在本任务中扩大工作流范围。
 
 # 六、验证流程
 
@@ -100,7 +100,7 @@ docs/GAME_CONTENT_DATABASE.md
 - 角色本体差异过小会导致战斗中难以辨认，需要优先验证身高、肩宽、重心和动作节奏。
 - 特效过度发光会遮挡攻击意图和读条，应在战斗 UI 中进行实际检查。
 
-# 九、当前执行记录（2026-08-02）
+# 九、历史执行记录（2026-08-02，已由 TASK_074 移出活动项目）
 
 已完成首个第一章战斗环境验证模块：
 
@@ -118,3 +118,15 @@ docs/GAME_CONTENT_DATABASE.md
 - 在 1280×720 前台窗口中完成遮挡、接地、碰撞和特效可读性检查，并记录截图。
 
 ---
+
+# 十、TASK_074 重置更新（2026-08-02）
+
+- 本任务原先登记的旧 validation 美术、场景、资产清单和导入缓存已移出活动项目，`TASK_070` 暂停，不再把旧资源作为新制作基线。
+- 骨骼与动作源已独立恢复到 `assets/animation_sources/`；它们只用于新模型的骨骼命名、动作语义和绑定参考，不替代新角色模型。
+- 新 3D 角色、环境、武器、特效和场景应另建资源生产任务，完成导入、动作播放、脚底锚点、固定镜头和碰撞验证后再接入运行时。
+
+## TASK_132 源目录迁移说明（2026-08-05）
+
+- 本任务正文中的 `Assets_RAW/TASK_###/` 混合目录路径是迁移前历史记录，保留用于追溯，机器不得继续依赖旧路径。
+- TASK_132 已执行统一源资产目录迁移（SHA-256 前后一致）：源图片 → `Assets_RAW/Source_Images/`，未修改源 GLB → `Assets_RAW/Source_GLB/`（canonical 同 basename `TASK_###_<content_slug>.<ext>`），PBR 材质贴图 → `Assets_PROCESSING/Textures/`，可变加工副本 → `Assets_PROCESSING/GLB/TASK_###/<content_slug>/`，合同 → `data/asset_pipeline/contracts/TASK_###/`，HANDOFF/README → `data/asset_pipeline/handoffs/TASK_###/`。
+- 新源资产一律按上述统一目录投放，禁止再创建混合 `Assets_RAW/TASK_###/` 目录；完整 old→new 映射见 `data/asset_pipeline/manifests/task132_source_asset_migration_manifest.json`。

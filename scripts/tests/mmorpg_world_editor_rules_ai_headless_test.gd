@@ -34,8 +34,8 @@ func _init() -> void:
 	_assert_true(_has_code(executable.get("errors", []), "WORLD_DESIGN_EXECUTABLE_FIELD"), "executable field should have stable code")
 
 	var ai_design := {
-		"design_id": "ai.qingxi.001",
-		"map_id": "qingxi_village_preview",
+		"design_id": "ai.sanhe_market.001",
+		"map_id": "map.chapter01.sanhe_market",
 		"seed": 13579,
 		"terrain": {"generator": "rolling_village", "parameters": {"amplitude_m": 2.5}},
 		"zones": [{"zone_id": "core", "tags": ["village", "safe"]}],

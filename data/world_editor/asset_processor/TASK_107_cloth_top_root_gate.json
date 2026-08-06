@@ -1,0 +1,963 @@
+{
+	"asset_request_path": "res://data/world_editor/asset_processor/TASK_107/cloth_top_binding/cloth_top_torso_asset_request.json",
+	"asset_request_validation": {
+		"asset_id": "art.validation.chapter01.shared_armor_set_a.cloth_top",
+		"contract": {
+			"acceptance_questions": [
+				"diagnostic only; do not register as runtime asset"
+			],
+			"action_model": false,
+			"asset_id": "art.validation.chapter01.shared_armor_set_a.cloth_top",
+			"asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
+			"attachment_mode": "deformable_body_fit",
+			"camera_profile": {
+				"battle": "fixed_45_degree_oblique_battle",
+				"exploration": "fixed_45_degree_oblique"
+			},
+			"collision_profile": "wearable_bounds_only",
+			"component_id": "cloth_top",
+			"component_kind": "deformable_cloth",
+			"content_id": "character.player_avatar.equipment",
+			"contract_schema": "mmorpg_asset_request_equipment_component_v1",
+			"contract_status": "in_progress",
+			"contract_version": 1.0,
+			"execution_gate": "diagnostic_skin_export_control_only",
+			"expected_output_dir": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only/",
+			"export_body_mesh": false,
+			"generate_physics_collision": false,
+			"hunyuan_option": "5万",
+			"lod_simplification_method": "cloth_deformation_safe_preserve",
+			"lod_triangles": {
+				"lod0": 35000.0,
+				"lod1": 17000.0,
+				"lod2": 7000.0
+			},
+			"model_generation_by_codex": false,
+			"physics_collision_policy": "wearable_bounds_only_no_independent_game_collision",
+			"processing_profile": "character_cloth",
+			"reference_image_path": "res://Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/references/cloth_top_reference.png",
+			"reference_image_status": "generated_by_codex",
+			"reference_must_exclude": [
+				"human_body",
+				"head",
+				"face",
+				"hair",
+				"skin",
+				"hands",
+				"feet",
+				"full_character",
+				"other_equipment"
+			],
+			"reference_pose": "object_neutral",
+			"reference_role": "isolated_equipment_object",
+			"reference_view": "front",
+			"skinning_required": true,
+			"source_dir": "res://data/world_editor/asset_processor/TASK_107/cloth_top_binding/",
+			"source_face_budget": 50000.0,
+			"source_glb_filename": "cloth_top_bound_root_source.glb",
+			"source_glb_path": "res://data/world_editor/asset_processor/TASK_107/cloth_top_binding/cloth_top_bound_root_source.glb",
+			"source_read_only": true,
+			"source_status": "diagnostic_binding_control_only",
+			"status": "in_progress",
+			"target_body_id": "art.validation.chapter01.human_body_base",
+			"target_dimensions_m": [
+				0.62,
+				0.72,
+				0.36
+			],
+			"target_skeleton_id": "rig.humanoid.chapter01.v1",
+			"task_id": "TASK_107",
+			"texture_budget": {
+				"format": "PNG",
+				"main_size": 2048.0,
+				"max_size": 2048.0
+			},
+			"texture_semantics": [
+				"base_color_srgb",
+				"normal_linear_lossless",
+				"roughness_metallic_ao_orm_linear_lossless"
+			],
+			"variants_allowed": false,
+			"wearable_mesh_only": true
+		},
+		"contract_hash": "239704132",
+		"contract_path": "res://data/world_editor/asset_processor/TASK_107/cloth_top_binding/cloth_top_torso_asset_request.json",
+		"errors": [],
+		"material_policy": {},
+		"ok": true,
+		"processing_profile": "character_cloth",
+		"status": "valid",
+		"warnings": []
+	},
+	"errors": [],
+	"ok": false,
+	"post_generation_gate": {
+		"blocked": 0,
+		"completed": 1,
+		"output_root": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only",
+		"processed_assets": 1,
+		"report_path": "res://data/world_editor/asset_processor/TASK_107_cloth_top_root_gate.json",
+		"required": true,
+		"schema": "asset_processor_post_glb_gate_v1",
+		"source_root": "res://data/world_editor/asset_processor/TASK_107/cloth_top_binding",
+		"status": "review_required"
+	},
+	"processed": [
+		{
+			"asset_id": "art.validation.chapter01.shared_armor_set_a.cloth_top",
+			"backend": [
+				{
+					"backend_report": {
+						"errors": [],
+						"geometry_method": "cloth_deformation_safe_preserve",
+						"input": "E:\\godot\\project\\peter-rpg\\data\\world_editor\\asset_processor\\TASK_107\\cloth_top_binding\\cloth_top_bound_root_source.glb",
+						"material_policy": {},
+						"max_texture_size": 2048.0,
+						"output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_107\\art.validation.chapter01.shared_armor_set_a\\cloth_top\\binding_debug\\root_only\\cloth_top_bound_root_source_game.glb",
+						"output_sha256": "c678fc43128112f967daea5a2ef191913fcc9365638df58eba436e144b89833e",
+						"preserve_geometry": false,
+						"record": {
+							"animation_count": 21.0,
+							"animation_names": [
+								"attack_remap_Slot 1",
+								"attack_Slot",
+								"cast_remap_Slot 1",
+								"cast_Slot",
+								"death_remap_Slot 1",
+								"death_Slot",
+								"defend_remap_Slot 1",
+								"defend_Slot",
+								"escape_remap_Slot 1",
+								"escape_Slot",
+								"hit_remap_Slot 1",
+								"hit_Slot",
+								"idle_remap_Slot 1",
+								"idle_Slot",
+								"jump_remap_Slot 1",
+								"jump_Slot",
+								"rigAction_rig",
+								"run_remap_Slot 1",
+								"run_Slot",
+								"walk_remap_Slot 1",
+								"walk_Slot"
+							],
+							"category": "character_humanoid",
+							"cloth_deformation_safe_preserved": true,
+							"geometry_mode": "preserved_skinned_source_geometry",
+							"input": "cloth_top_bound_root_source.glb",
+							"lod_geometry_warning": {
+								"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+								"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+								"output_triangles": 49994.0,
+								"severity": "review_required",
+								"skinning_status": "present",
+								"target_triangles": 35000.0
+							},
+							"material_gate": {
+								"corrections": [],
+								"materials": [],
+								"status": "not_requested",
+								"violations": []
+							},
+							"output": "cloth_top_bound_root_source_game.glb",
+							"output_bytes": 8069536.0,
+							"output_sha256": "c678fc43128112f967daea5a2ef191913fcc9365638df58eba436e144b89833e",
+							"output_triangles": 49994.0,
+							"output_vertices": 32966.0,
+							"rig_safe_document_preserved": true,
+							"skeleton_count": 1.0,
+							"skinning_status": "present",
+							"source_bytes": 23645620.0,
+							"source_sha256": "31298bd840d86e6ce6fe8ecf5082ec61ca73a9d5bc2126129d9e23848a1eee70",
+							"source_triangles": 49994.0,
+							"source_vertices": 32966.0,
+							"status": "review_required",
+							"target_triangles": 35000.0,
+							"texture_records": [
+								{
+									"changed": true,
+									"color_space": "linear",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 0.0,
+									"name": "texture_pbr_20250901_normal",
+									"normal_convention": "tangent_space_open_gl",
+									"output_bytes": 986336.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": true,
+									"role": "normal",
+									"role_source": "material_binding",
+									"semantic_role": "normal",
+									"semantic_status": "resolved",
+									"source_bytes": 3901474.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								},
+								{
+									"changed": true,
+									"color_space": "srgb",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 1.0,
+									"name": "texture_pbr_20250901",
+									"normal_convention": "",
+									"output_bytes": 2629265.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": false,
+									"role": "base_color",
+									"role_source": "material_binding",
+									"semantic_role": "base_color",
+									"semantic_status": "resolved",
+									"source_bytes": 9827891.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								},
+								{
+									"changed": true,
+									"channel_packing": {
+										"metallic_after": {
+											"max": 43.0,
+											"mean": 0.0536776813806272,
+											"min": 0.0
+										},
+										"metallic_before": {
+											"max": 43.0,
+											"mean": 0.0536776813806272,
+											"min": 0.0
+										},
+										"packing": {
+											"metallic": "B",
+											"roughness": "G"
+										},
+										"roughness_after": {
+											"max": 255.0,
+											"mean": 0.95466503536,
+											"min": 8.0
+										},
+										"roughness_before": {
+											"max": 255.0,
+											"mean": 0.95466503536,
+											"min": 8.0
+										}
+									},
+									"color_space": "linear",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 2.0,
+									"name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+									"normal_convention": "",
+									"output_bytes": 1388312.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": true,
+									"role": "metallic_roughness",
+									"role_source": "material_binding",
+									"semantic_role": "metallic_roughness",
+									"semantic_status": "resolved",
+									"source_bytes": 6850271.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								}
+							],
+							"texture_warnings": []
+						},
+						"rig_safe_character": true,
+						"source_sha256": "31298bd840d86e6ce6fe8ecf5082ec61ca73a9d5bc2126129d9e23848a1eee70",
+						"status": "completed",
+						"target_triangles": 35000.0,
+						"texture_quality": 0.82,
+						"tool": "scripts/tools/asset_processor_backend.py",
+						"warnings": [
+							{
+								"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+								"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+								"output_triangles": 49994.0,
+								"severity": "review_required",
+								"skinning_status": "present",
+								"target_triangles": 35000.0
+							}
+						]
+					},
+					"errors": [],
+					"exit_code": 0,
+					"ok": true,
+					"output_path": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only/cloth_top_bound_root_source_game.glb",
+					"report_path": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only/cloth_top_bound_root_source_backend_lod0.json",
+					"source_path": "res://data/world_editor/asset_processor/TASK_107/cloth_top_binding/cloth_top_bound_root_source.glb",
+					"status": "completed",
+					"stdout": "{\"tool\": \"scripts/tools/asset_processor_backend.py\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\data\\\\world_editor\\\\asset_processor\\\\TASK_107\\\\cloth_top_binding\\\\cloth_top_bound_root_source.glb\", \"output\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\Assets_Game\\\\TASK_107\\\\art.validation.chapter01.shared_armor_set_a\\\\cloth_top\\\\binding_debug\\\\root_only\\\\cloth_top_bound_root_source_game.glb\", \"target_triangles\": 35000, \"max_texture_size\": 2048, \"texture_quality\": 0.82, \"preserve_geometry\": false, \"geometry_method\": \"cloth_deformation_safe_preserve\", \"rig_safe_character\": true, \"material_policy\": {}, \"status\": \"completed\", \"errors\": [], \"warnings\": [{\"code\": \"SKINNED_LOD_GEOMETRY_PRESERVED\", \"severity\": \"review_required\", \"message\": \"Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.\", \"target_triangles\": 35000, \"output_triangles\": 49994, \"skinning_status\": \"present\"}], \"record\": {\"input\": \"cloth_top_bound_root_source.glb\", \"output\": \"cloth_top_bound_root_source_game.glb\", \"category\": \"character_humanoid\", \"source_bytes\": 23645620, \"output_bytes\": 8069536, \"source_sha256\": \"31298bd840d86e6ce6fe8ecf5082ec61ca73a9d5bc2126129d9e23848a1eee70\", \"output_sha256\": \"c678fc43128112f967daea5a2ef191913fcc9365638df58eba436e144b89833e\", \"source_triangles\": 49994, \"output_triangles\": 49994, \"source_vertices\": 32966, \"output_vertices\": 32966, \"target_triangles\": 35000, \"geometry_mode\": \"preserved_skinned_source_geometry\", \"rig_safe_document_preserved\": true, \"cloth_deformation_safe_preserved\": true, \"skinning_status\": \"present\", \"skeleton_count\": 1, \"animation_count\": 21, \"animation_names\": [\"attack_remap_Slot 1\", \"attack_Slot\", \"cast_remap_Slot 1\", \"cast_Slot\", \"death_remap_Slot 1\", \"death_Slot\", \"defend_remap_Slot 1\", \"defend_Slot\", \"escape_remap_Slot 1\", \"escape_Slot\", \"hit_remap_Slot 1\", \"hit_Slot\", \"idle_remap_Slot 1\", \"idle_Slot\", \"jump_remap_Slot 1\", \"jump_Slot\", \"rigAction_rig\", \"run_remap_Slot 1\", \"run_Slot\", \"walk_remap_Slot 1\", \"walk_Slot\"], \"material_gate\": {\"status\": \"not_requested\", \"violations\": [], \"corrections\": [], \"materials\": []}, \"texture_records\": [{\"image_index\": 0, \"name\": \"texture_pbr_20250901_normal\", \"role\": \"normal\", \"semantic_role\": \"normal\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"linear\", \"normal_convention\": \"tangent_space_open_gl\", \"requires_lossless\": true, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 3901474, \"output_bytes\": 986336, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 1, \"name\": \"texture_pbr_20250901\", \"role\": \"base_color\", \"semantic_role\": \"base_color\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"srgb\", \"normal_convention\": \"\", \"requires_lossless\": false, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 9827891, \"output_bytes\": 2629265, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 2, \"name\": \"texture_pbr_20250901_metallic-texture_pbr_20250901_roughness\", \"role\": \"metallic_roughness\", \"semantic_role\": \"metallic_roughness\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"linear\", \"normal_convention\": \"\", \"requires_lossless\": true, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 6850271, \"output_bytes\": 1388312, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false, \"channel_packing\": {\"packing\": {\"roughness\": \"G\", \"metallic\": \"B\"}, \"roughness_before\": {\"min\": 8, \"max\": 255, \"mean\": 0.9546650353599997}, \"metallic_before\": {\"min\": 0, \"max\": 43, \"mean\": 0.0536776813806272}, \"roughness_after\": {\"min\": 8, \"max\": 255, \"mean\": 0.9546650353599997}, \"metallic_after\": {\"min\": 0, \"max\": 43, \"mean\": 0.0536776813806272}}}], \"texture_warnings\": [], \"lod_geometry_warning\": {\"code\": \"SKINNED_LOD_GEOMETRY_PRESERVED\", \"severity\": \"review_required\", \"message\": \"Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.\", \"target_triangles\": 35000, \"output_triangles\": 49994, \"skinning_status\": \"present\"}, \"status\": \"review_required\"}, \"source_sha256\": \"31298bd840d86e6ce6fe8ecf5082ec61ca73a9d5bc2126129d9e23848a1eee70\", \"output_sha256\": \"c678fc43128112f967daea5a2ef191913fcc9365638df58eba436e144b89833e\"}\r\n",
+					"warnings": [
+						{
+							"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+							"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+							"output_triangles": 49994.0,
+							"severity": "review_required",
+							"skinning_status": "present",
+							"target_triangles": 35000.0
+						}
+					]
+				},
+				{
+					"backend_report": {
+						"errors": [],
+						"geometry_method": "cloth_deformation_safe_preserve",
+						"input": "E:\\godot\\project\\peter-rpg\\data\\world_editor\\asset_processor\\TASK_107\\cloth_top_binding\\cloth_top_bound_root_source.glb",
+						"material_policy": {},
+						"max_texture_size": 2048.0,
+						"output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_107\\art.validation.chapter01.shared_armor_set_a\\cloth_top\\binding_debug\\root_only\\cloth_top_bound_root_source_lod1.glb",
+						"output_sha256": "c678fc43128112f967daea5a2ef191913fcc9365638df58eba436e144b89833e",
+						"preserve_geometry": false,
+						"record": {
+							"animation_count": 21.0,
+							"animation_names": [
+								"attack_remap_Slot 1",
+								"attack_Slot",
+								"cast_remap_Slot 1",
+								"cast_Slot",
+								"death_remap_Slot 1",
+								"death_Slot",
+								"defend_remap_Slot 1",
+								"defend_Slot",
+								"escape_remap_Slot 1",
+								"escape_Slot",
+								"hit_remap_Slot 1",
+								"hit_Slot",
+								"idle_remap_Slot 1",
+								"idle_Slot",
+								"jump_remap_Slot 1",
+								"jump_Slot",
+								"rigAction_rig",
+								"run_remap_Slot 1",
+								"run_Slot",
+								"walk_remap_Slot 1",
+								"walk_Slot"
+							],
+							"category": "character_humanoid",
+							"cloth_deformation_safe_preserved": true,
+							"geometry_mode": "preserved_skinned_source_geometry",
+							"input": "cloth_top_bound_root_source.glb",
+							"lod_geometry_warning": {
+								"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+								"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+								"output_triangles": 49994.0,
+								"severity": "review_required",
+								"skinning_status": "present",
+								"target_triangles": 17000.0
+							},
+							"material_gate": {
+								"corrections": [],
+								"materials": [],
+								"status": "not_requested",
+								"violations": []
+							},
+							"output": "cloth_top_bound_root_source_lod1.glb",
+							"output_bytes": 8069536.0,
+							"output_sha256": "c678fc43128112f967daea5a2ef191913fcc9365638df58eba436e144b89833e",
+							"output_triangles": 49994.0,
+							"output_vertices": 32966.0,
+							"rig_safe_document_preserved": true,
+							"skeleton_count": 1.0,
+							"skinning_status": "present",
+							"source_bytes": 23645620.0,
+							"source_sha256": "31298bd840d86e6ce6fe8ecf5082ec61ca73a9d5bc2126129d9e23848a1eee70",
+							"source_triangles": 49994.0,
+							"source_vertices": 32966.0,
+							"status": "review_required",
+							"target_triangles": 17000.0,
+							"texture_records": [
+								{
+									"changed": true,
+									"color_space": "linear",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 0.0,
+									"name": "texture_pbr_20250901_normal",
+									"normal_convention": "tangent_space_open_gl",
+									"output_bytes": 986336.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": true,
+									"role": "normal",
+									"role_source": "material_binding",
+									"semantic_role": "normal",
+									"semantic_status": "resolved",
+									"source_bytes": 3901474.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								},
+								{
+									"changed": true,
+									"color_space": "srgb",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 1.0,
+									"name": "texture_pbr_20250901",
+									"normal_convention": "",
+									"output_bytes": 2629265.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": false,
+									"role": "base_color",
+									"role_source": "material_binding",
+									"semantic_role": "base_color",
+									"semantic_status": "resolved",
+									"source_bytes": 9827891.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								},
+								{
+									"changed": true,
+									"channel_packing": {
+										"metallic_after": {
+											"max": 43.0,
+											"mean": 0.0536776813806272,
+											"min": 0.0
+										},
+										"metallic_before": {
+											"max": 43.0,
+											"mean": 0.0536776813806272,
+											"min": 0.0
+										},
+										"packing": {
+											"metallic": "B",
+											"roughness": "G"
+										},
+										"roughness_after": {
+											"max": 255.0,
+											"mean": 0.95466503536,
+											"min": 8.0
+										},
+										"roughness_before": {
+											"max": 255.0,
+											"mean": 0.95466503536,
+											"min": 8.0
+										}
+									},
+									"color_space": "linear",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 2.0,
+									"name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+									"normal_convention": "",
+									"output_bytes": 1388312.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": true,
+									"role": "metallic_roughness",
+									"role_source": "material_binding",
+									"semantic_role": "metallic_roughness",
+									"semantic_status": "resolved",
+									"source_bytes": 6850271.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								}
+							],
+							"texture_warnings": []
+						},
+						"rig_safe_character": true,
+						"source_sha256": "31298bd840d86e6ce6fe8ecf5082ec61ca73a9d5bc2126129d9e23848a1eee70",
+						"status": "completed",
+						"target_triangles": 17000.0,
+						"texture_quality": 0.82,
+						"tool": "scripts/tools/asset_processor_backend.py",
+						"warnings": [
+							{
+								"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+								"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+								"output_triangles": 49994.0,
+								"severity": "review_required",
+								"skinning_status": "present",
+								"target_triangles": 17000.0
+							}
+						]
+					},
+					"errors": [],
+					"exit_code": 0,
+					"ok": true,
+					"output_path": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only/cloth_top_bound_root_source_lod1.glb",
+					"report_path": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only/cloth_top_bound_root_source_backend_lod1.json",
+					"source_path": "res://data/world_editor/asset_processor/TASK_107/cloth_top_binding/cloth_top_bound_root_source.glb",
+					"status": "completed",
+					"stdout": "{\"tool\": \"scripts/tools/asset_processor_backend.py\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\data\\\\world_editor\\\\asset_processor\\\\TASK_107\\\\cloth_top_binding\\\\cloth_top_bound_root_source.glb\", \"output\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\Assets_Game\\\\TASK_107\\\\art.validation.chapter01.shared_armor_set_a\\\\cloth_top\\\\binding_debug\\\\root_only\\\\cloth_top_bound_root_source_lod1.glb\", \"target_triangles\": 17000, \"max_texture_size\": 2048, \"texture_quality\": 0.82, \"preserve_geometry\": false, \"geometry_method\": \"cloth_deformation_safe_preserve\", \"rig_safe_character\": true, \"material_policy\": {}, \"status\": \"completed\", \"errors\": [], \"warnings\": [{\"code\": \"SKINNED_LOD_GEOMETRY_PRESERVED\", \"severity\": \"review_required\", \"message\": \"Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.\", \"target_triangles\": 17000, \"output_triangles\": 49994, \"skinning_status\": \"present\"}], \"record\": {\"input\": \"cloth_top_bound_root_source.glb\", \"output\": \"cloth_top_bound_root_source_lod1.glb\", \"category\": \"character_humanoid\", \"source_bytes\": 23645620, \"output_bytes\": 8069536, \"source_sha256\": \"31298bd840d86e6ce6fe8ecf5082ec61ca73a9d5bc2126129d9e23848a1eee70\", \"output_sha256\": \"c678fc43128112f967daea5a2ef191913fcc9365638df58eba436e144b89833e\", \"source_triangles\": 49994, \"output_triangles\": 49994, \"source_vertices\": 32966, \"output_vertices\": 32966, \"target_triangles\": 17000, \"geometry_mode\": \"preserved_skinned_source_geometry\", \"rig_safe_document_preserved\": true, \"cloth_deformation_safe_preserved\": true, \"skinning_status\": \"present\", \"skeleton_count\": 1, \"animation_count\": 21, \"animation_names\": [\"attack_remap_Slot 1\", \"attack_Slot\", \"cast_remap_Slot 1\", \"cast_Slot\", \"death_remap_Slot 1\", \"death_Slot\", \"defend_remap_Slot 1\", \"defend_Slot\", \"escape_remap_Slot 1\", \"escape_Slot\", \"hit_remap_Slot 1\", \"hit_Slot\", \"idle_remap_Slot 1\", \"idle_Slot\", \"jump_remap_Slot 1\", \"jump_Slot\", \"rigAction_rig\", \"run_remap_Slot 1\", \"run_Slot\", \"walk_remap_Slot 1\", \"walk_Slot\"], \"material_gate\": {\"status\": \"not_requested\", \"violations\": [], \"corrections\": [], \"materials\": []}, \"texture_records\": [{\"image_index\": 0, \"name\": \"texture_pbr_20250901_normal\", \"role\": \"normal\", \"semantic_role\": \"normal\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"linear\", \"normal_convention\": \"tangent_space_open_gl\", \"requires_lossless\": true, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 3901474, \"output_bytes\": 986336, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 1, \"name\": \"texture_pbr_20250901\", \"role\": \"base_color\", \"semantic_role\": \"base_color\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"srgb\", \"normal_convention\": \"\", \"requires_lossless\": false, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 9827891, \"output_bytes\": 2629265, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 2, \"name\": \"texture_pbr_20250901_metallic-texture_pbr_20250901_roughness\", \"role\": \"metallic_roughness\", \"semantic_role\": \"metallic_roughness\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"linear\", \"normal_convention\": \"\", \"requires_lossless\": true, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 6850271, \"output_bytes\": 1388312, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false, \"channel_packing\": {\"packing\": {\"roughness\": \"G\", \"metallic\": \"B\"}, \"roughness_before\": {\"min\": 8, \"max\": 255, \"mean\": 0.9546650353599997}, \"metallic_before\": {\"min\": 0, \"max\": 43, \"mean\": 0.0536776813806272}, \"roughness_after\": {\"min\": 8, \"max\": 255, \"mean\": 0.9546650353599997}, \"metallic_after\": {\"min\": 0, \"max\": 43, \"mean\": 0.0536776813806272}}}], \"texture_warnings\": [], \"lod_geometry_warning\": {\"code\": \"SKINNED_LOD_GEOMETRY_PRESERVED\", \"severity\": \"review_required\", \"message\": \"Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.\", \"target_triangles\": 17000, \"output_triangles\": 49994, \"skinning_status\": \"present\"}, \"status\": \"review_required\"}, \"source_sha256\": \"31298bd840d86e6ce6fe8ecf5082ec61ca73a9d5bc2126129d9e23848a1eee70\", \"output_sha256\": \"c678fc43128112f967daea5a2ef191913fcc9365638df58eba436e144b89833e\"}\r\n",
+					"warnings": [
+						{
+							"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+							"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+							"output_triangles": 49994.0,
+							"severity": "review_required",
+							"skinning_status": "present",
+							"target_triangles": 17000.0
+						}
+					]
+				},
+				{
+					"backend_report": {
+						"errors": [],
+						"geometry_method": "cloth_deformation_safe_preserve",
+						"input": "E:\\godot\\project\\peter-rpg\\data\\world_editor\\asset_processor\\TASK_107\\cloth_top_binding\\cloth_top_bound_root_source.glb",
+						"material_policy": {},
+						"max_texture_size": 2048.0,
+						"output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_107\\art.validation.chapter01.shared_armor_set_a\\cloth_top\\binding_debug\\root_only\\cloth_top_bound_root_source_lod2.glb",
+						"output_sha256": "c678fc43128112f967daea5a2ef191913fcc9365638df58eba436e144b89833e",
+						"preserve_geometry": false,
+						"record": {
+							"animation_count": 21.0,
+							"animation_names": [
+								"attack_remap_Slot 1",
+								"attack_Slot",
+								"cast_remap_Slot 1",
+								"cast_Slot",
+								"death_remap_Slot 1",
+								"death_Slot",
+								"defend_remap_Slot 1",
+								"defend_Slot",
+								"escape_remap_Slot 1",
+								"escape_Slot",
+								"hit_remap_Slot 1",
+								"hit_Slot",
+								"idle_remap_Slot 1",
+								"idle_Slot",
+								"jump_remap_Slot 1",
+								"jump_Slot",
+								"rigAction_rig",
+								"run_remap_Slot 1",
+								"run_Slot",
+								"walk_remap_Slot 1",
+								"walk_Slot"
+							],
+							"category": "character_humanoid",
+							"cloth_deformation_safe_preserved": true,
+							"geometry_mode": "preserved_skinned_source_geometry",
+							"input": "cloth_top_bound_root_source.glb",
+							"lod_geometry_warning": {
+								"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+								"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+								"output_triangles": 49994.0,
+								"severity": "review_required",
+								"skinning_status": "present",
+								"target_triangles": 7000.0
+							},
+							"material_gate": {
+								"corrections": [],
+								"materials": [],
+								"status": "not_requested",
+								"violations": []
+							},
+							"output": "cloth_top_bound_root_source_lod2.glb",
+							"output_bytes": 8069536.0,
+							"output_sha256": "c678fc43128112f967daea5a2ef191913fcc9365638df58eba436e144b89833e",
+							"output_triangles": 49994.0,
+							"output_vertices": 32966.0,
+							"rig_safe_document_preserved": true,
+							"skeleton_count": 1.0,
+							"skinning_status": "present",
+							"source_bytes": 23645620.0,
+							"source_sha256": "31298bd840d86e6ce6fe8ecf5082ec61ca73a9d5bc2126129d9e23848a1eee70",
+							"source_triangles": 49994.0,
+							"source_vertices": 32966.0,
+							"status": "review_required",
+							"target_triangles": 7000.0,
+							"texture_records": [
+								{
+									"changed": true,
+									"color_space": "linear",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 0.0,
+									"name": "texture_pbr_20250901_normal",
+									"normal_convention": "tangent_space_open_gl",
+									"output_bytes": 986336.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": true,
+									"role": "normal",
+									"role_source": "material_binding",
+									"semantic_role": "normal",
+									"semantic_status": "resolved",
+									"source_bytes": 3901474.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								},
+								{
+									"changed": true,
+									"color_space": "srgb",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 1.0,
+									"name": "texture_pbr_20250901",
+									"normal_convention": "",
+									"output_bytes": 2629265.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": false,
+									"role": "base_color",
+									"role_source": "material_binding",
+									"semantic_role": "base_color",
+									"semantic_status": "resolved",
+									"source_bytes": 9827891.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								},
+								{
+									"changed": true,
+									"channel_packing": {
+										"metallic_after": {
+											"max": 43.0,
+											"mean": 0.0536776813806272,
+											"min": 0.0
+										},
+										"metallic_before": {
+											"max": 43.0,
+											"mean": 0.0536776813806272,
+											"min": 0.0
+										},
+										"packing": {
+											"metallic": "B",
+											"roughness": "G"
+										},
+										"roughness_after": {
+											"max": 255.0,
+											"mean": 0.95466503536,
+											"min": 8.0
+										},
+										"roughness_before": {
+											"max": 255.0,
+											"mean": 0.95466503536,
+											"min": 8.0
+										}
+									},
+									"color_space": "linear",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 2.0,
+									"name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+									"normal_convention": "",
+									"output_bytes": 1388312.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": true,
+									"role": "metallic_roughness",
+									"role_source": "material_binding",
+									"semantic_role": "metallic_roughness",
+									"semantic_status": "resolved",
+									"source_bytes": 6850271.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								}
+							],
+							"texture_warnings": []
+						},
+						"rig_safe_character": true,
+						"source_sha256": "31298bd840d86e6ce6fe8ecf5082ec61ca73a9d5bc2126129d9e23848a1eee70",
+						"status": "completed",
+						"target_triangles": 7000.0,
+						"texture_quality": 0.82,
+						"tool": "scripts/tools/asset_processor_backend.py",
+						"warnings": [
+							{
+								"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+								"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+								"output_triangles": 49994.0,
+								"severity": "review_required",
+								"skinning_status": "present",
+								"target_triangles": 7000.0
+							}
+						]
+					},
+					"errors": [],
+					"exit_code": 0,
+					"ok": true,
+					"output_path": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only/cloth_top_bound_root_source_lod2.glb",
+					"report_path": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only/cloth_top_bound_root_source_backend_lod2.json",
+					"source_path": "res://data/world_editor/asset_processor/TASK_107/cloth_top_binding/cloth_top_bound_root_source.glb",
+					"status": "completed",
+					"stdout": "{\"tool\": \"scripts/tools/asset_processor_backend.py\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\data\\\\world_editor\\\\asset_processor\\\\TASK_107\\\\cloth_top_binding\\\\cloth_top_bound_root_source.glb\", \"output\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\Assets_Game\\\\TASK_107\\\\art.validation.chapter01.shared_armor_set_a\\\\cloth_top\\\\binding_debug\\\\root_only\\\\cloth_top_bound_root_source_lod2.glb\", \"target_triangles\": 7000, \"max_texture_size\": 2048, \"texture_quality\": 0.82, \"preserve_geometry\": false, \"geometry_method\": \"cloth_deformation_safe_preserve\", \"rig_safe_character\": true, \"material_policy\": {}, \"status\": \"completed\", \"errors\": [], \"warnings\": [{\"code\": \"SKINNED_LOD_GEOMETRY_PRESERVED\", \"severity\": \"review_required\", \"message\": \"Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.\", \"target_triangles\": 7000, \"output_triangles\": 49994, \"skinning_status\": \"present\"}], \"record\": {\"input\": \"cloth_top_bound_root_source.glb\", \"output\": \"cloth_top_bound_root_source_lod2.glb\", \"category\": \"character_humanoid\", \"source_bytes\": 23645620, \"output_bytes\": 8069536, \"source_sha256\": \"31298bd840d86e6ce6fe8ecf5082ec61ca73a9d5bc2126129d9e23848a1eee70\", \"output_sha256\": \"c678fc43128112f967daea5a2ef191913fcc9365638df58eba436e144b89833e\", \"source_triangles\": 49994, \"output_triangles\": 49994, \"source_vertices\": 32966, \"output_vertices\": 32966, \"target_triangles\": 7000, \"geometry_mode\": \"preserved_skinned_source_geometry\", \"rig_safe_document_preserved\": true, \"cloth_deformation_safe_preserved\": true, \"skinning_status\": \"present\", \"skeleton_count\": 1, \"animation_count\": 21, \"animation_names\": [\"attack_remap_Slot 1\", \"attack_Slot\", \"cast_remap_Slot 1\", \"cast_Slot\", \"death_remap_Slot 1\", \"death_Slot\", \"defend_remap_Slot 1\", \"defend_Slot\", \"escape_remap_Slot 1\", \"escape_Slot\", \"hit_remap_Slot 1\", \"hit_Slot\", \"idle_remap_Slot 1\", \"idle_Slot\", \"jump_remap_Slot 1\", \"jump_Slot\", \"rigAction_rig\", \"run_remap_Slot 1\", \"run_Slot\", \"walk_remap_Slot 1\", \"walk_Slot\"], \"material_gate\": {\"status\": \"not_requested\", \"violations\": [], \"corrections\": [], \"materials\": []}, \"texture_records\": [{\"image_index\": 0, \"name\": \"texture_pbr_20250901_normal\", \"role\": \"normal\", \"semantic_role\": \"normal\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"linear\", \"normal_convention\": \"tangent_space_open_gl\", \"requires_lossless\": true, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 3901474, \"output_bytes\": 986336, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 1, \"name\": \"texture_pbr_20250901\", \"role\": \"base_color\", \"semantic_role\": \"base_color\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"srgb\", \"normal_convention\": \"\", \"requires_lossless\": false, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 9827891, \"output_bytes\": 2629265, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 2, \"name\": \"texture_pbr_20250901_metallic-texture_pbr_20250901_roughness\", \"role\": \"metallic_roughness\", \"semantic_role\": \"metallic_roughness\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"linear\", \"normal_convention\": \"\", \"requires_lossless\": true, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 6850271, \"output_bytes\": 1388312, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false, \"channel_packing\": {\"packing\": {\"roughness\": \"G\", \"metallic\": \"B\"}, \"roughness_before\": {\"min\": 8, \"max\": 255, \"mean\": 0.9546650353599997}, \"metallic_before\": {\"min\": 0, \"max\": 43, \"mean\": 0.0536776813806272}, \"roughness_after\": {\"min\": 8, \"max\": 255, \"mean\": 0.9546650353599997}, \"metallic_after\": {\"min\": 0, \"max\": 43, \"mean\": 0.0536776813806272}}}], \"texture_warnings\": [], \"lod_geometry_warning\": {\"code\": \"SKINNED_LOD_GEOMETRY_PRESERVED\", \"severity\": \"review_required\", \"message\": \"Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.\", \"target_triangles\": 7000, \"output_triangles\": 49994, \"skinning_status\": \"present\"}, \"status\": \"review_required\"}, \"source_sha256\": \"31298bd840d86e6ce6fe8ecf5082ec61ca73a9d5bc2126129d9e23848a1eee70\", \"output_sha256\": \"c678fc43128112f967daea5a2ef191913fcc9365638df58eba436e144b89833e\"}\r\n",
+					"warnings": [
+						{
+							"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+							"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+							"output_triangles": 49994.0,
+							"severity": "review_required",
+							"skinning_status": "present",
+							"target_triangles": 7000.0
+						}
+					]
+				}
+			],
+			"category_suggestion": "prop",
+			"collision": {
+				"base_bounds_m": [
+					0.62,
+					0.72,
+					0.36
+				],
+				"bounds_m": [
+					0.62,
+					0.72,
+					0.36
+				],
+				"enabled": false,
+				"inspection_only": true,
+				"mode": "wearable_bounds_only",
+				"outer_clearance_m": 0.0,
+				"physics_collision_generated": false,
+				"policy": "wearable_bounds_only_no_independent_game_collision",
+				"shape_path": "",
+				"wrapper_scene": ""
+			},
+			"contract_asset_id": "art.validation.chapter01.shared_armor_set_a.cloth_top",
+			"contract_path": "res://data/world_editor/asset_processor/TASK_107/cloth_top_binding/cloth_top_torso_asset_request.json",
+			"contract_validation": {
+				"asset_id": "art.validation.chapter01.shared_armor_set_a.cloth_top",
+				"contract": {
+					"acceptance_questions": [
+						"diagnostic only; do not register as runtime asset"
+					],
+					"action_model": false,
+					"asset_id": "art.validation.chapter01.shared_armor_set_a.cloth_top",
+					"asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
+					"attachment_mode": "deformable_body_fit",
+					"camera_profile": {
+						"battle": "fixed_45_degree_oblique_battle",
+						"exploration": "fixed_45_degree_oblique"
+					},
+					"collision_profile": "wearable_bounds_only",
+					"component_id": "cloth_top",
+					"component_kind": "deformable_cloth",
+					"content_id": "character.player_avatar.equipment",
+					"contract_schema": "mmorpg_asset_request_equipment_component_v1",
+					"contract_status": "in_progress",
+					"contract_version": 1.0,
+					"execution_gate": "diagnostic_skin_export_control_only",
+					"expected_output_dir": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only/",
+					"export_body_mesh": false,
+					"generate_physics_collision": false,
+					"hunyuan_option": "5万",
+					"lod_simplification_method": "cloth_deformation_safe_preserve",
+					"lod_triangles": {
+						"lod0": 35000.0,
+						"lod1": 17000.0,
+						"lod2": 7000.0
+					},
+					"model_generation_by_codex": false,
+					"physics_collision_policy": "wearable_bounds_only_no_independent_game_collision",
+					"processing_profile": "character_cloth",
+					"reference_image_path": "res://Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/references/cloth_top_reference.png",
+					"reference_image_status": "generated_by_codex",
+					"reference_must_exclude": [
+						"human_body",
+						"head",
+						"face",
+						"hair",
+						"skin",
+						"hands",
+						"feet",
+						"full_character",
+						"other_equipment"
+					],
+					"reference_pose": "object_neutral",
+					"reference_role": "isolated_equipment_object",
+					"reference_view": "front",
+					"skinning_required": true,
+					"source_dir": "res://data/world_editor/asset_processor/TASK_107/cloth_top_binding/",
+					"source_face_budget": 50000.0,
+					"source_glb_filename": "cloth_top_bound_root_source.glb",
+					"source_glb_path": "res://data/world_editor/asset_processor/TASK_107/cloth_top_binding/cloth_top_bound_root_source.glb",
+					"source_read_only": true,
+					"source_status": "diagnostic_binding_control_only",
+					"status": "in_progress",
+					"target_body_id": "art.validation.chapter01.human_body_base",
+					"target_dimensions_m": [
+						0.62,
+						0.72,
+						0.36
+					],
+					"target_skeleton_id": "rig.humanoid.chapter01.v1",
+					"task_id": "TASK_107",
+					"texture_budget": {
+						"format": "PNG",
+						"main_size": 2048.0,
+						"max_size": 2048.0
+					},
+					"texture_semantics": [
+						"base_color_srgb",
+						"normal_linear_lossless",
+						"roughness_metallic_ao_orm_linear_lossless"
+					],
+					"variants_allowed": false,
+					"wearable_mesh_only": true
+				},
+				"contract_hash": "239704132",
+				"contract_path": "res://data/world_editor/asset_processor/TASK_107/cloth_top_binding/cloth_top_torso_asset_request.json",
+				"errors": [],
+				"material_policy": {},
+				"ok": true,
+				"processing_profile": "character_cloth",
+				"status": "valid",
+				"warnings": []
+			},
+			"errors": [],
+			"metadata_path": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only/asset_metadata.json",
+			"ok": true,
+			"output_directory": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only",
+			"output_paths": {
+				"lod0": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only/cloth_top_bound_root_source_game.glb",
+				"lod1": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only/cloth_top_bound_root_source_lod1.glb",
+				"lod2": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only/cloth_top_bound_root_source_lod2.glb"
+			},
+			"report_path": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only/optimization_report.json",
+			"source_path": "res://data/world_editor/asset_processor/TASK_107/cloth_top_binding/cloth_top_bound_root_source.glb",
+			"status": "review_required",
+			"texture_semantic_summary": {},
+			"textures": [],
+			"warnings": [
+				{
+					"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+					"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+					"output_triangles": 49994.0,
+					"severity": "review_required",
+					"skinning_status": "present",
+					"target_triangles": 35000.0
+				},
+				{
+					"code": "LOD_OUTPUT_ABOVE_CONTRACT_BUDGET",
+					"message": "lod0 output 49994 triangles remains above contract target 35000; topology reduction is a separate approved gate",
+					"path": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only/cloth_top_bound_root_source_game.glb",
+					"severity": "review"
+				},
+				{
+					"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+					"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+					"output_triangles": 49994.0,
+					"severity": "review_required",
+					"skinning_status": "present",
+					"target_triangles": 17000.0
+				},
+				{
+					"code": "LOD_OUTPUT_ABOVE_CONTRACT_BUDGET",
+					"message": "lod1 output 49994 triangles remains above contract target 17000; topology reduction is a separate approved gate",
+					"path": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only/cloth_top_bound_root_source_lod1.glb",
+					"severity": "review"
+				},
+				{
+					"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+					"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+					"output_triangles": 49994.0,
+					"severity": "review_required",
+					"skinning_status": "present",
+					"target_triangles": 7000.0
+				},
+				{
+					"code": "LOD_OUTPUT_ABOVE_CONTRACT_BUDGET",
+					"message": "lod2 output 49994 triangles remains above contract target 7000; topology reduction is a separate approved gate",
+					"path": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only/cloth_top_bound_root_source_lod2.glb",
+					"severity": "review"
+				}
+			]
+		}
+	],
+	"root": "res://data/world_editor/asset_processor/TASK_107/cloth_top_binding",
+	"summary": {
+		"asset_count": 1,
+		"blocked": 0,
+		"bytes_reduction_percent": 65.9,
+		"completed": 1,
+		"output_bytes": 8069536,
+		"output_triangles": 49994,
+		"review_required": 1,
+		"source_bytes": 23645620,
+		"source_triangles": 49994,
+		"triangles_reduction_percent": 0.0
+	},
+	"warnings": [
+		{
+			"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+			"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+			"output_triangles": 49994.0,
+			"severity": "review_required",
+			"skinning_status": "present",
+			"target_triangles": 35000.0
+		},
+		{
+			"code": "LOD_OUTPUT_ABOVE_CONTRACT_BUDGET",
+			"message": "lod0 output 49994 triangles remains above contract target 35000; topology reduction is a separate approved gate",
+			"path": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only/cloth_top_bound_root_source_game.glb",
+			"severity": "review"
+		},
+		{
+			"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+			"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+			"output_triangles": 49994.0,
+			"severity": "review_required",
+			"skinning_status": "present",
+			"target_triangles": 17000.0
+		},
+		{
+			"code": "LOD_OUTPUT_ABOVE_CONTRACT_BUDGET",
+			"message": "lod1 output 49994 triangles remains above contract target 17000; topology reduction is a separate approved gate",
+			"path": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only/cloth_top_bound_root_source_lod1.glb",
+			"severity": "review"
+		},
+		{
+			"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+			"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+			"output_triangles": 49994.0,
+			"severity": "review_required",
+			"skinning_status": "present",
+			"target_triangles": 7000.0
+		},
+		{
+			"code": "LOD_OUTPUT_ABOVE_CONTRACT_BUDGET",
+			"message": "lod2 output 49994 triangles remains above contract target 7000; topology reduction is a separate approved gate",
+			"path": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_debug/root_only/cloth_top_bound_root_source_lod2.glb",
+			"severity": "review"
+		}
+	]
+}

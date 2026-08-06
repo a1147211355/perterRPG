@@ -10,6 +10,7 @@ description = "保护一名队友，暂时分担其受到的伤害"
 effect_type = 3
 power = 0
 mp_cost = 10
+resource_gain = 1
 target_type = 3
 duration = 1
 protection_ratio = 0.5

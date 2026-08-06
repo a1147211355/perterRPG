@@ -1,0 +1,1105 @@
+{
+	"asset_groups": {
+		"buildings": [
+			"building_residence_a_validation_01_game_ready_lod0.glb",
+			"building_tea_house_a_validation_01_game_ready_lod0.glb",
+			"building_grain_warehouse_a_validation_01_game_ready_lod0.glb",
+			"building_waystation_guesthouse_a_validation_01_game_ready_lod0.glb"
+		],
+		"props": [
+			"prop_market_stall_a_validation_01_game_ready_lod0.glb",
+			"prop_lantern_a_validation_01_game_ready_lod0.glb",
+			"prop_well_a_validation_01_game_ready_lod0.glb",
+			"prop_grain_basket_a_validation_01_game_ready_lod0.glb",
+			"prop_clay_jar_a_validation_01_game_ready_lod0.glb",
+			"prop_handcart_a_validation_01_game_ready_lod0.glb",
+			"prop_bamboo_fence_segment_a_validation_01_game_ready_lod0.glb",
+			"prop_dock_mooring_post_a_validation_01_game_ready_lod0.glb",
+			"prop_talisman_brazier_a_validation_01_game_ready_lod0.glb"
+		],
+		"trees": [
+			"vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb",
+			"vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb",
+			"vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb",
+			"vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
+		]
+	},
+	"asset_root": "res://assets/source/environment/validation/task_076/game_ready_glb/",
+	"bridge_modules": [
+		{
+			"asset_id": "art.validation.environment.bridge.stone_arch_a",
+			"filename": "bridge_stone_arch_a_validation_01_game_ready_lod0.glb",
+			"position": [
+				0.0,
+				0.35,
+				48.0
+			],
+			"role": "walkable_bridge_preview",
+			"rotation": [
+				0.0,
+				90.0,
+				0.0
+			],
+			"scale": [
+				5.5,
+				2.0,
+				4.0
+			]
+		}
+	],
+	"chapter": "chapter01.withered_locust_year",
+	"collision_policy": {
+		"asset_collision": "pending_godot_import_review",
+		"bridge": "walkable_module",
+		"ground": "walkable_box",
+		"npc_spawn_points": "data_only_until_character_assets_are_registered",
+		"water": "non_walkable_surface"
+	},
+	"display_name": "三河集",
+	"exits": [
+		{
+			"exit_id": "to_he_luo_front",
+			"position": [
+				77.0,
+				0.0,
+				0.0
+			],
+			"target_map_id": "map.chapter01.he_luo_front"
+		},
+		{
+			"exit_id": "to_ba_shu_north_gate",
+			"position": [
+				-64.0,
+				0.0,
+				-62.0
+			],
+			"target_map_id": "map.chapter01.ba_shu_north_gate"
+		},
+		{
+			"exit_id": "to_wuhui_waterways",
+			"position": [
+				0.0,
+				0.0,
+				77.0
+			],
+			"target_map_id": "map.chapter01.wuhui_waterways"
+		}
+	],
+	"foundation": {
+		"ground_profile": "packed_earth_market_with_stone_route",
+		"ground_size_m": 160.0,
+		"river_channel": {
+			"center": [
+				0.0,
+				0.0,
+				48.0
+			],
+			"length_m": 144.0,
+			"runtime_water_material": "water.flow_shader.pending",
+			"walkable": false,
+			"width_m": 8.0
+		}
+	},
+	"generated": {
+		"counts": {
+			"buildings": 8,
+			"npcs": 0,
+			"props": 4,
+			"roads": 3,
+			"trees": 16
+		},
+		"generator_version": "0.5.0",
+		"seed": 20260802,
+		"source_policy": "validation_game_ready_glb_only",
+		"total_object_count": 33
+	},
+	"generator": {
+		"building_count": 8.0,
+		"generator_version": "world_generator.gd@0.5.0",
+		"map_size_m": 160.0,
+		"map_type": "Chinese Village",
+		"seed": 20260802.0,
+		"tree_density": 0.04
+	},
+	"map_id": "map.chapter01.sanhe_market",
+	"objects": [
+		{
+			"asset": "__generated__/road",
+			"asset_id": "generator.road",
+			"asset_name": "Road_00",
+			"asset_path": "",
+			"category": "Props",
+			"color": [
+				0.25,
+				0.19,
+				0.13,
+				1.0
+			],
+			"dimensions": [
+				144.0,
+				0.08,
+				5.5
+			],
+			"generator_role": "road",
+			"generator_version": "0.5.0",
+			"kind": "primitive",
+			"position": [
+				0.0,
+				0.0399999991059303,
+				0.0
+			],
+			"primitive_type": "road",
+			"rotation": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"scale": [
+				1.0,
+				1.0,
+				1.0
+			]
+		},
+		{
+			"asset": "__generated__/road",
+			"asset_id": "generator.road",
+			"asset_name": "Road_01",
+			"asset_path": "",
+			"category": "Props",
+			"color": [
+				0.25,
+				0.19,
+				0.13,
+				1.0
+			],
+			"dimensions": [
+				104.0,
+				0.08,
+				4.0
+			],
+			"generator_role": "road",
+			"generator_version": "0.5.0",
+			"kind": "primitive",
+			"position": [
+				-19.2000007629395,
+				0.0399999991059303,
+				0.0
+			],
+			"primitive_type": "road",
+			"rotation": [
+				0.0,
+				90.0,
+				0.0
+			],
+			"scale": [
+				1.0,
+				1.0,
+				1.0
+			]
+		},
+		{
+			"asset": "__generated__/road",
+			"asset_id": "generator.road",
+			"asset_name": "Road_02",
+			"asset_path": "",
+			"category": "Props",
+			"color": [
+				0.25,
+				0.19,
+				0.13,
+				1.0
+			],
+			"dimensions": [
+				67.2,
+				0.08,
+				3.5
+			],
+			"generator_role": "road",
+			"generator_version": "0.5.0",
+			"kind": "primitive",
+			"position": [
+				32.0,
+				0.0399999991059303,
+				28.7999992370605
+			],
+			"primitive_type": "road",
+			"rotation": [
+				0.0,
+				-28.0,
+				0.0
+			],
+			"scale": [
+				1.0,
+				1.0,
+				1.0
+			]
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/building_residence_a_validation_01_game_ready_lod0",
+			"asset_id": "art.validation.environment.building.building_residence_a_validation_01",
+			"asset_name": "building_residence_a_validation_01",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/building_residence_a_validation_01_game_ready_lod0.glb",
+			"category": "Buildings",
+			"generator_index": 0,
+			"generator_role": "building",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				47.6490058898926,
+				0.0,
+				12.9598960876465
+			],
+			"rotation": [
+				0.0,
+				150.974807739258,
+				0.0
+			],
+			"scale": [
+				6.64274340867996,
+				6.64274340867996,
+				6.64274340867996
+			],
+			"validation_scale_multiplier": 7.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/building_tea_house_a_validation_01_game_ready_lod0",
+			"asset_id": "art.validation.environment.building.building_tea_house_a_validation_01",
+			"asset_name": "building_tea_house_a_validation_01",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/building_tea_house_a_validation_01_game_ready_lod0.glb",
+			"category": "Buildings",
+			"generator_index": 1,
+			"generator_role": "building",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				20.9982757568359,
+				0.0,
+				-6.34233474731445
+			],
+			"rotation": [
+				0.0,
+				179.587860107422,
+				0.0
+			],
+			"scale": [
+				6.92443084716797,
+				6.92443084716797,
+				6.92443084716797
+			],
+			"validation_scale_multiplier": 7.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/building_grain_warehouse_a_validation_01_game_ready_lod0",
+			"asset_id": "art.validation.environment.building.building_grain_warehouse_a_validation_01",
+			"asset_name": "building_grain_warehouse_a_validation_01",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/building_grain_warehouse_a_validation_01_game_ready_lod0.glb",
+			"category": "Buildings",
+			"generator_index": 2,
+			"generator_role": "building",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				-24.2058734893799,
+				0.0,
+				-22.5139675140381
+			],
+			"rotation": [
+				0.0,
+				83.2358474731445,
+				0.0
+			],
+			"scale": [
+				7.01850509643555,
+				7.01850509643555,
+				7.01850509643555
+			],
+			"validation_scale_multiplier": 7.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/building_waystation_guesthouse_a_validation_01_game_ready_lod0",
+			"asset_id": "art.validation.environment.building.building_waystation_guesthouse_a_validation_01",
+			"asset_name": "building_waystation_guesthouse_a_validation_01",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/building_waystation_guesthouse_a_validation_01_game_ready_lod0.glb",
+			"category": "Buildings",
+			"generator_index": 3,
+			"generator_role": "building",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				-31.4798126220703,
+				0.0,
+				9.49853992462158
+			],
+			"rotation": [
+				0.0,
+				5.88994693756104,
+				0.0
+			],
+			"scale": [
+				6.33733713626862,
+				6.33733713626862,
+				6.33733713626862
+			],
+			"validation_scale_multiplier": 7.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/building_residence_a_validation_01_game_ready_lod0",
+			"asset_id": "art.validation.environment.building.building_residence_a_validation_01",
+			"asset_name": "building_residence_a_validation_01",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/building_residence_a_validation_01_game_ready_lod0.glb",
+			"category": "Buildings",
+			"generator_index": 4,
+			"generator_role": "building",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				38.6093673706055,
+				0.0,
+				7.83069038391113
+			],
+			"rotation": [
+				0.0,
+				-1.31247282028198,
+				0.0
+			],
+			"scale": [
+				7.44957637786865,
+				7.44957637786865,
+				7.44957637786865
+			],
+			"validation_scale_multiplier": 7.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/building_tea_house_a_validation_01_game_ready_lod0",
+			"asset_id": "art.validation.environment.building.building_tea_house_a_validation_01",
+			"asset_name": "building_tea_house_a_validation_01",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/building_tea_house_a_validation_01_game_ready_lod0.glb",
+			"category": "Buildings",
+			"generator_index": 5,
+			"generator_role": "building",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				16.7307262420654,
+				0.0,
+				27.8084716796875
+			],
+			"rotation": [
+				0.0,
+				159.453842163086,
+				0.0
+			],
+			"scale": [
+				7.60209822654724,
+				7.60209822654724,
+				7.60209822654724
+			],
+			"validation_scale_multiplier": 7.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/building_grain_warehouse_a_validation_01_game_ready_lod0",
+			"asset_id": "art.validation.environment.building.building_grain_warehouse_a_validation_01",
+			"asset_name": "building_grain_warehouse_a_validation_01",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/building_grain_warehouse_a_validation_01_game_ready_lod0.glb",
+			"category": "Buildings",
+			"generator_index": 6,
+			"generator_role": "building",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				-44.9763984680176,
+				0.0,
+				8.10016536712646
+			],
+			"rotation": [
+				0.0,
+				5.25924682617188,
+				0.0
+			],
+			"scale": [
+				6.69734662771225,
+				6.69734662771225,
+				6.69734662771225
+			],
+			"validation_scale_multiplier": 7.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/building_waystation_guesthouse_a_validation_01_game_ready_lod0",
+			"asset_id": "art.validation.environment.building.building_waystation_guesthouse_a_validation_01",
+			"asset_name": "building_waystation_guesthouse_a_validation_01",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/building_waystation_guesthouse_a_validation_01_game_ready_lod0.glb",
+			"category": "Buildings",
+			"generator_index": 7,
+			"generator_role": "building",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				-27.3373546600342,
+				0.0,
+				-10.7823085784912
+			],
+			"rotation": [
+				0.0,
+				84.0723419189453,
+				0.0
+			],
+			"scale": [
+				6.38571900129318,
+				6.38571900129318,
+				6.38571900129318
+			],
+			"validation_scale_multiplier": 7.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0",
+			"asset_id": "art.validation.environment.vegetation.vegetation_withered_tree_a_validation_01_structured",
+			"asset_name": "vegetation_withered_tree_a_validation_01_structured",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb",
+			"category": "Trees",
+			"generator_index": 0,
+			"generator_role": "tree",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				-48.3502616882324,
+				0.0,
+				44.7605514526367
+			],
+			"rotation": [
+				0.0,
+				67.1893005371094,
+				0.0
+			],
+			"scale": [
+				5.64678192138672,
+				5.64678192138672,
+				5.64678192138672
+			],
+			"validation_scale_multiplier": 5.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0",
+			"asset_id": "art.validation.environment.vegetation.vegetation_willow_tree_a_validation_01_structured",
+			"asset_name": "vegetation_willow_tree_a_validation_01_structured",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb",
+			"category": "Trees",
+			"generator_index": 1,
+			"generator_role": "tree",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				-9.28901672363281,
+				0.0,
+				13.4653091430664
+			],
+			"rotation": [
+				0.0,
+				32.4537315368652,
+				0.0
+			],
+			"scale": [
+				5.56513726711273,
+				5.56513726711273,
+				5.56513726711273
+			],
+			"validation_scale_multiplier": 5.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0",
+			"asset_id": "art.validation.environment.vegetation.vegetation_withered_tree_a_validation_01_structured",
+			"asset_name": "vegetation_withered_tree_a_validation_01_structured",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb",
+			"category": "Trees",
+			"generator_index": 2,
+			"generator_role": "tree",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				12.7681579589844,
+				0.0,
+				-41.3760566711426
+			],
+			"rotation": [
+				0.0,
+				179.070693969727,
+				0.0
+			],
+			"scale": [
+				4.33822840452194,
+				4.33822840452194,
+				4.33822840452194
+			],
+			"validation_scale_multiplier": 5.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0",
+			"asset_id": "art.validation.environment.vegetation.vegetation_broadleaf_tree_a_validation_01_structured",
+			"asset_name": "vegetation_broadleaf_tree_a_validation_01_structured",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb",
+			"category": "Trees",
+			"generator_index": 3,
+			"generator_role": "tree",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				-59.5085906982422,
+				0.0,
+				13.832405090332
+			],
+			"rotation": [
+				0.0,
+				6.95164060592651,
+				0.0
+			],
+			"scale": [
+				4.31436806917191,
+				4.31436806917191,
+				4.31436806917191
+			],
+			"validation_scale_multiplier": 5.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0",
+			"asset_id": "art.validation.environment.vegetation.vegetation_bamboo_cluster_a_validation_01_structured",
+			"asset_name": "vegetation_bamboo_cluster_a_validation_01_structured",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb",
+			"category": "Trees",
+			"generator_index": 4,
+			"generator_role": "tree",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				-44.2811660766602,
+				0.0,
+				41.4789199829102
+			],
+			"rotation": [
+				0.0,
+				276.925903320313,
+				0.0
+			],
+			"scale": [
+				5.34814417362213,
+				5.34814417362213,
+				5.34814417362213
+			],
+			"validation_scale_multiplier": 5.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0",
+			"asset_id": "art.validation.environment.vegetation.vegetation_willow_tree_a_validation_01_structured",
+			"asset_name": "vegetation_willow_tree_a_validation_01_structured",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb",
+			"category": "Trees",
+			"generator_index": 5,
+			"generator_role": "tree",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				12.4789505004883,
+				0.0,
+				-72.7800674438477
+			],
+			"rotation": [
+				0.0,
+				303.224517822266,
+				0.0
+			],
+			"scale": [
+				5.8018946647644,
+				5.8018946647644,
+				5.8018946647644
+			],
+			"validation_scale_multiplier": 5.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0",
+			"asset_id": "art.validation.environment.vegetation.vegetation_withered_tree_a_validation_01_structured",
+			"asset_name": "vegetation_withered_tree_a_validation_01_structured",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb",
+			"category": "Trees",
+			"generator_index": 6,
+			"generator_role": "tree",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				-46.770637512207,
+				0.0,
+				-76.5467224121094
+			],
+			"rotation": [
+				0.0,
+				73.1576766967773,
+				0.0
+			],
+			"scale": [
+				5.29234349727631,
+				5.29234349727631,
+				5.29234349727631
+			],
+			"validation_scale_multiplier": 5.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0",
+			"asset_id": "art.validation.environment.vegetation.vegetation_broadleaf_tree_a_validation_01_structured",
+			"asset_name": "vegetation_broadleaf_tree_a_validation_01_structured",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb",
+			"category": "Trees",
+			"generator_index": 7,
+			"generator_role": "tree",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				-57.329662322998,
+				0.0,
+				53.4389343261719
+			],
+			"rotation": [
+				0.0,
+				84.0067520141602,
+				0.0
+			],
+			"scale": [
+				5.95835626125336,
+				5.95835626125336,
+				5.95835626125336
+			],
+			"validation_scale_multiplier": 5.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0",
+			"asset_id": "art.validation.environment.vegetation.vegetation_bamboo_cluster_a_validation_01_structured",
+			"asset_name": "vegetation_bamboo_cluster_a_validation_01_structured",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb",
+			"category": "Trees",
+			"generator_index": 8,
+			"generator_role": "tree",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				-50.881404876709,
+				0.0,
+				-40.9089469909668
+			],
+			"rotation": [
+				0.0,
+				152.23078918457,
+				0.0
+			],
+			"scale": [
+				5.69036304950714,
+				5.69036304950714,
+				5.69036304950714
+			],
+			"validation_scale_multiplier": 5.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0",
+			"asset_id": "art.validation.environment.vegetation.vegetation_willow_tree_a_validation_01_structured",
+			"asset_name": "vegetation_willow_tree_a_validation_01_structured",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb",
+			"category": "Trees",
+			"generator_index": 9,
+			"generator_role": "tree",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				-64.2038116455078,
+				0.0,
+				-35.5509071350098
+			],
+			"rotation": [
+				0.0,
+				191.182586669922,
+				0.0
+			],
+			"scale": [
+				5.04069089889526,
+				5.04069089889526,
+				5.04069089889526
+			],
+			"validation_scale_multiplier": 5.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0",
+			"asset_id": "art.validation.environment.vegetation.vegetation_bamboo_cluster_a_validation_01_structured",
+			"asset_name": "vegetation_bamboo_cluster_a_validation_01_structured",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb",
+			"category": "Trees",
+			"generator_index": 10,
+			"generator_role": "tree",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				-38.2371940612793,
+				0.0,
+				71.1240081787109
+			],
+			"rotation": [
+				0.0,
+				163.07292175293,
+				0.0
+			],
+			"scale": [
+				6.10367119312286,
+				6.10367119312286,
+				6.10367119312286
+			],
+			"validation_scale_multiplier": 5.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0",
+			"asset_id": "art.validation.environment.vegetation.vegetation_willow_tree_a_validation_01_structured",
+			"asset_name": "vegetation_willow_tree_a_validation_01_structured",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb",
+			"category": "Trees",
+			"generator_index": 11,
+			"generator_role": "tree",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				-7.24708557128906,
+				0.0,
+				-54.5587730407715
+			],
+			"rotation": [
+				0.0,
+				335.648468017578,
+				0.0
+			],
+			"scale": [
+				4.74159300327301,
+				4.74159300327301,
+				4.74159300327301
+			],
+			"validation_scale_multiplier": 5.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0",
+			"asset_id": "art.validation.environment.vegetation.vegetation_withered_tree_a_validation_01_structured",
+			"asset_name": "vegetation_withered_tree_a_validation_01_structured",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb",
+			"category": "Trees",
+			"generator_index": 12,
+			"generator_role": "tree",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				-37.8103446960449,
+				0.0,
+				68.6148529052734
+			],
+			"rotation": [
+				0.0,
+				137.865829467773,
+				0.0
+			],
+			"scale": [
+				5.33953130245209,
+				5.33953130245209,
+				5.33953130245209
+			],
+			"validation_scale_multiplier": 5.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0",
+			"asset_id": "art.validation.environment.vegetation.vegetation_broadleaf_tree_a_validation_01_structured",
+			"asset_name": "vegetation_broadleaf_tree_a_validation_01_structured",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb",
+			"category": "Trees",
+			"generator_index": 13,
+			"generator_role": "tree",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				42.7658462524414,
+				0.0,
+				-71.2908401489258
+			],
+			"rotation": [
+				0.0,
+				84.1149673461914,
+				0.0
+			],
+			"scale": [
+				5.47353029251099,
+				5.47353029251099,
+				5.47353029251099
+			],
+			"validation_scale_multiplier": 5.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0",
+			"asset_id": "art.validation.environment.vegetation.vegetation_bamboo_cluster_a_validation_01_structured",
+			"asset_name": "vegetation_bamboo_cluster_a_validation_01_structured",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb",
+			"category": "Trees",
+			"generator_index": 14,
+			"generator_role": "tree",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				19.1159515380859,
+				0.0,
+				56.7390441894531
+			],
+			"rotation": [
+				0.0,
+				230.527084350586,
+				0.0
+			],
+			"scale": [
+				4.77958768606186,
+				4.77958768606186,
+				4.77958768606186
+			],
+			"validation_scale_multiplier": 5.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0",
+			"asset_id": "art.validation.environment.vegetation.vegetation_willow_tree_a_validation_01_structured",
+			"asset_name": "vegetation_willow_tree_a_validation_01_structured",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb",
+			"category": "Trees",
+			"generator_index": 15,
+			"generator_role": "tree",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				29.7765121459961,
+				0.0,
+				-47.3442344665527
+			],
+			"rotation": [
+				0.0,
+				235.280838012695,
+				0.0
+			],
+			"scale": [
+				5.31945705413818,
+				5.31945705413818,
+				5.31945705413818
+			],
+			"validation_scale_multiplier": 5.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/prop_market_stall_a_validation_01_game_ready_lod0",
+			"asset_id": "art.validation.environment.prop.prop_market_stall_a_validation_01",
+			"asset_name": "prop_market_stall_a_validation_01",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/prop_market_stall_a_validation_01_game_ready_lod0.glb",
+			"category": "Props",
+			"generator_index": 0,
+			"generator_role": "prop",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				46.0522193908691,
+				0.0,
+				11.2017459869385
+			],
+			"rotation": [
+				0.0,
+				55.3020362854004,
+				0.0
+			],
+			"scale": [
+				1.72737419605255,
+				1.72737419605255,
+				1.72737419605255
+			],
+			"validation_scale_multiplier": 2.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/prop_well_a_validation_01_game_ready_lod0",
+			"asset_id": "art.validation.environment.prop.prop_well_a_validation_01",
+			"asset_name": "prop_well_a_validation_01",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/prop_well_a_validation_01_game_ready_lod0.glb",
+			"category": "Props",
+			"generator_index": 2,
+			"generator_role": "prop",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				-25.8251190185547,
+				0.0,
+				-24.990047454834
+			],
+			"rotation": [
+				0.0,
+				45.1545906066895,
+				0.0
+			],
+			"scale": [
+				2.11660432815552,
+				2.11660432815552,
+				2.11660432815552
+			],
+			"validation_scale_multiplier": 2.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/prop_clay_jar_a_validation_01_game_ready_lod0",
+			"asset_id": "art.validation.environment.prop.prop_clay_jar_a_validation_01",
+			"asset_name": "prop_clay_jar_a_validation_01",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/prop_clay_jar_a_validation_01_game_ready_lod0.glb",
+			"category": "Props",
+			"generator_index": 4,
+			"generator_role": "prop",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				34.7935638427734,
+				0.0,
+				8.04706954956055
+			],
+			"rotation": [
+				0.0,
+				339.048645019531,
+				0.0
+			],
+			"scale": [
+				2.2699408531189,
+				2.2699408531189,
+				2.2699408531189
+			],
+			"validation_scale_multiplier": 2.0
+		},
+		{
+			"asset": "assets/source/environment/validation/task_076/game_ready_glb/prop_bamboo_fence_segment_a_validation_01_game_ready_lod0",
+			"asset_id": "art.validation.environment.prop.prop_bamboo_fence_segment_a_validation_01",
+			"asset_name": "prop_bamboo_fence_segment_a_validation_01",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/prop_bamboo_fence_segment_a_validation_01_game_ready_lod0.glb",
+			"category": "Props",
+			"generator_index": 6,
+			"generator_role": "prop",
+			"generator_version": "0.5.0",
+			"kind": "asset",
+			"position": [
+				-48.5685234069824,
+				0.0,
+				6.97172164916992
+			],
+			"rotation": [
+				0.0,
+				285.498779296875,
+				0.0
+			],
+			"scale": [
+				2.13714241981506,
+				2.13714241981506,
+				2.13714241981506
+			],
+			"validation_scale_multiplier": 2.0
+		},
+		{
+			"asset_id": "art.validation.environment.water.stream_segment_a",
+			"asset_name": "water_stream_segment_a_validation_01_structured_game_ready_lod0",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/water_stream_segment_a_validation_01_structured_game_ready_lod0.glb",
+			"category": "Props",
+			"generator_role": "water",
+			"generator_version": "scene_generator.map.chapter01.sanhe_market@1",
+			"kind": "asset",
+			"position": [
+				0.0,
+				0.05,
+				48.0
+			],
+			"rotation": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"scale": [
+				18.0,
+				1.0,
+				4.0
+			]
+		},
+		{
+			"asset_id": "art.validation.environment.bridge.stone_arch_a",
+			"asset_name": "bridge_stone_arch_a_validation_01_game_ready_lod0",
+			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/bridge_stone_arch_a_validation_01_game_ready_lod0.glb",
+			"category": "Props",
+			"generator_role": "bridge",
+			"generator_version": "scene_generator.map.chapter01.sanhe_market@1",
+			"kind": "asset",
+			"position": [
+				0.0,
+				0.35,
+				48.0
+			],
+			"rotation": [
+				0.0,
+				90.0,
+				0.0
+			],
+			"scale": [
+				5.5,
+				2.0,
+				4.0
+			]
+		}
+	],
+	"scene_mode": "layered_runtime_validation",
+	"status": "validation",
+	"water_modules": [
+		{
+			"asset_id": "art.validation.environment.water.stream_segment_a",
+			"filename": "water_stream_segment_a_validation_01_structured_game_ready_lod0.glb",
+			"position": [
+				0.0,
+				0.05,
+				48.0
+			],
+			"role": "water_surface_preview",
+			"rotation": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"scale": [
+				18.0,
+				1.0,
+				4.0
+			]
+		}
+	],
+	"zones": [
+		{
+			"center": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"kind": "rest_and_dialogue",
+			"radius": 18.0,
+			"shape": "circle",
+			"zone_id": "sanhe_market_square"
+		},
+		{
+			"center": [
+				42.0,
+				0.0,
+				-18.0
+			],
+			"kind": "quest_anchor",
+			"radius": 12.0,
+			"shape": "circle",
+			"zone_id": "grain_yard"
+		},
+		{
+			"center": [
+				0.0,
+				0.0,
+				39.0
+			],
+			"kind": "waterfront_interaction",
+			"shape": "rect",
+			"size": [
+				42.0,
+				2.0,
+				8.0
+			],
+			"zone_id": "stone_quay"
+		}
+	]
+}

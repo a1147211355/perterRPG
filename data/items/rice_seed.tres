@@ -7,6 +7,6 @@ script = ExtResource("1_item_data")
 item_id = "item.material.rice_seed"
 display_name = "稻种"
 category = "任务物品"
-description = "青溪村田地使用的稻种，记录为任务内容验证物品。"
+description = "三河集粮田使用的稻种，记录为任务内容验证物品。"
 max_stack = 99
 value = 0

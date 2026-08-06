@@ -34,8 +34,8 @@ func validate_player_command(session: BattleSession, command: BattleCommand) -> 
 		return _invalid("MP 不足: " + actor.data.display_name)
 	if actor.has_skill_cooldown(command.skill_id):
 		return _invalid("技能冷却中: " + skill.display_name)
-	if skill.resource_cost > 0 and not actor.can_spend_protection_resource(skill.resource_cost):
-		return _invalid("保护资源不足: " + actor.data.display_name)
+	if skill.resource_cost > 0 and not actor.can_spend_resource(skill.resource_cost):
+		return _invalid("专精资源不足: " + actor.data.display_name)
 	if skill.delay_rounds > 0 and actor.has_active_delayed_action():
 		return _invalid("同一角色同时只能维持一个延迟技能")
 
@@ -51,6 +51,8 @@ func validate_player_command(session: BattleSession, command: BattleCommand) -> 
 				return _invalid("基础行动不能作为职业技能提交")
 			if not actor.data.skill_ids.has(command.skill_id):
 				return _invalid("角色未装备该技能: " + command.skill_id)
+			if skill.specialization_id != "" and skill.specialization_id != actor.data.specialization_id:
+				return _invalid("技能不属于当前专精: " + skill.display_name)
 		_:
 			return _invalid("未知行动类型")
 

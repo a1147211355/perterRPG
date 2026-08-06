@@ -5,7 +5,7 @@ extends RefCounted
 ## The analyzer intentionally reports estimates for render cost and LOD; it is
 ## not a replacement for a runtime profiler.
 
-const SUPPORTED_EXTENSIONS := ["glb", "gltf", "tscn"]
+const SUPPORTED_EXTENSIONS := ["glb", "gltf", "fbx", "tscn"]
 
 func analyze(path: String, manifest: Dictionary = {}) -> Dictionary:
 	var normalized_path := path.strip_edges()
@@ -49,7 +49,10 @@ func _empty_analysis() -> Dictionary:
 	return {
 		"node_count": 0,
 		"mesh_count": 0,
+		"surface_count": 0,
+		"vertex_count": 0,
 		"triangle_count": 0,
+		"face_count": 0,
 		"bounds": {
 			"min": [0.0, 0.0, 0.0],
 			"max": [0.0, 0.0, 0.0],
@@ -60,7 +63,11 @@ func _empty_analysis() -> Dictionary:
 		"materials": [],
 		"material_count": 0,
 		"textures": [],
+		"texture_details": [],
 		"texture_count": 0,
+		"largest_texture": {"path": "", "width": 0, "height": 0},
+		"has_uv": false,
+		"has_normals": false,
 		"skeletons": [],
 		"bone_count": 0,
 		"animations": [],
@@ -83,12 +90,17 @@ func _analyze_instance(instance: Node) -> Dictionary:
 	var materials: Array[String] = []
 	var texture_keys: Dictionary = {}
 	var textures: Array[String] = []
+	var texture_details: Array[Dictionary] = []
 	var skeletons: Array[Dictionary] = []
 	var animations: Array[String] = []
 	var lod_levels: Array[Dictionary] = []
 	var visibility_ranges: Array[Dictionary] = []
 	var mesh_count := 0
+	var surface_count := 0
+	var vertex_count := 0
 	var triangle_count := 0
+	var has_uv := false
+	var has_normals := false
 	var bone_count := 0
 	var collision_count := 0
 	var mesh_nodes: Array[Node] = []
@@ -104,6 +116,15 @@ func _analyze_instance(instance: Node) -> Dictionary:
 			continue
 		mesh_count += 1
 		triangle_count += _triangle_count(mesh)
+		for surface_index in mesh.get_surface_count():
+			surface_count += 1
+			var surface_arrays := mesh.surface_get_arrays(surface_index)
+			if surface_arrays.size() > Mesh.ARRAY_VERTEX and surface_arrays[Mesh.ARRAY_VERTEX] is PackedVector3Array:
+				vertex_count += (surface_arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+			if surface_arrays.size() > Mesh.ARRAY_NORMAL and surface_arrays[Mesh.ARRAY_NORMAL] is PackedVector3Array:
+				has_normals = true
+			if surface_arrays.size() > Mesh.ARRAY_TEX_UV and surface_arrays[Mesh.ARRAY_TEX_UV] is PackedVector2Array:
+				has_uv = true
 		var mesh_bounds := mesh_instance.get_aabb()
 		var corners := _aabb_corners(mesh_bounds)
 		var root_transform := Transform3D.IDENTITY
@@ -120,7 +141,7 @@ func _analyze_instance(instance: Node) -> Dictionary:
 				bounds_max = bounds_max.max(world_corner)
 		var mesh_materials := _mesh_materials(mesh_instance, mesh)
 		for material in mesh_materials:
-			_collect_material(material, material_keys, materials, texture_keys, textures)
+			_collect_material(material, material_keys, materials, texture_keys, textures, texture_details)
 		if mesh_instance is GeometryInstance3D:
 			var geometry := mesh_instance as GeometryInstance3D
 			if geometry.visibility_range_end > 0.0 or geometry.visibility_range_begin > 0.0:
@@ -181,11 +202,24 @@ func _analyze_instance(instance: Node) -> Dictionary:
 		analysis["pivot_offset_m"] = _vector3_array(root_pivot - bounds_min)
 	analysis["pivot"] = _vector3_array(root_pivot)
 	analysis["mesh_count"] = mesh_count
+	analysis["surface_count"] = surface_count
+	analysis["vertex_count"] = vertex_count
 	analysis["triangle_count"] = triangle_count
+	analysis["face_count"] = triangle_count
 	analysis["materials"] = materials
 	analysis["material_count"] = materials.size()
 	analysis["textures"] = textures
+	analysis["texture_details"] = texture_details
 	analysis["texture_count"] = textures.size()
+	analysis["has_uv"] = has_uv
+	analysis["has_normals"] = has_normals
+	var largest_texture := {"path": "", "width": 0, "height": 0}
+	for texture_detail in texture_details:
+		var area := int(texture_detail.get("width", 0)) * int(texture_detail.get("height", 0))
+		var largest_area := int(largest_texture.get("width", 0)) * int(largest_texture.get("height", 0))
+		if area > largest_area:
+			largest_texture = texture_detail.duplicate(true)
+	analysis["largest_texture"] = largest_texture
 	analysis["skeletons"] = skeletons
 	analysis["bone_count"] = bone_count
 	analysis["animations"] = animations
@@ -230,7 +264,7 @@ func _triangle_count(mesh: Mesh) -> int:
 				total += maxi(count - 2, 0)
 	return total
 
-func _collect_material(material: Material, material_keys: Dictionary, materials: Array[String], texture_keys: Dictionary, textures: Array[String]) -> void:
+func _collect_material(material: Material, material_keys: Dictionary, materials: Array[String], texture_keys: Dictionary, textures: Array[String], texture_details: Array[Dictionary]) -> void:
 	if material == null:
 		return
 	var key := _resource_key(material)
@@ -248,7 +282,14 @@ func _collect_material(material: Material, material_keys: Dictionary, materials:
 			var texture_key := _resource_key(value)
 			if not texture_keys.has(texture_key):
 				texture_keys[texture_key] = true
-				textures.append(_resource_label(value))
+				var texture_path := _resource_label(value)
+				textures.append(texture_path)
+				texture_details.append({
+					"path": texture_path,
+					"width": value.get_width(),
+					"height": value.get_height(),
+					"format": value.get_class(),
+				})
 
 func _resource_key(resource: Resource) -> String:
 	if resource == null:

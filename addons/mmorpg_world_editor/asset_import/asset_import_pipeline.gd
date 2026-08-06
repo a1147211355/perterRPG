@@ -10,7 +10,7 @@ const DATABASE_SCRIPT := preload("res://addons/mmorpg_world_editor/asset_import/
 
 const PRIMARY_ASSET_ROOT := "res://Assets"
 const PROJECT_ASSET_ROOT := "res://assets/3d"
-const DATABASE_PATH := "res://data/world_editor/asset_database.json"
+const DATABASE_PATH := "res://data/world_editor/legacy_asset_database.json"
 const SUPPORTED_EXTENSIONS := ["glb", "gltf", "tscn"]
 
 var analyzer: RefCounted

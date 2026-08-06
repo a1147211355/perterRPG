@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = "skill.chapter01.zhenyue.counter"
+display_name = "镇岳·承岳反击"
+description = "消耗两格军势，对一名敌人造成承伤转化伤害。"
+effect_type = 0
+content_status = "validation"
+class_id = "class.xuange"
+specialization_id = "spec.xuange.zhenyue"
+power = 24
+mp_cost = 10
+target_type = 1
+resource_cost = 2
+cooldown_rounds = 2

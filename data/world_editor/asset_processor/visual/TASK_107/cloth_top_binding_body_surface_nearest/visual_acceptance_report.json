@@ -1,0 +1,100 @@
+{
+	"actions_checked": [
+		{
+			"action": "idle",
+			"body": "idle_Slot",
+			"cloth": "idle_Slot",
+			"status": "resolved"
+		},
+		{
+			"action": "walk",
+			"body": "walk_Slot",
+			"cloth": "walk_Slot",
+			"status": "resolved"
+		},
+		{
+			"action": "attack",
+			"body": "attack_Slot",
+			"cloth": "attack_Slot",
+			"status": "resolved"
+		},
+		{
+			"action": "skill",
+			"body": "cast_Slot",
+			"cloth": "cast_Slot",
+			"status": "resolved"
+		},
+		{
+			"action": "down",
+			"body": "death_Slot",
+			"cloth": "death_Slot",
+			"status": "resolved"
+		},
+		{
+			"action": "attack",
+			"body": "attack_Slot",
+			"cloth": "attack_Slot",
+			"status": "resolved"
+		}
+	],
+	"asset_id": "art.validation.chapter01.shared_armor_set_a.cloth_top",
+	"body_fit_status": "pending_user_visual_acceptance",
+	"body_mesh_exported": false,
+	"body_path": "res://Assets_Game/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source/human_body_base_source_game.glb",
+	"camera_profile": {
+		"camera_positions": [
+			[
+				2.2,
+				2.95,
+				2.2
+			],
+			[
+				-2.2,
+				2.95,
+				2.2
+			]
+		],
+		"downward_pitch_degrees": 35.0,
+		"fov_degrees": 35.0,
+		"horizontal_diagonal_degrees": 45.0,
+		"projection": "perspective",
+		"resolution": [
+			1280,
+			720
+		]
+	},
+	"cloth_binding_validation_path": "res://data/world_editor/asset_processor/TASK_107/cloth_top_binding/cloth_top_bound_surface_source.glb",
+	"component_id": "cloth_top",
+	"manual_visual_acceptance_required": true,
+	"notes": [
+		"The TASK_106 body is shown only as a non-exported clothing-fitting reference.",
+		"The derived cloth GLB contains one wearable mesh and the shared 68-bone skeleton; the original Raw GLB remains unchanged.",
+		"This evidence is not a final runtime registration and does not approve topology reduction or a retopology/bake plan."
+	],
+	"physics_collision_generated": false,
+	"runtime_scale_xyz": [
+		0.667849004268646,
+		1.48077201843262,
+		1.65787303447723
+	],
+	"schema": "task_107_component_binding_fixed_oblique_evidence_v1",
+	"screenshots": [
+		"res://data/world_editor/asset_processor/visual/TASK_107/cloth_top_binding_body_surface_nearest/cloth_top_binding_rest_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_107/cloth_top_binding_body_surface_nearest/cloth_top_binding_idle_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_107/cloth_top_binding_body_surface_nearest/cloth_top_binding_walk_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_107/cloth_top_binding_body_surface_nearest/cloth_top_binding_attack_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_107/cloth_top_binding_body_surface_nearest/cloth_top_binding_cast_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_107/cloth_top_binding_body_surface_nearest/cloth_top_binding_death_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_107/cloth_top_binding_body_surface_nearest/cloth_top_binding_attack_opposite_45deg.png"
+	],
+	"skinning_status": "present",
+	"status": "waiting_user_acceptance",
+	"target_body_id": "art.validation.chapter01.human_body_base",
+	"target_skeleton_id": "rig.humanoid.chapter01.v1",
+	"task_id": "TASK_107",
+	"wearable_bounds_m": [
+		0.680000007152557,
+		0.779999971389771,
+		0.419999986886978
+	]
+}

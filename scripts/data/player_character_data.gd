@@ -4,10 +4,10 @@ class_name PlayerCharacterData
 ## Static starting data for the single-player exploration character.
 ## Runtime changes are kept in PlayerCharacterState instead of this resource.
 
-@export var character_id: String = "character.player.qingxi_warrior"
-@export var display_name: String = "青溪行者"
+@export var character_id: String = "character.player_avatar"
+@export var display_name: String = "三河行者"
 @export var role_name: String = "重甲战士"
-@export var portrait_path: String = "res://assets/3d/characters/player/CN_Player_Warrior_Brute_A_front.png"
+@export var portrait_path: String = ""
 @export var starting_level: int = 1
 @export var starting_experience: int = 0
 @export var starting_gold: int = 0

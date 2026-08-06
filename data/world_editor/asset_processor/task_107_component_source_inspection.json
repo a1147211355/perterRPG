@@ -1,0 +1,31 @@
+{
+  "schema": "task_107_component_source_inspection_v1",
+  "task_id": "TASK_107",
+  "status": "source_present_read_only_preflight_pending_individual_gate",
+  "inspection_scope": "read_only_glb_structure_only",
+  "source_glb_dir": "res://Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/",
+  "source_glb_count": 8,
+  "all_expected_filenames_present": true,
+  "processor_run": false,
+  "godot_import_run": false,
+  "runtime_registration": false,
+  "records": [
+    {"component_id": "boots", "source_glb": "boots_source.glb", "sha256": "7d5fd6faa9eb42fdcdee8ff919676ddb520484eeb4c8aa45f3f3677d392668aa", "bytes": 34079820, "triangles": 50000, "meshes": 1, "materials": 1, "textures": 3, "largest_texture": "4096x4096", "animations": 0, "skins": 0, "bones": 0, "dimensions_m": [0.311387, 0.824009, 0.878323]},
+    {"component_id": "bracers", "source_glb": "bracers_source.glb", "sha256": "5f49e822e2fde74b72646bfe8d0e6e3c67de4c068c72ac28cc29f68333b2a162", "bytes": 32194820, "triangles": 50004, "meshes": 1, "materials": 1, "textures": 3, "largest_texture": "4096x4096", "animations": 0, "skins": 0, "bones": 0, "dimensions_m": [0.445935, 0.856465, 1.043715]},
+    {"component_id": "cape_or_sash", "source_glb": "cape_or_sash_source.glb", "sha256": "a54b5ed38147fa5d7c9fee4224f928582d14250e2337c9bfc8dc610cc91ed9cf", "bytes": 38983040, "triangles": 50000, "meshes": 1, "materials": 1, "textures": 3, "largest_texture": "4096x4096", "animations": 0, "skins": 0, "bones": 0, "dimensions_m": [0.224083, 0.041014, 1.184573]},
+    {"component_id": "cloth_top", "source_glb": "cloth_top_source.glb", "sha256": "20c273bde2178907ed8ef1c4adca9a0e1b1a94006f2a121f89db7b77f0edf5c7", "bytes": 21933092, "triangles": 49994, "meshes": 1, "materials": 1, "textures": 3, "largest_texture": "4096x4096", "animations": 0, "skins": 0, "bones": 0, "dimensions_m": [0.898532, 0.426512, 1.098009]},
+    {"component_id": "shoulder_left", "source_glb": "shoulder_left_source.glb", "sha256": "94a04093204a196f690666bcb758f6baa64d4bb0b049bce03b536d0f6654bd00", "bytes": 44510736, "triangles": 49992, "meshes": 1, "materials": 1, "textures": 3, "largest_texture": "4096x4096", "animations": 0, "skins": 0, "bones": 0, "dimensions_m": [0.825582, 0.827779, 0.930213]},
+    {"component_id": "shoulder_right", "source_glb": "shoulder_right_source.glb", "sha256": "770ce5fc55dd07f4ec6148804878385166849e77047dc667ed33a9bceab19325", "bytes": 40892640, "triangles": 49940, "meshes": 1, "materials": 1, "textures": 3, "largest_texture": "4096x4096", "animations": 0, "skins": 0, "bones": 0, "dimensions_m": [0.94891, 0.96751, 0.72468]},
+    {"component_id": "trousers", "source_glb": "trousers_source.glb", "sha256": "fc7087e9abbf71c1a82c7e1ce1b655835d26fca99259bc46691ea1e6087c2b3e", "bytes": 27450992, "triangles": 50000, "meshes": 1, "materials": 1, "textures": 3, "largest_texture": "4096x4096", "animations": 0, "skins": 0, "bones": 0, "dimensions_m": [0.517127, 0.316962, 1.128627]},
+    {"component_id": "waist_belt", "source_glb": "waist_belt_source.glb", "sha256": "26cc5bb67539e28cb8c36d625aa0159ca310d9e3c9cb73b2c3b184a0d3b3d210", "bytes": 36281100, "triangles": 50000, "meshes": 1, "materials": 1, "textures": 3, "largest_texture": "4096x4096", "animations": 0, "skins": 0, "bones": 0, "dimensions_m": [1.092684, 1.099251, 0.336058]}
+  ],
+  "findings": [
+    "All eight expected filenames are present in the unified source directory.",
+    "Every source is structurally one mesh, one material and approximately the Hunyuan 5万 source budget.",
+    "Rigid attachment sources have no skins, bones or animations, which is consistent with action_model=false and skinning_required=false; bone-mount gate remains pending.",
+    "Deformable clothing sources have no skins or bones; this is not a final pass for skinning_required=true and remains a downstream body-fitting/binding gate.",
+    "All sources embed 4K textures; the 2K contract budget must be enforced only in the later single-component processor run without modifying raw GLBs.",
+    "This structural scan does not replace the single-component visual check for hidden human/body geometry or fixed-oblique Godot evidence."
+  ],
+  "next_action": "Do not batch process. Select one component for the first formal gate (recommended order: cloth_top), then run only that component's contract after the user confirms the source is the intended isolated asset."
+}

@@ -210,3 +210,9 @@ Codex 架构审核：
 最终结果：
 
 已在青溪村 `BattleEntry` 附近加入“战斗试炼使”，右键后可显示“进入试炼”按钮并请求加载独立真人模型 5 对 3 战斗场景。当前等待用户前台确认 NPC 可见性、交互位置、按钮操作和 3D 阵型表现；正式 `GameFlow`、战斗返回和正式敌方模型仍属于后续任务。
+
+## TASK_132 源目录迁移说明（2026-08-05）
+
+- 本任务正文中的 `Assets_RAW/TASK_###/` 混合目录路径是迁移前历史记录，保留用于追溯，机器不得继续依赖旧路径。
+- TASK_132 已执行统一源资产目录迁移（SHA-256 前后一致）：源图片 → `Assets_RAW/Source_Images/`，未修改源 GLB → `Assets_RAW/Source_GLB/`（canonical 同 basename `TASK_###_<content_slug>.<ext>`），PBR 材质贴图 → `Assets_PROCESSING/Textures/`，可变加工副本 → `Assets_PROCESSING/GLB/TASK_###/<content_slug>/`，合同 → `data/asset_pipeline/contracts/TASK_###/`，HANDOFF/README → `data/asset_pipeline/handoffs/TASK_###/`。
+- 新源资产一律按上述统一目录投放，禁止再创建混合 `Assets_RAW/TASK_###/` 目录；完整 old→new 映射见 `data/asset_pipeline/manifests/task132_source_asset_migration_manifest.json`。

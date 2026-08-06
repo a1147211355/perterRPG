@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = "skill.chapter01.ciyou.renewal"
+display_name = "慈佑·回春"
+description = "快速恢复一名队友的生命，并积累一层慈印。"
+effect_type = 2
+content_status = "validation"
+class_id = "class.lingqi"
+specialization_id = "spec.lingqi.ciyou"
+power = 32
+mp_cost = 12
+target_type = 3
+resource_gain = 1

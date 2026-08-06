@@ -1,0 +1,29 @@
+{
+	"errors": [],
+	"ok": true,
+	"post_generation_gate": {
+		"blocked": 0,
+		"completed": 0,
+		"output_root": "res://Assets_Game/_task085_gate_smoke",
+		"processed_assets": 0,
+		"report_path": "res://data/world_editor/asset_processor/TASK_085_gate_smoke.json",
+		"required": true,
+		"schema": "asset_processor_post_glb_gate_v1",
+		"source_root": "res://Assets_RAW",
+		"status": "passed"
+	},
+	"processed": [],
+	"root": "res://Assets_RAW",
+	"summary": {
+		"asset_count": 0,
+		"blocked": 0,
+		"bytes_reduction_percent": 0.0,
+		"completed": 0,
+		"output_bytes": 0,
+		"output_triangles": 0,
+		"source_bytes": 0,
+		"source_triangles": 0,
+		"triangles_reduction_percent": 0.0
+	},
+	"warnings": []
+}

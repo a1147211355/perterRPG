@@ -24,6 +24,9 @@
 | `npc.chapter01.bai_he` | 白河 | `planned` | [npc.chapter01.bai_he.md](characters/npc.chapter01.bai_he.md) |
 | `npc.chapter01.liang_si` | 梁祀 | `planned` | [npc.chapter01.liang_si.md](characters/npc.chapter01.liang_si.md) |
 | `entity.chapter01.unannounced_lord` | 无告君 | `confirmed` | [entity.chapter01.unannounced_lord.md](characters/entity.chapter01.unannounced_lord.md) |
+| `enemy.chapter01.yellow_scarf.common_a` | 黄巾步卒（普通敌人母版） | `planned` | [enemy.chapter01.yellow_scarf.common_a.md](characters/enemy.chapter01.yellow_scarf.common_a.md) |
+| `monster.chapter01.locust_swarm` | 枯蝗实体（怪物母版） | `planned` | [monster.chapter01.locust_swarm.md](monsters/monster.chapter01.locust_swarm.md) |
+| `monster.chapter01.corrupted_wildlife_a` | 腐化野兽（怪物母版） | `planned` | [monster.chapter01.corrupted_wildlife_a.md](monsters/monster.chapter01.corrupted_wildlife_a.md) |
 
 ## 种族
 
@@ -69,7 +72,6 @@
 | `map.chapter01.wuhui_waterways` | 吴会水网 | `planned` | [map.chapter01.wuhui_waterways.md](maps/map.chapter01.wuhui_waterways.md) |
 | `map.chapter01.withered_locust_waste` | 枯蝗荒原 | `planned` | [map.chapter01.withered_locust_waste.md](maps/map.chapter01.withered_locust_waste.md) |
 | `map.chapter01.withered_locust_altar_arena` | 枯蝗祭坛战斗区 | `validation` | [map.chapter01.withered_locust_altar_arena.md](maps/map.chapter01.withered_locust_altar_arena.md) |
-| `map.misty_valley_village_v2` | 青溪村验证地图 | `validation` | [map.misty_valley_village_v2.md](maps/map.misty_valley_village_v2.md) |
 
 ## 交叉文档
 
@@ -79,5 +81,6 @@
 - [游戏内容数据库](GAME_CONTENT_DATABASE.md)：所有稳定 ID、状态、运行时来源和登记关系。
 - [战斗设计](BATTLE_DESIGN.md)：回合制、职业、专精和副本战斗规则。
 - [美术指南](ART_GUIDE.md)：角色比例、阵营/种族外观、地图和资源规范。
+- [资源交接规范](ART_RESOURCE_HANDOFF.md)：参考图、3D 模型、角色动作、资源 manifest 和验证场景生成目录合同。
 - [数值设计](NUMERICAL_DESIGN.md)：属性、装备和强度边界。
 - [系统架构](SYSTEM_ARCHITECTURE.md)：内容如何进入运行时系统。

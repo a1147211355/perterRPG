@@ -1,0 +1,152 @@
+{
+	"failures": [],
+	"hashes": {
+		"t107_source_glb": {
+			"baseline_matched": true,
+			"byte_hash_gated": true,
+			"path": "res://Assets_RAW/Source_GLB/TASK_107_fixed_outfit_player_a.glb",
+			"sha256": "dbeb28b4779bfa17727d1eec9752042dfbaa8864712fffd2101c302334f65557"
+		},
+		"t110_action_index": {
+			"baseline_canonical_digest": "e2d2ff00b0dbbf5141a08f15e808fd3897a84f96c1c13436530536d0e0f2012b",
+			"byte_hash_gated": false,
+			"canonical_semantic_digest": "e2d2ff00b0dbbf5141a08f15e808fd3897a84f96c1c13436530536d0e0f2012b",
+			"canonical_semantic_digest_matched": true,
+			"full_file_hash_audit": true,
+			"gate_note": "action_index.json 是 TASK_110 复核通道共管的共享生成 metadata；门禁为 canonical 语义摘要（Codex 第 2 轮架构修正），完整文件哈希仅审计。",
+			"path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/action_index.json",
+			"sha256": "5ebdd3f6d0bf34871753a697fe50b71a15ec3bf2cbe1a6712c6eab5ea0a1c14d"
+		},
+		"t110_action_validation": {
+			"baseline_matched": false,
+			"byte_hash_gated": false,
+			"exception_note": "该证据文件由 TASK_110 复核通道所有并在 TASK_131 执行窗口内被该通道多次更新（基线文件保留哈希审计链）；TASK_131 不修改它。合同测试对其做逻辑一致性校验，不做字节门禁。",
+			"logical_consistency_ok": true,
+			"path": "res://data/world_editor/asset_processor/TASK_110/action_validation.json",
+			"sha256": "67c3b6e4e43307b09505adb4808ea60d01a9176ca1deef0048595006a3dff3d9"
+		},
+		"t110_lod0_glb": {
+			"baseline_matched": true,
+			"byte_hash_gated": true,
+			"path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
+			"sha256": "07d6a1db6cc9bbcd989f3a5d3a71877b79144d1b36aaffb428e8eb597c45c6e3"
+		}
+	},
+	"inter_action_max_root_offset_m": 0.0,
+	"library_path": "res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres",
+	"passed": true,
+	"per_action": {
+		"attack": {
+			"all_root_position_keys_pinned": true,
+			"baseline_offset_from_idle_m": 0.0,
+			"canonical_action": "attack",
+			"derived_animation": "TASK131_attack",
+			"duration_matches_action_index": true,
+			"duration_seconds": 2.433,
+			"max_root_displacement_m": 0.0,
+			"non_root_tracks_preserved": true,
+			"root_position_keys_pinned": 1,
+			"source_animation": "attack_remap_Slot 1",
+			"source_track_count": 207,
+			"status": "stable",
+			"track_count": 207
+		},
+		"down": {
+			"all_root_position_keys_pinned": true,
+			"baseline_offset_from_idle_m": 0.0,
+			"canonical_action": "down",
+			"derived_animation": "TASK131_down",
+			"duration_matches_action_index": true,
+			"duration_seconds": 3.067,
+			"max_root_displacement_m": 0.0,
+			"non_root_tracks_preserved": true,
+			"root_position_keys_pinned": 1,
+			"source_animation": "death_remap_Slot 1",
+			"source_track_count": 207,
+			"status": "stable",
+			"track_count": 207
+		},
+		"hit": {
+			"all_root_position_keys_pinned": true,
+			"baseline_offset_from_idle_m": 0.0,
+			"canonical_action": "hit",
+			"derived_animation": "TASK131_hit",
+			"duration_matches_action_index": true,
+			"duration_seconds": 1.867,
+			"max_root_displacement_m": 0.0,
+			"non_root_tracks_preserved": true,
+			"root_position_keys_pinned": 1,
+			"source_animation": "hit_remap_Slot 1",
+			"source_track_count": 207,
+			"status": "stable",
+			"track_count": 207
+		},
+		"idle": {
+			"all_root_position_keys_pinned": true,
+			"baseline_offset_from_idle_m": 0.0,
+			"canonical_action": "idle",
+			"derived_animation": "TASK131_idle",
+			"duration_matches_action_index": true,
+			"duration_seconds": 8.367,
+			"max_root_displacement_m": 0.0,
+			"non_root_tracks_preserved": true,
+			"root_position_keys_pinned": 1,
+			"source_animation": "idle_remap_Slot 1",
+			"source_track_count": 207,
+			"status": "stable",
+			"track_count": 207
+		},
+		"run": {
+			"all_root_position_keys_pinned": true,
+			"baseline_offset_from_idle_m": 0.0,
+			"canonical_action": "run",
+			"derived_animation": "TASK131_run",
+			"duration_matches_action_index": true,
+			"duration_seconds": 0.767,
+			"max_root_displacement_m": 0.0,
+			"non_root_tracks_preserved": true,
+			"root_position_keys_pinned": 1,
+			"source_animation": "run_remap_Slot 1",
+			"source_track_count": 207,
+			"status": "stable",
+			"track_count": 207
+		},
+		"skill": {
+			"all_root_position_keys_pinned": true,
+			"baseline_offset_from_idle_m": 0.0,
+			"canonical_action": "skill",
+			"derived_animation": "TASK131_skill",
+			"duration_matches_action_index": true,
+			"duration_seconds": 2.733,
+			"max_root_displacement_m": 0.0,
+			"non_root_tracks_preserved": true,
+			"root_position_keys_pinned": 1,
+			"source_animation": "cast_remap_Slot 1",
+			"source_track_count": 207,
+			"status": "stable",
+			"track_count": 207
+		},
+		"walk": {
+			"all_root_position_keys_pinned": true,
+			"baseline_offset_from_idle_m": 0.0,
+			"canonical_action": "walk",
+			"derived_animation": "TASK131_walk",
+			"duration_matches_action_index": true,
+			"duration_seconds": 1.2,
+			"max_root_displacement_m": 0.0,
+			"non_root_tracks_preserved": true,
+			"root_position_keys_pinned": 1,
+			"source_animation": "walk_remap_Slot 1",
+			"source_track_count": 207,
+			"status": "stable",
+			"track_count": 207
+		}
+	},
+	"schema": "task_131_derived_library_contract_test_v1",
+	"source_preservation": {
+		"non_root_tracks_bit_for_bit": true,
+		"note": "per-action preservation results are recorded in report.per_action; a false anywhere is reflected in failures"
+	},
+	"task_id": "TASK_131",
+	"threshold_m": 0.05
+}

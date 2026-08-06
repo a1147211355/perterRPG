@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = "skill.chapter01.zhenjie.contract_guard"
+display_name = "镇劫·契守"
+description = "以契约分担一名队友的攻击压力，获得一层契力。"
+effect_type = 3
+content_status = "validation"
+class_id = "class.lingqi"
+specialization_id = "spec.lingqi.zhenjie"
+mp_cost = 10
+target_type = 3
+duration = 1
+protection_ratio = 0.52
+transfer_ratio = 0.28
+resource_gain = 1

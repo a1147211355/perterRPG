@@ -1,0 +1,79 @@
+{
+	"action_resolution": {
+		"attack": "attack_Slot",
+		"down": "death_Slot",
+		"hit": "hit_Slot",
+		"idle": "idle_Slot",
+		"run": "run_Slot",
+		"skill": "cast_Slot",
+		"walk": "walk_Slot"
+	},
+	"animation_names_imported": [
+		"attack_Slot",
+		"attack_remap_Slot 1",
+		"cast_Slot",
+		"cast_remap_Slot 1",
+		"death_Slot",
+		"death_remap_Slot 1",
+		"defend_Slot",
+		"defend_remap_Slot 1",
+		"escape_Slot",
+		"escape_remap_Slot 1",
+		"hit_Slot",
+		"hit_remap_Slot 1",
+		"idle_Slot",
+		"idle_remap_Slot 1",
+		"jump_Slot",
+		"jump_remap_Slot 1",
+		"rigAction_rig",
+		"run_Slot",
+		"run_remap_Slot 1",
+		"walk_Slot",
+		"walk_remap_Slot 1"
+	],
+	"asset_id": "art.validation.chapter01.human_body_base",
+	"camera_profile": {
+		"camera_positions": [
+			[
+				2.2,
+				2.95,
+				2.2
+			],
+			[
+				-2.2,
+				2.95,
+				2.2
+			]
+		],
+		"downward_pitch_degrees": 35.0,
+		"fov_degrees": 35.0,
+		"horizontal_heading_degrees": 45.0,
+		"projection": "perspective",
+		"resolution": [
+			1280,
+			720
+		]
+	},
+	"lod0_path": "res://Assets_Game/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source/human_body_base_source_game.glb",
+	"lod_topology_status": "review_required_preserved_skinned_source_geometry",
+  "manual_visual_acceptance_required": false,
+	"mount_points_status": "cancelled_for_task_106",
+	"notes": [
+		"The source GLB remains read-only.",
+		"The fixed camera is used for evidence only; no runtime camera or character registration was changed.",
+		"LOD topology reduction is not claimed complete because all outputs preserve the skinned source geometry."
+	],
+	"reference_proxy_height_m": 1.55,
+	"runtime_scale_xyz": [
+		0.667849004268646,
+		1.48077201843262,
+		1.65787303447723
+	],
+	"screenshots": [
+		"res://data/world_editor/asset_processor/visual/TASK_106/lod0_exploration_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_106/lod0_battle_45deg.png"
+	],
+  "status": "completed",
+  "user_visual_acceptance": "accepted_by_user_instruction_continue_task_107",
+	"task_id": "TASK_106"
+}

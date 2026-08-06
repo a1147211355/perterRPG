@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = "skill.chapter01.ciyou.team_covenant"
+display_name = "慈佑·共契"
+description = "为全队施加轻量预防性保护，处理多个攻击意图造成的持续压力。"
+effect_type = 6
+content_status = "validation"
+class_id = "class.lingqi"
+specialization_id = "spec.lingqi.ciyou"
+mp_cost = 18
+target_type = 4
+duration = 1
+protection_ratio = 0.14
+transfer_ratio = 0.0
+resource_cost = 1
+resource_gain = 0

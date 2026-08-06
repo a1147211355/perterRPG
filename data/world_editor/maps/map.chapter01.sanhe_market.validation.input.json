@@ -1,0 +1,89 @@
+{
+  "map_id": "map.chapter01.sanhe_market",
+  "display_name": "三河集",
+  "status": "validation",
+  "chapter": "chapter01.withered_locust_year",
+  "scene_mode": "layered_runtime_validation",
+  "asset_root": "res://assets/source/environment/validation/task_076/game_ready_glb/",
+  "generator": {
+    "map_type": "Chinese Village",
+    "map_size_m": 160.0,
+    "building_count": 8,
+    "tree_density": 0.04,
+    "seed": 20260802,
+    "generator_version": "world_generator.gd@0.5.0"
+  },
+  "asset_groups": {
+    "buildings": [
+      "building_residence_a_validation_01_game_ready_lod0.glb",
+      "building_tea_house_a_validation_01_game_ready_lod0.glb",
+      "building_grain_warehouse_a_validation_01_game_ready_lod0.glb",
+      "building_waystation_guesthouse_a_validation_01_game_ready_lod0.glb"
+    ],
+    "trees": [
+      "vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb",
+      "vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb",
+      "vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb",
+      "vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
+    ],
+    "props": [
+      "prop_market_stall_a_validation_01_game_ready_lod0.glb",
+      "prop_lantern_a_validation_01_game_ready_lod0.glb",
+      "prop_well_a_validation_01_game_ready_lod0.glb",
+      "prop_grain_basket_a_validation_01_game_ready_lod0.glb",
+      "prop_clay_jar_a_validation_01_game_ready_lod0.glb",
+      "prop_handcart_a_validation_01_game_ready_lod0.glb",
+      "prop_bamboo_fence_segment_a_validation_01_game_ready_lod0.glb",
+      "prop_dock_mooring_post_a_validation_01_game_ready_lod0.glb",
+      "prop_talisman_brazier_a_validation_01_game_ready_lod0.glb"
+    ]
+  },
+  "foundation": {
+    "ground_size_m": 160.0,
+    "ground_profile": "packed_earth_market_with_stone_route",
+    "river_channel": {
+      "center": [0.0, 0.0, 48.0],
+      "length_m": 144.0,
+      "width_m": 8.0,
+      "walkable": false,
+      "runtime_water_material": "water.flow_shader.pending"
+    }
+  },
+  "water_modules": [
+    {
+      "asset_id": "art.validation.environment.water.stream_segment_a",
+      "filename": "water_stream_segment_a_validation_01_structured_game_ready_lod0.glb",
+      "position": [0.0, 0.05, 48.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "scale": [18.0, 1.0, 4.0],
+      "role": "water_surface_preview"
+    }
+  ],
+  "bridge_modules": [
+    {
+      "asset_id": "art.validation.environment.bridge.stone_arch_a",
+      "filename": "bridge_stone_arch_a_validation_01_game_ready_lod0.glb",
+      "position": [0.0, 0.35, 48.0],
+      "rotation": [0.0, 90.0, 0.0],
+      "scale": [5.5, 2.0, 4.0],
+      "role": "walkable_bridge_preview"
+    }
+  ],
+  "zones": [
+    {"zone_id": "sanhe_market_square", "kind": "rest_and_dialogue", "shape": "circle", "center": [0.0, 0.0, 0.0], "radius": 18.0},
+    {"zone_id": "grain_yard", "kind": "quest_anchor", "shape": "circle", "center": [42.0, 0.0, -18.0], "radius": 12.0},
+    {"zone_id": "stone_quay", "kind": "waterfront_interaction", "shape": "rect", "center": [0.0, 0.0, 39.0], "size": [42.0, 2.0, 8.0]}
+  ],
+  "exits": [
+    {"exit_id": "to_he_luo_front", "target_map_id": "map.chapter01.he_luo_front", "position": [77.0, 0.0, 0.0]},
+    {"exit_id": "to_ba_shu_north_gate", "target_map_id": "map.chapter01.ba_shu_north_gate", "position": [-64.0, 0.0, -62.0]},
+    {"exit_id": "to_wuhui_waterways", "target_map_id": "map.chapter01.wuhui_waterways", "position": [0.0, 0.0, 77.0]}
+  ],
+  "collision_policy": {
+    "ground": "walkable_box",
+    "water": "non_walkable_surface",
+    "bridge": "walkable_module",
+    "asset_collision": "pending_godot_import_review",
+    "npc_spawn_points": "data_only_until_character_assets_are_registered"
+  }
+}

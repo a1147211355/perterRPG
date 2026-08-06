@@ -1,0 +1,13 @@
+{
+	"failures": [],
+	"summary": [
+		"TASK111 zhenyue ok=false status=true lods=1 backend_calls=1 cache_hits=0 errors=0 warnings=7 out_triangles=49990",
+		"TASK111 pojun ok=false status=true lods=1 backend_calls=1 cache_hits=0 errors=0 warnings=7 out_triangles=49984",
+		"TASK111 wulei ok=false status=true lods=1 backend_calls=1 cache_hits=0 errors=0 warnings=7 out_triangles=49984",
+		"TASK111 xuanzhao ok=false status=true lods=1 backend_calls=1 cache_hits=0 errors=0 warnings=7 out_triangles=50000",
+		"TASK111 ciyou ok=false status=true lods=1 backend_calls=1 cache_hits=0 errors=0 warnings=7 out_triangles=50230",
+		"TASK111 zhenjie ok=false status=true lods=1 backend_calls=1 cache_hits=0 errors=0 warnings=7 out_triangles=49998"
+	],
+	"timestamp": "2026-08-05T17:41:00",
+	"tool": "TASK_111 batch processing"
+}

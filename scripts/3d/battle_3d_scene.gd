@@ -5,7 +5,9 @@ class_name Battle3DScene
 ## This script only maps combat state/events to 3D views. It does not own rules,
 ## damage, target validation, or persistent data.
 
-const CHARACTER_MODEL: PackedScene = preload("res://assets/3d/characters/player/CN_Player_Warrior_Brute_A.glb")
+## New art is injected through the scene after the visual reset. Until then,
+## actor views keep their selection/status logic with an empty ArtSlot node.
+@export var character_model_scene: PackedScene
 
 ## Validation baseline: both factions use a deliberately wide, staggered line.
 ## The depth offsets are visual spacing only; they are not a formation,
@@ -52,8 +54,8 @@ func _ready() -> void:
 		coordinator.event_emitted.connect(_on_event_emitted)
 	if not coordinator.battle_ended.is_connected(_on_battle_ended):
 		coordinator.battle_ended.connect(_on_battle_ended)
-	if battle_screen.has_signal("flee_preview_requested"):
-		battle_screen.connect("flee_preview_requested", _on_flee_preview_requested)
+	if battle_screen.has_signal("flee_preview_requested") and not battle_screen.flee_preview_requested.is_connected(_on_flee_preview_requested):
+		battle_screen.flee_preview_requested.connect(_on_flee_preview_requested)
 	battle_screen.setup(coordinator)
 	coordinator.start_battle()
 	_sync_actor_views()
@@ -119,8 +121,13 @@ func _create_actor_view(actor: ActorState) -> Node3D:
 	var visual_pivot := Node3D.new()
 	visual_pivot.name = "ModelPivot"
 	view.add_child(visual_pivot)
-	var visual := CHARACTER_MODEL.instantiate() as Node3D
-	visual.name = "HumanModel"
+	var visual := Node3D.new()
+	visual.name = "ArtSlot"
+	if character_model_scene != null:
+		var model_instance := character_model_scene.instantiate() as Node3D
+		if model_instance != null:
+			visual = model_instance
+			visual.name = "HumanModel"
 	visual.position = Vector3(0.0, -0.12, 0.0)
 	visual.rotation_degrees = Vector3(90.0, 0.0, 0.0)
 	visual.scale = Vector3.ONE * _model_scale_for(actor)

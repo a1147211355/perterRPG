@@ -1,0 +1,63 @@
+{
+  "action_index_canonical": {
+    "definition": [
+      "schema",
+      "task_id",
+      "skeleton_id",
+      "source_glb",
+      "actions（canonical 顺序 idle,walk,run,attack,skill,hit,down）",
+      "resolution.<action>.resolved_animation（七个 canonical 动作）",
+      "animations[].duration_seconds（七个 resolved 动画）"
+    ],
+    "digest_sha256": "e2d2ff00b0dbbf5141a08f15e808fd3897a84f96c1c13436530536d0e0f2012b",
+    "extraction_rule": "确定性扁平 dotted-key 序列化：键排序、固定动作顺序、浮点 %.6f；SHA-256。实现唯一来源 scripts/tools/task_131_action_index_canonical.gd。",
+    "note": "七动作源映射或时长变化必须使合同测试失败；无关 metadata 字段变化只进入审计记录，不产生假失败。"
+  },
+  "captured_at": "2026-08-05",
+  "files": {
+    "t107_source_glb": {
+      "byte_hash_gated": true,
+      "description": "TASK_107 只读源 GLB（严格字节门禁）",
+      "path": "Assets_RAW/Source_GLB/TASK_107_fixed_outfit_player_a.glb",
+      "sha256": "dbeb28b4779bfa17727d1eec9752042dfbaa8864712fffd2101c302334f65557"
+    },
+    "t110_action_index": {
+      "byte_hash_gated": false,
+      "description": "TASK_110 共管共享生成 metadata；门禁使用 canonical 语义摘要，完整哈希仅审计（Codex 第 2 轮架构修正）",
+      "full_file_hash_audit": true,
+      "observed_full_file_hashes": [
+        "775218ef12c65b549585bd03acda602aff6da3a69474181bdc799994058137c7",
+        "f2371b6c4f53e62754d3e6d172a9fedef9b9641f63274095c5140fed1904a0b6",
+        "5ebdd3f6d0bf34871753a697fe50b71a15ec3bf2cbe1a6712c6eab5ea0a1c14d"
+      ],
+      "path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/action_index.json",
+      "sha256": "5ebdd3f6d0bf34871753a697fe50b71a15ec3bf2cbe1a6712c6eab5ea0a1c14d"
+    },
+    "t110_action_validation": {
+      "byte_hash_gated": false,
+      "description": "TASK_110 复核通道证据文件；逻辑一致性校验 + 哈希审计，无字节门禁",
+      "observed_full_file_hashes": [
+        "3cc7e81f6853f0a0453cd3e4228de1a4efc5f8cc6017af3b19924b0624449933",
+        "1fef897bdfcdaf524421aa172a6f8491d50ac751f4c53019bce60bb273f2cd07",
+        "1b07c509892af88741114ba20a8afa7245d47b44676b8afe6f5783b482c47b6d"
+      ],
+      "path": "res://data/world_editor/asset_processor/TASK_110/action_validation.json",
+      "sha256": "1b07c509892af88741114ba20a8afa7245d47b44676b8afe6f5783b482c47b6d"
+    },
+    "t110_lod0_glb": {
+      "byte_hash_gated": true,
+      "description": "TASK_110 处理 LOD0 GLB（严格字节门禁）",
+      "path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
+      "sha256": "07d6a1db6cc9bbcd989f3a5d3a71877b79144d1b36aaffb428e8eb597c45c6e3"
+    }
+  },
+  "schema": "task_131_input_hash_baseline_v1",
+  "task_id": "TASK_131",
+  "verified_at": "2026-08-05",
+  "task132_migration": {
+    "migrated_at": "2026-08-05",
+    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source.glb",
+    "sha256_unchanged": true,
+    "verified_equal": true
+  }
+}

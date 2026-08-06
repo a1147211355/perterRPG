@@ -71,3 +71,9 @@
 - 已完成 `mmorpg_world_editor_dock.gd` 0.8.0 工作流改造，并同步 `plugin.cfg` 版本。
 - 已通过代码结构检查和 Godot 4 API 文档核对；当前命令行环境没有可调用的 Godot 可执行文件，因此 Godot 加载、后台回归和前台手感仍需在项目指定的 Godot 4.7.1 环境执行。
 - 用户首次在 Godot 4.7.1 加载时反馈两个 GDScript 解析错误和一个焦点警告；已修复数组/字符串类型表达式、补齐 `_camera_last_mouse`，并设置递归焦点行为。静态复核通过，待用户重新加载插件确认无新的运行时输出。
+
+## TASK_132 源目录迁移说明（2026-08-05）
+
+- 本任务正文中的 `Assets_RAW/TASK_###/` 混合目录路径是迁移前历史记录，保留用于追溯，机器不得继续依赖旧路径。
+- TASK_132 已执行统一源资产目录迁移（SHA-256 前后一致）：源图片 → `Assets_RAW/Source_Images/`，未修改源 GLB → `Assets_RAW/Source_GLB/`（canonical 同 basename `TASK_###_<content_slug>.<ext>`），PBR 材质贴图 → `Assets_PROCESSING/Textures/`，可变加工副本 → `Assets_PROCESSING/GLB/TASK_###/<content_slug>/`，合同 → `data/asset_pipeline/contracts/TASK_###/`，HANDOFF/README → `data/asset_pipeline/handoffs/TASK_###/`。
+- 新源资产一律按上述统一目录投放，禁止再创建混合 `Assets_RAW/TASK_###/` 目录；完整 old→new 映射见 `data/asset_pipeline/manifests/task132_source_asset_migration_manifest.json`。

@@ -1,0 +1,96 @@
+{
+  "contract_schema": "mmorpg_asset_request_equipment_component_v1",
+  "contract_version": 1,
+  "task_id": "TASK_107",
+  "contract_status": "cancelled",
+  "status": "cancelled",
+  "asset_id": "art.validation.chapter01.shared_armor_set_a.boots",
+  "component_id": "boots",
+  "component_kind": "rigid_attachment",
+  "content_id": "character.player_avatar.equipment",
+  "display_name": "独立布靴",
+  "source_dir": "res://Assets_RAW/Source_GLB/",
+  "source_glb_path": "res://Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_boots.glb",
+  "source_glb_filename": "TASK_107_shared_armor_set_a_boots.glb",
+  "source_status": "archived_unprocessed_source",
+  "reference_image_path": "res://Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_boots.png",
+  "reference_image_status": "generated_by_codex",
+  "reference_role": "isolated_equipment_object",
+  "reference_view": "front",
+  "reference_projection": "orthographic_like_minimal_perspective",
+  "reference_pose": "object_neutral",
+  "reference_must_exclude": [
+    "human_body",
+    "head",
+    "face",
+    "hair",
+    "skin",
+    "hands",
+    "feet",
+    "full_character",
+    "other_equipment"
+  ],
+  "hunyuan_option": "5万",
+  "profile": "equipment_hard_surface",
+  "processing_profile": "equipment_hard_surface",
+  "action_model": false,
+  "skinning_required": false,
+  "target_skeleton_id": "rig.humanoid.chapter01.v1",
+  "target_body_id": "art.validation.chapter01.human_body_base",
+  "target_body_usage": "non_exported_clothing_fitting_body_only",
+  "export_body_mesh": false,
+  "wearable_mesh_only": true,
+  "attachment_mode": "bone_mount_point",
+  "attachment_point": "foot_l_or_r",
+  "physics_collision_policy": "wearable_bounds_only_no_independent_game_collision",
+  "generate_physics_collision": false,
+  "collision_profile": "wearable_bounds_only",
+  "target_dimensions_m": [
+    0.24,
+    0.44,
+    0.3
+  ],
+  "outer_clearance_m": 0.02,
+  "source_face_budget": 50000,
+  "lod_triangles": {
+    "lod0": 20000,
+    "lod1": 10000,
+    "lod2": 5000
+  },
+  "lod_simplification_method": "topology_preserving_qem",
+  "texture_budget": {
+    "max_size": 1024,
+    "main_size": 1024,
+    "format": "PNG",
+    "normal_map_convention": "tangent_space_open_gl"
+  },
+  "texture_semantics": [
+    "base_color_srgb",
+    "normal_linear_lossless",
+    "roughness_metallic_ao_orm_linear_lossless"
+  ],
+  "material_semantics": [
+    "cloth",
+    "leather",
+    "rubber_or_dark_sole",
+    "trim_mask"
+  ],
+  "camera_profile": {
+    "exploration": "fixed_45_degree_oblique",
+    "battle": "fixed_45_degree_oblique_battle"
+  },
+  "acceptance_questions": [
+    "参考图和 GLB 是否只有靴子，没有脚、腿、人体或另一只靴子？",
+    "是否能作为 foot 挂点装备而不需要蒙皮？",
+    "是否不含独立游戏物理碰撞，只保留穿戴包围盒？",
+    "脚底接地和靴口边界是否清楚？"
+  ],
+  "asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
+  "expected_output_dir": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/boots/",
+  "source_read_only": true,
+  "variants_allowed": false,
+  "model_generation_by_codex": false,
+  "execution_gate": "cancelled_first_version_fixed_outfit_scope",
+  "archive_reason": "Independent clothing and modular outfit work were removed from the first-version scope.",
+  "user_action": "No action. Keep the source archived; do not process or register it."
+}

@@ -52,7 +52,7 @@ func _init() -> void:
 	var gameplay_result: Dictionary = gameplay.build_layer([
 		{"gameplay_id": "npc.shopkeeper", "kind": "npc_spawn", "chunk_key": "Chunk_0_0", "position": [12.0, 0.0, 10.0], "prefab_id": "village.house.small", "properties": {"npc_id": "npc.shopkeeper"}},
 		{"gameplay_id": "interaction.house_door", "kind": "interaction_point", "chunk_key": "Chunk_0_0", "position": [12.0, 0.0, 11.0], "object_id": "prefab.house.001", "properties": {"interaction_type": "enter"}},
-		{"gameplay_id": "teleport.village", "kind": "teleport_point", "chunk_key": "Chunk_0_0", "position": [0.0, 0.0, 0.0], "properties": {"target_map_id": "qingxi_village"}},
+		{"gameplay_id": "teleport.sanhe_market", "kind": "teleport_point", "chunk_key": "Chunk_0_0", "position": [0.0, 0.0, 0.0], "properties": {"target_map_id": "map.chapter01.sanhe_market"}},
 		{"gameplay_id": "spawn.forest", "kind": "monster_spawn_area", "chunk_key": "Chunk_0_0", "shape": "circle", "position": [40.0, 0.0, 40.0], "radius": 18.0, "properties": {"spawn_table_id": "forest_beast"}},
 		{"gameplay_id": "trigger.bridge", "kind": "trigger_area", "chunk_key": "Chunk_0_0", "shape": "box", "position": [20.0, 0.0, 20.0], "size": [6.0, 3.0, 4.0]},
 		{"gameplay_id": "nav.village", "kind": "navigation_area", "chunk_key": "Chunk_0_0", "shape": "polygon", "points": [[-4.0, 0.0, -4.0], [4.0, 0.0, -4.0], [4.0, 0.0, 4.0], [-4.0, 0.0, 4.0]]},

@@ -17,6 +17,7 @@ const MAX_TERRAIN_MATERIAL_LAYERS: int = 4
 func create_empty_world(map_id: String, world_size_m: Vector2 = DEFAULT_WORLD_SIZE_M, chunk_size_m: float = DEFAULT_CHUNK_SIZE_M) -> Dictionary:
 	return {
 		"format_version": FORMAT_VERSION,
+		"schema_version": FORMAT_VERSION,
 		"schema": SCHEMA_ID,
 		"map_id": map_id.strip_edges(),
 		"world": {
@@ -59,6 +60,8 @@ func validate_world_data(data: Dictionary) -> Dictionary:
 		errors.append(_issue("WORLD_FORMAT_INVALID", "format_version", "必须是 WorldData v2。"))
 	if str(data.get("schema", "")).strip_edges() != SCHEMA_ID:
 		errors.append(_issue("WORLD_SCHEMA_INVALID", "schema", "schema 必须为 %s。" % SCHEMA_ID))
+	if data.has("schema_version") and int(data.get("schema_version", -1)) != FORMAT_VERSION:
+		errors.append(_issue("WORLD_SCHEMA_VERSION_INVALID", "schema_version", "schema_version 必须为 %d。" % FORMAT_VERSION))
 	var map_id := str(data.get("map_id", "")).strip_edges()
 	if map_id == "":
 		errors.append(_issue("WORLD_MAP_ID_MISSING", "map_id", "map_id 不能为空。"))

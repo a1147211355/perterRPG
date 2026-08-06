@@ -1,13 +1,13 @@
 # SPAR3D 本地 ComfyUI 配置
 
-本配置针对 RTX 3060 12GB，使用独立的 ComfyUI 和 Python 环境，不修改现有 Pixal3D 工作流。
+本配置针对 RTX 3060 12GB，使用独立的 ComfyUI 和 Python 环境，不修改项目中的其他工作流。
 
 ## 已完成
 
 - 已保留官方 SPAR3D ComfyUI 节点和官方工作流。
 - 已创建独立环境：`third_party/comfyui_spar3d/`。
 - 已安装 PyTorch 2.10.0 + CUDA 13.0、SPAR3D 依赖和 Windows 原生 `texture_baker`。
-- 已将 ComfyUI 节点注册到独立端口 `8189`，现有 Pixal3D 仍使用 `8188`。
+- 已将 ComfyUI 节点注册到独立端口 `8189`，与项目中的其他生成服务相互隔离。
 - 已开启 `SPAR3D_LOW_VRAM=1`，并在工作流中预设低显存模式。
 - 已准备测试图：青溪战士 A Pose。
 
@@ -38,7 +38,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 
 然后打开 <http://127.0.0.1:8189>。
 
-如果页面已经打开，直接刷新即可。关闭 PowerShell 窗口会停止这个 SPAR3D 服务；原有 8188 服务不受影响。
+如果页面已经打开，直接刷新即可。关闭 PowerShell 窗口会停止这个 SPAR3D 服务；其他 ComfyUI 服务不受影响。
 
 ## 使用工作流
 

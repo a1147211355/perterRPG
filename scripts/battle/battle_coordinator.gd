@@ -308,6 +308,9 @@ func _update_result_if_needed() -> bool:
 
 func _finish_battle() -> void:
 	session.phase = BattleSession.Phase.BATTLE_END
+	# 专精资源只属于本次战斗会话，战斗结束后不带入下一场。
+	for actor in session.get_all_actors():
+		actor.clear_resource()
 	if session.result == BattleSession.BattleResult.PLAYER_WIN:
 		_emit_event("battle_result", "战斗胜利")
 	else:

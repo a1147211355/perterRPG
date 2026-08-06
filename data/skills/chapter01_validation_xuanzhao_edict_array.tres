@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = "skill.chapter01.xuanzhao.edict_array"
+display_name = "玄诏·符阵"
+description = "对全部敌人造成范围伤害，并建立下一次窗口所需的诏机。"
+effect_type = 5
+content_status = "validation"
+class_id = "class.tianlu"
+specialization_id = "spec.tianlu.xuanzhao"
+power = 5
+mp_cost = 17
+target_type = 2
+resource_gain = 1

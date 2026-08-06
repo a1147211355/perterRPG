@@ -112,3 +112,9 @@
 - 实现内容：新增场景分析器、AI 分类适配器、Asset Database 和递归导入管线；Dock 已接入扫描、分析摘要、预览、AI 建议、字段编辑和 Metadata 确认；Pipeline Facade 提供数据库加载/查询入口。默认根目录严格优先 `res://Assets/`，兼容当前项目的 `res://assets/3d/`。
 - 测试结果：Asset Import 无界面测试通过；编辑器无界面加载和一次全量扫描通过，当前生成 20 条资产记录、单资产 Metadata 和预览路径；现有 Asset Metadata、World Editor Pipeline 及相关项目回归通过。
 - 已知问题：当前没有外部视觉 AI 服务地址和凭据，默认 `local_heuristic` 只依据路径、名称和导入结构生成待确认建议，不等同于视觉大模型；贴图引用取决于 Godot 导入后材质属性是否暴露；LOD 为节点命名和可见距离的静态检测，不替代 GPU 性能采样；前台缩略图需要在非 headless 编辑器中确认实际画面质量。
+
+## TASK_132 源目录迁移说明（2026-08-05）
+
+- 本任务正文中的 `Assets_RAW/TASK_###/` 混合目录路径是迁移前历史记录，保留用于追溯，机器不得继续依赖旧路径。
+- TASK_132 已执行统一源资产目录迁移（SHA-256 前后一致）：源图片 → `Assets_RAW/Source_Images/`，未修改源 GLB → `Assets_RAW/Source_GLB/`（canonical 同 basename `TASK_###_<content_slug>.<ext>`），PBR 材质贴图 → `Assets_PROCESSING/Textures/`，可变加工副本 → `Assets_PROCESSING/GLB/TASK_###/<content_slug>/`，合同 → `data/asset_pipeline/contracts/TASK_###/`，HANDOFF/README → `data/asset_pipeline/handoffs/TASK_###/`。
+- 新源资产一律按上述统一目录投放，禁止再创建混合 `Assets_RAW/TASK_###/` 目录；完整 old→new 映射见 `data/asset_pipeline/manifests/task132_source_asset_migration_manifest.json`。

@@ -11,14 +11,50 @@ const RULE_EXECUTOR_SCRIPT := preload("res://addons/mmorpg_world_editor/rules/wo
 const VALIDATOR_SCRIPT := preload("res://addons/mmorpg_world_editor/validation/world_validator.gd")
 const STREAM_MANAGER_SCRIPT := preload("res://scripts/map/world_stream_manager.gd")
 const ASSET_IMPORT_PIPELINE_SCRIPT := preload("res://addons/mmorpg_world_editor/asset_import/asset_import_pipeline.gd")
+const ASSET_CATALOG_BUILDER_SCRIPT := preload("res://addons/mmorpg_world_editor/asset_metadata/asset_catalog_builder.gd")
+const WORLD_DATA_STORE_SCRIPT := preload("res://addons/mmorpg_world_editor/save_system/world_data_store.gd")
+const ASSET_CATALOG_PATH := "res://data/world_editor/asset_database.json"
 
 var asset_registry: Dictionary = {}
 var prefab_registry: Dictionary = {}
 var asset_database: Dictionary = {}
+var asset_catalog: Dictionary = {}
 
 func register_assets(records: Array) -> Dictionary:
 	asset_registry = ASSET_REGISTRY_SCRIPT.new().build_registry(records)
 	return asset_registry
+
+func build_asset_catalog(root_path: String = "res://Assets_Game", options: Dictionary = {}) -> Dictionary:
+	var builder = ASSET_CATALOG_BUILDER_SCRIPT.new()
+	var result: Dictionary = builder.build_from_root(root_path, options)
+	if not bool(result.get("ok", false)):
+		return result
+	var write_result: Dictionary = builder.write_catalog(result.get("catalog", {}), str(options.get("catalog_path", ASSET_CATALOG_PATH)))
+	if not bool(write_result.get("ok", false)):
+		return {"ok": false, "catalog": result.get("catalog", {}), "records": result.get("records", []), "errors": write_result.get("errors", []), "warnings": result.get("warnings", [])}
+	asset_catalog = result.get("catalog", {})
+	asset_database = asset_catalog
+	register_assets(result.get("records", []))
+	return result.merged({"catalog_path": write_result.get("path", ASSET_CATALOG_PATH)})
+
+func load_asset_catalog(path: String = ASSET_CATALOG_PATH, confirmed_only: bool = false) -> Dictionary:
+	var builder = ASSET_CATALOG_BUILDER_SCRIPT.new()
+	var result: Dictionary = builder.load_catalog(path)
+	if not bool(result.get("ok", false)):
+		return result
+	var records: Array = result.get("records", []) if result.get("records", []) is Array else []
+	if confirmed_only:
+		var confirmed: Array = []
+		for value in records:
+			if value is Dictionary and str(value.get("status", "")) == "confirmed" and not bool(value.get("review_required", false)):
+				confirmed.append(value)
+		records = confirmed
+	asset_catalog = result.get("data", {})
+	asset_database = asset_catalog
+	var registry_result: Dictionary = register_assets(records)
+	result["records"] = records
+	result["registry"] = registry_result
+	return result
 
 func import_assets(root_path: String = "", options: Dictionary = {}) -> Dictionary:
 	var result: Dictionary = ASSET_IMPORT_PIPELINE_SCRIPT.new().scan(root_path, options)
@@ -28,6 +64,11 @@ func import_assets(root_path: String = "", options: Dictionary = {}) -> Dictiona
 	return result
 
 func load_asset_database(path: String = "", confirmed_only: bool = false) -> Dictionary:
+	var catalog_path := path.strip_edges() if path.strip_edges() != "" else ASSET_CATALOG_PATH
+	if (path.strip_edges() == "" or path.strip_edges() == ASSET_CATALOG_PATH) and FileAccess.file_exists(catalog_path):
+		var catalog_result: Dictionary = load_asset_catalog(catalog_path, confirmed_only)
+		if bool(catalog_result.get("ok", false)):
+			return catalog_result
 	var importer = ASSET_IMPORT_PIPELINE_SCRIPT.new()
 	var result: Dictionary = importer.load_database(path)
 	if not bool(result.get("ok", false)):
@@ -40,16 +81,33 @@ func load_asset_database(path: String = "", confirmed_only: bool = false) -> Dic
 		for value in records:
 			if value is Dictionary and str(value.get("review_status", "pending")) == "confirmed":
 				confirmed_records.append(value)
-			records = confirmed_records
+		records = confirmed_records
 	register_assets(records)
 	result["records"] = records
 	return result
 
 func query_asset_database(query: Dictionary = {}) -> Dictionary:
+	if not asset_catalog.is_empty():
+		var builder = ASSET_CATALOG_BUILDER_SCRIPT.new()
+		var catalog_result: Dictionary = builder.query_catalog(asset_catalog, query)
+		if bool(catalog_result.get("ok", false)):
+			register_assets(catalog_result.get("records", []))
+			return catalog_result
 	var importer = ASSET_IMPORT_PIPELINE_SCRIPT.new()
 	var result: Dictionary = importer.query_database(query)
 	if bool(result.get("ok", false)):
 		asset_database = result.get("data", {})
+		register_assets(result.get("records", []))
+	return result
+
+func query_asset_catalog(query: Dictionary = {}) -> Dictionary:
+	if asset_catalog.is_empty():
+		var loaded: Dictionary = load_asset_catalog()
+		if not bool(loaded.get("ok", false)):
+			return loaded
+	var builder = ASSET_CATALOG_BUILDER_SCRIPT.new()
+	var result: Dictionary = builder.query_catalog(asset_catalog, query)
+	if bool(result.get("ok", false)):
 		register_assets(result.get("records", []))
 	return result
 
@@ -109,6 +167,9 @@ func build_world_data(map_id: String, terrain_chunk: Dictionary = {}, object_rec
 		return {"ok": false, "errors": errors, "warnings": warnings, "preview_plan": preview_plan}
 	var schema = WORLD_SCHEMA_SCRIPT.new()
 	var world: Dictionary = schema.create_empty_world(map_id)
+	world["schema_version"] = 2
+	world["environment"] = str(rule_set.get("environment", "spring")) if not rule_set.is_empty() else "spring"
+	world["asset_catalog_path"] = ASSET_CATALOG_PATH
 	world["generation"] = {
 		"rule_set_id": str(rule_set.get("rule_set_id", "")) if not rule_set.is_empty() else "",
 		"seed": int(rule_set.get("seed", ai_design.get("seed", 0))) if not rule_set.is_empty() or not ai_design.is_empty() else 0,
@@ -119,6 +180,7 @@ func build_world_data(map_id: String, terrain_chunk: Dictionary = {}, object_rec
 		world["terrain"]["chunk_resolution"] = int(terrain_chunk.get("resolution", world["terrain"]["chunk_resolution"]))
 		world["terrain"]["sample_spacing_m"] = float(terrain_chunk.get("sample_spacing_m", world["terrain"]["sample_spacing_m"]))
 		world["terrain"]["material_layers"] = terrain_chunk.get("material_layer_ids", []) if terrain_chunk.get("material_layer_ids", []) is Array else []
+		world["zones"] = terrain_chunk.get("zones", []) if terrain_chunk.get("zones", []) is Array else []
 	world["chunks"] = _build_chunks(normalized_objects, terrain_chunk, gameplay_result.get("records", []))
 	world["objects"] = []
 	var gameplay_section := {"points": [], "regions": [], "navigation": [], "links": []}
@@ -143,11 +205,18 @@ func validate_world_data(world_data: Dictionary, extra_context: Dictionary = {})
 		"prefab_registry": prefab_registry,
 		"budgets": extra_context.get("budgets", {}) if extra_context.get("budgets", {}) is Dictionary else {},
 		"surface_heights": extra_context.get("surface_heights", {}) if extra_context.get("surface_heights", {}) is Dictionary else {},
-		"ground_tolerance_m": float(extra_context.get("ground_tolerance_m", 0.2))
+		"ground_tolerance_m": float(extra_context.get("ground_tolerance_m", 0.2)),
+		"enforce_asset_gate": bool(extra_context.get("enforce_asset_gate", false))
 	}
 	if extra_context.get("gameplay_records", []) is Array:
 		context["gameplay_records"] = extra_context.get("gameplay_records", [])
 	return VALIDATOR_SCRIPT.new().validate_world(world_data, context)
+
+func save_world_bundle(world_data: Dictionary, bundle_root: String) -> Dictionary:
+	return WORLD_DATA_STORE_SCRIPT.new().save_world_v2_bundle(world_data, bundle_root)
+
+func load_world_bundle(bundle_root: String) -> Dictionary:
+	return WORLD_DATA_STORE_SCRIPT.new().load_world_v2_bundle(bundle_root)
 
 func create_stream_manager(world_data: Dictionary) -> Dictionary:
 	var manager = STREAM_MANAGER_SCRIPT.new()
@@ -168,7 +237,7 @@ func _normalize_object(value, map_id: String, index: int) -> Dictionary:
 	if object_id == "":
 		object_id = "generated.%s.%04d" % [map_id, index]
 	var transform_value = source.get("transform", {})
-	var transform: Dictionary = transform_value if transform_value is Dictionary else {
+	var transform: Dictionary = transform_value if transform_value is Dictionary and not (transform_value as Dictionary).is_empty() else {
 		"position": _array3(source.get("position", [0.0, 0.0, 0.0])),
 		"rotation": _array3(source.get("rotation", [0.0, 0.0, 0.0])),
 		"scale": _array3(source.get("scale", [1.0, 1.0, 1.0]))
@@ -177,6 +246,10 @@ func _normalize_object(value, map_id: String, index: int) -> Dictionary:
 	var object := source.duplicate(true)
 	object["object_id"] = object_id
 	object["kind"] = str(source.get("kind", "asset"))
+	object["source"] = str(source.get("source", "generated"))
+	object["locked"] = bool(source.get("locked", object["source"] == "authored"))
+	if object["source"] == "authored":
+		object["locked"] = true
 	object["transform"] = {
 		"position": position,
 		"rotation": _array3(transform.get("rotation", [0.0, 0.0, 0.0])),

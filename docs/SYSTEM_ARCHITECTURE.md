@@ -2,7 +2,7 @@
 
 系统架构与数据边界
 
-版本：v1.6
+版本：v1.7
 更新时间：2026-08-02
 状态：第一章战斗、内容数据和 3D 表现边界基线
 
@@ -98,6 +98,20 @@
 - 角色、种族、职业和专精的可用性由内容 ID 与数据校验决定，不由 UI 文本硬编码。
 - 地图资源生产细节见 [MAP_ASSET_PIPELINE.md](MAP_ASSET_PIPELINE.md)；世界编辑器提案见 [WORLD_EDITOR_ARCHITECTURE.md](WORLD_EDITOR_ARCHITECTURE.md)。
 
+### 6.1 Camera Rig 边界
+
+- `ExplorationCameraRig` 负责固定对角线斜俯视跟随、有限缩放、前向留白、遮挡处理、地形高度适配和镜头防穿透。
+- `BattleCameraRig` 负责敌我标准构图、意图/UI 可读性以及不影响规则的短促表现镜头。
+- 两者读取共享的视觉基线，但分别保存距离、目标偏移、FOV 和 validation Profile；不得用一个硬编码“45°”同时代表水平朝向、俯角和投影方式。
+- Camera Rig 属于表现层，不得修改移动、目标选择、战斗距离、命中、行动顺序或伤害结果。
+
+**相机 current 管理（2026-08-06 补充，对照 Godot 3D 标准）**：每个视口同时只有一个 `current` 相机渲染，场景切换/镜头切换必须显式管理，否则黑屏：
+
+- 场景初始化：目标 Camera3D 显式 `make_current()`（或 `current=true`），不得依赖编辑器默认状态。
+- 探索↔战斗切换：旧相机先 `current=false` 再新相机 `make_current()`，或由场景根统一在就绪后指定；禁止两个相机同时 current（Godot 取最后设置的，行为不确定）。
+- 表现性短促镜头（技能推近/震动）：临时镜头结束必须显式交回标准 BattleCamera 的 current 状态（对照 ART_GUIDE"结束后回到标准战斗构图"）。
+- 多视口（若有 UI 3D 视口/缩略图）：各自视口独立指定 current 相机，不互相影响。
+
 ## 七、运行时状态边界
 
 运行时状态包括：
@@ -106,6 +120,8 @@
 - 队伍成员、HP/MP、Buff/Debuff、资源、冷却、死亡和复活状态。
 - 战斗回合、指令、敌方意图、读条、反应窗口和结算事件。
 - 装备、装等、随机属性、套装、饰品和外观收集状态。
+
+第一版装备运行时只要求数值装备状态和独立武器/法器挂点；人物服装使用固定整装模型。不得因为长期字段包含外观收集就提前实现服装槽位、身体显隐、权重转移或模块化换装系统。
 
 运行时状态不能覆盖单体文档的设计设定，也不能让 `planned`、`validation` 或 `debug` 内容自动成为正式玩家数据。
 
@@ -142,3 +158,17 @@
 - 新系统需要在对应任务中说明修改文件、原因、实现内容、测试方式和验收标准。
 - 旧原型可以保留兼容入口，但必须标记为 `legacy`/`debug`，不得成为当前架构的第二套正式规则。
 - 发生设计与代码冲突时，先检查内容文档规范、项目状态、专项文档和任务，再决定是否修改实现。
+
+## Asset Processor 资产处理边界
+
+`addons/mmorpg_world_editor/asset_processor/` 是 World Editor 的离线资产处理模块，不属于运行时战斗或地图规则层。数据流固定为：
+
+```text
+Assets_RAW/ → Asset Scanner/Analyzer → Optimization Backend → Assets_Game/
+                                      ├→ asset_metadata.json
+                                      └→ optimization_report.json
+```
+
+扫描阶段记录文件体积、vertices、triangles/faces、materials、textures、贴图尺寸、骨骼、动画、尺寸和规格建议。静态单网格 GLB 可使用内置 Python 后端完成降面和嵌入贴图 WebP 重写；复杂网格、骨骼动画、GLTF/FBX 写出和需要 UV 重写的 Atlas 必须通过专用适配器，并保持 `blocked`/`review_required`。
+
+所有新生成 GLB 都要经过 `scripts/tools/asset_processor_batch_runner.gd` 作为生成任务的后处理门禁。该入口把源目录、游戏输出目录和门禁报告作为显式参数，只有处理结果与报告成功写出后，资源任务才可以进入 Godot 运行时导入阶段；不支持的资产必须以 `blocked`/`review_required` 结束，不能直接把原始 GLB 登记为 Game Asset。

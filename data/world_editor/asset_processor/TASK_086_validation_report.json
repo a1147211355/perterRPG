@@ -1,0 +1,34 @@
+{
+	"task_id": "TASK_086",
+	"asset_id": "art.validation.environment.building.tea_house_a",
+	"world_data_schema_version": 2,
+	"seed": 20260802,
+	"status": "review_required",
+	"blocking_errors": [],
+	"static_gate": {
+		"asset_processor_metadata": "pass",
+		"source_glb_read_only": "pass",
+		"asset_catalog": "pass",
+		"stable_asset_id": "pass",
+		"runtime_bounds_and_footprint": "pass",
+		"placement_solver_wiring": "pass",
+		"world_validator_data_gate": "pass",
+		"worlddata_v2_single_chunk_fixture": "pass",
+		"runtime_packed_scene": "pass",
+		"player_collision_probe": "pass"
+	},
+	"visual_gate": {
+		"camera": "fixed_45_degree",
+		"asset_thumbnail": "captured_manual_review_required",
+		"chunk_overview": "captured_manual_review_required",
+		"runtime_collision_view": "captured_manual_review_required",
+		"material_binding": "pass_texture_binding_manual_review_required",
+		"grounding_and_orientation": "manual_review_required",
+		"screenshots": [
+			"data/world_editor/asset_processor/visual/TASK_086/asset_thumbnail_45deg.png",
+			"data/world_editor/asset_processor/visual/TASK_086/chunk_0_0_overview_45deg.png",
+			"data/world_editor/asset_processor/visual/TASK_086/runtime_building_45deg.png"
+		]
+	},
+	"decision": "Keep validation/review_required. Do not promote to confirmed or formal generator pool until Godot import, runtime collision and all three fixed-angle screenshots are manually accepted."
+}

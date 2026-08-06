@@ -1,0 +1,53 @@
+{
+	"asset_id": "art.validation.environment.building.tea_house_a",
+	"camera_profile": {
+		"downward_pitch_deg": 35.0,
+		"follow": true,
+		"fov_deg": 35.0,
+		"free_rotation": false,
+		"horizontal_azimuth_deg": 45.0,
+		"projection": "perspective"
+	},
+	"catalog": "res://data/world_editor/asset_database.json",
+	"chunk_key": "Chunk_0_0",
+	"entry_scene": "res://scenes/generated/validation/runtime/task_089_single_chunk_runtime.tscn",
+	"manual_review_required": true,
+	"promotion": "not_performed",
+	"resolution": [
+		1280,
+		720
+	],
+	"runtime": {
+		"asset_status": "validation",
+		"collision_node_count": 1,
+		"import_status": {
+			"godot": "confirmed",
+			"ok": true
+		},
+		"lod_paths": {
+			"lod0": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game.glb",
+			"lod1": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod1.glb",
+			"lod2": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod2.glb"
+		},
+		"material_status": {
+			"base_color": "processor_present",
+			"godot_binding": "confirmed",
+			"normal": "processor_present",
+			"ok": true,
+			"roughness": "processor_present"
+		},
+		"review_required": true,
+		"runtime_scene_path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game.tscn",
+		"standard_scale": 6.9,
+		"state": "READY"
+	},
+	"schema_version": 2,
+	"screenshots": [
+		"res://data/world_editor/asset_processor/visual/TASK_089/runtime_start_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_089/runtime_side_collision_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_089/runtime_entrance_45deg.png"
+	],
+	"seed": 20260802,
+	"task_id": "TASK_089",
+	"world_data": "res://WorldData/chapter01/sanhe_market"
+}

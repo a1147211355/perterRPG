@@ -1,6 +1,6 @@
 # TASK_069：第一章基础战斗升级
 
-状态：进行中（第一至四切片首轮实现完成，正式专精与表现仍待补齐）
+状态：进行中（战斗逻辑与六专精 validation 数据保留，旧 3D 表现层已由 TASK_074 清理，正式数值与新表现仍待补齐）
 
 类型：战斗规则 / Godot 基础实现 / 无界面测试 / 战斗表现接口
 
@@ -12,7 +12,7 @@
 
 # 二、背景
 
-当前项目已经拥有 `BattleSession`、`BattleRules`、`BattleResolver`、`BattleAI`、`BattleCoordinator`、五人调试队伍和独立 3D 战斗场景，但当前原型仍使用旧四职业、敌方普通攻击和确定性同速排序。
+当前项目已经拥有 `BattleSession`、`BattleRules`、`BattleResolver`、`BattleAI`、`BattleCoordinator`、五人调试队伍和 3D 表现逻辑脚本；旧独立 3D 战斗场景已由 TASK_074 移出活动项目，当前原型仍使用旧四职业、敌方普通攻击和确定性同速排序。
 
 第一章需要把即时团队副本中的关键操作转换到回合制：玩家读取敌人攻击意图，锁定整队行动，在读条期间主动打断或使用坦克保护，并根据资源、状态和延迟技能做取舍。
 
@@ -87,7 +87,7 @@ data/encounters/
 - 不实现完整 PvP 信息隐藏和竞技场平衡。
 - 不实现完整 80 级成长、装等、大秘境词缀和装备掉落。
 - 不一次性实现全部六个专精的最终技能表。
-- 不删除旧 5 对 3 调试场景和旧 Resource；迁移完成前保留回归能力。
+- 旧 5 对 3 调试场景已由 TASK_074 移出活动项目；战斗 Resource、规则逻辑和数据仍保留，待新表现层重建后恢复 3D 回归能力。
 - 不把旧四职业名称写入第一章正式内容 ID。
 
 # 七、测试方式
@@ -99,7 +99,7 @@ data/encounters/
 - 测试不可打断技能不会被打断。
 - 测试保护、转移、资源获得和每回合重选保护。
 - 测试延迟技能被打断、施法者死亡、目标死亡转移和冷却/资源处理。
-- 回归现有 `battle_headless_test.gd`、`battle_edge_cases_test.gd`、`battle_3d_scene_headless_test.gd` 和 `battle_3d_action_headless_test.gd`，必要时分离旧原型测试和第一章测试。
+- 回归现有规则测试；`battle_3d_scene_headless_test.gd` 和 `battle_3d_action_headless_test.gd` 的脚本保留，但依赖旧场景的执行需等新表现场景重建后恢复。
 
 # 八、验收标准
 
@@ -109,8 +109,8 @@ data/encounters/
 4. 坦克能通过明确保护技能处理多个攻击意图，而不是依赖免费护卫或永久仇恨。
 5. 至少一个延迟技能拥有完整的读条、被特殊打断、死亡失败和目标转移流程。
 6. 规则状态不写回静态 Resource，UI 和 3D 表现不直接修改核心数值。
-7. 旧 5 对 3 原型仍可回归，或有明确迁移后的等价测试替代。
-8. 1280×720 固定约 45° 战斗场景中，意图、读条、目标、队伍状态和技能结果可读。
+7. 旧 5 对 3 规则原型仍可回归；其 3D 场景需在新美术接入后恢复等价测试。
+8. 新的 1280×720 固定约 45° 战斗场景重建后，意图、读条、目标、队伍状态和技能结果必须可读。
 
 # 九、风险
 
@@ -133,6 +133,38 @@ data/encounters/
 
 尚未完成：
 
-- 第一章正式职业数据替换旧调试四职业资源。
-- 保护技能、延迟技能与第一章六专精正式数据的完整数值和技能表。
+- 第一章正式职业数据替换旧调试四职业资源；当前新增的是独立 validation encounter，默认 debug 入口不变。
+- 保护技能、延迟技能与第一章六专精正式数据的最终数值和完整技能表；当前 validation 倍率未标记为 confirmed。
 - 反应窗口的正式视觉读条、特效和最终战斗反馈。
+
+## 十一、当前执行记录（2026-08-02，六专精 validation 首轮）
+
+已完成：
+
+- `ActorData` 和 `SkillData` 增加内容状态、职业/专精 ID；`ActorState` 将资源接口扩展为通用专精资源，同时保留旧 `protection_resource_*` debug 兼容字段和方法别名。
+- 新增镇岳、破军、五雷、玄诏、慈佑、镇劫六个 validation 角色资源，以及 16 个 validation 技能资源。
+- 当时新增 `encounter.chapter01.validation.specializations_5v3` 与独立 `chapter01_specialization_validation_5v3_3d.tscn`，复用原有固定约 45° 战斗表现；旧场景现已由 TASK_074 移出活动项目。
+- `BattleRules` 校验专精技能归属；通用资源按技能定义进行消耗/积累；战斗结束清空资源。
+- 新增六专精数据和独立 3D 场景 headless 测试；该 3D 测试记录属于旧场景历史，战斗数据与规则回归入口继续保留。
+
+验证结果：
+
+- `chapter01_specialization_data_headless_test.gd`：通过，6 个专精角色、16 个技能和一回合五对三演练通过。
+- `chapter01_specialization_3d_headless_test.gd`：旧场景清理前通过；当前依赖的场景已移出活动项目，待新场景重建后恢复。
+- 既有 `battle_headless_test.gd`、`battle_edge_cases_test.gd`、`battle_reaction_window_headless_test.gd`、`battle_protection_delayed_headless_test.gd`、`battle_3d_scene_headless_test.gd`、`battle_3d_action_headless_test.gd`、`battle_3d_protection_visual_headless_test.gd` 继续通过 Godot 4.7.1 无界面回归。
+
+限制：
+
+- 六专精单体文档已确认定位和循环，但没有锁定最终倍率、完整技能表或正式角色创建入口；本轮资源必须保持 `validation`，不得作为 confirmed 生产数据。
+
+## 十二、TASK_074 资源重置更新（2026-08-02）
+
+- 旧运行时 3D 场景、旧模型、贴图和导入缓存已移出活动项目；六专精 encounter、Actor/Skill Resource、战斗规则与测试脚本继续保留。
+- 旧 3D headless 场景测试暂停，待新的固定约 45° 表现场景注入后恢复；规则与数据 headless 回归继续执行。
+- 旧玩家 GLB 的 `idle`/`walk`、Mixamo 动作片段、动作库和通用 AnimationLibrary 已恢复到 `assets/animation_sources/`，仅作为新模型绑定参考，不作为当前运行时角色模型。
+
+## TASK_132 源目录迁移说明（2026-08-05）
+
+- 本任务正文中的 `Assets_RAW/TASK_###/` 混合目录路径是迁移前历史记录，保留用于追溯，机器不得继续依赖旧路径。
+- TASK_132 已执行统一源资产目录迁移（SHA-256 前后一致）：源图片 → `Assets_RAW/Source_Images/`，未修改源 GLB → `Assets_RAW/Source_GLB/`（canonical 同 basename `TASK_###_<content_slug>.<ext>`），PBR 材质贴图 → `Assets_PROCESSING/Textures/`，可变加工副本 → `Assets_PROCESSING/GLB/TASK_###/<content_slug>/`，合同 → `data/asset_pipeline/contracts/TASK_###/`，HANDOFF/README → `data/asset_pipeline/handoffs/TASK_###/`。
+- 新源资产一律按上述统一目录投放，禁止再创建混合 `Assets_RAW/TASK_###/` 目录；完整 old→new 映射见 `data/asset_pipeline/manifests/task132_source_asset_migration_manifest.json`。

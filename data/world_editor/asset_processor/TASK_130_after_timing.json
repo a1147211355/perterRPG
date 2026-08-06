@@ -1,0 +1,48 @@
+{
+	"results": {
+		"cliff": {
+			"backend_calls": 1,
+			"batch_ok": false,
+			"cache_hits": 1,
+			"errors": [],
+			"summary": {
+				"asset_count": 1,
+				"backend_calls": 1,
+				"blocked": 0,
+				"bytes_reduction_percent": 77.2,
+				"cache_hits": 1,
+				"completed": 1,
+				"output_bytes": 7023624,
+				"output_triangles": 50000,
+				"review_required": 1,
+				"source_bytes": 30830164,
+				"source_triangles": 50000,
+				"triangles_reduction_percent": 0.0
+			},
+			"wall_seconds": 1.15
+		},
+		"player": {
+			"backend_calls": 1,
+			"batch_ok": false,
+			"cache_hits": 1,
+			"errors": [],
+			"summary": {
+				"asset_count": 1,
+				"backend_calls": 1,
+				"blocked": 0,
+				"bytes_reduction_percent": 58.0,
+				"cache_hits": 1,
+				"completed": 1,
+				"output_bytes": 14180508,
+				"output_triangles": 49976,
+				"review_required": 1,
+				"source_bytes": 33783852,
+				"source_triangles": 49976,
+				"triangles_reduction_percent": 0.0
+			},
+			"wall_seconds": 1.16
+		}
+	},
+	"timestamp": "2026-08-04T18:08:49",
+	"tool": "TASK_130 after-timing run (optimized pipeline)"
+}

@@ -1,6 +1,6 @@
 # 内容设定独立文档规范
 
-版本：v1.1
+版本：v1.2
 生效日期：2026-08-02
 适用范围：本项目所有角色、职业、专精、副本和单个地图内容，以及后续 AI 设计与开发任务
 
@@ -100,7 +100,7 @@ docs/
 | 跨内容专项规则 | `BATTLE_DESIGN.md`、`ART_GUIDE.md`、`NUMERICAL_DESIGN.md`、`SYSTEM_ARCHITECTURE.md` | 所有内容共同使用的规则、公式、接口、资源边界 | 某一个内容的完整背景或重复描述 |
 | 单体内容 | `characters/`、`races/`、`classes/`、`classes/specs/`、`dungeons/`、`maps/` | 单个内容的背景、表现、独有机制和关联关系 | 跨项目通用规则的另一份副本 |
 | 登记/导航 | `GAME_CONTENT_DATABASE.md`、`CONTENT_INDEX.md` | ID、状态、路径、运行时来源、导航链接 | 完整剧情、职业循环、地图长篇描述 |
-| 流程文档 | `AI_PROMPT_STANDARD.md`、`DEVELOPMENT_PLAN.md`、`CODING_STANDARD.md`、`VERSION_CONTROL.md` | AI、开发、代码和版本流程 | 未经确认的世界观或内容设定 |
+| 流程文档 | `PROJECT_EXECUTION_STANDARD.md`、`AI_PROMPT_STANDARD.md`、`DEVELOPMENT_PLAN.md`、`CODING_STANDARD.md`、`VERSION_CONTROL.md` | 当前任务、AI、开发、代码、验收和版本流程 | 未经确认的世界观或内容设定 |
 
 主文档的最低职责是让读者在短篇幅内理解方向、范围、顺序和入口。主文档可以保留关键结论，但必须把详细设定改为相对链接。单体文档已经存在时，不得在主文档中复制同一设定的完整段落。
 
@@ -121,7 +121,7 @@ docs/
 |---|---|---|
 | `debug` | 仅用于战斗或编辑器调试的临时内容 | 否 |
 | `prototype` | 已有技术原型，但设计尚未最终确认 | 仅限原型场景 |
-| `validation` | 正在验证美术、地图、镜头或交互表现 | 否，除非任务明确允许 |
+| `validation` | 正在验证美术、地图、镜头、交互或运行时接口/数值表现 | 否，除非任务明确允许 |
 | `confirmed` | 用户已确认的正式设计基线 | 是，仍需按任务验收 |
 | `planned` | 已记录的未来实现内容 | 否 |
 | `deprecated` | 已废弃，仅保留历史记录 | 否 |
@@ -215,7 +215,8 @@ docs/
 6. `docs/CONTENT_INDEX.md`，定位相关内容 ID 和单体文档。
 7. 与任务直接相关的角色、种族、职业/专精、副本或地图单体文档。
 8. 按任务需要读取 `GAME_CONTENT_DATABASE.md`、`FIRST_CHAPTER_DESIGN.md`、战斗、数值、美术和系统专项文档。
-9. 对应的 `tasks/TASK_*.md`，确认修改范围、验收标准和前置依赖。
+9. `docs/PROJECT_EXECUTION_STANDARD.md`，确认三个执行通道、唯一公共写入者、局部资产权限、状态和验收门禁。
+10. 对应的 `tasks/TASK_*.md`，确认修改范围、验收标准和前置依赖。
 
 代码修改前必须确认：
 

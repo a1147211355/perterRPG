@@ -39,6 +39,12 @@
 - 正式 Godot 场景：`planned`。
 - 当前枯蝗祭坛战斗环境是独立验证资源，不等于荒原开放世界地图完成。
 
+## 资源验证包
+
+- 空间参考图：`art.validation.environment.map.chapter01.withered_locust_waste.overview_01`。
+- 参考图只用于枯田、灌渠、难民营地、哨站和祭坛山口的 3D 资源拆分，不改变地图 `planned` 状态。
+- 归档入口：[`assets/source/environment/validation/task_075/`](../../assets/source/environment/validation/task_075/)。
+
 ## 来源文档
 
 - [枯蝗祭坛副本](../dungeons/instance.chapter01.withered_locust_altar.md)

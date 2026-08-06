@@ -14,7 +14,8 @@ func _init() -> void:
 
 func _run_test() -> void:
 	var pipeline = IMPORT_PIPELINE_SCRIPT.new()
-	var scan: Dictionary = pipeline.scan("res://assets/3d/village/houses", {"persist": false, "classify": true})
+	# 2026-08-06: 原 source_glb 的 1M 面 GLB 已被 TASK_133 清理删除，扫描路径改为现有 game_ready_glb
+	var scan: Dictionary = pipeline.scan("res://assets/source/environment/validation/task_076/game_ready_glb", {"persist": false, "classify": true})
 	if not bool(scan.get("ok", false)) or int(scan.get("scanned_count", 0)) <= 0:
 		_fail("asset import scan failed: %s" % str(scan.get("errors", [])))
 		return
@@ -38,7 +39,7 @@ func _run_test() -> void:
 	if str(selected.get("review_status", "")) != "pending":
 		_fail("new asset should require human review")
 		return
-	var unregistered_scan: Dictionary = pipeline.scan("res://assets/3d/characters/external/quaternius/standard/Animation Library[Standard]/Godot", {"persist": false, "classify": true})
+	var unregistered_scan: Dictionary = pipeline.scan("res://assets/animation_sources/quaternius/standard/Animation Library[Standard]/Godot", {"persist": false, "classify": true})
 	if not bool(unregistered_scan.get("ok", false)):
 		_fail("unregistered asset scan failed: %s" % str(unregistered_scan.get("errors", [])))
 		return

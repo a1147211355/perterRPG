@@ -49,6 +49,7 @@ func validate_world(world_data: Dictionary, context: Dictionary = {}) -> Diction
 		if issue is Dictionary:
 			_add(records, warnings, str(issue.get("code", "GAMEPLAY_WARNING")), "warning", "", "", str(issue.get("message", "Gameplay 警告。")), _fix_hint(str(issue.get("code", ""))), str(issue.get("path", "gameplay")))
 	_validate_navigation_connectivity(gameplay_result.get("records", []), world_data, records, errors)
+	_validate_road_graph(_world_objects(world_data), records, errors)
 	var report := {
 		"format_version": 1,
 		"map_id": str(world_data.get("map_id", world_data.get("map_name", ""))),
@@ -76,6 +77,7 @@ func validate_and_save_report(world_data: Dictionary, report_path: String, conte
 func _validate_object(object: Dictionary, chunk_key: String, asset_registry: Dictionary, prefab_registry: Dictionary, context: Dictionary, records: Array[Dictionary], errors: Array[Dictionary], warnings: Array[Dictionary]) -> void:
 	var object_id := str(object.get("object_id", ""))
 	var kind := str(object.get("kind", "asset"))
+	var asset_id := str(object.get("asset_id", "")).strip_edges()
 	if kind == "primitive":
 		return
 	var by_asset: Dictionary = asset_registry.get("by_id", {}) if asset_registry.get("by_id", {}) is Dictionary else {}
@@ -91,7 +93,6 @@ func _validate_object(object: Dictionary, chunk_key: String, asset_registry: Dic
 				_add(records, errors, "COLLISION_MISSING", "error", object_id, chunk_key, "建筑 Prefab 缺少 collision。", "为 Blueprint 添加可审计 collision 组件。", "prefab_id")
 			_validate_required_connectors(blueprint, object, object_id, chunk_key, records, errors)
 	else:
-		var asset_id := str(object.get("asset_id", "")).strip_edges()
 		var asset_path := str(object.get("asset_path", "")).strip_edges()
 		if asset_id == "" and asset_path == "":
 			_add(records, errors, "ASSET_MISSING", "error", object_id, chunk_key, "对象缺少资产 ID 或路径。", "补充 asset_id 或可解析的 asset_path。", "asset_id")
@@ -99,6 +100,11 @@ func _validate_object(object: Dictionary, chunk_key: String, asset_registry: Dic
 			_add(records, errors, "ASSET_MISSING", "error", object_id, chunk_key, "资产未注册：%s。" % asset_id, "扫描资源或修正 asset_id。", "asset_id")
 		elif asset_path != "" and asset_path.begins_with("res://") and not ResourceLoader.exists(asset_path) and by_asset.is_empty():
 			_add(records, warnings, "ASSET_PATH_UNRESOLVED", "warning", object_id, chunk_key, "资产路径当前无法解析：%s。" % asset_path, "确认资源已导入并重新扫描。", "asset_path")
+	if by_asset.has(asset_id):
+		var registered_asset: Dictionary = by_asset[asset_id]
+		if bool(context.get("enforce_asset_gate", false)):
+			_validate_asset_gate(registered_asset, object, object_id, chunk_key, records, errors)
+		_validate_asset_connector(registered_asset, object, object_id, chunk_key, records, errors)
 	var surface_heights: Dictionary = context.get("surface_heights", {}) if context.get("surface_heights", {}) is Dictionary else {}
 	if surface_heights.has(object_id):
 		var position := _object_position(object)
@@ -110,6 +116,60 @@ func _validate_object(object: Dictionary, chunk_key: String, asset_registry: Dic
 			_add(records, errors, "OBJECT_FLOATING", "error", object_id, chunk_key, "对象底部高于地面 %.3fm。" % delta, "执行 ground snap 或修正对象高度。", "transform.position.y")
 		elif delta < -tolerance:
 			_add(records, errors, "OBJECT_BURIED", "error", object_id, chunk_key, "对象埋入地面 %.3fm。" % absf(delta), "抬高对象或修正地形/地面偏移。", "transform.position.y")
+
+func _validate_asset_gate(asset: Dictionary, object: Dictionary, object_id: String, chunk_key: String, records: Array[Dictionary], errors: Array[Dictionary]) -> void:
+	var status := str(asset.get("status", "unregistered"))
+	if status not in ["validation", "confirmed"]:
+		_add(records, errors, "ASSET_STATUS_BLOCKED", "error", object_id, chunk_key, "Asset status is not usable: %s." % status, "Complete the asset processor/import/visual gate or choose a confirmed asset.", "asset_id")
+	var runtime_scene_path := str(asset.get("runtime_scene_path", "")).strip_edges()
+	if runtime_scene_path == "":
+		_add(records, errors, "RUNTIME_SCENE_MISSING", "error", object_id, chunk_key, "Asset has no runtime_scene_path.", "Register the Game Asset wrapper scene.", "runtime_scene_path")
+	var bounds := _vector3(asset.get("runtime_bounds_m", asset.get("bounds_m", [0.0, 0.0, 0.0])))
+	if bounds.x <= 0.0 or bounds.y <= 0.0 or bounds.z <= 0.0:
+		_add(records, errors, "ASSET_SIZE_INVALID", "error", object_id, chunk_key, "Asset runtime bounds must be positive.", "Re-measure the imported runtime scene.", "runtime_bounds_m")
+	var footprint_value = asset.get("footprint", [])
+	if not footprint_value is Array or footprint_value.size() < 2 or float(footprint_value[0]) <= 0.0 or float(footprint_value[1]) <= 0.0:
+		_add(records, errors, "ASSET_FOOTPRINT_INVALID", "error", object_id, chunk_key, "Asset footprint must contain positive width and depth.", "Set footprint from the measured runtime bounds.", "footprint")
+	var collision_value = asset.get("collision", {})
+	var collision: Dictionary = collision_value if collision_value is Dictionary else {}
+	if not bool(collision.get("enabled", false)) or str(collision.get("scene_path", "")) == "":
+		_add(records, errors, "COLLISION_MISSING", "error", object_id, chunk_key, "Asset collision wrapper is missing.", "Run the Asset Processor collision step.", "collision")
+	var lod_value = asset.get("lod", {})
+	var lod: Dictionary = lod_value if lod_value is Dictionary else {}
+	var lod_paths_value = lod.get("paths", {})
+	var lod_paths: Dictionary = lod_paths_value if lod_paths_value is Dictionary else {}
+	if not bool(lod.get("enabled", false)) or str(lod_paths.get("lod0", "")) == "":
+		_add(records, errors, "LOD_MISSING", "error", object_id, chunk_key, "Asset LOD0/LOD metadata is incomplete.", "Run the Asset Processor LOD step.", "lod")
+	var material_value = asset.get("material_status", {})
+	var material: Dictionary = material_value if material_value is Dictionary else {}
+	if not material.is_empty() and not bool(material.get("ok", material.get("resolved", false))):
+		_add(records, errors, "MATERIAL_IMPORT_FAILED", "error", object_id, chunk_key, "Asset material import status is not valid.", "Verify Base Color, Normal and Roughness bindings.", "material_status")
+	var import_value = asset.get("import_status", {})
+	var import_status: Dictionary = import_value if import_value is Dictionary else {}
+	if not import_status.is_empty() and not bool(import_status.get("ok", import_status.get("resolved", false))):
+		_add(records, errors, "ASSET_IMPORT_FAILED", "error", object_id, chunk_key, "Godot import status is not valid.", "Reimport the Game Asset and verify the PackedScene.", "import_status")
+
+func _validate_asset_connector(asset: Dictionary, object: Dictionary, object_id: String, chunk_key: String, records: Array[Dictionary], errors: Array[Dictionary]) -> void:
+	var connectors_value = asset.get("connectors", [])
+	if not connectors_value is Array:
+		return
+	var required_ids: Array = []
+	for connector in connectors_value:
+		if connector is Dictionary and bool(connector.get("required", false)):
+			required_ids.append(str(connector.get("id", "")))
+	if required_ids.is_empty():
+		return
+	var overrides: Dictionary = object.get("overrides", {}) if object.get("overrides", {}) is Dictionary else {}
+	var connections_value = overrides.get("connections", [])
+	var connections: Array = connections_value if connections_value is Array else []
+	for required_id in required_ids:
+		var connected := false
+		for value in connections:
+			if value is Dictionary and str(value.get("connector_id", "")) == required_id:
+				connected = true
+				break
+		if not connected:
+			_add(records, errors, "CONNECTOR_UNMATCHED", "error", object_id, chunk_key, "Required asset connector is not matched: %s." % required_id, "Connect the building entrance to a road graph edge.", "overrides.connections")
 
 func _validate_required_connectors(blueprint: Dictionary, object: Dictionary, object_id: String, chunk_key: String, records: Array[Dictionary], errors: Array[Dictionary]) -> void:
 	var connectors_value = blueprint.get("connectors", [])
@@ -152,19 +212,21 @@ func _validate_overlaps(entries: Array, records: Array[Dictionary], errors: Arra
 		var allow_overlap := bool(placement.get("allow_overlap", object.get("allow_overlap", false)))
 		if allow_overlap:
 			continue
-		var dimensions := _vector3(object.get("bounds_m", object.get("dimensions", [1.0, 1.0, 1.0])))
+		var dimensions := _vector3(object.get("runtime_bounds_m", object.get("bounds_m", object.get("dimensions", [1.0, 1.0, 1.0]))))
 		if by_asset.has(asset_id):
-			dimensions = _vector3(by_asset[asset_id].get("bounds_m", dimensions), dimensions)
+			dimensions = _vector3(by_asset[asset_id].get("runtime_bounds_m", by_asset[asset_id].get("bounds_m", dimensions)), dimensions)
 		var position := _object_position(object)
-		candidates.append({"object": object, "position": position, "dimensions": dimensions, "clearance": float(placement.get("clearance_m", 0.0))})
+		var footprint = object.get("footprint", by_asset[asset_id].get("footprint", []) if by_asset.has(asset_id) else [])
+		var clearance := float(placement.get("clearance_m", by_asset[asset_id].get("clearance_m", 0.0) if by_asset.has(asset_id) else 0.0))
+		candidates.append({"object": object, "position": position, "dimensions": dimensions, "footprint": footprint, "clearance": clearance})
 	for first_index in candidates.size():
 		var first: Dictionary = candidates[first_index]
-		var first_rect := _footprint(first["position"], first["dimensions"], float(first["clearance"]))
+		var first_rect := _footprint(first["position"], first["dimensions"], float(first["clearance"]), first.get("footprint", []))
 		for second_index in range(first_index + 1, candidates.size()):
 			var second: Dictionary = candidates[second_index]
 			if first["object"] == second["object"]:
 				continue
-			if first_rect.intersects(_footprint(second["position"], second["dimensions"], float(second["clearance"]))):
+			if first_rect.intersects(_footprint(second["position"], second["dimensions"], float(second["clearance"]), second.get("footprint", []))):
 				_add(records, errors, "PLACEMENT_OVERLAP", "error", str(second["object"].get("object_id", "")), str(second["object"].get("chunk_key", "")), "对象占地与 %s 重叠。" % str(first["object"].get("object_id", "")), "移动对象、缩小占地或启用明确的 allow_overlap 规则。", "transform.position")
 
 func _validate_chunk_budgets(chunks: Dictionary, budgets: Dictionary, records: Array[Dictionary], errors: Array[Dictionary]) -> void:
@@ -231,6 +293,64 @@ func _validate_navigation_connectivity(gameplay_records: Array, world_data: Dict
 	if visited.size() != navigation_ids.size():
 		_add(records, errors, "PATH_DISCONNECTED", "error", "", "", "导航区域图不连通（%d/%d 可达）。" % [visited.size(), navigation_ids.size()], "补充 navigation link 或修正区域边界。", "gameplay.links")
 
+func _validate_road_graph(entries: Array, records: Array[Dictionary], errors: Array[Dictionary]) -> void:
+	var road_node_ids: Dictionary = {}
+	for entry in entries:
+		if not entry is Dictionary:
+			continue
+		var object: Dictionary = entry.get("object", {})
+		var graph_value = object.get("road_graph", {})
+		if not graph_value is Dictionary or (graph_value as Dictionary).is_empty():
+			continue
+		var graph: Dictionary = graph_value
+		var nodes_value = graph.get("nodes", [])
+		var edges_value = graph.get("edges", [])
+		if not nodes_value is Array or not edges_value is Array or nodes_value.size() < 2 or edges_value.is_empty():
+			_add(records, errors, "ROAD_GRAPH_INVALID", "error", str(object.get("object_id", "")), str(entry.get("chunk_key", "")), "Road graph must contain nodes and edges.", "Generate a connected node-edge road graph.", "road_graph")
+			continue
+		var adjacency: Dictionary = {}
+		for node in nodes_value:
+			if node is Dictionary:
+				var node_id := str(node.get("id", ""))
+				adjacency[node_id] = []
+				road_node_ids[node_id] = true
+		for edge in edges_value:
+			if not edge is Dictionary:
+				continue
+			var from_id := str(edge.get("from", ""))
+			var to_id := str(edge.get("to", ""))
+			if adjacency.has(from_id) and adjacency.has(to_id):
+				(adjacency[from_id] as Array).append(to_id)
+				(adjacency[to_id] as Array).append(from_id)
+		var start_id := str(nodes_value[0].get("id", "")) if nodes_value[0] is Dictionary else ""
+		var visited: Dictionary = {}
+		var pending: Array = [start_id]
+		while not pending.is_empty():
+			var current := str(pending.pop_back())
+			if visited.has(current):
+				continue
+			visited[current] = true
+			for next_id in adjacency.get(current, []):
+				if not visited.has(next_id):
+					pending.append(next_id)
+		if visited.size() != adjacency.size():
+			_add(records, errors, "ROAD_GRAPH_DISCONNECTED", "error", str(object.get("object_id", "")), str(entry.get("chunk_key", "")), "Road graph is disconnected.", "Connect entry, building entrance and exit nodes.", "road_graph.edges")
+	for entry in entries:
+		if not entry is Dictionary:
+			continue
+		var object: Dictionary = entry.get("object", {})
+		var overrides_value = object.get("overrides", {})
+		var overrides: Dictionary = overrides_value if overrides_value is Dictionary else {}
+		var connections_value = overrides.get("connections", [])
+		if not connections_value is Array:
+			continue
+		for connection in connections_value:
+			if not connection is Dictionary:
+				continue
+			var target_id := str(connection.get("target_id", ""))
+			if target_id != "" and not road_node_ids.has(target_id):
+				_add(records, errors, "CONNECTOR_TARGET_MISSING", "error", str(object.get("object_id", "")), str(entry.get("chunk_key", "")), "Connector target is not present in a road graph: %s." % target_id, "Connect the asset entrance to a road graph node.", "overrides.connections")
+
 func _gameplay_records(world_data: Dictionary, context: Dictionary) -> Array:
 	var context_records = context.get("gameplay_records", [])
 	if context_records is Array and not context_records.is_empty():
@@ -288,9 +408,14 @@ func _vector3(value, fallback: Vector3 = Vector3.ONE) -> Vector3:
 		return Vector3(float(value[0]), float(value[1]), float(value[2]))
 	return fallback
 
-func _footprint(position: Vector3, dimensions: Vector3, clearance: float) -> Rect2:
-	var width := absf(dimensions.x) + clearance * 2.0
-	var depth := absf(dimensions.z) + clearance * 2.0
+func _footprint(position: Vector3, dimensions: Vector3, clearance: float, footprint_value = []) -> Rect2:
+	var width := absf(dimensions.x)
+	var depth := absf(dimensions.z)
+	if footprint_value is Array and footprint_value.size() >= 2 and float(footprint_value[0]) > 0.0 and float(footprint_value[1]) > 0.0:
+		width = float(footprint_value[0])
+		depth = float(footprint_value[1])
+	width += clearance * 2.0
+	depth += clearance * 2.0
 	return Rect2(Vector2(position.x - width * 0.5, position.z - depth * 0.5), Vector2(maxf(width, 0.01), maxf(depth, 0.01)))
 
 func _add(records: Array[Dictionary], target: Array[Dictionary], code: String, severity: String, object_id: String, chunk_key: String, message: String, fix_hint: String, path: String) -> void:

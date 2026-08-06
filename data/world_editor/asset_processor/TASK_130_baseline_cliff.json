@@ -1,0 +1,778 @@
+{
+	"asset_request_path": "res://assets/source/environment/validation/task_094/contracts/terrain_cliff_straight_a/asset_request.json",
+	"asset_request_validation": {
+		"asset_id": "art.validation.environment.terrain.cliff_straight_a",
+		"contract": {
+			"acceptance_camera_profile": {
+				"comparison": "source_material_vs_repaired_lod0_same_camera",
+				"downward_pitch_degrees": 35.0,
+				"fov_degrees": 35.0,
+				"horizontal_heading_degrees": 45.0,
+				"projection": "perspective"
+			},
+			"asset_id": "art.validation.environment.terrain.cliff_straight_a",
+			"collision_profile": "mesh",
+			"contract_schema": "mmorpg_asset_request_v1",
+			"contract_status": "ready",
+			"contract_version": 1.0,
+			"display_name": "悬崖直段母版 A",
+			"expected_drop_directory": "res://assets/source/environment/validation/task_094/source_glb/",
+			"expected_filename": "terrain_cliff_straight_a_validation_01.glb",
+			"forbidden_transformations": [
+				"use_prop_profile",
+				"guess_category_from_filename",
+				"interpret_nonmetal_as_metallic",
+				"retain_out_of_range_specular",
+				"overwrite_source_glb",
+				"change_dimensions_without_contract_revision",
+				"deterministic_triangle_subset",
+				"deterministic_vertex_cluster"
+			],
+			"forward_axis": "+Z",
+			"generation_rules": [
+				"one_asset_one_reference_image",
+				"complete_unoccluded_cliff_module",
+				"left_right_seams_must_snap",
+				"top_connects_to_terrain",
+				"bottom_is_closed",
+				"lod0_preserves_source_geometry_at_50k_budget",
+				"lod1_lod2_require_topology_preserving_qem",
+				"non_metal_material_semantics_are_authoritative"
+			],
+			"lod_simplification_method": "blender_decimate_collapse_qem",
+			"lod_triangles": {
+				"lod0": 50000.0,
+				"lod1": 20000.0,
+				"lod2": 8000.0
+			},
+			"material_class": "natural_stone",
+			"metallic_policy": "forced_zero",
+			"modular_connectors": {
+				"bottom": {
+					"closed": true,
+					"edge": "y_min"
+				},
+				"left": {
+					"edge": "x_min",
+					"snap": "same_height_same_normal"
+				},
+				"right": {
+					"edge": "x_max",
+					"snap": "same_height_same_normal"
+				},
+				"top": {
+					"connects_to": "terrain_surface",
+					"edge": "y_max"
+				}
+			},
+			"non_metal": true,
+			"normal_map_convention": "tangent_space_open_gl",
+			"online_source_option": "5万",
+			"pivot_policy": "min_corner_ground_origin",
+			"plan_item_id": "art.validation.environment.terrain.cliff_straight_a",
+			"plan_source": "res://data/world_editor/asset_generation_plan.json",
+			"processing_profile": "terrain_cliff",
+			"reference_image_path": "res://assets/source/environment/validation/task_094/references/terrain_cliff_straight_a_validation_01.png",
+			"roughness_range": [
+				0.65,
+				0.9
+			],
+			"semantic_category": "environment/terrain/cliff",
+			"source_dimensions_m": [
+				1.024191,
+				0.469003,
+				0.46494
+			],
+			"source_glb_path": "res://assets/source/environment/validation/task_094/source_glb/terrain_cliff_straight_a_validation_01.glb",
+			"source_read_only": true,
+			"specular_policy": "clamp_to_legal_low_mid_nonmetal",
+			"specular_range": [
+				0.25,
+				0.5
+			],
+			"target_dimensions_m": [
+				8.0,
+				4.0,
+				2.5
+			],
+			"task_id": "TASK_094",
+			"texture_budget": {
+				"format": "PNG_or_WebP_compatible_PBR",
+				"maps": [
+					"base_color",
+					"normal",
+					"metallic_roughness"
+				],
+				"max_size": 2048.0
+			},
+			"texture_channel_packing": {
+				"base_color": "RGB",
+				"metallic_roughness_texture": {
+					"metallic": "B",
+					"roughness": "G"
+				},
+				"normal": "RGB_tangent_space"
+			},
+			"up_axis": "+Y",
+			"walkable_surfaces": [
+				"top"
+			],
+			"zones": [
+				"outskirts",
+				"riverside",
+				"waterfall"
+			]
+		},
+		"contract_hash": "3979944843",
+		"contract_path": "res://assets/source/environment/validation/task_094/contracts/terrain_cliff_straight_a/asset_request.json",
+		"errors": [],
+		"material_policy": {
+			"material_class": "natural_stone",
+			"metallic_policy": "forced_zero",
+			"non_metal": true,
+			"roughness_range": [
+				0.65,
+				0.9
+			],
+			"specular_range": [
+				0.25,
+				0.5
+			]
+		},
+		"ok": true,
+		"plan_item_id": "art.validation.environment.terrain.cliff_straight_a",
+		"processing_profile": "terrain_cliff",
+		"status": "valid",
+		"warnings": []
+	},
+	"errors": [],
+	"ok": false,
+	"post_generation_gate": {
+		"blocked": 0,
+		"completed": 1,
+		"output_root": "res://Assets_Game/_task130_speed_test/baseline_cliff",
+		"processed_assets": 1,
+		"report_path": "res://data/world_editor/asset_processor/TASK_130_baseline_cliff.json",
+		"required": true,
+		"schema": "asset_processor_post_glb_gate_v1",
+		"source_root": "res://assets/source/environment/validation/task_094/source_glb",
+		"status": "review_required"
+	},
+	"processed": [
+		{
+			"asset_id": "art.validation.environment.terrain.cliff_straight_a",
+			"backend": [
+				{
+					"backend_report": {
+						"errors": [],
+						"geometry_method": "blender_decimate_collapse_qem",
+						"input": "e:\\godot\\project\\peter-rpg\\assets\\source\\environment\\validation\\task_094\\source_glb\\terrain_cliff_straight_a_validation_01.glb",
+						"material_policy": {
+							"metallic_policy": "forced_zero",
+							"non_metal": true,
+							"roughness_range": [
+								0.65,
+								0.9
+							],
+							"specular_range": [
+								0.25,
+								0.5
+							]
+						},
+						"max_texture_size": 2048.0,
+						"output": "e:\\godot\\project\\peter-rpg\\Assets_Game\\_task130_speed_test\\baseline_cliff\\terrain_cliff_straight_a_validation_01\\terrain_cliff_straight_a_validation_01_game.glb",
+						"output_sha256": "a66d7fbeaa64db35ede9c4de0b750bb978aead2e60c90bbc09efc52c68937908",
+						"preserve_geometry": true,
+						"record": {
+							"category": "terrain",
+							"cluster_cell_size": 0.0,
+							"geometry_mode": "preserved_source_geometry",
+							"input": "terrain_cliff_straight_a_validation_01.glb",
+							"material_gate": {
+								"corrections": [
+									{
+										"material_index": 0.0,
+										"metallicFactor": 0.0,
+										"roughnessFactor": 1.0,
+										"specularColorFactor": [
+											0.5,
+											0.5,
+											0.5
+										],
+										"specularFactor": 0.35
+									}
+								],
+								"materials": [
+									{
+										"corrected": {
+											"metallicFactor": 0.0,
+											"roughnessFactor": 1.0,
+											"specularColorFactor": [
+												0.5,
+												0.5,
+												0.5
+											],
+											"specularFactor": 0.35
+										},
+										"material_index": 0.0,
+										"name": "Material.001",
+										"original": {
+											"metallicFactor": null,
+											"roughnessFactor": null,
+											"specularColorFactor": [
+												2.0,
+												2.0,
+												2.0
+											],
+											"specularFactor": null
+										}
+									}
+								],
+								"policy": {
+									"metallic_policy": "forced_zero",
+									"non_metal": true,
+									"roughness_range": [
+										0.65,
+										0.9
+									],
+									"specular_range": [
+										0.25,
+										0.5
+									]
+								},
+								"status": "review_required",
+								"violations": [
+									{
+										"code": "NONMETAL_METALLIC_FACTOR_INVALID",
+										"material_index": 0.0,
+										"value": null
+									},
+									{
+										"code": "STONE_ROUGHNESS_FACTOR_INVALID",
+										"material_index": 0.0,
+										"value": null
+									},
+									{
+										"code": "SPECULAR_COLOR_OUT_OF_RANGE",
+										"material_index": 0.0,
+										"value": [
+											2.0,
+											2.0,
+											2.0
+										]
+									},
+									{
+										"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+										"image_index": 2.0,
+										"message": "B channel contains metallic values; forced_zero policy corrected it",
+										"severity": "review_required"
+									}
+								]
+							},
+							"output": "terrain_cliff_straight_a_validation_01_game.glb",
+							"output_bytes": 7023624.0,
+							"output_sha256": "a66d7fbeaa64db35ede9c4de0b750bb978aead2e60c90bbc09efc52c68937908",
+							"output_triangles": 50000.0,
+							"output_vertices": 29616.0,
+							"source_bytes": 30830164.0,
+							"source_sha256": "3ce6a33df814b5ad3ce4c88d81184ba4b3a72906f9569dd4eefdf983ee1ac108",
+							"source_triangles": 50000.0,
+							"source_vertices": 29616.0,
+							"status": "pending_godot_validation",
+							"target_triangles": 50000.0,
+							"texture_records": [
+								{
+									"changed": true,
+									"color_space": "linear",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 0.0,
+									"name": "texture_pbr_20250901_normal",
+									"normal_convention": "tangent_space_open_gl",
+									"output_bytes": 2246825.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": true,
+									"role": "normal",
+									"role_source": "material_binding",
+									"semantic_role": "normal",
+									"semantic_status": "resolved",
+									"source_bytes": 8154418.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								},
+								{
+									"changed": true,
+									"color_space": "srgb",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 1.0,
+									"name": "texture_pbr_20250901",
+									"normal_convention": "",
+									"output_bytes": 3147198.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": false,
+									"role": "base_color",
+									"role_source": "material_binding",
+									"semantic_role": "base_color",
+									"semantic_status": "resolved",
+									"source_bytes": 11944350.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								},
+								{
+									"changed": true,
+									"channel_packing": {
+										"metallic_after": {
+											"max": 0.0,
+											"mean": 0.0,
+											"min": 0.0
+										},
+										"metallic_before": {
+											"max": 46.0,
+											"mean": 0.0440294639736998,
+											"min": 0.0
+										},
+										"packing": {
+											"metallic": "B",
+											"roughness": "G"
+										},
+										"roughness_after": {
+											"max": 229.0,
+											"mean": 0.892581956526812,
+											"min": 166.0
+										},
+										"roughness_before": {
+											"max": 255.0,
+											"mean": 0.964758990792667,
+											"min": 8.0
+										}
+									},
+									"color_space": "linear",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 2.0,
+									"name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+									"normal_convention": "",
+									"output_bytes": 79616.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": true,
+									"role": "metallic_roughness",
+									"role_source": "material_binding",
+									"semantic_role": "metallic_roughness",
+									"semantic_status": "resolved",
+									"source_bytes": 9481713.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								}
+							],
+							"texture_warnings": [
+								{
+									"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+									"image_index": 2.0,
+									"message": "B channel contains metallic values; forced_zero policy corrected it",
+									"severity": "review_required"
+								}
+							]
+						},
+						"rig_safe_character": false,
+						"source_sha256": "3ce6a33df814b5ad3ce4c88d81184ba4b3a72906f9569dd4eefdf983ee1ac108",
+						"status": "completed",
+						"target_triangles": 50000.0,
+						"texture_quality": 0.82,
+						"tool": "scripts/tools/asset_processor_backend.py",
+						"warnings": [
+							{
+								"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+								"image_index": 2.0,
+								"message": "B channel contains metallic values; forced_zero policy corrected it",
+								"severity": "review_required"
+							}
+						]
+					},
+					"errors": [],
+					"exit_code": 0,
+					"ok": true,
+					"output_path": "res://Assets_Game/_task130_speed_test/baseline_cliff/terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_game.glb",
+					"report_path": "res://Assets_Game/_task130_speed_test/baseline_cliff/terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_backend_lod0.json",
+					"source_path": "res://assets/source/environment/validation/task_094/source_glb/terrain_cliff_straight_a_validation_01.glb",
+					"status": "completed",
+					"stdout": "{\"tool\": \"scripts/tools/asset_processor_backend.py\", \"input\": \"e:\\\\godot\\\\project\\\\peter-rpg\\\\assets\\\\source\\\\environment\\\\validation\\\\task_094\\\\source_glb\\\\terrain_cliff_straight_a_validation_01.glb\", \"output\": \"e:\\\\godot\\\\project\\\\peter-rpg\\\\Assets_Game\\\\_task130_speed_test\\\\baseline_cliff\\\\terrain_cliff_straight_a_validation_01\\\\terrain_cliff_straight_a_validation_01_game.glb\", \"target_triangles\": 50000, \"max_texture_size\": 2048, \"texture_quality\": 0.82, \"preserve_geometry\": true, \"geometry_method\": \"blender_decimate_collapse_qem\", \"rig_safe_character\": false, \"material_policy\": {\"non_metal\": true, \"metallic_policy\": \"forced_zero\", \"roughness_range\": [0.65, 0.9], \"specular_range\": [0.25, 0.5]}, \"status\": \"completed\", \"errors\": [], \"warnings\": [{\"code\": \"NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO\", \"image_index\": 2, \"severity\": \"review_required\", \"message\": \"B channel contains metallic values; forced_zero policy corrected it\"}], \"record\": {\"input\": \"terrain_cliff_straight_a_validation_01.glb\", \"output\": \"terrain_cliff_straight_a_validation_01_game.glb\", \"category\": \"terrain\", \"source_bytes\": 30830164, \"output_bytes\": 7023624, \"source_sha256\": \"3ce6a33df814b5ad3ce4c88d81184ba4b3a72906f9569dd4eefdf983ee1ac108\", \"output_sha256\": \"a66d7fbeaa64db35ede9c4de0b750bb978aead2e60c90bbc09efc52c68937908\", \"source_triangles\": 50000, \"output_triangles\": 50000, \"source_vertices\": 29616, \"output_vertices\": 29616, \"target_triangles\": 50000, \"cluster_cell_size\": 0.0, \"geometry_mode\": \"preserved_source_geometry\", \"material_gate\": {\"status\": \"review_required\", \"violations\": [{\"code\": \"NONMETAL_METALLIC_FACTOR_INVALID\", \"material_index\": 0, \"value\": null}, {\"code\": \"STONE_ROUGHNESS_FACTOR_INVALID\", \"material_index\": 0, \"value\": null}, {\"code\": \"SPECULAR_COLOR_OUT_OF_RANGE\", \"material_index\": 0, \"value\": [2.0, 2.0, 2.0]}, {\"code\": \"NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO\", \"image_index\": 2, \"severity\": \"review_required\", \"message\": \"B channel contains metallic values; forced_zero policy corrected it\"}], \"corrections\": [{\"material_index\": 0, \"metallicFactor\": 0.0, \"roughnessFactor\": 1.0, \"specularFactor\": 0.35, \"specularColorFactor\": [0.5, 0.5, 0.5]}], \"materials\": [{\"material_index\": 0, \"name\": \"Material.001\", \"original\": {\"metallicFactor\": null, \"roughnessFactor\": null, \"specularFactor\": null, \"specularColorFactor\": [2.0, 2.0, 2.0]}, \"corrected\": {\"metallicFactor\": 0.0, \"roughnessFactor\": 1.0, \"specularFactor\": 0.35, \"specularColorFactor\": [0.5, 0.5, 0.5]}}], \"policy\": {\"non_metal\": true, \"metallic_policy\": \"forced_zero\", \"roughness_range\": [0.65, 0.9], \"specular_range\": [0.25, 0.5]}}, \"status\": \"pending_godot_validation\", \"texture_records\": [{\"image_index\": 0, \"name\": \"texture_pbr_20250901_normal\", \"role\": \"normal\", \"semantic_role\": \"normal\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"linear\", \"normal_convention\": \"tangent_space_open_gl\", \"requires_lossless\": true, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 8154418, \"output_bytes\": 2246825, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 1, \"name\": \"texture_pbr_20250901\", \"role\": \"base_color\", \"semantic_role\": \"base_color\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"srgb\", \"normal_convention\": \"\", \"requires_lossless\": false, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 11944350, \"output_bytes\": 3147198, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 2, \"name\": \"texture_pbr_20250901_metallic-texture_pbr_20250901_roughness\", \"role\": \"metallic_roughness\", \"semantic_role\": \"metallic_roughness\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"linear\", \"normal_convention\": \"\", \"requires_lossless\": true, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 9481713, \"output_bytes\": 79616, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false, \"channel_packing\": {\"packing\": {\"roughness\": \"G\", \"metallic\": \"B\"}, \"roughness_before\": {\"min\": 8, \"max\": 255, \"mean\": 0.9647589907926671}, \"metallic_before\": {\"min\": 0, \"max\": 46, \"mean\": 0.044029463973699834}, \"roughness_after\": {\"min\": 166, \"max\": 229, \"mean\": 0.8925819565268124}, \"metallic_after\": {\"min\": 0, \"max\": 0, \"mean\": 0.0}}}], \"texture_warnings\": [{\"code\": \"NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO\", \"image_index\": 2, \"severity\": \"review_required\", \"message\": \"B channel contains metallic values; forced_zero policy corrected it\"}]}, \"source_sha256\": \"3ce6a33df814b5ad3ce4c88d81184ba4b3a72906f9569dd4eefdf983ee1ac108\", \"output_sha256\": \"a66d7fbeaa64db35ede9c4de0b750bb978aead2e60c90bbc09efc52c68937908\"}\r\n",
+					"warnings": [
+						{
+							"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+							"image_index": 2.0,
+							"message": "B channel contains metallic values; forced_zero policy corrected it",
+							"severity": "review_required"
+						}
+					]
+				},
+				{
+					"backend_report": {
+						"errors": [
+							{
+								"message": "TypeError(\"'NoneType' object is not subscriptable\")"
+							}
+						],
+						"geometry_method": "blender_decimate_collapse_qem",
+						"input": "e:\\godot\\project\\peter-rpg\\assets\\source\\environment\\validation\\task_094\\source_glb\\terrain_cliff_straight_a_validation_01.glb",
+						"material_policy": {
+							"metallic_policy": "forced_zero",
+							"non_metal": true,
+							"roughness_range": [
+								0.65,
+								0.9
+							],
+							"specular_range": [
+								0.25,
+								0.5
+							]
+						},
+						"max_texture_size": 2048.0,
+						"output": "e:\\godot\\project\\peter-rpg\\Assets_Game\\_task130_speed_test\\baseline_cliff\\terrain_cliff_straight_a_validation_01\\terrain_cliff_straight_a_validation_01_lod1.glb",
+						"preserve_geometry": false,
+						"rig_safe_character": false,
+						"status": "failed",
+						"target_triangles": 20000.0,
+						"texture_quality": 0.82,
+						"tool": "scripts/tools/asset_processor_backend.py",
+						"warnings": []
+					},
+					"errors": [
+						{
+							"code": "BACKEND_EXECUTION_FAILED",
+							"message": "外部资产处理失败；请查看 backend report 和日志。",
+							"path": "res://Assets_Game/_task130_speed_test/baseline_cliff/terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_lod1.glb",
+							"severity": "error"
+						},
+						{
+							"message": "TypeError(\"'NoneType' object is not subscriptable\")"
+						}
+					],
+					"exit_code": 1,
+					"ok": false,
+					"output_path": "res://Assets_Game/_task130_speed_test/baseline_cliff/terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_lod1.glb",
+					"report_path": "res://Assets_Game/_task130_speed_test/baseline_cliff/terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_backend_lod1.json",
+					"source_path": "res://assets/source/environment/validation/task_094/source_glb/terrain_cliff_straight_a_validation_01.glb",
+					"status": "blocked",
+					"stdout": "Exception in thread Thread-1 (_readerthread):\r\nTraceback (most recent call last):\r\n  File \"C:\\Program Files\\Python312\\Lib\\threading.py\", line 1075, in _bootstrap_inner\r\n    self.run()\r\n  File \"C:\\Program Files\\Python312\\Lib\\threading.py\", line 1012, in run\r\n    self._target(*self._args, **self._kwargs)\r\n  File \"C:\\Program Files\\Python312\\Lib\\subprocess.py\", line 1599, in _readerthread\r\n    buffer.append(fh.read())\r\n                  ^^^^^^^^^\r\nUnicodeDecodeError: 'gbk' codec can't decode byte 0x80 in position 19: illegal multibyte sequence\r\n{\"tool\": \"scripts/tools/asset_processor_backend.py\", \"input\": \"e:\\\\godot\\\\project\\\\peter-rpg\\\\assets\\\\source\\\\environment\\\\validation\\\\task_094\\\\source_glb\\\\terrain_cliff_straight_a_validation_01.glb\", \"output\": \"e:\\\\godot\\\\project\\\\peter-rpg\\\\Assets_Game\\\\_task130_speed_test\\\\baseline_cliff\\\\terrain_cliff_straight_a_validation_01\\\\terrain_cliff_straight_a_validation_01_lod1.glb\", \"target_triangles\": 20000, \"max_texture_size\": 2048, \"texture_quality\": 0.82, \"preserve_geometry\": false, \"geometry_method\": \"blender_decimate_collapse_qem\", \"rig_safe_character\": false, \"material_policy\": {\"non_metal\": true, \"metallic_policy\": \"forced_zero\", \"roughness_range\": [0.65, 0.9], \"specular_range\": [0.25, 0.5]}, \"status\": \"failed\", \"errors\": [{\"message\": \"TypeError(\\\"'NoneType' object is not subscriptable\\\")\"}], \"warnings\": []}\r\n",
+					"warnings": []
+				},
+				{
+					"backend_report": {
+						"errors": [
+							{
+								"message": "TypeError(\"'NoneType' object is not subscriptable\")"
+							}
+						],
+						"geometry_method": "blender_decimate_collapse_qem",
+						"input": "e:\\godot\\project\\peter-rpg\\assets\\source\\environment\\validation\\task_094\\source_glb\\terrain_cliff_straight_a_validation_01.glb",
+						"material_policy": {
+							"metallic_policy": "forced_zero",
+							"non_metal": true,
+							"roughness_range": [
+								0.65,
+								0.9
+							],
+							"specular_range": [
+								0.25,
+								0.5
+							]
+						},
+						"max_texture_size": 2048.0,
+						"output": "e:\\godot\\project\\peter-rpg\\Assets_Game\\_task130_speed_test\\baseline_cliff\\terrain_cliff_straight_a_validation_01\\terrain_cliff_straight_a_validation_01_lod2.glb",
+						"preserve_geometry": false,
+						"rig_safe_character": false,
+						"status": "failed",
+						"target_triangles": 8000.0,
+						"texture_quality": 0.82,
+						"tool": "scripts/tools/asset_processor_backend.py",
+						"warnings": []
+					},
+					"errors": [
+						{
+							"code": "BACKEND_EXECUTION_FAILED",
+							"message": "外部资产处理失败；请查看 backend report 和日志。",
+							"path": "res://Assets_Game/_task130_speed_test/baseline_cliff/terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_lod2.glb",
+							"severity": "error"
+						},
+						{
+							"message": "TypeError(\"'NoneType' object is not subscriptable\")"
+						}
+					],
+					"exit_code": 1,
+					"ok": false,
+					"output_path": "res://Assets_Game/_task130_speed_test/baseline_cliff/terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_lod2.glb",
+					"report_path": "res://Assets_Game/_task130_speed_test/baseline_cliff/terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_backend_lod2.json",
+					"source_path": "res://assets/source/environment/validation/task_094/source_glb/terrain_cliff_straight_a_validation_01.glb",
+					"status": "blocked",
+					"stdout": "Exception in thread Thread-1 (_readerthread):\r\nTraceback (most recent call last):\r\n  File \"C:\\Program Files\\Python312\\Lib\\threading.py\", line 1075, in _bootstrap_inner\r\n    self.run()\r\n  File \"C:\\Program Files\\Python312\\Lib\\threading.py\", line 1012, in run\r\n    self._target(*self._args, **self._kwargs)\r\n  File \"C:\\Program Files\\Python312\\Lib\\subprocess.py\", line 1599, in _readerthread\r\n    buffer.append(fh.read())\r\n                  ^^^^^^^^^\r\nUnicodeDecodeError: 'gbk' codec can't decode byte 0x80 in position 19: illegal multibyte sequence\r\n{\"tool\": \"scripts/tools/asset_processor_backend.py\", \"input\": \"e:\\\\godot\\\\project\\\\peter-rpg\\\\assets\\\\source\\\\environment\\\\validation\\\\task_094\\\\source_glb\\\\terrain_cliff_straight_a_validation_01.glb\", \"output\": \"e:\\\\godot\\\\project\\\\peter-rpg\\\\Assets_Game\\\\_task130_speed_test\\\\baseline_cliff\\\\terrain_cliff_straight_a_validation_01\\\\terrain_cliff_straight_a_validation_01_lod2.glb\", \"target_triangles\": 8000, \"max_texture_size\": 2048, \"texture_quality\": 0.82, \"preserve_geometry\": false, \"geometry_method\": \"blender_decimate_collapse_qem\", \"rig_safe_character\": false, \"material_policy\": {\"non_metal\": true, \"metallic_policy\": \"forced_zero\", \"roughness_range\": [0.65, 0.9], \"specular_range\": [0.25, 0.5]}, \"status\": \"failed\", \"errors\": [{\"message\": \"TypeError(\\\"'NoneType' object is not subscriptable\\\")\"}], \"warnings\": []}\r\n",
+					"warnings": []
+				}
+			],
+			"category_suggestion": "terrain_cliff",
+			"collision": {
+				"body_type": "StaticBody3D",
+				"faces_used": 12,
+				"fallback": "bounds",
+				"mode": "mesh",
+				"shape_path": "res://Assets_Game/_task130_speed_test/baseline_cliff/terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_collision.tres",
+				"shape_type": "ConcavePolygonShape3D",
+				"wrapper_scene": "res://Assets_Game/_task130_speed_test/baseline_cliff/terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_game.tscn"
+			},
+			"contract_asset_id": "art.validation.environment.terrain.cliff_straight_a",
+			"contract_path": "res://assets/source/environment/validation/task_094/contracts/terrain_cliff_straight_a/asset_request.json",
+			"contract_validation": {
+				"asset_id": "art.validation.environment.terrain.cliff_straight_a",
+				"contract": {
+					"acceptance_camera_profile": {
+						"comparison": "source_material_vs_repaired_lod0_same_camera",
+						"downward_pitch_degrees": 35.0,
+						"fov_degrees": 35.0,
+						"horizontal_heading_degrees": 45.0,
+						"projection": "perspective"
+					},
+					"asset_id": "art.validation.environment.terrain.cliff_straight_a",
+					"collision_profile": "mesh",
+					"contract_schema": "mmorpg_asset_request_v1",
+					"contract_status": "ready",
+					"contract_version": 1.0,
+					"display_name": "悬崖直段母版 A",
+					"expected_drop_directory": "res://assets/source/environment/validation/task_094/source_glb/",
+					"expected_filename": "terrain_cliff_straight_a_validation_01.glb",
+					"forbidden_transformations": [
+						"use_prop_profile",
+						"guess_category_from_filename",
+						"interpret_nonmetal_as_metallic",
+						"retain_out_of_range_specular",
+						"overwrite_source_glb",
+						"change_dimensions_without_contract_revision",
+						"deterministic_triangle_subset",
+						"deterministic_vertex_cluster"
+					],
+					"forward_axis": "+Z",
+					"generation_rules": [
+						"one_asset_one_reference_image",
+						"complete_unoccluded_cliff_module",
+						"left_right_seams_must_snap",
+						"top_connects_to_terrain",
+						"bottom_is_closed",
+						"lod0_preserves_source_geometry_at_50k_budget",
+						"lod1_lod2_require_topology_preserving_qem",
+						"non_metal_material_semantics_are_authoritative"
+					],
+					"lod_simplification_method": "blender_decimate_collapse_qem",
+					"lod_triangles": {
+						"lod0": 50000.0,
+						"lod1": 20000.0,
+						"lod2": 8000.0
+					},
+					"material_class": "natural_stone",
+					"metallic_policy": "forced_zero",
+					"modular_connectors": {
+						"bottom": {
+							"closed": true,
+							"edge": "y_min"
+						},
+						"left": {
+							"edge": "x_min",
+							"snap": "same_height_same_normal"
+						},
+						"right": {
+							"edge": "x_max",
+							"snap": "same_height_same_normal"
+						},
+						"top": {
+							"connects_to": "terrain_surface",
+							"edge": "y_max"
+						}
+					},
+					"non_metal": true,
+					"normal_map_convention": "tangent_space_open_gl",
+					"online_source_option": "5万",
+					"pivot_policy": "min_corner_ground_origin",
+					"plan_item_id": "art.validation.environment.terrain.cliff_straight_a",
+					"plan_source": "res://data/world_editor/asset_generation_plan.json",
+					"processing_profile": "terrain_cliff",
+					"reference_image_path": "res://assets/source/environment/validation/task_094/references/terrain_cliff_straight_a_validation_01.png",
+					"roughness_range": [
+						0.65,
+						0.9
+					],
+					"semantic_category": "environment/terrain/cliff",
+					"source_dimensions_m": [
+						1.024191,
+						0.469003,
+						0.46494
+					],
+					"source_glb_path": "res://assets/source/environment/validation/task_094/source_glb/terrain_cliff_straight_a_validation_01.glb",
+					"source_read_only": true,
+					"specular_policy": "clamp_to_legal_low_mid_nonmetal",
+					"specular_range": [
+						0.25,
+						0.5
+					],
+					"target_dimensions_m": [
+						8.0,
+						4.0,
+						2.5
+					],
+					"task_id": "TASK_094",
+					"texture_budget": {
+						"format": "PNG_or_WebP_compatible_PBR",
+						"maps": [
+							"base_color",
+							"normal",
+							"metallic_roughness"
+						],
+						"max_size": 2048.0
+					},
+					"texture_channel_packing": {
+						"base_color": "RGB",
+						"metallic_roughness_texture": {
+							"metallic": "B",
+							"roughness": "G"
+						},
+						"normal": "RGB_tangent_space"
+					},
+					"up_axis": "+Y",
+					"walkable_surfaces": [
+						"top"
+					],
+					"zones": [
+						"outskirts",
+						"riverside",
+						"waterfall"
+					]
+				},
+				"contract_hash": "3979944843",
+				"contract_path": "res://assets/source/environment/validation/task_094/contracts/terrain_cliff_straight_a/asset_request.json",
+				"errors": [],
+				"material_policy": {
+					"material_class": "natural_stone",
+					"metallic_policy": "forced_zero",
+					"non_metal": true,
+					"roughness_range": [
+						0.65,
+						0.9
+					],
+					"specular_range": [
+						0.25,
+						0.5
+					]
+				},
+				"ok": true,
+				"plan_item_id": "art.validation.environment.terrain.cliff_straight_a",
+				"processing_profile": "terrain_cliff",
+				"status": "valid",
+				"warnings": []
+			},
+			"errors": [],
+			"metadata_path": "res://Assets_Game/_task130_speed_test/baseline_cliff/terrain_cliff_straight_a_validation_01/asset_metadata.json",
+			"ok": true,
+			"output_directory": "res://Assets_Game/_task130_speed_test/baseline_cliff/terrain_cliff_straight_a_validation_01",
+			"output_paths": {
+				"lod0": "res://Assets_Game/_task130_speed_test/baseline_cliff/terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_game.glb"
+			},
+			"report_path": "res://Assets_Game/_task130_speed_test/baseline_cliff/terrain_cliff_straight_a_validation_01/optimization_report.json",
+			"source_path": "res://assets/source/environment/validation/task_094/source_glb/terrain_cliff_straight_a_validation_01.glb",
+			"status": "review_required",
+			"texture_semantic_summary": {},
+			"textures": [],
+			"warnings": [
+				{
+					"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+					"image_index": 2.0,
+					"message": "B channel contains metallic values; forced_zero policy corrected it",
+					"severity": "review_required"
+				},
+				{
+					"code": "BACKEND_EXECUTION_FAILED",
+					"message": "外部资产处理失败；请查看 backend report 和日志。",
+					"path": "res://Assets_Game/_task130_speed_test/baseline_cliff/terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_lod1.glb",
+					"severity": "error"
+				},
+				{
+					"message": "TypeError(\"'NoneType' object is not subscriptable\")"
+				},
+				{
+					"code": "BACKEND_EXECUTION_FAILED",
+					"message": "外部资产处理失败；请查看 backend report 和日志。",
+					"path": "res://Assets_Game/_task130_speed_test/baseline_cliff/terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_lod2.glb",
+					"severity": "error"
+				},
+				{
+					"message": "TypeError(\"'NoneType' object is not subscriptable\")"
+				},
+				{
+					"code": "COLLISION_BOUNDS_FALLBACK",
+					"message": "LOD0 尚未完成 Godot 导入，已使用资产尺寸生成碰撞兜底；可在导入完成后重新生成精确碰撞。",
+					"path": "res://Assets_Game/_task130_speed_test/baseline_cliff/terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_game.glb",
+					"severity": "warning"
+				}
+			]
+		}
+	],
+	"root": "res://assets/source/environment/validation/task_094/source_glb",
+	"summary": {
+		"asset_count": 1,
+		"blocked": 0,
+		"bytes_reduction_percent": 77.2,
+		"completed": 1,
+		"output_bytes": 7023624,
+		"output_triangles": 50000,
+		"review_required": 1,
+		"source_bytes": 30830164,
+		"source_triangles": 50000,
+		"triangles_reduction_percent": 0.0
+	},
+	"warnings": [
+		{
+			"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+			"image_index": 2.0,
+			"message": "B channel contains metallic values; forced_zero policy corrected it",
+			"severity": "review_required"
+		},
+		{
+			"code": "BACKEND_EXECUTION_FAILED",
+			"message": "外部资产处理失败；请查看 backend report 和日志。",
+			"path": "res://Assets_Game/_task130_speed_test/baseline_cliff/terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_lod1.glb",
+			"severity": "error"
+		},
+		{
+			"message": "TypeError(\"'NoneType' object is not subscriptable\")"
+		},
+		{
+			"code": "BACKEND_EXECUTION_FAILED",
+			"message": "外部资产处理失败；请查看 backend report 和日志。",
+			"path": "res://Assets_Game/_task130_speed_test/baseline_cliff/terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_lod2.glb",
+			"severity": "error"
+		},
+		{
+			"message": "TypeError(\"'NoneType' object is not subscriptable\")"
+		},
+		{
+			"code": "COLLISION_BOUNDS_FALLBACK",
+			"message": "LOD0 尚未完成 Godot 导入，已使用资产尺寸生成碰撞兜底；可在导入完成后重新生成精确碰撞。",
+			"path": "res://Assets_Game/_task130_speed_test/baseline_cliff/terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_game.glb",
+			"severity": "warning"
+		}
+	]
+}

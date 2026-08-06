@@ -1,0 +1,314 @@
+{
+	"actions": {
+		"attack": {
+			"duration_seconds": 2.433,
+			"max_relative_pose_delta": 0.6946,
+			"resolved_animation": "TASK131/TASK131_attack",
+			"root_motion_mode": "runtime_derived_library_task131_in_place",
+			"source_animation": "attack_remap_Slot 1",
+			"status": "playable"
+		},
+		"down": {
+			"duration_seconds": 3.067,
+			"max_relative_pose_delta": 0.5476,
+			"resolved_animation": "TASK131/TASK131_down",
+			"root_motion_mode": "runtime_derived_library_task131_in_place",
+			"source_animation": "death_remap_Slot 1",
+			"status": "playable"
+		},
+		"hit": {
+			"duration_seconds": 1.867,
+			"max_relative_pose_delta": 0.1897,
+			"resolved_animation": "TASK131/TASK131_hit",
+			"root_motion_mode": "runtime_derived_library_task131_in_place",
+			"source_animation": "hit_remap_Slot 1",
+			"status": "playable"
+		},
+		"idle": {
+			"duration_seconds": 8.367,
+			"max_relative_pose_delta": 0.0107,
+			"resolved_animation": "TASK131/TASK131_idle",
+			"root_motion_mode": "runtime_derived_library_task131_in_place",
+			"source_animation": "idle_remap_Slot 1",
+			"status": "playable"
+		},
+		"run": {
+			"duration_seconds": 0.767,
+			"max_relative_pose_delta": 0.6424,
+			"resolved_animation": "TASK131/TASK131_run",
+			"root_motion_mode": "runtime_derived_library_task131_in_place",
+			"source_animation": "run_remap_Slot 1",
+			"status": "playable"
+		},
+		"skill": {
+			"duration_seconds": 2.733,
+			"max_relative_pose_delta": 0.5349,
+			"resolved_animation": "TASK131/TASK131_skill",
+			"root_motion_mode": "runtime_derived_library_task131_in_place",
+			"source_animation": "cast_remap_Slot 1",
+			"status": "playable"
+		},
+		"walk": {
+			"duration_seconds": 1.2,
+			"max_relative_pose_delta": 0.5622,
+			"resolved_animation": "TASK131/TASK131_walk",
+			"root_motion_mode": "runtime_derived_library_task131_in_place",
+			"source_animation": "walk_remap_Slot 1",
+			"status": "playable"
+		}
+	},
+	"animations_available": [
+		"TASK131/TASK131_attack",
+		"TASK131/TASK131_down",
+		"TASK131/TASK131_hit",
+		"TASK131/TASK131_idle",
+		"TASK131/TASK131_run",
+		"TASK131/TASK131_skill",
+		"TASK131/TASK131_walk",
+		"attack_Slot",
+		"attack_remap_Slot 1",
+		"cast_Slot",
+		"cast_remap_Slot 1",
+		"death_Slot",
+		"death_remap_Slot 1",
+		"defend_Slot",
+		"defend_remap_Slot 1",
+		"escape_Slot",
+		"escape_remap_Slot 1",
+		"hit_Slot",
+		"hit_remap_Slot 1",
+		"idle_Slot",
+		"idle_remap_Slot 1",
+		"jump_Slot",
+		"jump_remap_Slot 1",
+		"rigAction_rig",
+		"run_Slot",
+		"run_remap_Slot 1",
+		"walk_Slot",
+		"walk_remap_Slot 1"
+	],
+	"camera_profile": {
+		"camera_positions": [
+			"(2.2, 2.95, 2.2)",
+			"(-1.8, 2.5, 1.8)"
+		],
+		"downward_pitch_degrees": 35.0,
+		"fov_degrees": 35.0,
+		"horizontal_heading_degrees": 45.0,
+		"projection": "perspective",
+		"resolution": [
+			1280,
+			720
+		]
+	},
+	"capture_frames": {
+		"attack": {
+			"animation": "TASK131/TASK131_attack",
+			"fraction": 0.45,
+			"ground_reference": "ground_y=0",
+			"pose_semantics": "semantic_mid_action_frame"
+		},
+		"down": {
+			"animation": "TASK131/TASK131_down",
+			"fraction": 0.98,
+			"ground_reference": "ground_y=0",
+			"pose_semantics": "final_down_frame"
+		},
+		"hit": {
+			"animation": "TASK131/TASK131_hit",
+			"fraction": 0.45,
+			"ground_reference": "ground_y=0",
+			"pose_semantics": "semantic_mid_action_frame"
+		},
+		"idle": {
+			"animation": "TASK131/TASK131_idle",
+			"fraction": 0.05,
+			"ground_reference": "ground_y=0 plus foot contact discs"
+		},
+		"run": {
+			"animation": "TASK131/TASK131_run",
+			"fraction": 0.8,
+			"ground_reference": "ground_y=0 plus foot contact discs"
+		},
+		"skill": {
+			"animation": "TASK131/TASK131_skill",
+			"fraction": 0.45,
+			"ground_reference": "ground_y=0",
+			"pose_semantics": "semantic_mid_action_frame"
+		},
+		"walk": {
+			"animation": "TASK131/TASK131_walk",
+			"fraction": 0.0,
+			"ground_reference": "ground_y=0 plus foot contact discs"
+		}
+	},
+	"down_final_pose_grounding": {
+		"foot_l_world_y_m": 0.76,
+		"foot_r_world_y_m": 0.711,
+		"fraction": 0.98,
+		"ground_y_m": 0.0,
+		"min_bone_world_y_m": 0.662,
+		"note": "root.x 按 TASK_131 策略钉在 idle 基准，倒地下降位移未保留在根轨道；min_bone_world_y_m 为终态最低骨骼高度。贴地观感需用户 / gpt-5.6-luna 视觉确认。"
+	},
+	"execution_lane": "DeepSeek (user-authorized TASK_110 recovery execution, 2026-08-05); visual qualification deferred to user / gpt-5.6-luna",
+	"failures": [],
+	"foot_grounding": {
+		"foot.l": {
+			"float_check_m": 0.007,
+			"max_foot_y_m": 0.474,
+			"max_horizontal_travel_m": 0.518,
+			"max_vertical_swing_m": 0.468,
+			"min_foot_y_m": 0.007,
+			"note": "min_foot_y_m > 0.10 表示运行时该动作脚底悬空（TASK_131 统一根基准的已知后果），需用户 / gpt-5.6-luna 视觉确认。",
+			"status": "grounded"
+		},
+		"foot.r": {
+			"float_check_m": 0.0,
+			"max_foot_y_m": 0.561,
+			"max_horizontal_travel_m": 0.488,
+			"max_vertical_swing_m": 0.562,
+			"min_foot_y_m": 0.0,
+			"note": "min_foot_y_m > 0.10 表示运行时该动作脚底悬空（TASK_131 统一根基准的已知后果），需用户 / gpt-5.6-luna 视觉确认。",
+			"status": "grounded"
+		}
+	},
+	"grounding": {
+		"foot_bones": [
+			"foot.l",
+			"foot.r"
+		],
+		"ground_y_m": 0.0,
+		"model_offset_y_m": -0.1224,
+		"policy": "shared_model_root_floor_offset",
+		"sampled_actions": [
+			"idle",
+			"walk",
+			"run"
+		]
+	},
+	"index_path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/action_index.json",
+	"lod0_path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
+	"mount_following": {
+		"hand.l": {
+			"max_world_move_m": 0.686,
+			"status": "follows"
+		},
+		"hand.r": {
+			"max_world_move_m": 0.97,
+			"status": "follows"
+		},
+		"spine_02.x": {
+			"max_world_move_m": 0.151,
+			"status": "follows"
+		}
+	},
+	"notes": [
+		"Runtime actions come from the TASK_131 derived in-place library (task131_derived_actions.tres); the TASK_107 source GLB remains read-only.",
+		"Root gate (0.05 m) is measured on the derived runtime clips; raw source baked root motion is recorded as context only.",
+		"TASK_110 复核通道暂停期生成的并行原地化库 action_base_in_place_animation_library.tres 已移入 fixed_outfit_player_a_source/legacy_retired/（2026-08-05 恢复处置），禁止直接沿用；运行时使用 TASK_131 派生库。",
+		"LOD0/1/2 保留源几何（约 49,976 面），未降面，继续如实标记 review_required；本任务不扩大到重拓扑。",
+		"Visual qualification (composition, grounding, silhouettes, final down pose) is deferred to the user and gpt-5.6-luna; screenshots are tool-generated evidence only."
+	],
+	"pose_recovery": {
+		"attack": {
+			"average_bone_error_m": 0.0,
+			"status": "recovers"
+		},
+		"down": {
+			"average_bone_error_m": 0.0,
+			"status": "recovers"
+		},
+		"hit": {
+			"average_bone_error_m": 0.0,
+			"status": "recovers"
+		},
+		"skill": {
+			"average_bone_error_m": 0.0,
+			"status": "recovers"
+		}
+	},
+	"root_normalization": {
+		"parallel_library_disposition": "TASK_110 复核通道暂停期自行生成的 action_base_in_place_animation_library.tres 已移入 fixed_outfit_player_a_source/legacy_retired/（2026-08-05 TASK_110 恢复处置），禁止直接沿用；运行时使用 TASK_131 派生库。",
+		"policy_id": "in_place_root_translation",
+		"reference_action": "idle",
+		"reference_translation_m": [
+			0.00562447216361761,
+			0.568153500556946,
+			0.014868788421154
+		],
+		"rotation_and_child_bone_tracks": "preserved_bit_for_bit",
+		"runtime_library": "res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres",
+		"runtime_library_manifest": "res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_action_manifest.json",
+		"source_glb_unchanged": true,
+		"source_root_bone": "root.x"
+	},
+	"root_stability": {
+		"inter_action_note": "Derived runtime clips share the same root.x translation reference; source inter-action offsets are retained in the raw clip evidence and are not used at runtime.",
+		"max_inter_action_root_offset_m": 0.0,
+		"max_normalized_root_displacement_m": 0.0,
+		"max_root_displacement_m": 0.2168,
+		"normalization_note": "Raw clips carry Mixamo baked root motion (context only). Runtime plays the TASK_131 derived in-place clips (root.x position fixed to the idle reference, rotation and child-bone tracks preserved). The normalized measurements are the acceptance gate.",
+		"per_action": {
+			"attack": {
+				"max_root_displacement_m": 0.2144,
+				"normalized_root_displacement_m": 0.0,
+				"normalized_worst_sample": "0%",
+				"source_worst_sample": "55%",
+				"status": "stable"
+			},
+			"hit": {
+				"max_root_displacement_m": 0.1949,
+				"normalized_root_displacement_m": 0.0,
+				"normalized_worst_sample": "0%",
+				"source_worst_sample": "40%",
+				"status": "stable"
+			},
+			"idle": {
+				"max_root_displacement_m": 0.0134,
+				"normalized_root_displacement_m": 0.0,
+				"normalized_worst_sample": "0%",
+				"source_worst_sample": "70%",
+				"status": "stable"
+			},
+			"run": {
+				"max_root_displacement_m": 0.1272,
+				"normalized_root_displacement_m": 0.0,
+				"normalized_worst_sample": "0%",
+				"source_worst_sample": "40%",
+				"status": "stable"
+			},
+			"skill": {
+				"max_root_displacement_m": 0.2168,
+				"normalized_root_displacement_m": 0.0,
+				"normalized_worst_sample": "0%",
+				"source_worst_sample": "55%",
+				"status": "stable"
+			},
+			"walk": {
+				"max_root_displacement_m": 0.0756,
+				"normalized_root_displacement_m": 0.0,
+				"normalized_worst_sample": "0%",
+				"source_worst_sample": "40%",
+				"status": "stable"
+			}
+		},
+		"status": "stable",
+		"threshold_m": 0.05,
+		"worst_normalized_sample": "",
+		"worst_sample": "skill@55%"
+	},
+	"runtime_library": "res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres",
+	"runtime_library_manifest": "res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_action_manifest.json",
+	"schema": "task_110_action_validation_v1",
+	"screenshots": [
+		"res://data/world_editor/asset_processor/visual/TASK_110/exploration_idle_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_110/exploration_walk_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_110/exploration_run_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_110/battle_attack_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_110/battle_skill_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_110/battle_hit_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_110/battle_down_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_110/mount_points_45deg.png"
+	],
+	"task_id": "TASK_110"
+}

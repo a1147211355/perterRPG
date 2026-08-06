@@ -1,3 +1,4 @@
+# PAUSED（2026-08-06）：本测试引用的村庄/玩家场景（expanded_starting_village.tscn / player.tscn 等）已被 TASK_074 清理，旧村庄玩法回归待新场景重建后恢复（见 PROJECT_STATUS）；当前不运行不删除，保留恢复路径。
 extends SceneTree
 
 ## Headless integration test for inventory and quest management.

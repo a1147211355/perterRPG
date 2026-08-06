@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ActorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/actor_data.gd" id="1_actor"]
+
+[resource]
+script = ExtResource("1_actor")
+actor_id = "actor.chapter01.validation.xuanzhao_01"
+display_name = "玄诏·验证"
+max_hp = 110
+max_mp = 105
+attack = 27
+defense = 9
+speed = 8
+role_id = "mage"
+faction = "player"
+skill_ids = Array[String](["skill.chapter01.xuanzhao.omen_strike", "skill.chapter01.xuanzhao.edict_array"])
+content_status = "validation"
+class_id = "class.tianlu"
+specialization_id = "spec.tianlu.xuanzhao"
+spec_resource_name = "诏机"
+spec_resource_max = 5
+spec_resource_start = 0

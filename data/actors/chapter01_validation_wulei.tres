@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ActorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/actor_data.gd" id="1_actor"]
+
+[resource]
+script = ExtResource("1_actor")
+actor_id = "actor.chapter01.validation.wulei_01"
+display_name = "五雷·验证"
+max_hp = 105
+max_mp = 110
+attack = 29
+defense = 8
+speed = 10
+role_id = "mage"
+faction = "player"
+skill_ids = Array[String](["skill.chapter01.wulei.thunder_mark", "skill.chapter01.wulei.thunder_array", "skill.chapter01.wulei.sky_thunder"])
+content_status = "validation"
+class_id = "class.tianlu"
+specialization_id = "spec.tianlu.wulei"
+spec_resource_name = "雷印"
+spec_resource_max = 5
+spec_resource_start = 0

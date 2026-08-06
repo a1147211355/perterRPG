@@ -239,3 +239,9 @@ WOW 风格的具体制作工具和私有生产流程不作为本任务假设；�
 - 纯地形网格不适合大型建筑；纯自由摆放又不利于道路和地形铺设，因此必须维持“地形组件 + 结构件 + 建筑 PackedScene + 道具”的混合结构。
 - 任何图像或建模连接器不可用时，首轮可以使用当前可用工具与本地脚本，不得把未验证的连接器设为唯一依赖。
 - 网格尺寸、角色高度和镜头缩放仍需通过一屏实机验证确定。
+
+## TASK_132 源目录迁移说明（2026-08-05）
+
+- 本任务正文中的 `Assets_RAW/TASK_###/` 混合目录路径是迁移前历史记录，保留用于追溯，机器不得继续依赖旧路径。
+- TASK_132 已执行统一源资产目录迁移（SHA-256 前后一致）：源图片 → `Assets_RAW/Source_Images/`，未修改源 GLB → `Assets_RAW/Source_GLB/`（canonical 同 basename `TASK_###_<content_slug>.<ext>`），PBR 材质贴图 → `Assets_PROCESSING/Textures/`，可变加工副本 → `Assets_PROCESSING/GLB/TASK_###/<content_slug>/`，合同 → `data/asset_pipeline/contracts/TASK_###/`，HANDOFF/README → `data/asset_pipeline/handoffs/TASK_###/`。
+- 新源资产一律按上述统一目录投放，禁止再创建混合 `Assets_RAW/TASK_###/` 目录；完整 old→new 映射见 `data/asset_pipeline/manifests/task132_source_asset_migration_manifest.json`。

@@ -1,0 +1,57 @@
+{
+  "schema": "task_108_equipment_godot_import_check_v1",
+  "task_id": "TASK_108",
+  "asset_id": "art.validation.chapter01.xuange.equipment.shield_a",
+  "status": "waiting_user_acceptance",
+  "godot_version": "4.7.1",
+  "rendering_driver": "opengl3",
+  "source_glb": "res://Assets_RAW/TASK_108/source_glb/xuange_shield_a_source.glb",
+  "game_asset_dir": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/",
+  "imported_outputs": [
+    {
+      "glb": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_game.glb",
+      "packed_scene": "res://.godot/imported/xuange_shield_a_source_game.glb-5bc6f1df12bb930f34e53628e1a339ef.scn",
+      "status": "resolved_and_loaded_by_windowed_capture"
+    },
+    {
+      "glb": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod1.glb",
+      "packed_scene": "res://.godot/imported/xuange_shield_a_source_lod1.glb-e58f8d94b04b5bfaea43240bf1933086.scn",
+      "status": "resolved"
+    },
+    {
+      "glb": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod2.glb",
+      "packed_scene": "res://.godot/imported/xuange_shield_a_source_lod2.glb-6e04f06afb901001d1f20a082a3a7f7d.scn",
+      "status": "resolved"
+    }
+  ],
+  "source_structure": {
+    "skins": 0,
+    "animations": 0,
+    "action_model": false,
+    "skinning_required": false
+  },
+  "runtime_semantic_dimensions_m": [0.65, 0.85, 0.16],
+  "axis_conversion": "source_z_up_to_godot_y_up_node_rotation",
+  "collision": {
+    "physics_collision_generated": false,
+    "policy": "wearable_bounds_only_no_independent_game_collision",
+    "wearable_bounds_m": [0.65, 0.85, 0.16],
+    "status": "verified_from_processor_metadata"
+  },
+  "fixed_oblique_evidence": {
+    "status": "waiting_user_acceptance",
+    "directory": "res://data/world_editor/asset_processor/visual/TASK_108/xuange_shield_a/",
+    "screenshots": [
+      "res://data/world_editor/asset_processor/visual/TASK_108/xuange_shield_a/shield_isolated_45deg.png",
+      "res://data/world_editor/asset_processor/visual/TASK_108/xuange_shield_a/shield_mounted_exploration_45deg.png",
+      "res://data/world_editor/asset_processor/visual/TASK_108/xuange_shield_a/shield_mounted_battle_45deg.png"
+    ],
+    "mount_preview": "LeftHand -> hand.l evidence-only BoneAttachment3D; final retarget remains TASK_112",
+    "manual_user_acceptance_required": true
+  },
+  "notes": [
+    "The source GLB and generated Game Assets remain unchanged/read-only for this check.",
+    "No runtime registry, character controller, weapon action, or later task was changed.",
+    "Asset Processor LOD quality is review_required because output triangles are below the contract floor; this is not reported as a false pass."
+  ]
+}

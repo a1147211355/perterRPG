@@ -2,7 +2,7 @@ extends CanvasLayer
 
 ## Character sheet presentation. It only reads PlayerCharacterSystem.
 
-const DEFAULT_PORTRAIT_PATH := "res://assets/3d/characters/player/CN_Player_Warrior_Brute_A_front.png"
+const DEFAULT_PORTRAIT_PATH := ""
 
 var _character_system: Node
 var _panel: PanelContainer
@@ -45,7 +45,7 @@ func _refresh() -> void:
 	var snapshot: Dictionary = _character_system.call("get_profile_snapshot")
 	if snapshot.is_empty():
 		return
-	_name_label.text = str(snapshot.get("display_name", "青溪行者"))
+	_name_label.text = str(snapshot.get("display_name", "三河行者"))
 	_role_label.text = str(snapshot.get("role_name", "重甲战士"))
 	_level_label.text = "等级 " + str(snapshot.get("level", 1))
 	_progress_label.text = "经验 %d / %d    铜钱 %d" % [
@@ -63,7 +63,7 @@ func _refresh() -> void:
 		int(snapshot.get("speed", 0)),
 	]
 	var portrait_path := str(snapshot.get("portrait_path", DEFAULT_PORTRAIT_PATH))
-	_portrait.texture = load(portrait_path) as Texture2D
+	_portrait.texture = load(portrait_path) as Texture2D if not portrait_path.is_empty() else null
 
 
 func _build_ui() -> void:
@@ -117,7 +117,7 @@ func _build_ui() -> void:
 	_portrait.custom_minimum_size = Vector2(190.0, 250.0)
 	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_portrait.texture = load(DEFAULT_PORTRAIT_PATH) as Texture2D
+	_portrait.texture = load(DEFAULT_PORTRAIT_PATH) as Texture2D if not DEFAULT_PORTRAIT_PATH.is_empty() else null
 	body.add_child(_portrait)
 
 	var details := VBoxContainer.new()

@@ -1,0 +1,83 @@
+{
+ "schema": "task_111_delivery_report_v1",
+ "task_id": "TASK_111",
+ "executed_at": "2026-08-05",
+ "executor": "DeepSeek (main_write)",
+ "status": "delivered_pending_user_visual_acceptance",
+ "summary": {
+  "assets": 6,
+  "contracts_updated_to_in_progress": 6,
+  "screenshots": 48,
+  "vision_judged_shots": 24,
+  "vision_ok": 16,
+  "vision_issues": 8,
+  "canonical_actions_resolved": 50,
+  "canonical_actions_pending_review": 1,
+  "root_drift_gate_pass": "50/50 resolved actions, 0.0000m (source Mixamo in-place)",
+  "lod_geometry": "skinned source geometry preserved on all LODs (49,984-50,230 tris) per rig-safe policy; review_required recorded honestly"
+ },
+ "contracts": {
+  "path": "data/asset_pipeline/contracts/TASK_111/<asset_id>/asset_request.json",
+  "status_changed": "planned -> in_progress (6)",
+  "validator": "asset_request_contract.gd skeleton_action branch extended for TASK_111 (task_id in {TASK_110,TASK_111}; TASK_111 asset_id prefix art.validation.chapter01.action.); TASK_110 behavior unchanged"
+ },
+ "processing": {
+  "command": "Godot_v4.7.1-stable_win64.exe --headless --path . --script res://tmp/task111_process.gd",
+  "exit": 0,
+  "outputs": "Assets_Game/TASK_111/<asset_id>/{game,lod1,lod2}.glb + backend_lod{0,1,2}.json + asset_metadata.json + optimization_report.json + collision.tres + wrapper tscn + action_index.json",
+  "report": "data/world_editor/asset_processor/TASK_111/batch_report.json",
+  "notes": "one backend call per asset; texture conversion embedded; collision via bounds fallback (headless loader)"
+ },
+ "action_index": {
+  "command": "Godot_v4.7.1-stable_win64.exe --headless --path . --script res://tmp/task111_action_index.gd",
+  "exit": 0,
+  "per_asset": {
+   "zhenyue": {"anims": 33, "resolved": 9, "pending": 8, "actions": "idle/walk/run/attack/skill->cast/hit/down->death/defend/charge->charge_attack"},
+   "pojun": {"anims": 33, "resolved": 8, "pending": 9, "actions": "idle/walk/run/attack/skill->cast/hit/down->death/charge->charge_attack"},
+   "wulei": {"anims": 33, "resolved": 8, "pending": 10, "actions": "idle/walk/run/attack/skill->cast/hit/down->death/cast"},
+   "xuanzhao": {"anims": 65, "resolved": 8, "pending": 42, "actions": "idle/walk/run/attack/skill->cast/hit/down->death/cast"},
+   "ciyou": {"anims": 65, "resolved": 8, "pending": 43, "actions": "idle/walk/run/attack/skill->cast/hit/down->death/cast; heal=pending_review (no heal animation in source)"},
+   "zhenjie": {"anims": 33, "resolved": 8, "pending": 9, "actions": "idle/walk/run/attack/skill->cast/hit/down->death/defend"}
+  },
+  "pending_policy": "unrecognized animations (escape/jump/heavy_attack/shield_*/shoot/charge_cast/rigAction_rig/mixamo.com.* extras) and unresolved contract actions are listed, never guessed"
+ },
+ "verification": {
+  "command": "Godot_v4.7.1-stable_win64.exe --headless --path . --script res://tmp/task111_verify.gd",
+  "exit": 0,
+  "report": "data/world_editor/asset_processor/TASK_111/action_verification.json",
+  "playable": "50/50 resolved actions playable",
+  "root_stability": "all 0.0000m displacement (<=0.05m gate) - source Mixamo in-place strategy; no TASK_131-style runtime derivation needed",
+  "grounding_min_bone_y_m": {"zhenyue": -0.161, "pojun": -0.181, "wulei": -0.106, "xuanzhao": -0.192, "ciyou": -0.192, "zhenjie": -0.120, "note": "idle min bone Y below 0 on all assets (stance/grounding needs visual confirmation)"},
+  "mount_follow": "recorded in action_verification.json per asset (attack/skill)"
+ },
+ "screenshots": {
+  "command": "Godot_v4.7.1-stable_win64.exe --path . --script res://tmp/task111_capture.gd (real renderer; headless dummy renderer cannot capture)",
+  "exit": 0,
+  "root": "data/world_editor/asset_processor/visual/TASK_111/<asset_id>/",
+  "per_asset": ["exploration_idle_45deg.png", "exploration_walk_45deg.png", "exploration_run_45deg.png", "battle_attack_45deg.png", "battle_skill_45deg.png", "battle_hit_45deg.png", "battle_down_45deg.png", "mount_points_45deg.png"]
+ },
+ "vision_judgment": {
+  "tool": "qwen3.8-max via vision skill (thinking disabled)",
+  "verdicts": "data/world_editor/asset_processor/visual/task111_vision_verdicts.json",
+  "ok": ["zhenyue: idle/attack/down/mount", "pojun: idle/attack/down/mount", "wulei: attack/mount", "xuanzhao: attack/mount", "ciyou: attack/down/mount", "zhenjie: attack/down/mount"],
+  "issues": [
+   "wulei exploration_idle: pose distorted, body clipping",
+   "wulei battle_down: ring focus (black ring object) clips arm/sleeve",
+   "xuanzhao exploration_idle: limbs distorted, arm clips blade/body",
+   "xuanzhao battle_down: feet occluded by long skirt (float suspect), sleeve twist, clipping",
+   "ciyou exploration_idle: floating, limbs severely distorted, clipping",
+   "zhenjie exploration_idle: crouched/twisted idle, arm overlaps torso",
+   "pojun exploration_idle: judged as kneeling idle (knees on ground) - stance questionable for idle",
+   "note: idle stance anomalies are consistent with the documented weak pose constraint of text-to-3D generation"
+  ]
+ },
+ "remaining_risks": [
+  "idle stance anomalies on 5/6 assets (pojun kneeling, wulei/xuanzhao/ciyou/zhenjie distorted) - user visual acceptance decides regenerate vs accept",
+  "wulei battle_down and xuanzhao battle_down clipping - weapon/skirt interpenetration",
+  "ciyou heal action has no source animation (pending_review) - heal gameplay binding needs a later action task or acceptance decision",
+  "LOD0/1/2 preserve source skinned geometry (49,984-50,230 tris) - rig-safe topology reduction remains a separate gate",
+  "xuanzhao/ciyou carry 32 extra raw Mixamo animations (mixamo.com.*) listed pending_review",
+  "TASK_112 (weapon mount + retarget gate) not started per instruction"
+ ],
+ "next_step": "user visual acceptance of the 48 screenshots; on acceptance, TASK_111 may be marked completed and TASK_112 may be considered"
+}

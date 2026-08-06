@@ -1,0 +1,47 @@
+{
+	"action_model": false,
+	"asset_id": "art.validation.chapter01.xuange.equipment.shield_a",
+	"axis_conversion": "source_z_up_to_godot_y_up_node_rotation",
+	"camera_profile": {
+		"downward_pitch_degrees": 35.0,
+		"fov_degrees": 35.0,
+		"horizontal_heading_degrees": 45.0,
+		"projection": "perspective",
+		"resolution": [
+			1280,
+			720
+		]
+	},
+	"independent_game_collision": false,
+	"manual_visual_acceptance_required": true,
+	"mount_preview": {
+		"candidate": "LeftHand",
+		"fallback_candidates": [
+			"Back",
+			"Waist"
+		],
+		"final_retarget_gate": "TASK_112",
+		"resolved_bone": "hand.l"
+	},
+	"notes": [
+		"The source GLB remains read-only.",
+		"The player/shield mount is an evidence-only BoneAttachment3D preview; no runtime registration was changed.",
+		"Final weapon retargeting and action follow remain TASK_112 scope.",
+		"TASK_108 remediation 2026-08-05: backend QEM alias fix landed; LOD0/1/2 = 20000/10000/4000 (contract targets met, gate passed)."
+	],
+	"player_mount_preview_path": "res://Assets_Game/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.tscn",
+	"screenshots": [
+		"res://data/world_editor/asset_processor/visual/TASK_108/xuange_shield_a/shield_isolated_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_108/xuange_shield_a/shield_mounted_exploration_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_108/xuange_shield_a/shield_mounted_battle_45deg.png"
+	],
+	"semantic_dimensions_m": [
+		0.479999989271164,
+		0.629999995231628,
+		0.118000000715256
+	],
+	"shield_lod0_path": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/TASK_108_xuange_shield_a_game.glb",
+	"skinning_required": false,
+	"status": "waiting_user_acceptance",
+	"task_id": "TASK_108"
+}

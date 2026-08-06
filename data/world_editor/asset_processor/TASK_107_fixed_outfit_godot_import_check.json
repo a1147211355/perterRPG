@@ -1,0 +1,37 @@
+{
+  "schema": "task_107_fixed_outfit_godot_import_check_v1",
+  "task_id": "TASK_107",
+  "asset_id": "art.validation.chapter01.fixed_outfit_player_a",
+  "status": "completed",
+  "godot_version": "4.7.1",
+  "rendering_driver": "opengl3",
+  "imported_scene": "res://Assets_Game/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.tscn",
+  "lod0_glb": "res://Assets_Game/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
+  "skeleton_count": 1,
+  "animation_count": 21,
+  "action_resolution": {
+    "idle": "idle_Slot",
+    "walk": "walk_Slot",
+    "run": "run_Slot",
+    "attack": "attack_Slot",
+    "skill": "cast_Slot",
+    "hit": "hit_Slot",
+    "down": "death_Slot"
+  },
+  "runtime_bounds_m": [1.272091, 1.7, 0.326752],
+  "collision": {
+    "status": "verified",
+    "mode": "character_capsule_single_runtime_collision",
+    "shape": "CapsuleShape3D",
+    "wrapper": "res://Assets_Game/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.tscn"
+  },
+  "visual_evidence": [
+    "res://data/world_editor/asset_processor/visual/TASK_107/fixed_outfit_player_a/lod0_exploration_45deg.png",
+    "res://data/world_editor/asset_processor/visual/TASK_107/fixed_outfit_player_a/lod0_battle_45deg.png"
+  ],
+  "notes": [
+    "PackedScene and LOD0 GLB loaded in Godot windowed OpenGL capture.",
+    "The capture is evidence only; no runtime camera or character registration was changed.",
+    "Topology LOD remains review_required because skinned source geometry was preserved."
+  ]
+}

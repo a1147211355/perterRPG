@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = "skill.chapter01.wulei.sky_thunder"
+display_name = "五雷·天雷引"
+description = "消耗三层雷印，在下一回合完成高额单体雷击；敌方特殊技能可以打断。"
+effect_type = 0
+content_status = "validation"
+class_id = "class.tianlu"
+specialization_id = "spec.tianlu.wulei"
+power = 42
+mp_cost = 28
+target_type = 1
+resource_cost = 3
+delay_rounds = 1
+cooldown_rounds = 3

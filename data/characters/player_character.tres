@@ -4,10 +4,10 @@
 
 [resource]
 script = ExtResource("1_player_character_data")
-character_id = "character.player.qingxi_warrior"
-display_name = "青溪行者"
+character_id = "character.player_avatar"
+display_name = "三河行者"
 role_name = "重甲战士"
-portrait_path = "res://assets/3d/characters/player/CN_Player_Warrior_Brute_A_front.png"
+portrait_path = ""
 starting_level = 1
 starting_experience = 0
 starting_gold = 0

@@ -143,7 +143,7 @@ func _local_suggestion(record: Dictionary) -> Dictionary:
 		tags.append("vfx")
 	else:
 		tags.append("decorative")
-	if _contains_any(path_text, ["village", "qingxi", "cn_", "chinese", "zh"]):
+	if _contains_any(path_text, ["village", "cn_", "chinese", "zh"]):
 		tags.append("village")
 	if _contains_any(path_text, ["commercial", "shop", "store", "market", "teahouse", "inn"]):
 		tags.append("commercial")

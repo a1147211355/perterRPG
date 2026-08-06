@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = "skill.chapter01.zhenjie.contract_reversal"
+display_name = "镇劫·回契"
+description = "消耗两层契力，将承受压力转化为对一名敌人的反击。"
+effect_type = 0
+content_status = "validation"
+class_id = "class.lingqi"
+specialization_id = "spec.lingqi.zhenjie"
+power = 17
+mp_cost = 12
+target_type = 1
+resource_cost = 2
+cooldown_rounds = 2

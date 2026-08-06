@@ -1,0 +1,95 @@
+{
+  "contract_schema": "mmorpg_asset_request_equipment_component_v1",
+  "contract_version": 1,
+  "task_id": "TASK_107",
+  "contract_status": "cancelled",
+  "status": "cancelled",
+  "asset_id": "art.validation.chapter01.shared_armor_set_a.shoulder_left",
+  "component_id": "shoulder_left",
+  "component_kind": "rigid_attachment",
+  "content_id": "character.player_avatar.equipment",
+  "display_name": "左肩甲独立部件",
+  "source_dir": "res://Assets_RAW/Source_GLB/",
+  "source_glb_path": "res://Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_shoulder_left.glb",
+  "source_glb_filename": "TASK_107_shared_armor_set_a_shoulder_left.glb",
+  "source_status": "archived_unprocessed_source",
+  "reference_image_path": "res://Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_shoulder_left.png",
+  "reference_image_status": "generated_by_codex",
+  "reference_role": "isolated_equipment_object",
+  "reference_view": "front",
+  "reference_projection": "orthographic_like_minimal_perspective",
+  "reference_pose": "object_neutral",
+  "reference_must_exclude": [
+    "human_body",
+    "head",
+    "face",
+    "hair",
+    "skin",
+    "hands",
+    "feet",
+    "full_character",
+    "other_equipment"
+  ],
+  "hunyuan_option": "5万",
+  "profile": "equipment_hard_surface",
+  "processing_profile": "equipment_hard_surface",
+  "action_model": false,
+  "skinning_required": false,
+  "target_skeleton_id": "rig.humanoid.chapter01.v1",
+  "target_body_id": "art.validation.chapter01.human_body_base",
+  "target_body_usage": "non_exported_clothing_fitting_body_only",
+  "export_body_mesh": false,
+  "wearable_mesh_only": true,
+  "attachment_mode": "bone_mount_point",
+  "attachment_point": "shoulder_l",
+  "physics_collision_policy": "wearable_bounds_only_no_independent_game_collision",
+  "generate_physics_collision": false,
+  "collision_profile": "wearable_bounds_only",
+  "target_dimensions_m": [
+    0.22,
+    0.18,
+    0.22
+  ],
+  "outer_clearance_m": 0.03,
+  "source_face_budget": 50000,
+  "lod_triangles": {
+    "lod0": 20000,
+    "lod1": 10000,
+    "lod2": 5000
+  },
+  "lod_simplification_method": "topology_preserving_qem",
+  "texture_budget": {
+    "max_size": 2048,
+    "main_size": 2048,
+    "format": "PNG",
+    "normal_map_convention": "tangent_space_open_gl"
+  },
+  "texture_semantics": [
+    "base_color_srgb",
+    "normal_linear_lossless",
+    "roughness_metallic_ao_orm_linear_lossless"
+  ],
+  "material_semantics": [
+    "bronze_or_burnished_metal",
+    "leather_mount",
+    "engraved_mask"
+  ],
+  "camera_profile": {
+    "exploration": "fixed_45_degree_oblique",
+    "battle": "fixed_45_degree_oblique_battle"
+  },
+  "acceptance_questions": [
+    "参考图和 GLB 是否只有左肩甲，没有肩膀、人体或右肩甲？",
+    "是否能挂到 rig.humanoid.chapter01.v1 的 shoulder_l 而不需要独立骨架？",
+    "是否不含蒙皮、不含独立游戏物理碰撞，只保留穿戴包围盒？",
+    "固定斜俯视下轮廓和材质语义是否清楚？"
+  ],
+  "asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
+  "expected_output_dir": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/shoulder_left/",
+  "source_read_only": true,
+  "variants_allowed": false,
+  "model_generation_by_codex": false,
+  "execution_gate": "cancelled_first_version_fixed_outfit_scope",
+  "archive_reason": "Independent clothing and modular outfit work were removed from the first-version scope.",
+  "user_action": "No action. Keep the source archived; do not process or register it."
+}

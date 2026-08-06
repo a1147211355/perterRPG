@@ -1,13 +1,17 @@
 @tool
 extends RefCounted
 
-## Persistent editor-side Asset Database.
-## Per-asset JSON files are the reviewable source records; the index JSON is a
-## convenient read model for World Generator and AI World Designer.
+## Legacy editor-side Asset Import database.
+##
+## TASK_086 formal assets use per-asset Game Asset metadata plus the generated
+## Asset Catalog. This API remains available for old import workflows, but it
+## must never write the formal asset_database.json or create a second formal
+## metadata source.
 
-const DATABASE_PATH := "res://data/world_editor/asset_database.json"
-const METADATA_ROOT := "res://data/world_editor/asset_metadata"
-const PREVIEW_ROOT := "res://data/world_editor/asset_previews"
+const FORMAL_CATALOG_PATH := "res://data/world_editor/asset_database.json"
+const DATABASE_PATH := "res://data/world_editor/legacy_asset_database.json"
+const METADATA_ROOT := "res://data/world_editor/legacy_asset_metadata"
+const PREVIEW_ROOT := "res://data/world_editor/legacy_asset_previews"
 const DATABASE_SCHEMA := "mmorpg_asset_database"
 const METADATA_SCHEMA := "mmorpg_asset_metadata"
 
@@ -72,6 +76,8 @@ func save_metadata(record: Dictionary) -> Dictionary:
 	return {"ok": true, "path": metadata_path, "record": output, "errors": []}
 
 func save_database(records: Array, asset_root: String, path: String = DATABASE_PATH) -> Dictionary:
+	if path.strip_edges() == FORMAL_CATALOG_PATH:
+		return {"ok": false, "errors": [_issue("LEGACY_CATALOG_WRITE_BLOCKED", path, "Legacy Asset Import cannot overwrite the formal Asset Catalog; use Asset Catalog Builder.")]}
 	if not _ensure_directory(path.get_base_dir()):
 		return {"ok": false, "errors": [_issue("ASSET_DATABASE_DIRECTORY_FAILED", path.get_base_dir(), "无法创建 Asset Database 目录。" )]}
 	var assets: Array[Dictionary] = []

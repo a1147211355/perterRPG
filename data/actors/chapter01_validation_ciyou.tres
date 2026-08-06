@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ActorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/actor_data.gd" id="1_actor"]
+
+[resource]
+script = ExtResource("1_actor")
+actor_id = "actor.chapter01.validation.ciyou_01"
+display_name = "慈佑·验证"
+max_hp = 130
+max_mp = 100
+attack = 14
+defense = 10
+speed = 9
+role_id = "support"
+faction = "player"
+skill_ids = Array[String](["skill.chapter01.ciyou.renewal", "skill.chapter01.ciyou.team_covenant"])
+content_status = "validation"
+class_id = "class.lingqi"
+specialization_id = "spec.lingqi.ciyou"
+spec_resource_name = "慈印"
+spec_resource_max = 5
+spec_resource_start = 1

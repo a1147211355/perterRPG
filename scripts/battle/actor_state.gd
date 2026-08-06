@@ -9,6 +9,7 @@ var slot_index: int = 0
 var current_hp: int = 0
 var current_mp: int = 0
 var interrupt_cooldown_remaining_rounds: int = 0
+# 变量名保留旧版兼容；其运行时含义已扩展为所有专精的通用资源。
 var protection_resource_current: int = 0
 var skill_cooldowns: Dictionary = {}
 var active_delayed_action_id: String = ""
@@ -39,7 +40,7 @@ func reset_for_battle() -> void:
 	current_hp = data.max_hp
 	current_mp = data.max_mp
 	interrupt_cooldown_remaining_rounds = 0
-	protection_resource_current = clampi(data.protection_resource_start, 0, data.protection_resource_max)
+	protection_resource_current = clampi(_resource_start(), 0, _resource_max())
 	skill_cooldowns.clear()
 	active_delayed_action_id = ""
 	defending = false
@@ -76,21 +77,63 @@ func get_skill_cooldown(skill_id: String) -> int:
 	return maxi(0, int(skill_cooldowns.get(skill_id, 0)))
 
 
-func can_spend_protection_resource(amount: int) -> bool:
+func get_resource_name() -> String:
+	return data.spec_resource_name if data.spec_resource_name != "" else data.protection_resource_name
+
+
+func get_resource_max() -> int:
+	return data.spec_resource_max if data.spec_resource_max > 0 else data.protection_resource_max
+
+
+func get_resource_current() -> int:
+	return protection_resource_current
+
+
+func can_spend_resource(amount: int) -> bool:
 	return amount <= 0 or protection_resource_current >= amount
 
 
-func spend_protection_resource(amount: int) -> bool:
-	if not can_spend_protection_resource(amount):
+func spend_resource(amount: int) -> bool:
+	if not can_spend_resource(amount):
 		return false
 	protection_resource_current = maxi(0, protection_resource_current - maxi(0, amount))
 	return true
 
 
-func gain_protection_resource(amount: int) -> void:
-	if data.protection_resource_max <= 0:
+func gain_resource(amount: int) -> void:
+	var resource_max := _resource_max()
+	if resource_max <= 0:
 		return
-	protection_resource_current = mini(data.protection_resource_max, protection_resource_current + maxi(0, amount))
+	protection_resource_current = mini(resource_max, protection_resource_current + maxi(0, amount))
+
+
+func clear_resource() -> void:
+	protection_resource_current = 0
+
+
+# 旧版公共方法别名，保持 debug 测试和兼容脚本可用。
+func can_spend_protection_resource(amount: int) -> bool:
+	return can_spend_resource(amount)
+
+
+func spend_protection_resource(amount: int) -> bool:
+	return spend_resource(amount)
+
+
+func gain_protection_resource(amount: int) -> void:
+	gain_resource(amount)
+
+
+func _resource_name() -> String:
+	return data.spec_resource_name if data.spec_resource_name != "" else data.protection_resource_name
+
+
+func _resource_max() -> int:
+	return data.spec_resource_max if data.spec_resource_max > 0 else data.protection_resource_max
+
+
+func _resource_start() -> int:
+	return data.spec_resource_start if data.spec_resource_max > 0 else data.protection_resource_start
 
 
 func get_effective_defense() -> int:
@@ -159,8 +202,10 @@ func get_status_text() -> String:
 		statuses.append("破甲(-" + str(armor_break_amount) + ")")
 	if interrupt_cooldown_remaining_rounds > 0:
 		statuses.append("打断冷却 " + str(interrupt_cooldown_remaining_rounds))
-	if data.protection_resource_max > 0 and data.protection_resource_name != "":
-		statuses.append(data.protection_resource_name + " %d/%d" % [protection_resource_current, data.protection_resource_max])
+	var resource_max := _resource_max()
+	var resource_name := _resource_name()
+	if resource_max > 0 and resource_name != "":
+		statuses.append(resource_name + " %d/%d" % [protection_resource_current, resource_max])
 	for skill_id in skill_cooldowns.keys():
 		var remaining := int(skill_cooldowns.get(skill_id, 0))
 		if remaining > 0:

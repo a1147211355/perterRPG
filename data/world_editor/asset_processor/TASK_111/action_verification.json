@@ -1,0 +1,893 @@
+{
+	"assets": {
+		"ciyou": {
+			"canonical": {
+				"attack": {
+					"animation": "attack_Slot",
+					"duration_s": 2.43,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.073,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"cast": {
+					"animation": "cast_Slot",
+					"duration_s": 2.73,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": -0.029,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"down": {
+					"animation": "death_Slot",
+					"duration_s": 3.07,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": -0.007,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"heal": {
+					"status": "pending_review"
+				},
+				"hit": {
+					"animation": "hit_Slot",
+					"duration_s": 1.87,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.044,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"idle": {
+					"animation": "idle_Slot",
+					"duration_s": 8.37,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": -0.192,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"run": {
+					"animation": "run_Slot",
+					"duration_s": 0.77,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.075,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"skill": {
+					"animation": "cast_Slot",
+					"duration_s": 2.73,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": -0.029,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"walk": {
+					"animation": "walk_Slot",
+					"duration_s": 1.2,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.076,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				}
+			},
+			"mount": {
+				"attack": {
+					"hand.l": {
+						"follows": false,
+						"max_y_m": 0.508,
+						"min_y_m": 0.508
+					},
+					"hand.r": {
+						"follows": false,
+						"max_y_m": 0.756,
+						"min_y_m": 0.756
+					},
+					"spine_02.x": {
+						"follows": false,
+						"max_y_m": 0.67,
+						"min_y_m": 0.67
+					}
+				},
+				"skill": {
+					"hand.l": {
+						"follows": false,
+						"max_y_m": 0.414,
+						"min_y_m": 0.414
+					},
+					"hand.r": {
+						"follows": false,
+						"max_y_m": 0.601,
+						"min_y_m": 0.601
+					},
+					"spine_02.x": {
+						"follows": false,
+						"max_y_m": 0.433,
+						"min_y_m": 0.433
+					}
+				}
+			},
+			"worst_root_displacement_m": 0.0
+		},
+		"pojun": {
+			"canonical": {
+				"attack": {
+					"animation": "attack_Slot",
+					"duration_s": 2.43,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.01,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"charge": {
+					"animation": "charge_attack_Slot",
+					"duration_s": 3.8,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": -0.013,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"down": {
+					"animation": "death_Slot",
+					"duration_s": 3.07,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": -0.013,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"hit": {
+					"animation": "hit_Slot",
+					"duration_s": 1.87,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": -0.011,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"idle": {
+					"animation": "idle_Slot",
+					"duration_s": 8.37,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": -0.181,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"run": {
+					"animation": "run_Slot",
+					"duration_s": 0.77,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": -0.014,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"skill": {
+					"animation": "cast_Slot",
+					"duration_s": 2.73,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": -0.04,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"walk": {
+					"animation": "walk_Slot",
+					"duration_s": 1.2,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.016,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				}
+			},
+			"mount": {
+				"attack": {
+					"hand.l": {
+						"follows": false,
+						"max_y_m": 0.561,
+						"min_y_m": 0.561
+					},
+					"hand.r": {
+						"follows": false,
+						"max_y_m": 0.549,
+						"min_y_m": 0.549
+					},
+					"spine_02.x": {
+						"follows": false,
+						"max_y_m": 0.663,
+						"min_y_m": 0.663
+					}
+				},
+				"skill": {
+					"hand.l": {
+						"follows": false,
+						"max_y_m": 0.478,
+						"min_y_m": 0.478
+					},
+					"hand.r": {
+						"follows": false,
+						"max_y_m": 0.451,
+						"min_y_m": 0.451
+					},
+					"spine_02.x": {
+						"follows": false,
+						"max_y_m": 0.521,
+						"min_y_m": 0.521
+					}
+				}
+			},
+			"worst_root_displacement_m": 0.0
+		},
+		"wulei": {
+			"canonical": {
+				"attack": {
+					"animation": "attack_Slot",
+					"duration_s": 2.43,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.043,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"cast": {
+					"animation": "cast_Slot",
+					"duration_s": 2.73,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.022,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"down": {
+					"animation": "death_Slot",
+					"duration_s": 3.07,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.033,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"hit": {
+					"animation": "hit_Slot",
+					"duration_s": 1.87,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.028,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"idle": {
+					"animation": "idle_Slot",
+					"duration_s": 8.37,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": -0.106,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"run": {
+					"animation": "run_Slot",
+					"duration_s": 0.77,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.03,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"skill": {
+					"animation": "cast_Slot",
+					"duration_s": 2.73,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.022,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"walk": {
+					"animation": "walk_Slot",
+					"duration_s": 1.2,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.048,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				}
+			},
+			"mount": {
+				"attack": {
+					"hand.l": {
+						"follows": false,
+						"max_y_m": 0.542,
+						"min_y_m": 0.542
+					},
+					"hand.r": {
+						"follows": false,
+						"max_y_m": 0.532,
+						"min_y_m": 0.532
+					},
+					"spine_02.x": {
+						"follows": false,
+						"max_y_m": 0.716,
+						"min_y_m": 0.716
+					}
+				},
+				"skill": {
+					"hand.l": {
+						"follows": false,
+						"max_y_m": 0.452,
+						"min_y_m": 0.452
+					},
+					"hand.r": {
+						"follows": false,
+						"max_y_m": 0.43,
+						"min_y_m": 0.43
+					},
+					"spine_02.x": {
+						"follows": false,
+						"max_y_m": 0.574,
+						"min_y_m": 0.574
+					}
+				}
+			},
+			"worst_root_displacement_m": 0.0
+		},
+		"xuanzhao": {
+			"canonical": {
+				"attack": {
+					"animation": "attack_Slot",
+					"duration_s": 2.43,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.059,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"cast": {
+					"animation": "cast_Slot",
+					"duration_s": 2.73,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.003,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"down": {
+					"animation": "death_Slot",
+					"duration_s": 3.07,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.022,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"hit": {
+					"animation": "hit_Slot",
+					"duration_s": 1.87,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.014,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"idle": {
+					"animation": "idle_Slot",
+					"duration_s": 8.37,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": -0.192,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"run": {
+					"animation": "run_Slot",
+					"duration_s": 0.77,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.028,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"skill": {
+					"animation": "cast_Slot",
+					"duration_s": 2.73,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.003,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"walk": {
+					"animation": "walk_Slot",
+					"duration_s": 1.2,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.051,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				}
+			},
+			"mount": {
+				"attack": {
+					"hand.l": {
+						"follows": false,
+						"max_y_m": 0.619,
+						"min_y_m": 0.619
+					},
+					"hand.r": {
+						"follows": false,
+						"max_y_m": 0.864,
+						"min_y_m": 0.864
+					},
+					"spine_02.x": {
+						"follows": false,
+						"max_y_m": 0.778,
+						"min_y_m": 0.778
+					}
+				},
+				"skill": {
+					"hand.l": {
+						"follows": false,
+						"max_y_m": 0.519,
+						"min_y_m": 0.519
+					},
+					"hand.r": {
+						"follows": false,
+						"max_y_m": 0.845,
+						"min_y_m": 0.845
+					},
+					"spine_02.x": {
+						"follows": false,
+						"max_y_m": 0.62,
+						"min_y_m": 0.62
+					}
+				}
+			},
+			"worst_root_displacement_m": 0.0
+		},
+		"zhenjie": {
+			"canonical": {
+				"attack": {
+					"animation": "attack_Slot",
+					"duration_s": 2.43,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.028,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"defend": {
+					"animation": "defend_Slot",
+					"duration_s": 1.87,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.024,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"down": {
+					"animation": "death_Slot",
+					"duration_s": 3.07,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.016,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"hit": {
+					"animation": "hit_Slot",
+					"duration_s": 1.87,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.021,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"idle": {
+					"animation": "idle_Slot",
+					"duration_s": 8.37,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": -0.12,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"run": {
+					"animation": "run_Slot",
+					"duration_s": 0.77,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.024,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"skill": {
+					"animation": "cast_Slot",
+					"duration_s": 2.73,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": -0.013,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"walk": {
+					"animation": "walk_Slot",
+					"duration_s": 1.2,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.039,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				}
+			},
+			"mount": {
+				"attack": {
+					"hand.l": {
+						"follows": false,
+						"max_y_m": 0.637,
+						"min_y_m": 0.637
+					},
+					"hand.r": {
+						"follows": false,
+						"max_y_m": 0.62,
+						"min_y_m": 0.62
+					},
+					"spine_02.x": {
+						"follows": false,
+						"max_y_m": 0.73,
+						"min_y_m": 0.73
+					}
+				},
+				"skill": {
+					"hand.l": {
+						"follows": false,
+						"max_y_m": 0.545,
+						"min_y_m": 0.545
+					},
+					"hand.r": {
+						"follows": false,
+						"max_y_m": 0.471,
+						"min_y_m": 0.471
+					},
+					"spine_02.x": {
+						"follows": false,
+						"max_y_m": 0.592,
+						"min_y_m": 0.592
+					}
+				}
+			},
+			"worst_root_displacement_m": 0.0
+		},
+		"zhenyue": {
+			"canonical": {
+				"attack": {
+					"animation": "attack_Slot",
+					"duration_s": 2.43,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.012,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"charge": {
+					"animation": "charge_attack_Slot",
+					"duration_s": 3.8,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": -0.008,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"defend": {
+					"animation": "defend_Slot",
+					"duration_s": 1.87,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.014,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"down": {
+					"animation": "death_Slot",
+					"duration_s": 3.07,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": -0.008,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"hit": {
+					"animation": "hit_Slot",
+					"duration_s": 1.87,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": -0.014,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"idle": {
+					"animation": "idle_Slot",
+					"duration_s": 8.37,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": -0.161,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"run": {
+					"animation": "run_Slot",
+					"duration_s": 0.77,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": -0.019,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"skill": {
+					"animation": "cast_Slot",
+					"duration_s": 2.73,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": -0.027,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"walk": {
+					"animation": "walk_Slot",
+					"duration_s": 1.2,
+					"gate_0_05m": "pass",
+					"min_bone_y_m": 0.017,
+					"playable": true,
+					"root_displacement_m": 0.0,
+					"root_dx_dy_dz": [
+						0.0,
+						0.0,
+						0.0
+					]
+				}
+			},
+			"mount": {
+				"attack": {
+					"hand.l": {
+						"follows": false,
+						"max_y_m": 0.554,
+						"min_y_m": 0.554
+					},
+					"hand.r": {
+						"follows": false,
+						"max_y_m": 0.541,
+						"min_y_m": 0.541
+					},
+					"spine_02.x": {
+						"follows": false,
+						"max_y_m": 0.649,
+						"min_y_m": 0.649
+					}
+				},
+				"skill": {
+					"hand.l": {
+						"follows": false,
+						"max_y_m": 0.445,
+						"min_y_m": 0.445
+					},
+					"hand.r": {
+						"follows": false,
+						"max_y_m": 0.412,
+						"min_y_m": 0.412
+					},
+					"spine_02.x": {
+						"follows": false,
+						"max_y_m": 0.505,
+						"min_y_m": 0.505
+					}
+				}
+			},
+			"worst_root_displacement_m": 0.0
+		}
+	},
+	"failures": [],
+	"schema": "task_111_action_verification_v1",
+	"threshold_m": 0.05
+}

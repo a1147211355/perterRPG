@@ -26,3 +26,12 @@ third_party/comfyui_spar3d/ComfyUI/models/
 third_party/comfyui_spar3d/
 third_party/spar3d_official_source/
 third_party/open_rpg_candidates/
+
+# Game asset directories: source/processing/game-ready assets are tracked by
+# data/asset_pipeline/manifests/* (paths + SHA-256), not by Git (large binary)
+Assets_Game/
+Assets_RAW/
+Assets_PROCESSING/
+WorldData/
+assets/source/
+assets/animation_sources/

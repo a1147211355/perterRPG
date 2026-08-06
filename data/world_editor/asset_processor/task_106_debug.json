@@ -1,0 +1,48 @@
+{
+	"asset_request_path": "",
+	"asset_request_validation": {},
+	"errors": [],
+	"ok": true,
+	"post_generation_gate": {
+		"blocked": 0,
+		"completed": 1,
+		"output_root": "res://Assets_Game/TASK_106",
+		"processed_assets": 1,
+		"report_path": "res://data/world_editor/asset_processor/task_106_debug.json",
+		"required": true,
+		"schema": "asset_processor_post_glb_gate_v1",
+		"source_root": "res://Assets_RAW/TASK_106",
+		"status": "passed"
+	},
+	"processed": [
+		{
+			"asset_id": "raw.393199920",
+			"backend": [],
+			"collision": {},
+			"errors": [],
+			"metadata_path": "res://Assets_Game/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source/asset_metadata.json",
+			"ok": true,
+			"output_directory": "res://Assets_Game/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source",
+			"output_paths": {},
+			"report_path": "res://Assets_Game/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source/optimization_report.json",
+			"source_path": "res://Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source.glb",
+			"status": "completed",
+			"textures": [],
+			"warnings": []
+		}
+	],
+	"root": "res://Assets_RAW/TASK_106",
+	"summary": {
+		"asset_count": 1,
+		"blocked": 0,
+		"bytes_reduction_percent": 100.0,
+		"completed": 1,
+		"output_bytes": 0,
+		"output_triangles": 0,
+		"review_required": 0,
+		"source_bytes": 35631996,
+		"source_triangles": 50000,
+		"triangles_reduction_percent": 100.0
+	},
+	"warnings": []
+}

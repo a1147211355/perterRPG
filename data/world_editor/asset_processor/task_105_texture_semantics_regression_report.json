@@ -1,0 +1,75 @@
+{
+  "schema": "asset_processor_texture_semantics_regression_v1",
+  "task_id": "TASK_105",
+  "status": "waiting_user_acceptance",
+  "processor_version": "1.4.0",
+  "stable_id": "pipeline.asset_processor.texture_semantics.v1",
+  "source_dir": "res://Assets_RAW/TASK_105/fixtures/",
+  "source_untouched": true,
+  "models_generated": 0,
+  "batch_asset_processing_started": false,
+  "contract_path": "res://Assets_RAW/TASK_105/contracts/pipeline.asset_processor.texture_semantics.v1/asset_request.json",
+  "semantic_assertions": {
+    "normal": {
+      "requested_format": "webp",
+      "format_after": "image/png",
+      "lossless": true,
+      "color_space": "linear",
+      "normal_convention": "tangent_space_open_gl",
+      "status": "resolved"
+    },
+    "base_color": {
+      "requested_format": "webp",
+      "format_after": "image/webp",
+      "lossless": false,
+      "color_space": "srgb",
+      "status": "review_required"
+    },
+    "roughness_contract_override": {
+      "role_source": "contract",
+      "format_after": "image/png",
+      "lossless": true
+    },
+    "unknown": {
+      "format_after": "image/png",
+      "lossless": true,
+      "status": "review_required"
+    }
+  },
+  "reports": {
+    "role_source_and_confidence": true,
+    "color_space": true,
+    "mipmap_and_godot_import_mode": true,
+    "channel_packing": true,
+    "lossy_gate": true
+  },
+  "tests": [
+    {
+      "name": "asset_processor_texture_semantics_headless_test.gd",
+      "status": "passed",
+      "scope": "user:// temporary PNG fixtures only"
+    },
+    {
+      "name": "asset_processor_headless_test.gd",
+      "status": "passed",
+      "scope": "existing TASK_076 scan regression"
+    },
+    {
+      "name": "asset_processor_pipeline_smoke_test.gd",
+      "status": "passed",
+      "scope": "existing validation model; 22 models scanned, 3 LODs and collision verified"
+    },
+    {
+      "name": "Godot 4.7.1 headless editor import",
+      "status": "passed",
+      "scope": "project script/import parse and existing validation assets"
+    }
+  ],
+  "fixed_oblique_evidence": {
+    "camera_profile": "fixed_45_degree_oblique",
+    "reused_reference": "res://assets/source/environment/validation/task_094/screenshots/terrain_cliff_straight_a_fixed_oblique_proportion.png",
+    "task_105_new_model_capture": false,
+    "user_visual_confirmation": "pending"
+  },
+  "acceptance_gate": "User confirms report, source untouched, data-map losslessness, explicit Base Color/Emission WebP review status, unknown-role review status, and fixed oblique evidence before TASK_105 can become completed."
+}

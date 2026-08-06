@@ -7,6 +7,6 @@ script = ExtResource("1_item_data")
 item_id = "item.consumable.small_tonic"
 display_name = "小还丹"
 category = "消耗品"
-description = "青溪村常备的温和药丸，暂时只作为背包验证物品。"
+description = "三河集常备的温和药丸，暂时只作为背包验证物品。"
 max_stack = 20
 value = 12

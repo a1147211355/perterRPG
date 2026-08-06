@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = "skill.chapter01.zhenyue.single_guard"
+display_name = "镇岳·护脉"
+description = "对一名队友施加本回合单体强保护，并在实际承伤后获得军势。"
+effect_type = 3
+content_status = "validation"
+class_id = "class.xuange"
+specialization_id = "spec.xuange.zhenyue"
+mp_cost = 8
+target_type = 3
+duration = 1
+protection_ratio = 0.72
+transfer_ratio = 0.16
+resource_gain = 1

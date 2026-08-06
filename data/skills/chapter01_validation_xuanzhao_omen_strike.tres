@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = "skill.chapter01.xuanzhao.omen_strike"
+display_name = "玄诏·应兆"
+description = "在可读的敌方意图窗口中兑现一层诏机，对单体造成较高伤害。"
+effect_type = 0
+content_status = "validation"
+class_id = "class.tianlu"
+specialization_id = "spec.tianlu.xuanzhao"
+power = 18
+mp_cost = 12
+target_type = 1
+resource_cost = 1

@@ -1,0 +1,68 @@
+{
+	"task_id": "TASK_086",
+	"asset_id": "art.validation.environment.building.tea_house_a",
+	"status": "review_required",
+	"source_glb": "res://assets/source/environment/validation/task_076/source_glb/building_tea_house_a_validation_01.glb",
+	"game_asset_directory": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01",
+	"processor": {
+		"runner": "res://scripts/tools/asset_processor_batch_runner.gd",
+		"pipeline_version": "1.0.0",
+		"backend_status": "completed",
+		"godot_import": {
+			"checked": true,
+			"engine": "Godot 4.7.1",
+			"reimported_after_processor_refresh": true,
+			"material_binding": "pass",
+			"non_blocking_resource_uid_fallback": "preview resolved embedded texture paths by text path; no material load failure"
+		},
+		"source_untouched": true,
+		"lod": {
+			"lod0": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game.glb",
+			"lod1": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod1.glb",
+			"lod2": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod2.glb"
+		},
+		"collision_shape": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_collision.tres",
+		"runtime_scene": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game.tscn",
+		"metadata": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/asset_metadata.json"
+	},
+	"static_checks": {
+		"source_glb_present": true,
+		"source_glb_read_only": true,
+		"runtime_scene_present": true,
+		"lod0_present": true,
+		"lod1_present": true,
+		"lod2_present": true,
+		"collision_shape_present": true,
+		"metadata_json_valid": true,
+		"stable_asset_id": true,
+		"one_unit_is_one_meter": "verified_by_runtime_bounds_and_fixed_camera_capture",
+		"runtime_bounds_m": [6.089250156283379, 4.999070772528648, 3.391529452801753],
+		"footprint_m": [6.089250156283379, 3.391529452801753],
+		"standard_scale": 6.9
+	},
+	"visual_and_runtime_gate": {
+		"base_color": "pass_texture_bound",
+		"normal": "pass_texture_bound",
+		"roughness": "pass_texture_bound",
+		"default_white_material": "not_detected_in_fixed_camera_capture",
+		"pivot_grounding_orientation": "pending_fixed_45_degree_review",
+		"collision_play_test": "pass_headless_player_collision_probe",
+		"lod_runtime_load": "pass_lod0_lod1_lod2_materials_and_packed_scene",
+		"runtime_packed_scene_instantiation": "pass",
+		"fixed_45_degree_screenshots": [
+			"data/world_editor/asset_processor/visual/TASK_086/asset_thumbnail_45deg.png",
+			"data/world_editor/asset_processor/visual/TASK_086/chunk_0_0_overview_45deg.png",
+			"data/world_editor/asset_processor/visual/TASK_086/runtime_building_45deg.png"
+		],
+		"required_screenshots": [
+			"data/world_editor/asset_processor/visual/TASK_086/asset_thumbnail_45deg.png",
+			"data/world_editor/asset_processor/visual/TASK_086/chunk_0_0_overview_45deg.png",
+			"data/world_editor/asset_processor/visual/TASK_086/runtime_building_45deg.png"
+		]
+	},
+	"promotion": {
+		"status_before_visual_gate": "validation",
+		"review_required": true,
+		"may_enter_confirmed_generator_pool": false
+	}
+}

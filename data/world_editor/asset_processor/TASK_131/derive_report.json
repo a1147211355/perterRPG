@@ -1,0 +1,109 @@
+{
+	"clips": {
+		"attack": {
+			"canonical_action": "attack",
+			"derived_animation": "TASK131_attack",
+			"duration_seconds": 2.433,
+			"root_reference_m": [
+				0.00562447216361761,
+				0.568153500556946,
+				0.014868788421154
+			],
+			"root_translation_tracks_pinned": 1,
+			"source_animation": "attack_remap_Slot 1",
+			"track_count": 207
+		},
+		"down": {
+			"canonical_action": "down",
+			"derived_animation": "TASK131_down",
+			"duration_seconds": 3.067,
+			"root_reference_m": [
+				0.00562447216361761,
+				0.568153500556946,
+				0.014868788421154
+			],
+			"root_translation_tracks_pinned": 1,
+			"source_animation": "death_remap_Slot 1",
+			"track_count": 207
+		},
+		"hit": {
+			"canonical_action": "hit",
+			"derived_animation": "TASK131_hit",
+			"duration_seconds": 1.867,
+			"root_reference_m": [
+				0.00562447216361761,
+				0.568153500556946,
+				0.014868788421154
+			],
+			"root_translation_tracks_pinned": 1,
+			"source_animation": "hit_remap_Slot 1",
+			"track_count": 207
+		},
+		"idle": {
+			"canonical_action": "idle",
+			"derived_animation": "TASK131_idle",
+			"duration_seconds": 8.367,
+			"root_reference_m": [
+				0.00562447216361761,
+				0.568153500556946,
+				0.014868788421154
+			],
+			"root_translation_tracks_pinned": 1,
+			"source_animation": "idle_remap_Slot 1",
+			"track_count": 207
+		},
+		"run": {
+			"canonical_action": "run",
+			"derived_animation": "TASK131_run",
+			"duration_seconds": 0.767,
+			"root_reference_m": [
+				0.00562447216361761,
+				0.568153500556946,
+				0.014868788421154
+			],
+			"root_translation_tracks_pinned": 1,
+			"source_animation": "run_remap_Slot 1",
+			"track_count": 207
+		},
+		"skill": {
+			"canonical_action": "skill",
+			"derived_animation": "TASK131_skill",
+			"duration_seconds": 2.733,
+			"root_reference_m": [
+				0.00562447216361761,
+				0.568153500556946,
+				0.014868788421154
+			],
+			"root_translation_tracks_pinned": 1,
+			"source_animation": "cast_remap_Slot 1",
+			"track_count": 207
+		},
+		"walk": {
+			"canonical_action": "walk",
+			"derived_animation": "TASK131_walk",
+			"duration_seconds": 1.2,
+			"root_reference_m": [
+				0.00562447216361761,
+				0.568153500556946,
+				0.014868788421154
+			],
+			"root_translation_tracks_pinned": 1,
+			"source_animation": "walk_remap_Slot 1",
+			"track_count": 207
+		}
+	},
+	"failures": [],
+	"library_path": "res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres",
+	"manifest_path": "res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_action_manifest.json",
+	"notes": [
+		"Derivation reads the imported TASK_110 LOD0 scene and the TASK_110 action index; no source bytes are modified.",
+		"Animation names in the derived library use the TASK131_ prefix plus canonical action names."
+	],
+	"root_reference_m": [
+		0.00562447216361761,
+		0.568153500556946,
+		0.014868788421154
+	],
+	"schema": "task_131_derive_report_v1",
+	"task_id": "TASK_131"
+}

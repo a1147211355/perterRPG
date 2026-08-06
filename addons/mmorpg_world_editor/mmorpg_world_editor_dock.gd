@@ -4,6 +4,7 @@ extends VBoxContainer
 const EDITOR_VERSION := "0.8.0"
 const PRIMARY_ASSET_ROOT := "res://Assets"
 const PROJECT_ASSET_ROOT := "res://assets/3d"
+const DOCK_UTILS_SCRIPT := preload("res://addons/mmorpg_world_editor/mmorpg_world_editor_dock_utils.gd")
 const ASSET_LIST_SCRIPT := preload("res://addons/mmorpg_world_editor/asset_browser/asset_browser_list.gd")
 const DROP_AREA_SCRIPT := preload("res://addons/mmorpg_world_editor/scene_tools/preview_drop_area.gd")
 const WORLD_DATA_STORE_SCRIPT := preload("res://addons/mmorpg_world_editor/save_system/world_data_store.gd")
@@ -178,6 +179,8 @@ func _exit_tree() -> void:
 	if is_instance_valid(_selection) and _selection.selection_changed.is_connected(_on_editor_selection_changed):
 		_selection.selection_changed.disconnect(_on_editor_selection_changed)
 
+
+# ==== 分区 1：UI 构建（面板/工具栏/浏览器/视口/属性） ====
 func _build_panel() -> void:
 	custom_minimum_size = Vector2(900, 560)
 	add_theme_constant_override("separation", 6)
@@ -292,9 +295,7 @@ func _validate_current_world() -> void:
 		_status("验证发现 %d 个错误，%d 条提示。" % [errors.size(), warnings.size()], true)
 
 func _is_valid_vector3(value: Vector3) -> bool:
-	return not is_nan(value.x) and not is_inf(value.x) \
-		and not is_nan(value.y) and not is_inf(value.y) \
-		and not is_nan(value.z) and not is_inf(value.z)
+	return WorldEditorDockUtils.is_valid_vector3(value)
 
 func _mark_dirty() -> void:
 	_is_dirty = true
@@ -764,7 +765,7 @@ func _build_viewport_panel() -> VBoxContainer:
 	rule_path_label.text = "Rule"
 	rule_path_row.add_child(rule_path_label)
 	_rule_json_path_edit = LineEdit.new()
-	_rule_json_path_edit.text = "res://data/world_editor/rules/qingxi_village.json"
+	_rule_json_path_edit.text = "res://data/world_editor/rules/chapter01_sanhe_market.json"
 	_rule_json_path_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rule_path_row.add_child(_rule_json_path_edit)
 	var rule_preview_button := Button.new()
@@ -1190,14 +1191,32 @@ func _default_asset_root() -> String:
 		return PRIMARY_ASSET_ROOT
 	return PROJECT_ASSET_ROOT
 
+
+# ==== 分区 2：资产扫描/分类/元数据/树/列表/预览 ====
 func _scan_assets() -> void:
 	if not is_instance_valid(_asset_list):
 		return
+	var catalog_path := "res://data/world_editor/asset_database.json"
+	if is_instance_valid(_world_editor_pipeline) and FileAccess.file_exists(catalog_path):
+		var catalog_result: Dictionary = _world_editor_pipeline.load_asset_catalog(catalog_path)
+		var catalog_records: Array = catalog_result.get("records", []) if catalog_result.get("records", []) is Array else []
+		if bool(catalog_result.get("ok", false)) and not catalog_records.is_empty():
+			_set_catalog_asset_records(catalog_records)
+			_asset_root_edit.text = "res://Assets_Game"
+			var catalog_status := "Asset Catalog 已加载：%d 个资产；状态由 per-asset metadata 管理。" % _asset_records.size()
+			if is_instance_valid(_asset_pipeline_status):
+				_asset_pipeline_status.text = catalog_status
+			_status(catalog_status)
+			if not _asset_records.is_empty():
+				_asset_list.select(0)
+				_on_asset_selected(0)
+			call_deferred("_generate_thumbnails")
+			return
 	var root_path := _asset_root_edit.text.strip_edges()
 	if root_path == "":
 		root_path = _default_asset_root()
 	_asset_root_edit.text = root_path
-	var import_result: Dictionary = _asset_import_pipeline.scan(root_path, {"classify": true, "persist": true})
+	var import_result: Dictionary = _asset_import_pipeline.scan(root_path, {"classify": true, "persist": false})
 	_asset_records.clear()
 	_asset_by_path.clear()
 	_category_filter = ""
@@ -1235,6 +1254,27 @@ func _scan_assets() -> void:
 		_on_asset_selected(0)
 	call_deferred("_generate_thumbnails")
 
+func _set_catalog_asset_records(records: Array) -> void:
+	_asset_records.clear()
+	_asset_by_path.clear()
+	_category_filter = ""
+	for value in records:
+		if not value is Dictionary:
+			continue
+		var record: Dictionary = value.duplicate(true)
+		_asset_records.append(record)
+		for path_key in [str(record.get("path", "")), str(record.get("runtime_scene_path", "")), str(record.get("source_path", ""))]:
+			if path_key != "":
+				_asset_by_path[path_key] = record
+	_asset_records.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return str(a.get("name", "")) < str(b.get("name", ""))
+	)
+	if is_instance_valid(_world_editor_pipeline):
+		_world_editor_pipeline.register_assets(_asset_records)
+	_refresh_vegetation_asset_options()
+	_rebuild_category_tree()
+	_refresh_asset_list()
+
 func _scan_asset_directory(path: String, manifest_index: Dictionary, paths: Dictionary) -> void:
 	var directory := DirAccess.open(path)
 	if directory == null:
@@ -1252,8 +1292,7 @@ func _scan_asset_directory(path: String, manifest_index: Dictionary, paths: Dict
 	directory.list_dir_end()
 
 func _is_supported_asset(file_name: String) -> bool:
-	var extension := file_name.get_extension().to_lower()
-	return extension == "glb" or extension == "gltf" or extension == "tscn"
+	return WorldEditorDockUtils.is_supported_asset(file_name)
 
 func _build_manifest_index(root_path: String) -> Dictionary:
 	var index: Dictionary = {}
@@ -1323,42 +1362,14 @@ func _inspect_asset(path: String, manifest: Dictionary) -> Dictionary:
 	record["mesh_count"] = instance.find_children("*", "MeshInstance3D", true, false).size()
 	record["animation_count"] = instance.find_children("*", "AnimationPlayer", true, false).size()
 	record["collision_count"] = instance.find_children("*", "CollisionShape3D", true, false).size()
-	instance.free()
+	instance.queue_free()
 	return record
 
 func _infer_category(path: String) -> String:
-	var normalized := path.to_lower()
-	if normalized.contains("effect") or normalized.contains("vfx") or normalized.contains("particle"):
-		return "Effects"
-	if normalized.contains("npc") or normalized.contains("character") or normalized.contains("player") or normalized.contains("enemy"):
-		return "NPC"
-	if normalized.contains("tree") or normalized.contains("bamboo") or normalized.contains("reed") or normalized.contains("nature"):
-		return "Trees"
-	if normalized.contains("rock") or normalized.contains("stone") or normalized.contains("boulder"):
-		return "Rocks"
-	if normalized.contains("building") or normalized.contains("house") or normalized.contains("shrine") or normalized.contains("teahouse"):
-		return "Buildings"
-	return "Props"
+	return WorldEditorDockUtils.infer_category(path)
 
 func _normalize_category(record: Dictionary) -> String:
-	var editor_category := str(record.get("editor_category", ""))
-	if editor_category in ["Buildings", "Trees", "Rocks", "Props", "NPC", "Effects"]:
-		return editor_category
-	var category := str(record.get("category", ""))
-	var path := str(record.get("path", "")).to_lower()
-	if category.to_lower() in ["character", "npc", "player", "enemy"]:
-		return "NPC"
-	if category.to_lower() in ["building", "house"]:
-		return "Buildings"
-	if category.to_lower() == "nature":
-		return "Trees" if path.contains("tree") or path.contains("bamboo") or path.contains("reed") else "Props"
-	if category.to_lower() in ["rock", "stone"]:
-		return "Rocks"
-	if category.to_lower() in ["effect", "vfx"]:
-		return "Effects"
-	if category.to_lower() in ["structure", "prop", "water", "terrain", "unknown", ""]:
-		return _infer_category(path)
-	return category
+	return WorldEditorDockUtils.normalize_category(record)
 
 func _rebuild_category_tree() -> void:
 	_asset_tree.clear()
@@ -1436,6 +1447,9 @@ func _classify_selected_asset() -> void:
 	if _selected_asset_record.is_empty():
 		_status("请先在资源列表中选择一个资产。", true)
 		return
+	if _is_formal_catalog_record(_selected_asset_record):
+		_status("正式 Catalog 为只读索引；请修改该资产自己的 asset_metadata.json 后重新运行 Catalog Builder。", true)
+		return
 	var result: Dictionary = _asset_import_pipeline.classify_record(_selected_asset_record)
 	if not bool(result.get("ok", false)):
 		_status("AI 分类建议写入失败：%s" % str(result.get("errors", [])), true)
@@ -1454,6 +1468,9 @@ func _classify_selected_asset() -> void:
 func _confirm_selected_asset_metadata() -> void:
 	if _selected_asset_record.is_empty():
 		_status("请先选择一个资源再确认 Metadata。", true)
+		return
+	if _is_formal_catalog_record(_selected_asset_record):
+		_status("正式资产的 metadata 是只读索引的权威来源；请修改 per-asset asset_metadata.json 后重新运行 Catalog Builder。", true)
 		return
 	var placement_values := _split_metadata_values(_metadata_placement_edit.text)
 	var edits := {
@@ -1492,6 +1509,9 @@ func _replace_asset_record(updated: Dictionary) -> void:
 	_selected_asset_record = updated
 	if is_instance_valid(_world_editor_pipeline):
 		_world_editor_pipeline.register_assets(_asset_records)
+
+func _is_formal_catalog_record(record: Dictionary) -> bool:
+	return str(record.get("source_metadata_path", "")).strip_edges() != ""
 
 func _split_metadata_values(text: String) -> Array[String]:
 	var output: Array[String] = []
@@ -1610,6 +1630,8 @@ func _sync_output_paths_from_map_name() -> void:
 	_mark_dirty()
 	_update_editor_summary()
 
+
+# ==== 分区 3：世界保存/加载/生成器/验证 ====
 func _save_current_world() -> void:
 	if not is_instance_valid(_world_data_store):
 		_status("地图保存模块尚未准备好。", true)
@@ -1751,10 +1773,10 @@ func _set_world_design_status(message: String, is_error: bool = false) -> void:
 	_status(message, is_error)
 
 func _first_issue_message(issues) -> String:
-	if issues is Array and not issues.is_empty() and issues[0] is Dictionary:
-		return str(issues[0].get("message", "未知错误。"))
-	return "未知错误。"
+	return WorldEditorDockUtils.first_issue_message(issues)
 
+
+# ==== 分区 4：地形/Chunk/植被 ====
 func _ensure_terrain_data() -> void:
 	if not _terrain_data.is_empty():
 		return
@@ -2032,7 +2054,7 @@ func _unload_selected_chunk() -> void:
 			if _selected_preview_node == node:
 				_selected_preview_node = null
 			_placed_preview_root.remove_child(node)
-			node.free()
+			node.queue_free()
 	_clear_property_panel()
 	_refresh_placed_object_list()
 	_update_placed_preview_camera()
@@ -2204,7 +2226,7 @@ func _clear_vegetation_nodes_in_chunk(key: String) -> int:
 		if _selected_preview_node == node:
 			_selected_preview_node = null
 		_placed_preview_root.remove_child(node)
-		node.free()
+		node.queue_free()
 		removed += 1
 	if removed > 0:
 		_clear_property_panel()
@@ -2343,13 +2365,10 @@ func _clear_placed_preview_objects_immediate() -> void:
 	_selected_preview_node = null
 	for child in _placed_preview_root.get_children():
 		_placed_preview_root.remove_child(child)
-		child.free()
+		child.queue_free()
 
 func _safe_map_name(value: String) -> String:
-	var output := value.strip_edges()
-	for invalid_character in ["/", "\\", ":", "*", "?", '"', "<", ">", "|"]:
-		output = output.replace(invalid_character, "_")
-	return output
+	return WorldEditorDockUtils.safe_map_name(value)
 
 func _asset_key_from_path(asset_path: String) -> String:
 	for root_path in [PRIMARY_ASSET_ROOT, PROJECT_ASSET_ROOT]:
@@ -2359,22 +2378,13 @@ func _asset_key_from_path(asset_path: String) -> String:
 	return asset_path.trim_prefix("res://").get_basename()
 
 func _vector3_from_value(value, fallback: Vector3) -> Vector3:
-	if value is Vector3:
-		return value
-	if value is Array and value.size() >= 3:
-		return Vector3(float(value[0]), float(value[1]), float(value[2]))
-	return fallback
+	return WorldEditorDockUtils.vector3_from_value(value, fallback)
 
 func _vector_to_array(value: Vector3) -> Array:
-	return [value.x, value.y, value.z]
+	return WorldEditorDockUtils.vector_to_array(value)
 
 func _color_from_value(value, fallback: Color) -> Color:
-	if value is Color:
-		return value
-	if value is Array and value.size() >= 3:
-		var alpha: float = float(value[3]) if value.size() >= 4 else 1.0
-		return Color(float(value[0]), float(value[1]), float(value[2]), alpha)
-	return fallback
+	return WorldEditorDockUtils.color_from_value(value, fallback)
 
 func _create_procedural_preview_wrapper(object_data: Dictionary, ordinal: int) -> Node3D:
 	var primitive_type: String = str(object_data.get("primitive_type", ""))
@@ -2434,7 +2444,7 @@ func _create_vegetation_preview_wrapper(object_data: Dictionary, ordinal: int) -
 				source_mesh_instance = candidate
 				break
 	if source_mesh_instance == null or source_mesh_instance.mesh == null:
-		source_instance.free()
+		source_instance.queue_free()
 		_status("植被资源没有可用 Mesh：%s" % asset_path, true)
 		return null
 	var wrapper := Node3D.new()
@@ -2472,7 +2482,7 @@ func _create_vegetation_preview_wrapper(object_data: Dictionary, ordinal: int) -
 	if source_mesh_instance.material_override != null:
 		multimesh_instance.material_override = source_mesh_instance.material_override
 	wrapper.add_child(multimesh_instance)
-	source_instance.free()
+	source_instance.queue_free()
 	return wrapper
 
 func _build_preview_multimesh(source_mesh: Mesh, instance_values) -> MultiMesh:
@@ -2494,6 +2504,8 @@ func _transform_from_instance_value(value) -> Transform3D:
 	var scale := Vector3(float(value[6]), float(value[7]), float(value[8]))
 	return Transform3D(Basis.from_euler(rotation).scaled(scale), position)
 
+
+# ==== 分区 5：预览对象/视口/相机/交互 ====
 func _create_preview_wrapper(record: Dictionary, asset_path: String, ordinal: int) -> Node3D:
 	var packed := ResourceLoader.load(asset_path, "PackedScene") as PackedScene
 	if packed == null:
@@ -2663,6 +2675,8 @@ func _focus_preview_drop_area() -> void:
 	_preview_drop_area.set_focus_behavior_recursive(Control.FOCUS_BEHAVIOR_ENABLED)
 	_preview_drop_area.grab_focus()
 
+
+# ==== 分区 6：视口交互（输入/相机/选择/变换） ====
 func _on_preview_input(event: InputEvent, local_position: Vector2) -> void:
 	_preview_drop_area.grab_focus()
 	if event is InputEventMouseButton:
@@ -2832,13 +2846,7 @@ func _pick_preview_node(local_position: Vector2) -> Node3D:
 	return closest_node
 
 func _ray_sphere_distance(origin: Vector3, direction: Vector3, center: Vector3, radius: float) -> float:
-	var offset := origin - center
-	var b := 2.0 * offset.dot(direction)
-	var c := offset.dot(offset) - radius * radius
-	var discriminant := b * b - 4.0 * c
-	if discriminant < 0.0:
-		return -1.0
-	return (-b - sqrt(discriminant)) * 0.5
+	return WorldEditorDockUtils.ray_sphere_distance(origin, direction, center, radius)
 
 func _apply_mouse_transform(relative: Vector2) -> void:
 	if _selected_preview_node == null or not is_instance_valid(_selected_preview_node):
@@ -3179,10 +3187,27 @@ func _category_color(category: String) -> Color:
 	return Color(0.25, 0.3, 0.35)
 
 func _format_asset_metadata(record: Dictionary) -> String:
-	var runtime_dimensions = record.get("runtime_dimensions_m", [])
-	var manifest_dimensions = record.get("dimensions_m", [])
+	var runtime_dimensions = record.get("runtime_bounds_m", record.get("runtime_dimensions_m", record.get("dimensions_m", [])))
+	var manifest_dimensions = record.get("source_dimensions_m", record.get("dimensions_m", []))
 	var analysis: Dictionary = record.get("analysis", {}) if record.get("analysis", {}) is Dictionary else {}
-	var lod: Dictionary = analysis.get("lod", {}) if analysis.get("lod", {}) is Dictionary else {}
+	var lod_value = record.get("lod", analysis.get("lod", {}))
+	var lod: Dictionary = lod_value if lod_value is Dictionary else {}
+	if not lod.has("detected"):
+		lod["detected"] = bool(lod.get("enabled", false))
+	var collision_value = record.get("collision", {})
+	var collision: Dictionary = collision_value if collision_value is Dictionary else {}
+	var collision_count := int(record.get("collision_count", 1 if bool(collision.get("enabled", false)) else 0))
+	var suitable_zones_value = record.get("suitable_zones", record.get("allowed_zone", []))
+	var suitable_zones: Array = suitable_zones_value if suitable_zones_value is Array else []
+	var footprint_value = record.get("footprint", record.get("footprint_m", []))
+	var footprint: Array = footprint_value if footprint_value is Array else []
+	var footprint_text := "未记录"
+	if footprint.size() >= 2:
+		footprint_text = "%.3f × %.3f m" % [float(footprint[0]), float(footprint[1])]
+	var collision_status := "Yes" if bool(collision.get("enabled", false)) else "No"
+	var lod_paths_value = lod.get("paths", {})
+	var lod_paths: Dictionary = lod_paths_value if lod_paths_value is Dictionary else {}
+	var lod_status := "Yes" if bool(lod.get("enabled", false)) and str(lod_paths.get("lod0", "")) != "" else "No"
 	var display_type := str(_metadata_display_value(record, "type"))
 	var display_category := str(_metadata_display_value(record, "category"))
 	var summary := "名称：%s\n类型：%s\n状态：%s\n运行时尺寸：%s\n清单尺寸：%s\n网格：%d\n动画播放器：%d\n碰撞体：%d\n路径：%s" % [
@@ -3193,15 +3218,18 @@ func _format_asset_metadata(record: Dictionary) -> String:
 		_format_vector_array(manifest_dimensions),
 		int(record.get("mesh_count", 0)),
 		int(record.get("animation_count", 0)),
-		int(record.get("collision_count", 0)),
+		collision_count,
 		str(record.get("path", ""))
 	]
-	return summary + "\n三角面：%d\n材质/贴图：%d/%d\n骨骼：%d\nLOD：%s" % [
+	return summary + "\n三角面：%d\n材质/贴图：%d/%d\n骨骼：%d\nLOD：%s\n适合区域：%s\n占地：%s\n碰撞：%s" % [
 		int(record.get("triangle_count", analysis.get("triangle_count", 0))),
 		int(record.get("material_count", analysis.get("material_count", 0))),
 		int(record.get("texture_count", analysis.get("texture_count", 0))),
 		int(record.get("bone_count", analysis.get("bone_count", 0))),
-		"已检测" if bool(lod.get("detected", false)) else "未检测到"
+		lod_status,
+		str(suitable_zones),
+		footprint_text,
+		collision_status
 	]
 
 func _format_vector_array(values) -> String:

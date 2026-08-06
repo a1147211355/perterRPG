@@ -1,0 +1,153 @@
+{
+  "encounter_id": "encounter.chapter01.validation.specializations_5v3",
+  "content_status": "validation",
+  "party_control": "local_full_party",
+  "player_party": {
+    "party_id": "party.chapter01.validation.specializations_5v3",
+    "faction": "player",
+    "slots": [
+      {
+        "slot_index": 0,
+        "actor_id": "actor.chapter01.validation.zhenyue_01",
+        "resource_path": "res://data/actors/chapter01_validation_zhenyue.tres"
+      },
+      {
+        "slot_index": 1,
+        "actor_id": "actor.chapter01.validation.pojun_01",
+        "resource_path": "res://data/actors/chapter01_validation_pojun.tres"
+      },
+      {
+        "slot_index": 2,
+        "actor_id": "actor.chapter01.validation.wulei_01",
+        "resource_path": "res://data/actors/chapter01_validation_wulei.tres"
+      },
+      {
+        "slot_index": 3,
+        "actor_id": "actor.chapter01.validation.xuanzhao_01",
+        "resource_path": "res://data/actors/chapter01_validation_xuanzhao.tres"
+      },
+      {
+        "slot_index": 4,
+        "actor_id": "actor.chapter01.validation.ciyou_01",
+        "resource_path": "res://data/actors/chapter01_validation_ciyou.tres"
+      }
+    ]
+  },
+  "enemies": {
+    "party_id": "party.debug_enemy.initial",
+    "actor_id": "actor.enemy.normal_01",
+    "resource_path": "res://data/actors/debug_enemy_normal.tres",
+    "count": 3,
+    "slot_start": 0
+  },
+  "skills": [
+    {
+      "skill_id": "skill.basic_attack",
+      "resource_path": "res://data/skills/debug_basic_attack.tres"
+    },
+    {
+      "skill_id": "skill.defend",
+      "resource_path": "res://data/skills/debug_defend.tres"
+    },
+    {
+      "skill_id": "skill.enemy_heavy_strike",
+      "resource_path": "res://data/skills/debug_enemy_heavy_strike.tres"
+    },
+    {
+      "skill_id": "skill.chapter01.zhenyue.single_guard",
+      "resource_path": "res://data/skills/chapter01_validation_zhenyue_single_guard.tres"
+    },
+    {
+      "skill_id": "skill.chapter01.zhenyue.group_guard",
+      "resource_path": "res://data/skills/chapter01_validation_zhenyue_group_guard.tres"
+    },
+    {
+      "skill_id": "skill.chapter01.zhenyue.counter",
+      "resource_path": "res://data/skills/chapter01_validation_zhenyue_counter.tres"
+    },
+    {
+      "skill_id": "skill.chapter01.pojun.pressure_strike",
+      "resource_path": "res://data/skills/chapter01_validation_pojun_pressure_strike.tres"
+    },
+    {
+      "skill_id": "skill.chapter01.pojun.sweeping_slash",
+      "resource_path": "res://data/skills/chapter01_validation_pojun_sweeping_slash.tres"
+    },
+    {
+      "skill_id": "skill.chapter01.pojun.mountain_break",
+      "resource_path": "res://data/skills/chapter01_validation_pojun_mountain_break.tres"
+    },
+    {
+      "skill_id": "skill.chapter01.wulei.thunder_mark",
+      "resource_path": "res://data/skills/chapter01_validation_wulei_thunder_mark.tres"
+    },
+    {
+      "skill_id": "skill.chapter01.wulei.thunder_array",
+      "resource_path": "res://data/skills/chapter01_validation_wulei_thunder_array.tres"
+    },
+    {
+      "skill_id": "skill.chapter01.wulei.sky_thunder",
+      "resource_path": "res://data/skills/chapter01_validation_wulei_sky_thunder.tres"
+    },
+    {
+      "skill_id": "skill.chapter01.xuanzhao.omen_strike",
+      "resource_path": "res://data/skills/chapter01_validation_xuanzhao_omen_strike.tres"
+    },
+    {
+      "skill_id": "skill.chapter01.xuanzhao.edict_array",
+      "resource_path": "res://data/skills/chapter01_validation_xuanzhao_edict_array.tres"
+    },
+    {
+      "skill_id": "skill.chapter01.ciyou.renewal",
+      "resource_path": "res://data/skills/chapter01_validation_ciyou_renewal.tres"
+    },
+    {
+      "skill_id": "skill.chapter01.ciyou.team_covenant",
+      "resource_path": "res://data/skills/chapter01_validation_ciyou_team_covenant.tres"
+    },
+    {
+      "skill_id": "skill.chapter01.zhenjie.contract_guard",
+      "resource_path": "res://data/skills/chapter01_validation_zhenjie_contract_guard.tres"
+    },
+    {
+      "skill_id": "skill.chapter01.zhenjie.shared_guard",
+      "resource_path": "res://data/skills/chapter01_validation_zhenjie_shared_guard.tres"
+    },
+    {
+      "skill_id": "skill.chapter01.zhenjie.contract_reversal",
+      "resource_path": "res://data/skills/chapter01_validation_zhenjie_contract_reversal.tres"
+    }
+  ],
+  "validation_assets": {
+    "actor_resources": [
+      "res://data/actors/chapter01_validation_zhenyue.tres",
+      "res://data/actors/chapter01_validation_pojun.tres",
+      "res://data/actors/chapter01_validation_wulei.tres",
+      "res://data/actors/chapter01_validation_xuanzhao.tres",
+      "res://data/actors/chapter01_validation_ciyou.tres",
+      "res://data/actors/chapter01_validation_zhenjie.tres"
+    ],
+    "skill_resources": [
+      "res://data/skills/chapter01_validation_zhenyue_single_guard.tres",
+      "res://data/skills/chapter01_validation_zhenyue_group_guard.tres",
+      "res://data/skills/chapter01_validation_zhenyue_counter.tres",
+      "res://data/skills/chapter01_validation_pojun_pressure_strike.tres",
+      "res://data/skills/chapter01_validation_pojun_sweeping_slash.tres",
+      "res://data/skills/chapter01_validation_pojun_mountain_break.tres",
+      "res://data/skills/chapter01_validation_wulei_thunder_mark.tres",
+      "res://data/skills/chapter01_validation_wulei_thunder_array.tres",
+      "res://data/skills/chapter01_validation_wulei_sky_thunder.tres",
+      "res://data/skills/chapter01_validation_xuanzhao_omen_strike.tres",
+      "res://data/skills/chapter01_validation_xuanzhao_edict_array.tres",
+      "res://data/skills/chapter01_validation_ciyou_renewal.tres",
+      "res://data/skills/chapter01_validation_ciyou_team_covenant.tres",
+      "res://data/skills/chapter01_validation_zhenjie_contract_guard.tres",
+      "res://data/skills/chapter01_validation_zhenjie_shared_guard.tres",
+      "res://data/skills/chapter01_validation_zhenjie_contract_reversal.tres"
+    ]
+  },
+  "debug_rules": {
+    "defense_damage_ratio": 0.5,
+    "cross_side_tie_order": "player_then_enemy"
+  }
+}

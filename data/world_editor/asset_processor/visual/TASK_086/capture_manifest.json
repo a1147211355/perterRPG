@@ -1,0 +1,90 @@
+{
+	"asset_id": "art.validation.environment.building.tea_house_a",
+	"camera_profile": {
+		"downward_pitch_deg": 35.0,
+		"fov_deg": 35.0,
+		"horizontal_azimuth_deg": 45.0,
+		"note": "Camera positions are symmetric around the target to preserve the fixed diagonal profile; manual review remains required.",
+		"projection": "perspective"
+	},
+	"catalog": "res://data/world_editor/asset_database.json",
+	"lod0_glb_material_inspection": [
+		{
+			"albedo_color": "(1.0, 1.0, 1.0, 1.0)",
+			"albedo_texture": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game_texture_pbr_20250901.png",
+			"albedo_texture_present": true,
+			"material_class": "StandardMaterial3D",
+			"node": "",
+			"normal_texture": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game_texture_pbr_20250901_normal.png",
+			"normal_texture_present": true,
+			"roughness_texture": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+			"roughness_texture_present": true,
+			"surface": 0
+		}
+	],
+	"manual_review_required": true,
+	"material_inspection": [
+		{
+			"albedo_color": "(1.0, 1.0, 1.0, 1.0)",
+			"albedo_texture": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game_texture_pbr_20250901.png",
+			"albedo_texture_present": true,
+			"material_class": "StandardMaterial3D",
+			"node": "/root/TASK086VisualViewport/TASK086VisualScene/@Node3D@3/Chunk_0_0/sanhe_market_vertical_slice_building_art_validation_environment_building_tea_house_a/building_tea_house_a_validation_01_GameAsset/LOD0/node_0",
+			"normal_texture": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game_texture_pbr_20250901_normal.png",
+			"normal_texture_present": true,
+			"roughness_texture": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+			"roughness_texture_present": true,
+			"surface": 0
+		},
+		{
+			"albedo_color": "(1.0, 1.0, 1.0, 1.0)",
+			"albedo_texture": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod1_texture_pbr_20250901.png",
+			"albedo_texture_present": true,
+			"material_class": "StandardMaterial3D",
+			"node": "/root/TASK086VisualViewport/TASK086VisualScene/@Node3D@3/Chunk_0_0/sanhe_market_vertical_slice_building_art_validation_environment_building_tea_house_a/building_tea_house_a_validation_01_GameAsset/LOD1/node_0",
+			"normal_texture": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod1_texture_pbr_20250901_normal.png",
+			"normal_texture_present": true,
+			"roughness_texture": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod1_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+			"roughness_texture_present": true,
+			"surface": 0
+		},
+		{
+			"albedo_color": "(1.0, 1.0, 1.0, 1.0)",
+			"albedo_texture": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod2_texture_pbr_20250901.png",
+			"albedo_texture_present": true,
+			"material_class": "StandardMaterial3D",
+			"node": "/root/TASK086VisualViewport/TASK086VisualScene/@Node3D@3/Chunk_0_0/sanhe_market_vertical_slice_building_art_validation_environment_building_tea_house_a/building_tea_house_a_validation_01_GameAsset/LOD2/node_0",
+			"normal_texture": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod2_texture_pbr_20250901_normal.png",
+			"normal_texture_present": true,
+			"roughness_texture": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod2_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+			"roughness_texture_present": true,
+			"surface": 0
+		}
+	],
+	"promotion": "not_performed",
+	"resolution": [
+		1280,
+		720
+	],
+	"screenshots": [
+		"res://data/world_editor/asset_processor/visual/TASK_086/asset_thumbnail_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_086/chunk_0_0_overview_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_086/runtime_building_45deg.png"
+	],
+	"source_glb_material_inspection": [
+		{
+			"albedo_color": "(1.0, 1.0, 1.0, 1.0)",
+			"albedo_texture": "res://assets/source/environment/validation/task_076/legacy_retired/task084_source_texture_exports/building_tea_house_a_validation_01_texture_pbr_20250901.png",
+			"albedo_texture_present": true,
+			"material_class": "StandardMaterial3D",
+			"node": "",
+			"normal_texture": "res://assets/source/environment/validation/task_076/legacy_retired/task084_source_texture_exports/building_tea_house_a_validation_01_texture_pbr_20250901_normal.png",
+			"normal_texture_present": true,
+			"roughness_texture": "res://assets/source/environment/validation/task_076/legacy_retired/task084_source_texture_exports/building_tea_house_a_validation_01_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+			"roughness_texture_present": true,
+			"surface": 0
+		}
+	],
+	"task_id": "TASK_086",
+	"world_data": "res://WorldData/chapter01/sanhe_market"
+}

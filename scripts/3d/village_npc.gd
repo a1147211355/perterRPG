@@ -3,10 +3,10 @@ extends Node3D
 ## Static validation NPC. It owns presentation and stable identity metadata;
 ## quest progression remains in VillageQuestSystem.
 
-@export var npc_id: String = "npc.qingxi.villager"
+@export var npc_id: String = "npc.sanhe_market.villager"
 @export var display_name: String = "村民"
 @export var idle_yaw_degrees: float = 0.0
-@export_multiline var dialogue_text: String = "欢迎来到青溪村。"
+@export_multiline var dialogue_text: String = "欢迎来到三河集。"
 
 func _ready() -> void:
 	add_to_group("village_npc")

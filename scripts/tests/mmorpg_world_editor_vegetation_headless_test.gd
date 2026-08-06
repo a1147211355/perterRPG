@@ -13,7 +13,7 @@ func _init() -> void:
 func _run_test() -> void:
 	var painter = PAINTER_SCRIPT.new()
 	var tree_asset := {
-		"path": "res://assets/3d/village/nature/CN_Village_Nature_Tree_A.glb",
+		"path": "res://Assets_Game/_task084_task076/vegetation_bamboo_cluster_a_validation_01/vegetation_bamboo_cluster_a_validation_01_game.tscn",
 		"name": "Tree_A",
 		"asset_id": "test.tree",
 		"category": "Trees"

@@ -1,0 +1,3206 @@
+{
+  "schema": "world_asset_generation_plan_v1",
+  "schema_version": 1,
+  "task_id": "TASK_094",
+  "updated_at": "2026-08-03",
+  "map_content_id": "map.chapter01.sanhe_market",
+  "status": "waiting_user_acceptance",
+  "units": {
+    "dimensions": "meters_width_height_depth",
+    "mesh_budget": "triangles",
+    "online_source_option": "Hunyuan_faces_tier"
+  },
+  "camera_profile": {
+    "projection": "perspective",
+    "horizontal_heading_degrees": 45,
+    "downward_pitch_validation_degrees": [35, 40],
+    "fov_validation_degrees": [32, 38]
+  },
+  "current_scope": {
+    "only_item_id": "art.validation.environment.terrain.cliff_straight_a",
+    "reference_path": "res://assets/source/environment/validation/task_094/references/terrain_cliff_straight_a_validation_01.png",
+    "expected_source_glb": "res://assets/source/environment/validation/task_094/source_glb/terrain_cliff_straight_a_validation_01.glb",
+    "game_ready_root": "res://Assets_Game/TASK_094/terrain_cliff_straight_a_validation_01/",
+    "report_root": "res://assets/source/environment/validation/task_094/reports/",
+    "asset_request_path": "res://assets/source/environment/validation/task_094/contracts/terrain_cliff_straight_a/asset_request.json",
+    "gate_runner": "res://scripts/tools/asset_processor_batch_runner.gd",
+    "next_action": "wait_for_user_visual_acceptance"
+  },
+  "counts": {
+    "existing_validation_assets_audited": 22,
+    "system_or_material_items": 13,
+    "glb_items": 74,
+    "total_plan_items": 87
+  },
+  "production_order": [
+    "TASK_094",
+    "TASK_095",
+    "TASK_096",
+    "TASK_097",
+    "TASK_098",
+    "TASK_099",
+    "TASK_100",
+    "TASK_101",
+    "TASK_102",
+    "TASK_103",
+    "TASK_104"
+  ],
+  "required_fields": [
+    "item_id",
+    "item_type",
+    "delivery",
+    "purpose",
+    "owner_task",
+    "online_source_option",
+    "source_target",
+    "lod_triangles",
+    "texture_budget",
+    "size_m",
+    "zones",
+    "variant_count",
+    "dependencies",
+    "status",
+    "replaces_legacy_asset_ids"
+  ],
+  "items": [
+    {
+      "item_id": "system.environment.terrain.heightfield_chunks",
+      "item_type": "terrain_system",
+      "delivery": "program",
+      "purpose": "高度场与 Chunk 地形网格",
+      "owner_task": "TASK_095",
+      "online_source_option": "not_applicable",
+      "source_target": {
+        "profile": "system_or_material",
+        "faces_note": "不制作 GLB"
+      },
+      "lod_triangles": {
+        "lod0": null,
+        "lod1": null,
+        "lod2": null,
+        "note": "not_applicable"
+      },
+      "texture_budget": "system_shader_budget",
+      "size_m": {
+        "width": null,
+        "height": null,
+        "depth": null,
+        "note": "由 Chunk/spline/区域参数决定"
+      },
+      "zones": [
+        "all"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "map.chapter01.sanhe_market"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [],
+      "boundary_note": "不制作整张地图 GLB"
+    },
+    {
+      "item_id": "material.environment.surface.grass",
+      "item_type": "surface_material",
+      "delivery": "material",
+      "purpose": "草地可平铺材质槽",
+      "owner_task": "TASK_095",
+      "online_source_option": "not_applicable",
+      "source_target": {
+        "profile": "system_or_material",
+        "faces_note": "不制作 GLB"
+      },
+      "lod_triangles": {
+        "lod0": null,
+        "lod1": null,
+        "lod2": null,
+        "note": "not_applicable"
+      },
+      "texture_budget": "2K tileable PBR",
+      "size_m": {
+        "width": null,
+        "height": null,
+        "depth": null,
+        "note": "由 Chunk/spline/区域参数决定"
+      },
+      "zones": [
+        "village_center",
+        "outskirts"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.terrain.heightfield_chunks"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [],
+      "boundary_note": "材质/混合权重"
+    },
+    {
+      "item_id": "material.environment.surface.dry_grass",
+      "item_type": "surface_material",
+      "delivery": "material",
+      "purpose": "干草地可平铺材质槽",
+      "owner_task": "TASK_095",
+      "online_source_option": "not_applicable",
+      "source_target": {
+        "profile": "system_or_material",
+        "faces_note": "不制作 GLB"
+      },
+      "lod_triangles": {
+        "lod0": null,
+        "lod1": null,
+        "lod2": null,
+        "note": "not_applicable"
+      },
+      "texture_budget": "2K tileable PBR",
+      "size_m": {
+        "width": null,
+        "height": null,
+        "depth": null,
+        "note": "由 Chunk/spline/区域参数决定"
+      },
+      "zones": [
+        "outskirts",
+        "farmland"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.terrain.heightfield_chunks"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [],
+      "boundary_note": "材质/混合权重"
+    },
+    {
+      "item_id": "material.environment.surface.mud",
+      "item_type": "surface_material",
+      "delivery": "material",
+      "purpose": "泥地可平铺材质槽",
+      "owner_task": "TASK_095",
+      "online_source_option": "not_applicable",
+      "source_target": {
+        "profile": "system_or_material",
+        "faces_note": "不制作 GLB"
+      },
+      "lod_triangles": {
+        "lod0": null,
+        "lod1": null,
+        "lod2": null,
+        "note": "not_applicable"
+      },
+      "texture_budget": "2K tileable PBR",
+      "size_m": {
+        "width": null,
+        "height": null,
+        "depth": null,
+        "note": "由 Chunk/spline/区域参数决定"
+      },
+      "zones": [
+        "market",
+        "village_center",
+        "riverside"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.terrain.heightfield_chunks"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [],
+      "boundary_note": "材质/混合权重"
+    },
+    {
+      "item_id": "material.environment.surface.stone",
+      "item_type": "surface_material",
+      "delivery": "material",
+      "purpose": "石地可平铺材质槽",
+      "owner_task": "TASK_095",
+      "online_source_option": "not_applicable",
+      "source_target": {
+        "profile": "system_or_material",
+        "faces_note": "不制作 GLB"
+      },
+      "lod_triangles": {
+        "lod0": null,
+        "lod1": null,
+        "lod2": null,
+        "note": "not_applicable"
+      },
+      "texture_budget": "2K tileable PBR",
+      "size_m": {
+        "width": null,
+        "height": null,
+        "depth": null,
+        "note": "由 Chunk/spline/区域参数决定"
+      },
+      "zones": [
+        "market",
+        "landmark"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.terrain.heightfield_chunks"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [],
+      "boundary_note": "材质/混合权重"
+    },
+    {
+      "item_id": "material.environment.surface.sand",
+      "item_type": "surface_material",
+      "delivery": "material",
+      "purpose": "沙地可平铺材质槽",
+      "owner_task": "TASK_095",
+      "online_source_option": "not_applicable",
+      "source_target": {
+        "profile": "system_or_material",
+        "faces_note": "不制作 GLB"
+      },
+      "lod_triangles": {
+        "lod0": null,
+        "lod1": null,
+        "lod2": null,
+        "note": "not_applicable"
+      },
+      "texture_budget": "2K tileable PBR",
+      "size_m": {
+        "width": null,
+        "height": null,
+        "depth": null,
+        "note": "由 Chunk/spline/区域参数决定"
+      },
+      "zones": [
+        "riverside",
+        "ford"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.terrain.heightfield_chunks"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [],
+      "boundary_note": "材质/混合权重"
+    },
+    {
+      "item_id": "material.environment.surface.farmland",
+      "item_type": "surface_material",
+      "delivery": "material",
+      "purpose": "农田可平铺材质槽",
+      "owner_task": "TASK_095",
+      "online_source_option": "not_applicable",
+      "source_target": {
+        "profile": "system_or_material",
+        "faces_note": "不制作 GLB"
+      },
+      "lod_triangles": {
+        "lod0": null,
+        "lod1": null,
+        "lod2": null,
+        "note": "not_applicable"
+      },
+      "texture_budget": "2K tileable PBR",
+      "size_m": {
+        "width": null,
+        "height": null,
+        "depth": null,
+        "note": "由 Chunk/spline/区域参数决定"
+      },
+      "zones": [
+        "farmland"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.terrain.heightfield_chunks"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [],
+      "boundary_note": "材质/混合权重"
+    },
+    {
+      "item_id": "material.environment.surface.riverbed",
+      "item_type": "surface_material",
+      "delivery": "material",
+      "purpose": "河床可平铺材质槽",
+      "owner_task": "TASK_095",
+      "online_source_option": "not_applicable",
+      "source_target": {
+        "profile": "system_or_material",
+        "faces_note": "不制作 GLB"
+      },
+      "lod_triangles": {
+        "lod0": null,
+        "lod1": null,
+        "lod2": null,
+        "note": "not_applicable"
+      },
+      "texture_budget": "2K tileable PBR",
+      "size_m": {
+        "width": null,
+        "height": null,
+        "depth": null,
+        "note": "由 Chunk/spline/区域参数决定"
+      },
+      "zones": [
+        "river",
+        "ford"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.terrain.heightfield_chunks"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [],
+      "boundary_note": "材质/混合权重"
+    },
+    {
+      "item_id": "system.environment.road.spline",
+      "item_type": "road_system",
+      "delivery": "program",
+      "purpose": "道路曲线、宽度与地表投射",
+      "owner_task": "TASK_099",
+      "online_source_option": "not_applicable",
+      "source_target": {
+        "profile": "system_or_material",
+        "faces_note": "不制作 GLB"
+      },
+      "lod_triangles": {
+        "lod0": null,
+        "lod1": null,
+        "lod2": null,
+        "note": "not_applicable"
+      },
+      "texture_budget": "system_shader_budget",
+      "size_m": {
+        "width": null,
+        "height": null,
+        "depth": null,
+        "note": "由 Chunk/spline/区域参数决定"
+      },
+      "zones": [
+        "market",
+        "village_center",
+        "outskirts",
+        "farmland",
+        "riverside"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.terrain.heightfield_chunks"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [],
+      "boundary_note": "道路主体不制作 GLB"
+    },
+    {
+      "item_id": "system.environment.water.river_spline",
+      "item_type": "water_system",
+      "delivery": "program_shader",
+      "purpose": "河流带状网格、流向、法线动画与泡沫",
+      "owner_task": "TASK_097",
+      "online_source_option": "not_applicable",
+      "source_target": {
+        "profile": "system_or_material",
+        "faces_note": "不制作 GLB"
+      },
+      "lod_triangles": {
+        "lod0": null,
+        "lod1": null,
+        "lod2": null,
+        "note": "not_applicable"
+      },
+      "texture_budget": "system_shader_budget",
+      "size_m": {
+        "width": null,
+        "height": null,
+        "depth": null,
+        "note": "由 Chunk/spline/区域参数决定"
+      },
+      "zones": [
+        "river",
+        "riverside",
+        "ford"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.terrain.heightfield_chunks"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [],
+      "boundary_note": "水面不制作固定高模"
+    },
+    {
+      "item_id": "system.environment.water.area",
+      "item_type": "water_system",
+      "delivery": "program_shader",
+      "purpose": "湖泊/池塘区域网格与水深颜色",
+      "owner_task": "TASK_097",
+      "online_source_option": "not_applicable",
+      "source_target": {
+        "profile": "system_or_material",
+        "faces_note": "不制作 GLB"
+      },
+      "lod_triangles": {
+        "lod0": null,
+        "lod1": null,
+        "lod2": null,
+        "note": "not_applicable"
+      },
+      "texture_budget": "system_shader_budget",
+      "size_m": {
+        "width": null,
+        "height": null,
+        "depth": null,
+        "note": "由 Chunk/spline/区域参数决定"
+      },
+      "zones": [
+        "riverside"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.terrain.heightfield_chunks"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [],
+      "boundary_note": "水面不制作固定高模"
+    },
+    {
+      "item_id": "system.environment.water.waterfall_vfx",
+      "item_type": "water_system",
+      "delivery": "shader_vfx",
+      "purpose": "瀑布水幕与落水泡沫",
+      "owner_task": "TASK_097",
+      "online_source_option": "not_applicable",
+      "source_target": {
+        "profile": "system_or_material",
+        "faces_note": "不制作 GLB"
+      },
+      "lod_triangles": {
+        "lod0": null,
+        "lod1": null,
+        "lod2": null,
+        "note": "not_applicable"
+      },
+      "texture_budget": "system_shader_budget",
+      "size_m": {
+        "width": null,
+        "height": null,
+        "depth": null,
+        "note": "由 Chunk/spline/区域参数决定"
+      },
+      "zones": [
+        "waterfall"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.water.river_spline"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [],
+      "boundary_note": "水体不制作固定 GLB"
+    },
+    {
+      "item_id": "system.environment.vegetation.multimesh",
+      "item_type": "vegetation_system",
+      "delivery": "program",
+      "purpose": "草簇、灌木、作物的密度/坡度/水边规则",
+      "owner_task": "TASK_100",
+      "online_source_option": "not_applicable",
+      "source_target": {
+        "profile": "system_or_material",
+        "faces_note": "不制作 GLB"
+      },
+      "lod_triangles": {
+        "lod0": null,
+        "lod1": null,
+        "lod2": null,
+        "note": "not_applicable"
+      },
+      "texture_budget": "system_shader_budget",
+      "size_m": {
+        "width": null,
+        "height": null,
+        "depth": null,
+        "note": "由 Chunk/spline/区域参数决定"
+      },
+      "zones": [
+        "outskirts",
+        "farmland",
+        "riverside"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.terrain.heightfield_chunks"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [],
+      "boundary_note": "大面积植被不逐株高模"
+    },
+    {
+      "item_id": "art.validation.environment.terrain.cliff_straight_a",
+      "item_type": "cliff",
+      "delivery": "glb",
+      "purpose": "可拼接悬崖直段母版",
+      "owner_task": "TASK_094",
+      "online_source_option": "5万",
+      "asset_request_path": "res://assets/source/environment/validation/task_094/contracts/terrain_cliff_straight_a/asset_request.json",
+      "semantic_category": "environment/terrain/cliff",
+      "material_class": "natural_stone",
+      "non_metal": true,
+      "metallic_policy": "forced_zero",
+      "roughness_range": [0.65, 0.9],
+      "specular_range": [0.25, 0.5],
+      "texture_channel_packing": {
+        "metallic_roughness_texture": {"roughness": "G", "metallic": "B"},
+        "base_color": "RGB",
+        "normal": "RGB_tangent_space"
+      },
+      "normal_map_convention": "tangent_space_open_gl",
+      "processing_profile": "terrain_cliff",
+      "lod_simplification_method": "blender_decimate_collapse_qem",
+      "source_glb_path": "res://assets/source/environment/validation/task_094/source_glb/terrain_cliff_straight_a_validation_01.glb",
+      "reference_image_path": "res://assets/source/environment/validation/task_094/references/terrain_cliff_straight_a_validation_01.png",
+      "source_dimensions_m": [1.024191, 0.469003, 0.46494],
+      "target_dimensions_m": [8.0, 4.0, 2.5],
+      "forward_axis": "+Z",
+      "up_axis": "+Y",
+      "pivot_policy": "min_corner_ground_origin",
+      "modular_connectors": {"left": "x_min", "right": "x_max", "top": "terrain_surface", "bottom": "closed"},
+      "walkable_surfaces": ["top"],
+      "collision_profile": "mesh",
+      "generation_rules": ["left_right_snap", "top_terrain_connection", "closed_bottom", "nonmetal_semantics_authoritative", "lod0_preserves_source_geometry", "lod1_lod2_require_topology_preserving_qem"],
+      "forbidden_transformations": ["prop_profile", "filename_category_guess", "nonmetal_to_metallic", "out_of_range_specular", "source_overwrite", "deterministic_triangle_subset", "deterministic_vertex_cluster"],
+      "acceptance_camera_profile": {"heading_degrees": 45, "pitch_degrees": 35, "fov_degrees": 35, "comparison": "source_material_vs_repaired_lod0_same_camera"},
+      "source_target": {
+        "profile": "terrain_cliff",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 50000,
+        "lod1": 20000,
+        "lod2": 8000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 8,
+        "height": 4,
+        "depth": 2.5
+      },
+      "zones": [
+        "outskirts",
+        "riverside",
+        "waterfall"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.terrain.heightfield_chunks"
+      ],
+      "status": "waiting_user_acceptance",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.terrain.cliff_inner_corner_a",
+      "item_type": "cliff",
+      "delivery": "glb",
+      "purpose": "悬崖内弯模块",
+      "owner_task": "TASK_096",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 40000,
+        "lod1": 20000,
+        "lod2": 8000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 6,
+        "height": 4,
+        "depth": 6
+      },
+      "zones": [
+        "outskirts",
+        "riverside"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "art.validation.environment.terrain.cliff_straight_a"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.terrain.cliff_outer_corner_a",
+      "item_type": "cliff",
+      "delivery": "glb",
+      "purpose": "悬崖外弯模块",
+      "owner_task": "TASK_096",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 40000,
+        "lod1": 20000,
+        "lod2": 8000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 6,
+        "height": 4,
+        "depth": 6
+      },
+      "zones": [
+        "outskirts",
+        "riverside"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "art.validation.environment.terrain.cliff_straight_a"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.terrain.cliff_end_a",
+      "item_type": "cliff",
+      "delivery": "glb",
+      "purpose": "悬崖端头收口",
+      "owner_task": "TASK_096",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 40000,
+        "lod1": 20000,
+        "lod2": 8000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 4,
+        "height": 4,
+        "depth": 2.5
+      },
+      "zones": [
+        "outskirts",
+        "riverside"
+      ],
+      "variant_count": 2,
+      "dependencies": [
+        "art.validation.environment.terrain.cliff_straight_a"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.terrain.cliff_top_cap_a",
+      "item_type": "cliff",
+      "delivery": "glb",
+      "purpose": "悬崖顶部地形过渡",
+      "owner_task": "TASK_096",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 40000,
+        "lod1": 20000,
+        "lod2": 8000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 8,
+        "height": 1,
+        "depth": 3
+      },
+      "zones": [
+        "outskirts",
+        "riverside"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "art.validation.environment.terrain.cliff_straight_a"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.terrain.rock_slope_a",
+      "item_type": "rock",
+      "delivery": "glb",
+      "purpose": "岩坡过渡模块",
+      "owner_task": "TASK_096",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 40000,
+        "lod1": 20000,
+        "lod2": 8000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 6,
+        "height": 2.5,
+        "depth": 5
+      },
+      "zones": [
+        "outskirts",
+        "riverside"
+      ],
+      "variant_count": 2,
+      "dependencies": [
+        "system.environment.terrain.heightfield_chunks"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.terrain.boulder_large_a",
+      "item_type": "rock",
+      "delivery": "glb",
+      "purpose": "大型孤石",
+      "owner_task": "TASK_096",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 40000,
+        "lod1": 20000,
+        "lod2": 8000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 3,
+        "height": 2.5,
+        "depth": 2.5
+      },
+      "zones": [
+        "outskirts",
+        "riverside",
+        "farmland"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.terrain.rubble_cluster_a",
+      "item_type": "rock",
+      "delivery": "glb",
+      "purpose": "碎石簇",
+      "owner_task": "TASK_096",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 20000,
+        "lod1": 10000,
+        "lod2": 4000
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 2.5,
+        "height": 0.8,
+        "depth": 2
+      },
+      "zones": [
+        "outskirts",
+        "riverside"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.terrain.cave_entrance_a",
+      "item_type": "rock",
+      "delivery": "glb",
+      "purpose": "洞口结构",
+      "owner_task": "TASK_096",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 40000,
+        "lod1": 20000,
+        "lod2": 8000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 7,
+        "height": 5,
+        "depth": 4
+      },
+      "zones": [
+        "outskirts"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "art.validation.environment.terrain.cliff_straight_a"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.bank.straight_a",
+      "item_type": "bank",
+      "delivery": "glb",
+      "purpose": "河岸直段",
+      "owner_task": "TASK_098",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 40000,
+        "lod1": 20000,
+        "lod2": 8000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 8,
+        "height": 1.5,
+        "depth": 3
+      },
+      "zones": [
+        "riverside"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.water.river_spline"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.water.stream_segment_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.bank.inner_corner_a",
+      "item_type": "bank",
+      "delivery": "glb",
+      "purpose": "河岸内弯",
+      "owner_task": "TASK_098",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 40000,
+        "lod1": 20000,
+        "lod2": 8000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 6,
+        "height": 1.5,
+        "depth": 6
+      },
+      "zones": [
+        "riverside"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "art.validation.environment.bank.straight_a"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.water.stream_bend_bank_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.bank.outer_corner_a",
+      "item_type": "bank",
+      "delivery": "glb",
+      "purpose": "河岸外弯",
+      "owner_task": "TASK_098",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 40000,
+        "lod1": 20000,
+        "lod2": 8000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 6,
+        "height": 1.5,
+        "depth": 6
+      },
+      "zones": [
+        "riverside"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "art.validation.environment.bank.straight_a"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.water.stream_bend_bank_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.bank.ford_a",
+      "item_type": "bank",
+      "delivery": "glb",
+      "purpose": "浅滩结构",
+      "owner_task": "TASK_098",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 40000,
+        "lod1": 20000,
+        "lod2": 8000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 8,
+        "height": 0.5,
+        "depth": 6
+      },
+      "zones": [
+        "ford",
+        "riverside"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.water.river_spline"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.bank.rocky_a",
+      "item_type": "bank",
+      "delivery": "glb",
+      "purpose": "岩岸结构",
+      "owner_task": "TASK_098",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 40000,
+        "lod1": 20000,
+        "lod2": 8000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 8,
+        "height": 2.5,
+        "depth": 4
+      },
+      "zones": [
+        "riverside"
+      ],
+      "variant_count": 2,
+      "dependencies": [
+        "art.validation.environment.terrain.cliff_straight_a"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.bank.dock_a",
+      "item_type": "bank",
+      "delivery": "glb",
+      "purpose": "码头岸接口",
+      "owner_task": "TASK_098",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 40000,
+        "lod1": 20000,
+        "lod2": 8000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 8,
+        "height": 1.5,
+        "depth": 4
+      },
+      "zones": [
+        "dock",
+        "riverside"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.water.river_spline"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.bank.bridgehead_a",
+      "item_type": "bank",
+      "delivery": "glb",
+      "purpose": "桥头岸接口",
+      "owner_task": "TASK_098",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 40000,
+        "lod1": 20000,
+        "lod2": 8000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 8,
+        "height": 1.5,
+        "depth": 4
+      },
+      "zones": [
+        "riverside",
+        "road"
+      ],
+      "variant_count": 2,
+      "dependencies": [
+        "system.environment.road.spline"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.waterfall.top_rock_a",
+      "item_type": "rock",
+      "delivery": "glb",
+      "purpose": "瀑布顶部承水岩",
+      "owner_task": "TASK_098",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 40000,
+        "lod1": 20000,
+        "lod2": 8000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 8,
+        "height": 2.5,
+        "depth": 4
+      },
+      "zones": [
+        "waterfall"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.water.waterfall_vfx"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.water.waterfall_edge_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.waterfall.bottom_rock_a",
+      "item_type": "rock",
+      "delivery": "glb",
+      "purpose": "瀑布底部承托岩",
+      "owner_task": "TASK_098",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 40000,
+        "lod1": 20000,
+        "lod2": 8000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 8,
+        "height": 2,
+        "depth": 5
+      },
+      "zones": [
+        "waterfall"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.water.waterfall_vfx"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.water.waterfall_edge_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.waterfall.wet_rock_cluster_a",
+      "item_type": "rock",
+      "delivery": "glb",
+      "purpose": "瀑布湿岩簇",
+      "owner_task": "TASK_098",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 20000,
+        "lod1": 10000,
+        "lod2": 4000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 4,
+        "height": 1.5,
+        "depth": 3
+      },
+      "zones": [
+        "waterfall",
+        "riverside"
+      ],
+      "variant_count": 2,
+      "dependencies": [
+        "system.environment.water.waterfall_vfx"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.water.waterfall_edge_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.structure.stair_a",
+      "item_type": "structure",
+      "delivery": "glb",
+      "purpose": "通行台阶",
+      "owner_task": "TASK_099",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 50000,
+        "lod1": 25000,
+        "lod2": 10000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 4,
+        "height": 1.5,
+        "depth": 5
+      },
+      "zones": [
+        "market",
+        "village_center",
+        "outskirts"
+      ],
+      "variant_count": 2,
+      "dependencies": [
+        "system.environment.road.spline"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.structure.curb_straight_a",
+      "item_type": "structure",
+      "delivery": "glb",
+      "purpose": "道路直路缘",
+      "owner_task": "TASK_099",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 20000,
+        "lod1": 10000,
+        "lod2": 4000
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 6,
+        "height": 0.45,
+        "depth": 0.6
+      },
+      "zones": [
+        "market",
+        "village_center"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.road.spline"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.structure.curb_corner_a",
+      "item_type": "structure",
+      "delivery": "glb",
+      "purpose": "道路转角路缘",
+      "owner_task": "TASK_099",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 20000,
+        "lod1": 10000,
+        "lod2": 4000
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 3,
+        "height": 0.45,
+        "depth": 3
+      },
+      "zones": [
+        "market",
+        "village_center"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "art.validation.environment.structure.curb_straight_a"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.structure.ramp_a",
+      "item_type": "structure",
+      "delivery": "glb",
+      "purpose": "道路坡道",
+      "owner_task": "TASK_099",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 50000,
+        "lod1": 25000,
+        "lod2": 10000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 4,
+        "height": 1.5,
+        "depth": 6
+      },
+      "zones": [
+        "market",
+        "village_center",
+        "outskirts"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.road.spline"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.bridge.stone_arch_b",
+      "item_type": "bridge",
+      "delivery": "glb",
+      "purpose": "石拱桥中面数替代",
+      "owner_task": "TASK_099",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 50000,
+        "lod1": 25000,
+        "lod2": 10000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 10,
+        "height": 4,
+        "depth": 5
+      },
+      "zones": [
+        "riverside",
+        "road"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "art.validation.environment.bank.bridgehead_a"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.bridge.stone_arch_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.bridge.wood_small_b",
+      "item_type": "bridge",
+      "delivery": "glb",
+      "purpose": "小木桥中面数替代",
+      "owner_task": "TASK_099",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 50000,
+        "lod1": 25000,
+        "lod2": 10000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 7,
+        "height": 2,
+        "depth": 3
+      },
+      "zones": [
+        "riverside",
+        "road"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "art.validation.environment.bank.bridgehead_a"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.bridge.wood_small_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.structure.wall_straight_a",
+      "item_type": "structure",
+      "delivery": "glb",
+      "purpose": "围墙直段",
+      "owner_task": "TASK_099",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 50000,
+        "lod1": 25000,
+        "lod2": 10000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 6,
+        "height": 2.5,
+        "depth": 0.7
+      },
+      "zones": [
+        "village_center",
+        "landmark"
+      ],
+      "variant_count": 1,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.structure.wall_corner_a",
+      "item_type": "structure",
+      "delivery": "glb",
+      "purpose": "围墙转角",
+      "owner_task": "TASK_099",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 50000,
+        "lod1": 25000,
+        "lod2": 10000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 3,
+        "height": 2.5,
+        "depth": 3
+      },
+      "zones": [
+        "village_center",
+        "landmark"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "art.validation.environment.structure.wall_straight_a"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.structure.wall_end_a",
+      "item_type": "structure",
+      "delivery": "glb",
+      "purpose": "围墙端头",
+      "owner_task": "TASK_099",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 20000,
+        "lod1": 10000,
+        "lod2": 4000
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 1.2,
+        "height": 2.5,
+        "depth": 0.8
+      },
+      "zones": [
+        "village_center",
+        "landmark"
+      ],
+      "variant_count": 2,
+      "dependencies": [
+        "art.validation.environment.structure.wall_straight_a"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.structure.wall_gate_a",
+      "item_type": "structure",
+      "delivery": "glb",
+      "purpose": "围墙门洞",
+      "owner_task": "TASK_099",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 50000,
+        "lod1": 25000,
+        "lod2": 10000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 5,
+        "height": 3.5,
+        "depth": 1.2
+      },
+      "zones": [
+        "village_center",
+        "landmark"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "art.validation.environment.structure.wall_straight_a"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.structure.bamboo_fence_b",
+      "item_type": "structure",
+      "delivery": "glb",
+      "purpose": "竹篱笆中面数替代",
+      "owner_task": "TASK_099",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 20000,
+        "lod1": 10000,
+        "lod2": 4000
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 4,
+        "height": 1.5,
+        "depth": 0.5
+      },
+      "zones": [
+        "outskirts",
+        "farmland"
+      ],
+      "variant_count": 2,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.prop.bamboo_fence_segment_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.structure.paifang_a",
+      "item_type": "structure",
+      "delivery": "glb",
+      "purpose": "牌坊",
+      "owner_task": "TASK_099",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 50000,
+        "lod1": 25000,
+        "lod2": 10000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 8,
+        "height": 7,
+        "depth": 2
+      },
+      "zones": [
+        "market",
+        "village_center",
+        "road"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.road.spline"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.structure.dock_platform_a",
+      "item_type": "structure",
+      "delivery": "glb",
+      "purpose": "码头平台",
+      "owner_task": "TASK_099",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 50000,
+        "lod1": 25000,
+        "lod2": 10000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 8,
+        "height": 1.2,
+        "depth": 5
+      },
+      "zones": [
+        "dock",
+        "riverside"
+      ],
+      "variant_count": 2,
+      "dependencies": [
+        "art.validation.environment.bank.dock_a"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.vegetation.broadleaf_tree_b",
+      "item_type": "vegetation_tree",
+      "delivery": "glb",
+      "purpose": "阔叶树中面数替代",
+      "owner_task": "TASK_100",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 30000,
+        "lod1": 15000,
+        "lod2": 6000
+      },
+      "texture_budget": "2K leaf-specialized",
+      "size_m": {
+        "width": 5,
+        "height": 9,
+        "depth": 5
+      },
+      "zones": [
+        "village_center",
+        "outskirts"
+      ],
+      "variant_count": 3,
+      "dependencies": [
+        "system.environment.vegetation.multimesh"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.vegetation.broadleaf_tree_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.vegetation.willow_tree_b",
+      "item_type": "vegetation_tree",
+      "delivery": "glb",
+      "purpose": "柳树中面数替代",
+      "owner_task": "TASK_100",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 30000,
+        "lod1": 15000,
+        "lod2": 6000
+      },
+      "texture_budget": "2K leaf-specialized",
+      "size_m": {
+        "width": 7,
+        "height": 10,
+        "depth": 7
+      },
+      "zones": [
+        "riverside"
+      ],
+      "variant_count": 3,
+      "dependencies": [
+        "system.environment.vegetation.multimesh"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.vegetation.willow_tree_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.vegetation.withered_tree_b",
+      "item_type": "vegetation_tree",
+      "delivery": "glb",
+      "purpose": "枯树中面数替代",
+      "owner_task": "TASK_100",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 30000,
+        "lod1": 15000,
+        "lod2": 6000
+      },
+      "texture_budget": "2K leaf-specialized",
+      "size_m": {
+        "width": 5,
+        "height": 8,
+        "depth": 5
+      },
+      "zones": [
+        "outskirts"
+      ],
+      "variant_count": 3,
+      "dependencies": [
+        "system.environment.vegetation.multimesh"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.vegetation.withered_tree_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.vegetation.bamboo_cluster_b",
+      "item_type": "vegetation_tree",
+      "delivery": "glb",
+      "purpose": "竹簇中面数替代",
+      "owner_task": "TASK_100",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 30000,
+        "lod1": 15000,
+        "lod2": 6000
+      },
+      "texture_budget": "2K leaf-specialized",
+      "size_m": {
+        "width": 4,
+        "height": 7,
+        "depth": 4
+      },
+      "zones": [
+        "riverside",
+        "outskirts"
+      ],
+      "variant_count": 3,
+      "dependencies": [
+        "system.environment.vegetation.multimesh"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.vegetation.bamboo_cluster_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.vegetation.shrub_a",
+      "item_type": "vegetation_cluster",
+      "delivery": "glb",
+      "purpose": "灌木簇",
+      "owner_task": "TASK_100",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 10000,
+        "lod1": 5000,
+        "lod2": 2000
+      },
+      "texture_budget": "1K-2K alpha",
+      "size_m": {
+        "width": 2,
+        "height": 1.3,
+        "depth": 2
+      },
+      "zones": [
+        "outskirts",
+        "riverside"
+      ],
+      "variant_count": 3,
+      "dependencies": [
+        "system.environment.vegetation.multimesh"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.vegetation.reed_a",
+      "item_type": "vegetation_cluster",
+      "delivery": "glb",
+      "purpose": "芦苇簇",
+      "owner_task": "TASK_100",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 10000,
+        "lod1": 5000,
+        "lod2": 2000
+      },
+      "texture_budget": "1K alpha",
+      "size_m": {
+        "width": 1.5,
+        "height": 2,
+        "depth": 1.5
+      },
+      "zones": [
+        "riverside"
+      ],
+      "variant_count": 3,
+      "dependencies": [
+        "system.environment.vegetation.multimesh"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.vegetation.grass_cluster_a",
+      "item_type": "vegetation_cluster",
+      "delivery": "glb",
+      "purpose": "草簇",
+      "owner_task": "TASK_100",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 10000,
+        "lod1": 5000,
+        "lod2": 2000
+      },
+      "texture_budget": "1K alpha",
+      "size_m": {
+        "width": 1,
+        "height": 0.6,
+        "depth": 1
+      },
+      "zones": [
+        "outskirts",
+        "farmland",
+        "riverside"
+      ],
+      "variant_count": 4,
+      "dependencies": [
+        "system.environment.vegetation.multimesh"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.vegetation.flower_cluster_a",
+      "item_type": "vegetation_cluster",
+      "delivery": "glb",
+      "purpose": "花簇",
+      "owner_task": "TASK_100",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 10000,
+        "lod1": 5000,
+        "lod2": 2000
+      },
+      "texture_budget": "1K alpha",
+      "size_m": {
+        "width": 1,
+        "height": 0.7,
+        "depth": 1
+      },
+      "zones": [
+        "village_center",
+        "outskirts"
+      ],
+      "variant_count": 3,
+      "dependencies": [
+        "system.environment.vegetation.multimesh"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.vegetation.rice_crop_a",
+      "item_type": "vegetation_cluster",
+      "delivery": "glb",
+      "purpose": "稻谷作物簇",
+      "owner_task": "TASK_100",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 10000,
+        "lod1": 5000,
+        "lod2": 2000
+      },
+      "texture_budget": "1K alpha",
+      "size_m": {
+        "width": 1.5,
+        "height": 1.2,
+        "depth": 1.5
+      },
+      "zones": [
+        "farmland"
+      ],
+      "variant_count": 3,
+      "dependencies": [
+        "system.environment.vegetation.multimesh"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.vegetation.wheat_crop_a",
+      "item_type": "vegetation_cluster",
+      "delivery": "glb",
+      "purpose": "麦类作物簇",
+      "owner_task": "TASK_100",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 10000,
+        "lod1": 5000,
+        "lod2": 2000
+      },
+      "texture_budget": "1K alpha",
+      "size_m": {
+        "width": 1.5,
+        "height": 1.1,
+        "depth": 1.5
+      },
+      "zones": [
+        "farmland"
+      ],
+      "variant_count": 3,
+      "dependencies": [
+        "system.environment.vegetation.multimesh"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.building.residence_b",
+      "item_type": "building",
+      "delivery": "glb",
+      "purpose": "民居轮廓 B",
+      "owner_task": "TASK_101",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 60000,
+        "lod1": 30000,
+        "lod2": 12000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 8,
+        "height": 6,
+        "depth": 6
+      },
+      "zones": [
+        "village_center",
+        "outskirts"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.road.spline"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.building.residence_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.building.residence_c",
+      "item_type": "building",
+      "delivery": "glb",
+      "purpose": "民居轮廓 C",
+      "owner_task": "TASK_101",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 60000,
+        "lod1": 30000,
+        "lod2": 12000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 7,
+        "height": 5.5,
+        "depth": 7
+      },
+      "zones": [
+        "village_center",
+        "outskirts"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.road.spline"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.building.residence_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.building.residence_d",
+      "item_type": "building",
+      "delivery": "glb",
+      "purpose": "民居轮廓 D",
+      "owner_task": "TASK_101",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 60000,
+        "lod1": 30000,
+        "lod2": 12000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 10,
+        "height": 6.5,
+        "depth": 6
+      },
+      "zones": [
+        "village_center",
+        "outskirts"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.road.spline"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.building.residence_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.building.tea_house_b",
+      "item_type": "building",
+      "delivery": "glb",
+      "purpose": "茶馆中面数新母版",
+      "owner_task": "TASK_101",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 60000,
+        "lod1": 30000,
+        "lod2": 12000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 10,
+        "height": 8,
+        "depth": 7
+      },
+      "zones": [
+        "market",
+        "village_center"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.road.spline"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.building.tea_house_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.building.guesthouse_b",
+      "item_type": "building",
+      "delivery": "glb",
+      "purpose": "客舍中面数新母版",
+      "owner_task": "TASK_101",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 60000,
+        "lod1": 30000,
+        "lod2": 12000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 12,
+        "height": 8,
+        "depth": 8
+      },
+      "zones": [
+        "market",
+        "village_center"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.road.spline"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.building.waystation_guesthouse_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.building.grain_warehouse_b",
+      "item_type": "building",
+      "delivery": "glb",
+      "purpose": "粮仓中面数新母版",
+      "owner_task": "TASK_101",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 60000,
+        "lod1": 30000,
+        "lod2": 12000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 11,
+        "height": 7,
+        "depth": 8
+      },
+      "zones": [
+        "market",
+        "farmland"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.road.spline"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.building.grain_warehouse_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.building.market_shop_a",
+      "item_type": "building",
+      "delivery": "glb",
+      "purpose": "商铺/市场建筑",
+      "owner_task": "TASK_101",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 60000,
+        "lod1": 30000,
+        "lod2": 12000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 9,
+        "height": 6,
+        "depth": 6
+      },
+      "zones": [
+        "market"
+      ],
+      "variant_count": 2,
+      "dependencies": [
+        "system.environment.road.spline"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.building.workshop_a",
+      "item_type": "building",
+      "delivery": "glb",
+      "purpose": "工坊",
+      "owner_task": "TASK_101",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 60000,
+        "lod1": 30000,
+        "lod2": 12000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 9,
+        "height": 6,
+        "depth": 7
+      },
+      "zones": [
+        "village_center",
+        "outskirts"
+      ],
+      "variant_count": 2,
+      "dependencies": [
+        "system.environment.road.spline"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.building.shrine_a",
+      "item_type": "building",
+      "delivery": "glb",
+      "purpose": "祠庙/地标建筑",
+      "owner_task": "TASK_101",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 60000,
+        "lod1": 30000,
+        "lod2": 12000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 14,
+        "height": 10,
+        "depth": 10
+      },
+      "zones": [
+        "landmark"
+      ],
+      "variant_count": 1,
+      "dependencies": [
+        "system.environment.road.spline"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.building.medical_tent_a",
+      "item_type": "building",
+      "delivery": "glb",
+      "purpose": "临时医棚",
+      "owner_task": "TASK_101",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 60000,
+        "lod1": 30000,
+        "lod2": 12000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 7,
+        "height": 4,
+        "depth": 5
+      },
+      "zones": [
+        "village_center",
+        "outskirts"
+      ],
+      "variant_count": 2,
+      "dependencies": [
+        "system.environment.road.spline"
+      ],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.prop.market_stall_b",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "市场摊位",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 20000,
+        "lod1": 10000,
+        "lod2": 4000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 4,
+        "height": 3,
+        "depth": 3
+      },
+      "zones": [
+        "market"
+      ],
+      "variant_count": 2,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.prop.market_stall_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.prop.lantern_b",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "灯笼",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 8000,
+        "lod1": 4000,
+        "lod2": 1500
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 0.8,
+        "height": 2.5,
+        "depth": 0.8
+      },
+      "zones": [
+        "market"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.prop.lantern_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.prop.cargo_crate_a",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "货箱",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 8000,
+        "lod1": 4000,
+        "lod2": 1500
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 1.2,
+        "height": 1,
+        "depth": 1.2
+      },
+      "zones": [
+        "market"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.prop.basket_b",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "篮筐",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 8000,
+        "lod1": 4000,
+        "lod2": 1500
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 0.8,
+        "height": 0.7,
+        "depth": 0.8
+      },
+      "zones": [
+        "market"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.prop.grain_basket_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.prop.cloth_banner_a",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "布幡",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 8000,
+        "lod1": 4000,
+        "lod2": 1500
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 1.2,
+        "height": 3.5,
+        "depth": 0.5
+      },
+      "zones": [
+        "market"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.prop.well_b",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "水井",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 20000,
+        "lod1": 10000,
+        "lod2": 4000
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 2.5,
+        "height": 3,
+        "depth": 2.5
+      },
+      "zones": [
+        "village_center"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.prop.well_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.prop.clay_jar_b",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "陶罐",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 8000,
+        "lod1": 4000,
+        "lod2": 1500
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 0.8,
+        "height": 1.1,
+        "depth": 0.8
+      },
+      "zones": [
+        "village_center"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.prop.clay_jar_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.prop.handcart_b",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "手推车",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 20000,
+        "lod1": 10000,
+        "lod2": 4000
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 2.5,
+        "height": 1.6,
+        "depth": 1.2
+      },
+      "zones": [
+        "village_center"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.prop.handcart_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.prop.firewood_stack_a",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "柴堆",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 8000,
+        "lod1": 4000,
+        "lod2": 1500
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 2,
+        "height": 1.2,
+        "depth": 1
+      },
+      "zones": [
+        "village_center"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.prop.bench_a",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "长凳",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 8000,
+        "lod1": 4000,
+        "lod2": 1500
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 2.2,
+        "height": 1,
+        "depth": 0.8
+      },
+      "zones": [
+        "village_center"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.prop.signpost_a",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "路标",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 8000,
+        "lod1": 4000,
+        "lod2": 1500
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 1,
+        "height": 2.5,
+        "depth": 0.6
+      },
+      "zones": [
+        "road"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.prop.talisman_brazier_b",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "符箓火盆",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 20000,
+        "lod1": 10000,
+        "lod2": 4000
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 1.5,
+        "height": 1.8,
+        "depth": 1.5
+      },
+      "zones": [
+        "landmark"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.prop.talisman_brazier_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.prop.haystack_a",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "草垛",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 20000,
+        "lod1": 10000,
+        "lod2": 4000
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 2.5,
+        "height": 2,
+        "depth": 2.5
+      },
+      "zones": [
+        "farmland"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.prop.farm_tools_a",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "农具簇",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 8000,
+        "lod1": 4000,
+        "lod2": 1500
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 1.5,
+        "height": 1.7,
+        "depth": 1
+      },
+      "zones": [
+        "farmland"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.prop.grain_sack_a",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "粮袋簇",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 8000,
+        "lod1": 4000,
+        "lod2": 1500
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 1.5,
+        "height": 1.2,
+        "depth": 1.2
+      },
+      "zones": [
+        "farmland"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.prop.field_fence_a",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "农田篱笆",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 20000,
+        "lod1": 10000,
+        "lod2": 4000
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 4,
+        "height": 1.3,
+        "depth": 0.5
+      },
+      "zones": [
+        "farmland"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.prop.scarecrow_a",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "稻草人",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 8000,
+        "lod1": 4000,
+        "lod2": 1500
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 1.5,
+        "height": 2.6,
+        "depth": 0.8
+      },
+      "zones": [
+        "farmland"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.prop.dock_mooring_post_b",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "系船柱",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 8000,
+        "lod1": 4000,
+        "lod2": 1500
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 0.7,
+        "height": 1.2,
+        "depth": 0.7
+      },
+      "zones": [
+        "dock"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": [
+        "art.validation.environment.prop.dock_mooring_post_a"
+      ]
+    },
+    {
+      "item_id": "art.validation.environment.prop.boat_small_a",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "小船",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 20000,
+        "lod1": 10000,
+        "lod2": 4000
+      },
+      "texture_budget": "2K PBR",
+      "size_m": {
+        "width": 5,
+        "height": 1.4,
+        "depth": 1.8
+      },
+      "zones": [
+        "riverside"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.prop.fishing_net_a",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "渔网簇",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 8000,
+        "lod1": 4000,
+        "lod2": 1500
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 2.5,
+        "height": 1.5,
+        "depth": 1.2
+      },
+      "zones": [
+        "riverside"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.prop.fish_basket_a",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "鱼篓",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 8000,
+        "lod1": 4000,
+        "lod2": 1500
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 0.9,
+        "height": 0.9,
+        "depth": 0.9
+      },
+      "zones": [
+        "riverside"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    },
+    {
+      "item_id": "art.validation.environment.prop.wood_pile_river_a",
+      "item_type": "prop",
+      "delivery": "glb",
+      "purpose": "河岸木桩簇",
+      "owner_task": "TASK_102",
+      "online_source_option": "5万",
+      "source_target": {
+        "profile": "medium_direct_game_ready",
+        "faces_note": "在线档位近似；导入后以真实 faces/triangles 为准"
+      },
+      "lod_triangles": {
+        "lod0": 8000,
+        "lod1": 4000,
+        "lod2": 1500
+      },
+      "texture_budget": "1K PBR",
+      "size_m": {
+        "width": 2,
+        "height": 1.5,
+        "depth": 1.2
+      },
+      "zones": [
+        "riverside"
+      ],
+      "variant_count": 3,
+      "dependencies": [],
+      "status": "planned",
+      "replaces_legacy_asset_ids": []
+    }
+  ],
+  "legacy_assets": [
+    {
+      "asset_id": "art.validation.environment.building.residence_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.building.residence_b",
+        "art.validation.environment.building.residence_c",
+        "art.validation.environment.building.residence_d"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.building.tea_house_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.building.tea_house_b"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.building.grain_warehouse_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.building.grain_warehouse_b"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.building.waystation_guesthouse_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.building.guesthouse_b"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.vegetation.broadleaf_tree_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.vegetation.broadleaf_tree_b"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.vegetation.willow_tree_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.vegetation.willow_tree_b"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.vegetation.bamboo_cluster_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.vegetation.bamboo_cluster_b"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.vegetation.withered_tree_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.vegetation.withered_tree_b"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.water.stream_segment_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.bank.straight_a"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.water.stream_bend_bank_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.bank.inner_corner_a",
+        "art.validation.environment.bank.outer_corner_a"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.water.waterfall_edge_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.waterfall.top_rock_a",
+        "art.validation.environment.waterfall.bottom_rock_a",
+        "art.validation.environment.waterfall.wet_rock_cluster_a"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.bridge.wood_small_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.bridge.wood_small_b"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.bridge.stone_arch_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.bridge.stone_arch_b"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.prop.lantern_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.prop.lantern_b"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.prop.well_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.prop.well_b"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.prop.market_stall_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.prop.market_stall_b"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.prop.grain_basket_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.prop.basket_b"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.prop.clay_jar_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.prop.clay_jar_b"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.prop.handcart_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.prop.handcart_b"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.prop.bamboo_fence_segment_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.structure.bamboo_fence_b"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.prop.dock_mooring_post_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.prop.dock_mooring_post_b"
+      ]
+    },
+    {
+      "asset_id": "art.validation.environment.prop.talisman_brazier_a",
+      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "current_status": "validation",
+      "retirement_status": "legacy_pending_retirement",
+      "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
+      "replacement_item_ids": [
+        "art.validation.environment.prop.talisman_brazier_b"
+      ]
+    }
+  ]
+}

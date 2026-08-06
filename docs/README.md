@@ -1,6 +1,6 @@
 # 项目文档入口
 
-版本：v1.0
+版本：v1.1
 当前范围：第一章《枯蝗之年》、基础战斗和第一批美术 validation 资源
 
 本文件是 `docs/` 的阅读入口。它只说明文档脉络和职责，不重复保存世界观、职业、技能或地图的完整设定。
@@ -12,10 +12,11 @@
 1. 根目录 [AGENTS.md](../AGENTS.md)。
 2. [AI_GAME_STUDIO_MANAGER.md](../AI_GAME_STUDIO_MANAGER.md)。
 3. [PROJECT_STATUS.md](../PROJECT_STATUS.md)。
-4. 本文件。
-5. 任务涉及的主文档和专项文档。
-6. [内容设定规范](CONTENT_DOCUMENTATION_STANDARD.md)、[内容索引](CONTENT_INDEX.md) 和对应单体文档。
-7. 对应的 `tasks/TASK_*.md`。
+4. [项目执行规范](PROJECT_EXECUTION_STANDARD.md)。
+5. 本文件。
+6. 任务涉及的主文档和专项文档。
+7. [内容设定规范](CONTENT_DOCUMENTATION_STANDARD.md)、[内容索引](CONTENT_INDEX.md) 和对应单体文档。
+8. 对应的 `tasks/TASK_*.md`。
 
 ## 二、文档层级
 
@@ -27,7 +28,7 @@
 | 跨内容规则 | [BATTLE_DESIGN.md](BATTLE_DESIGN.md)、[ART_GUIDE.md](ART_GUIDE.md)、[NUMERICAL_DESIGN.md](NUMERICAL_DESIGN.md)、[SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md) | 所有内容共同遵守的规则、接口和边界 | 某一个内容的完整背景和独有细节 |
 | 内容单体 | `characters/`、`classes/`、`classes/specs/`、`dungeons/`、`maps/` | 单个角色、职业、专精、副本和地图的具体设定 | 跨项目通用公式和流程 |
 | 登记导航 | [GAME_CONTENT_DATABASE.md](GAME_CONTENT_DATABASE.md)、[CONTENT_INDEX.md](CONTENT_INDEX.md) | ID、状态、路径、运行时来源和导航 | 完整剧情、职业循环和地图描述 |
-| 流程规范 | [CONTENT_DOCUMENTATION_STANDARD.md](CONTENT_DOCUMENTATION_STANDARD.md)、[AI_PROMPT_STANDARD.md](AI_PROMPT_STANDARD.md)、[DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) | 文档、AI、开发和任务流程 | 新增未经确认的游戏设定 |
+| 流程规范 | [PROJECT_EXECUTION_STANDARD.md](PROJECT_EXECUTION_STANDARD.md)、[CONTENT_DOCUMENTATION_STANDARD.md](CONTENT_DOCUMENTATION_STANDARD.md)、[AI_PROMPT_STANDARD.md](AI_PROMPT_STANDARD.md)、[ART_RESOURCE_HANDOFF.md](ART_RESOURCE_HANDOFF.md)、[DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) | 当前任务、写入权限、验收、文档、AI、开发和资源交接流程 | 新增未经确认的游戏设定 |
 
 ## 三、第一章主要入口
 
@@ -38,6 +39,7 @@
 - 地图：[地图索引](CONTENT_INDEX.md#地图)
 - 战斗共同规则：[BATTLE_DESIGN.md](BATTLE_DESIGN.md)
 - 美术共同规则：[ART_GUIDE.md](ART_GUIDE.md)
+- 资源交接与自动验证场景：[ART_RESOURCE_HANDOFF.md](ART_RESOURCE_HANDOFF.md)
 - 数值共同规则：[NUMERICAL_DESIGN.md](NUMERICAL_DESIGN.md)
 - 运行时架构：[SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md)
 

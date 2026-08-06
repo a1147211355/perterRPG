@@ -1,18 +1,431 @@
 # PROJECT STATUS
 
+## Codex 审核反馈写回 TASK 规则（2026-08-05 用户确认）
+
+- Codex 每轮审核后必须把完整反馈追加到当前 `tasks/TASK_*.md` 的“Codex 审核反馈”区；聊天和外部报告只作摘要，不能代替TASK内的返修指令。
+- 开发 AI 交付后先停止修改当前TASK文档；Codex审核阶段只写TASK审核区，不修改实现文件。反馈完成后，执行权按控制面板交还指定开发AI。
+- 审核不通过时原任务保持 `in_progress`，结论写 `needs_changes`；每轮必须保留问题证据、必改项、范围、步骤、最小测试、验收标准和再提交清单，旧轮次不得覆盖。
+- 用户可以把当前TASK文档直接交给开发AI执行，不需要再从Codex聊天记录中整理反馈。
+
+## 代码审阅与修复登记（2026-08-06）
+
+- 对照 godot-gdscript / godot-nodes-scenes / performance-optimization skills 审阅项目代码，已修复：
+  - `battle_3d_scene.gd:58` 3.x 遗留字符串 connect → Callable（4.x）
+  - `mmorpg_world_editor_dock.gd` 6 处编辑器直接 `free()` → `queue_free()`（Godot 4 编辑器安全）
+  - `mmorpg_world_editor_asset_import_headless_test.gd` 扫描路径更新（TASK_133 清理后 source_glb 已删 → game_ready_glb）
+  - 7 个过期测试标记 `PAUSED`（引用 TASK_074 已删场景：battle_3d ×3、character_quest、inventory_quest、player_headless；保留恢复路径）
+- 回归：战斗 4 项 + 专精数据 + world_editor pipeline/generator/asset_import 全部通过。
+- 遗留：`mmorpg_world_editor_dock.gd` 巨型脚本 → **TASK_134** `completed`（2026-08-06）：抽出 10 个纯工具函数至 `mmorpg_world_editor_dock_utils.gd`（54 处调用改薄转发），dock 加 6 个分区注释；剩余 UI 耦合函数经评估保持单体（物理拆分收益/风险不划算）；回归全部通过、编辑器加载 0 错误。
+
+## 游戏开发 Skill 调用规则（2026-08-06 登记）
+
+- 已安装游戏开发 skills（Godot 引擎 12 项、玩法/系统 14 项、图像/视觉 3 项），开发 AI 任务开始前按类型查 `AGENTS.md`「游戏开发 Skill 调用规则」表，命中则先加载对应 skill 再动手；同类 skill 不重复加载。
+- Godot 核心：`godot-gdscript/3d-essentials/nodes-scenes/resources/physics/shaders/signals-groups/animation/audio/ui-control`；导出用 `godot-export`。
+- 玩法系统：`rpg/game-ai/dialogue-systems/save-systems/game-ui-ux/camera-systems/input-systems/physics-tuning/level-design/procedural-gen/game-feel/audio-design/shader-programming/performance-optimization`。
+- 图像视觉：`imagegen`（生成图片）/ `vision`（判读）/ `image-reader`（看图）。
+- 禁止误用：`godot-csharp/multiplayer`（本项目不用）、`phaser/pixijs/threejs/unity/unreal` 系列（非本项目引擎）、`platformer/roguelike/tower-defense/card-game/fps-shooter/survival-crafting/visual-novel`（玩法不符）、安全渗透类（仅授权安全测试）。
+
+## 开发 AI 视觉路由规则（2026-08-05 用户确认；2026-08-05 修订：DeepSeek 接入视觉 skill；2026-08-05 再修订：3D 生成 = 提示词 + T-Pose 参考图辅助）
+
+- 3D 模型生成通道（2026-08-05 最终确认）：**用户直接文生3D（无图生3D 参考图环节），但文生3D 对姿态约束弱（实测生成模型常非 T-Pose），须以 T-Pose 参考图辅助**。开发 AI 交付：① 可执行 3D 生成提示词（≤150 字，单主体名词精确禁组合词，含稳定 `asset_id`、模型规格/姿态/风格、面数档如 `5万`、输出 `GLB + PBR`、文件名 `TASK_###_<content_slug>.glb`、投放目录 `Assets_RAW/Source_GLB/`）；② 用 `imagegen` skill 生成建模友好 T-Pose 参考图（标准 T-Pose、简洁无特效、无突兀饰牌、纯色背景）存入 `Assets_RAW/Source_Images/TASK_###_<slug>_tpose_reference.png`。用户按"参考图 + 提示词"生成 GLB 并放入 `Assets_RAW/Source_GLB/`，输出须核对 T-Pose，不符重新生成。
+- 图片生成能力（2026-08-05 已接入并实测通过）：`imagegen` skill 调用千问 AI 平台 token-plan 多模态生成端点（模型 `wan2.7-image-pro`，sk-sp key 与 vision 共用）。概念图、UI 视觉、VFX 贴图、海报等图片产物任务，开发 AI 可直接调用 `imagegen` skill 生成（实测出图 1.19MB、vision 复核内容正确）；仍可指定 `gpt-5.6-luna / max` 负责复杂视觉生成或提示词规划。
+- 视觉判读类任务（截图判读、视觉QA、接地/构图/动作轮廓/挂点判断、场景镜头检查、视觉证据审查等只需“看图判断”的任务），DeepSeek 已接入视觉 skill（识图端点，通义千问 qwen3.8-max），可由 DeepSeek 执行；任务登记须注明使用视觉 skill 判读，视觉证据仍按项目证据规范提交。
+- 纯代码、数据、架构、文档、后台工具、无界面测试、日志与性能数据分析等不依赖视觉判断的任务，统一指定给 `DeepSeek`，使用用户当前配置的 DeepSeek 开发模型。
+- 混合需求必须拆成独立 TASK（3D 生成提示词交付 / 图片类生成 / 判读 / 纯非视觉）。每份任务、冲突矩阵、控制面板和交接指令都必须明确写 `visual_required`、生成通道与 `指定开发AI`；OpenCode/Qoder仅是执行界面名称，不能代替模型登记。
+- 指定模型或生成通道不可用或无法验证时不得静默回退；对应任务保持 `planned` 或 `paused`，记录解除条件和补位候选。
+- 本规则从2026-08-05起适用于新建任务和后续返修交接；已经开始的任务在下一次交接或恢复前补齐模型登记，不因本规则自动覆盖活动写入者的未完成文件。
+
+## 滚动三任务制管理规则（2026-08-04 用户确认）
+
+- 后续创建任何新的主任务时，必须同时创建或选定 `main_write`、`asset_production`、`review_preparation` 三个独立任务，登记共同里程碑、冲突矩阵、依赖、允许路径、启动条件和最终合入顺序。
+- 三任务并行不改变“唯一公共写入者”：只有 `main_write` 可以修改公共代码、场景、数据库、`PROJECT_STATUS.md` 和最终运行时集成；`asset_production` 只写登记的独立资产目录；`review_preparation` 在当前工作区保持只读。
+- 任一通道完成、暂停或进入等待后，Codex/技术负责人必须评估并登记补位任务。无法安全补位时，必须记录阻塞原因、解除条件和候选任务，禁止静默退回长期单任务模式，也禁止为凑数制造伪任务。
+- `TASK_110`（本规则生效前启动的主任务）已由 `TASK_131` 派生库解决根运动依赖、于 2026-08-05 用户验收通过完成；当前 `main_write` 待交接给 `TASK_132` 阶段 B/C（历史记录，见下方 handoff）。其余通道仍须有真实独立产出和安全写入边界才能启动；本规则不授权制造伪任务，也不追溯授权 `TASK_111`～`TASK_129` 绕过前置条件。
+
+## TASK_110 current handoff（2026-08-05，用户验收通过后更新）
+
+### TASK_110 已完成（2026-08-05 用户视觉验收通过）
+
+- 执行通道：DeepSeek 在用户显式授权下代执行（2026-08-05）；截图判读使用项目视觉 skill（qwen3.8-max），符合 2026-08-05 视觉判读路由修订；**用户已于 2026-08-05 验收通过**，`main_write` 已释放。完整交付见 `tasks/TASK_110_humanoid_skeleton_action_base.md` 开发 AI 回应、测试记录与用户验收记录。
+- 数据门禁：`action_validation.json` failures=[]；派生片段根位移 `0.0000m ≤ 0.05m`；动作间派生根基准差 `0.0000m`；姿态恢复 4/4；挂点 hand.l 0.686m / hand.r 0.970m / spine_02.x 0.151m 全部 `follows`；LOD 三档保留源几何（约 49,976 面）继续如实 `review_required`。
+- 视觉判读（qwen3.8-max）：8/8 截图通过（完整入画、接地或轮廓可读、构图居中）；battle_attack 首轮"空白过大"经相机收紧 `(-2.2,2.95,2.2)→(-1.8,2.5,1.8)` 后复判通过；mount 红/绿标记位于手部，蓝色背部标记被躯干遮挡（数值跟随证据有效）。
+- 已登记风险（用户验收时接受）：down 终态悬浮约 0.66m（数值 `min_bone_world_y=0.662m` 与视觉复核一致）——TASK_131 统一根基准策略未保留 down 下降位移；**用户验收时确认不修订 TASK_131 派生策略**，交由后续动作表现层/动作库任务处理，TASK_110 内不重写归一化。
+- 并行原地化库 `action_base_in_place_animation_library.tres` 已归档至 `fixed_outfit_player_a_source/legacy_retired/`；`action_index.json` 的 `root_motion_normalization.runtime_library` 已指向 TASK_131 派生库；TASK_131 canonical 门禁在索引变化后复跑仍通过（`canonical_digest=true`）。
+- TASK_110 完成后 TASK_111 前置条件满足（不自动启动）；**下一 `main_write` 为 TASK_132 阶段 B/C**（统一源资产目录迁移 + 1M 面源 GLB 清理，dry-run 计划与用户决策已就绪）。
+
+### TASK_110 已恢复（2026-08-05 用户授权）
+
+- `main_write` 已交回 TASK_110：唯一写入者为指定开发 AI `gpt-5.6-luna / max`（visual_required=`true`）；加载 `Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres` 派生库，重捕有地面参照、down 贴地姿态与挂点跟随的固定斜俯视证据；处置 TASK_110 暂停期自行生成的并行原地化库 `action_base_in_place_animation_library.tres`（禁止直接沿用，由 TASK_110 恢复审核处置）。
+- TASK_110 执行边界与恢复指令以 `tasks/TASK_110_humanoid_skeleton_action_base.md`“审核第 2 轮”为准：不修改 TASK_107 只读源、不放宽 0.05m 门限、不重新实现第二套归一化算法、不自行标记 completed、不启动 TASK_111。
+- TASK_131 已完成（Codex 第 3 轮审核 `pass`）：独立哈希核验三个只读输入、独立复跑永久合同测试（`passed failures=0`、七动作根漂移与切换差均 `0.0000m`）、交付物存在性与防作弊核查全部通过。完整证据见 `tasks/TASK_131_humanoid_in_place_root_motion_normalization.md` “Codex 审核反馈第 3 轮”。
+- 派生库 `Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres` 与永久合同测试进入公共合同保护。TASK_110 暂停期自行生成的并行原地化库禁止直接沿用，由 TASK_110 恢复审核处置。
+
+### Controlled parallel lanes
+
+| Execution lane | Current task | Actor and permission | Allowed scope | State |
+|---|---|---|---|---|
+| `main_write` | `TASK_112`武器挂点+动作重定向门禁（下一主写入任务） | 指定 `DeepSeek`（sole public writer，待启动授权）+ `gpt-5.6-luna / max`（视觉验收） | 武器挂点（hand.l/Back/Waist）验证与动作重定向门禁；接收 TASK_108 偏移公式与 TASK_111 六专精动作库 | `planned`（TASK_111 已完成并释放写锁；前置 TASK_108/109/110/111 全满足，待用户授权启动） |
+| `asset_production` | unassigned | no active writer | 新源图片/GLB 按 TASK_132 新规则投放：`Assets_RAW/Source_Images/`、`Assets_RAW/Source_GLB/`（canonical 同 basename `TASK_###_<content_slug>.<ext>`） | `idle`（目录迁移已完成，可恢复接收） |
+| `review_preparation` | `TASK_132`阶段 A | 指定 `DeepSeek`（已完成） | 阶段 A 只读交付已并入 TASK_132 执行；dry-run 映射、8 项冲突、用户决策（① legacy 归档、⑦ PBR→Assets_PROCESSING、⑧ TASK_131 路径更新、`_material_*` 命名）全部执行 | `completed`（并入 TASK_132，2026-08-05 复核 `pass`） |
+
+- `TASK_111` 状态 `completed`（2026-08-05 用户视觉验收通过，8 项视觉问题接受为已知问题；`main_write` 已释放）：6 份合同 `planned→in_progress`；Asset Processor 批处理完成（输出 `Assets_Game/TASK_111/<asset_id>/`，LOD 预算 35000/18000/7000，蒙皮保留如实记录）；动作索引 50/50 canonical resolved、ciyou heal 无源动画列 `pending_review`；Godot 验证 50/50 playable、根位移全 `0.0000m`（≤0.05m 门限）；48 张截图经 vision 判读 16/24 通过、8 项问题全部由用户接受（idle 姿态异常 5/6、wulei/xuanzhao down 穿模、ciyou heal 缺失、32 个多余 raw Mixamo 动画）。完整交付见 `data/world_editor/asset_processor/TASK_111/delivery_report.json` 与 `tasks/TASK_111_specialization_action_library.md`。**TASK_112 前置满足（不自动启动）。**
+- `TASK_110` 已 `completed`（2026-08-05 用户视觉验收通过，`main_write` 已释放）：加载 TASK_131 派生库完成七动作复验（派生根位移 `0.0000m`、切换差 `0.0000m`、failures=[]），8 张固定斜俯视截图重捕并经视觉 skill 判读 8/8 通过；down 终态悬浮约 0.66m 作为已知风险由用户验收时接受（不修订 TASK_131 派生策略，交由后续动作表现层任务处理）。TASK_111 前置条件已满足（不自动启动）。
+- `TASK_132` 状态 `completed`（2026-08-05 Codex 阶段 B/C 复核 `pass`，`main_write` 已释放）：阶段 B/C 已执行——80 文件按 dry-run 映射迁移（11 GLB→`Source_GLB/`、13 参考图→`Source_Images/`、33 PBR→`Assets_PROCESSING/Textures/`、16 合同→`data/asset_pipeline/contracts/`、7 MD→`data/asset_pipeline/handoffs/`），57 源资产 SHA-256 迁移前后完全一致（0 失配）；TASK_106 重复参考图归档 `Assets_RAW/legacy/` 并登记 `duplicate_of`；task_076/source_glb 22 个 1M 面源 GLB+import 已删（哈希存证）；旧 TASK 混合目录与 56 个 `.import` 已清理；全部活动机器引用更新，旧路径引用清零；7 项最小测试全通过（含 TASK_131 永久合同测试 `passed failures=0`）；`asset_scan_database.json` 已按新布局重扫（11 模型 0 错误）。完整清单与哈希见 `data/asset_pipeline/manifests/task132_source_asset_migration_manifest.json`，交付细节见 `tasks/TASK_132_centralized_source_asset_directory_migration.md`。已知事件：链测试缓存命中机制曾重写 TASK_108 正式 metadata/report（未纳入 git），已用正式源路径重新生成并登记于 manifest，LOD 二进制与门禁证据未受影响。
+- `TASK_131` 已 `completed`（Codex 第 3 轮审核通过，2026-08-05），`visual_required=false`；七动作根漂移与切换差均 `0.0000m`，action_index 改用 canonical 语义子集摘要门禁（`e2d2ff00…`），TASK107源与TASK110 LOD0 继续完整字节门禁。
+- `TASK_110` 历史基线：第 2 轮审核 `needs_changes`（walk 0.078m、run 0.122m、hit 0.195m、attack 0.216m、skill 0.218m，动作间根高度差约 0.74m）；该失败基线已由 TASK_131 派生库在数据层解决并经本轮复验与用户验收确认（历史记录）。
+- `TASK_109`符箓册准备包已完成第2轮复核并由用户于2026-08-05确认，状态 `completed`，`asset_production`已释放。完成边界不包含GLB、Asset Processor、Godot、挂点或运行时接入；现有图片将在TASK_132中迁移到统一源图片目录。
+- `TASK_108` 状态 `completed`（2026-08-05 用户验收通过）：盾牌补救完成——合同尺寸两轮等比缩小至 0.48×0.118×0.63m（盾高≈人高37%），gate passed；挂点预览程序化对齐修正（盾正立/握把在手/盾面朝外/无穿模，偏移公式移交 TASK_112）；LOD 20000/10000/4000；5 项验收标准全部确认（3 张重捕截图用户确认）。详见 `tasks/TASK_108_xuange_equipment_master.md` 与 `tasks/TASK_108_remediation_acceptance_draft.md`。
+- `TASK_130` is `completed` (user accepted 2026-08-04). The Asset Processor pipeline now uses one backend call per asset (single Blender session for static QEM LODs, single-pass copies for skinned/preserved assets, source-hash cache, timing). Evidence: `data/world_editor/asset_processor/TASK_130_timing_evidence.json`.
+- Formal accepted outputs under `Assets_Game/TASK_*` must not be rewritten；当前只允许TASK_131新增 `Assets_Game/TASK_131/`，不得覆盖TASK_110原始输出和证据。
+- Workspace baseline: branch `main`, HEAD `2a2b9d2`; pre-existing uncommitted cross-task changes are recorded and are not counted as TASK_110 results.
+- TASK_131已完成；TASK_110恢复审核期间仍禁止TASK_111～TASK_129的公共实现、批量资产生产和运行时/WorldData改动。TASK_109已完成；TASK_132启动前暂停新的源资产投放，避免迁移过程中出现双目录写入。
+
+This handoff block is authoritative for the current task; earlier handoff blocks below are historical records.
+
+## TASK_108 current handoff (2026-08-04)
+
+Public shared-file lock: `PROJECT_STATUS.md`, `project.godot`, shared code/scenes, shared Registry/Database, Asset Processor runtime outputs and final Git integration are owned only by `main_write`. No additional task is authorized merely because a lane is idle; each lane assignment requires an explicit task entry, path/resource-ID/dependency conflict matrix and user/CTO authorization.
+
+- `TASK_108` status is now `waiting_user_acceptance`. The shield source `xuange_shield_a_source.glb` has been received, processed and Godot-imported; there is no "waiting for user upload" step anymore. The outdated upload-waiting wording from earlier handoff blocks is superseded.
+- Current visual acceptance is NOT passed. User findings on the shield master `art.validation.chapter01.xuange.equipment.shield_a`: the shield is too large, it floats, and the grip orientation is wrong; additionally LOD0 has only 12,442 triangles, below the 20,000 contract target (its LOD budgets must be reviewed/re-processed).
+- Gate evidence: `data/world_editor/asset_processor/TASK_108_shield_gate.json`, `TASK_108_shield_godot_import_check.json`, `TASK_108_shield_source_preflight.json`; outputs under `Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/`; contract at `Assets_RAW/TASK_108/contracts/art.validation.chapter01.xuange.equipment.shield_a/asset_request.json`.
+- Remedy path: resume TASK_108 through the control panel with a registered remediation task (scale/grounding/grip + LOD re-budget) after the user confirms the exact acceptance criteria; no weapon variants, `spear_a`, `sword_a`, `dao_a` or TASK_109～TASK_129 work may start while TASK_108 is unresolved.
+- `TASK_095`～`TASK_104` retain their environment-resource meaning and are unchanged. This is a historical TASK_108 block；当前唯一 `in_progress` main_write task is TASK_131，TASK_110 is paused.
+
+This handoff block is authoritative for the current task; earlier handoff blocks below are historical records.
+
+## TASK_107 current handoff (2026-08-04)
+
+- `TASK_106` remains completed and retained only as a historical scale/rig/action reference; it is not a required runtime underwear body or clothing-fitting dependency for the first version.
+- The first-version character policy is now authoritative: complete fixed-outfit characters, separate weapon/focus assets, and stats-only non-weapon equipment. No free outfit swapping, clothing component pipeline, body-region visibility system, or multi-body clothing fit is in current scope.
+- `TASK_107` was the prior active task and is now `completed` after processing and user visual acceptance of one complete fixed-outfit player character master: `art.validation.chapter01.fixed_outfit_player_a`. Its contract is `Assets_RAW/TASK_107/contracts/art.validation.chapter01.fixed_outfit_player_a/asset_request.json`.
+- The approved full-character T-Pose reference remains at `Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/references/shared_armor_set_a_outfit_concept_reference.png` and is now the formal Image-to-3D input for the new fixed-outfit contract. The user should generate Hunyuan `5万`, GLB/PBR, complete clothed character, empty hands, no embedded weapon.
+- Image handoff rule: AI must provide and register the single-asset front/T-Pose modeling image before requesting a user-generated GLB; the user only rotates/checks the generated model and places the untouched file in the registered source directory. AI performs all later processing and reporting.
+- Source received: `Assets_RAW/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source.glb` is present and remains read-only. Read-only preflight found 49,976 triangles, 1 skin and 21 animation entries; the source action set resolves `idle/walk/run/attack/skill/hit/down` to `idle_Slot/walk_Slot/run_Slot/attack_Slot/cast_Slot/hit_Slot/death_Slot`.
+- Asset Processor and Godot import are complete for this single asset. LOD0/LOD1/LOD2, the single CharacterBody3D capsule collision, the gate report and fixed oblique Exploration/Battle evidence are recorded. Skinned geometry is preserved in all three LOD outputs, so topology LOD remains `review_required`; no false completion is claimed.
+- Prior gate result: the user accepted the complete outfit, T-Pose, empty hands, proportions, grounding, materials and back/feet quality. This block is historical; the current TASK_108 handoff above controls the next write.
+- The previous eight component contracts are `cancelled`; their source GLBs, reference images, reports, Game Asset outputs and screenshots are retained as archived history. `cloth_top` no longer waits for user acceptance, no component may be processed or registered, and archived files do not block the fixed-outfit task.
+- Weapon/focus visuals are now governed by the current TASK_108 shield handoff above; `TASK_109` and mount/action validation in `TASK_112` remain planned. Non-weapon equipment changes only stats in the first version. Whole-outfit visual replacement is future work and requires a separate task.
+- `TASK_095`-`TASK_104` retain their environment-resource meaning and are unchanged. This historical TASK_107 block was superseded after user acceptance; the current TASK_108 handoff above controls the next write.
+- New action-model rule remains authoritative: new animated characters, NPCs, enemies and monsters use T-Pose; A-Pose is only static or explicitly legacy. Future contracts must separate height, shoulder width and full bounds and preserve source width/depth ratio.
+
+This handoff block is authoritative for the current task; earlier historical notes below do not override the current control panel.
+
+## TASK_106 current handoff (2026-08-04)
+
+- `TASK_106` is completed; its `art.validation.chapter01.human_body_base` is retained as the non-exported clothing-fitting body for TASK_107. `TASK_095`-`TASK_104` retain their existing environment-resource meaning and are unchanged.
+- The user-supplied `human_body_base_source.glb` passed the character contract and read-only preflight: 50,000 triangles, 68-bone skin, 21 animation entries; `cast` resolves to `skill`, `death`/`die` resolves to `down`. Mount points are cancelled and are not a TASK_106 gate.
+- The `character_humanoid` profile and rig-safe document-preserving backend are registered. The formal single-asset gate is recorded at `data/world_editor/asset_processor/task_106_human_body_gate.json`; it completed without errors and produced Godot-importable LOD scenes. The source mesh is preserved at 50,000 triangles for all three outputs, so topology LOD remains `review_required` rather than falsely complete.
+- Runtime contract scale maps the raw bounds to 0.45m × 1.70m × 0.35m; Godot headless import evidence exists at `.godot/imported/human_body_base_source_game.glb-...scn`. Fixed oblique Exploration/Battle screenshots are recorded under `data/world_editor/asset_processor/visual/TASK_106/`; user visual acceptance passed. No variants or later tasks may start from TASK_106.
+- New management rule: any new character, NPC, enemy or monster model that needs configured skeleton actions must use standard T-Pose for the reference image, Image-to-3D generation and rig rest pose; A-Pose is limited to static assets or explicitly registered legacy exceptions. TASK_106 keeps its already-started A-Pose contract and is not regenerated automatically.
+- TASK_106 proportion risk: the source depth is about 0.211m and the current contract applies non-uniform scale `[0.667849, 1.480772, 1.657873]` to reach `[0.45m, 1.70m, 0.35m]`; this can make the side volume and shoulder span look thin. Future character contracts must separate height, shoulder width and full bounds, prefer height-first normalization, and preserve source width/depth ratio.
+
+This handoff block is authoritative for TASK_106; earlier historical notes below that still describe the pre-backend block are retained as history and do not override the current control panel.
+
+## TASK_090 最新执行状态（2026-08-03）
+
+- 用户已确认新增项目级贴图规则：禁止把全部模型贴图统一转为有损 WebP；Base Color/Emission 可经视觉验证选择高质量 WebP，Normal/Roughness/Metallic/AO/Mask 等数据贴图保持无损，Godot 运行时以 mipmap、合理尺寸与 `VRAM Compressed` 为主要性能手段。规则已写入 `docs/ART_RESOURCE_HANDOFF.md` 和 `docs/ART_GUIDE.md`；这次只更新文档，不改变 TASK_094 的返工和验收状态。
+- TASK_094 Codex 验收再次退回的问题已修复：上一版抽取三角形造成的黑点与孔洞已由正式 QEM 拓扑保持简化替代；用户已确认返修画面，任务状态为 `completed`，不要求用户重新生成模型。
+- Godot 4.7.1 已完成原茶馆 Game Asset 的强制重新导入；Base Color、Normal、Roughness 在源 GLB、LOD0/1/2 和 Runtime PackedScene 中均有有效贴图绑定，固定 45°证据中未出现默认白模。
+- TASK_086/TASK_089 的技术链路已通过，但用户固定 45°视觉验收退回：验证人物仍偏大，建筑模型和材质观感不合格。
+- Asset Import 和 Vegetation 两项原有回归测试的历史路径已迁移到当前资产根目录并恢复通过；其余 World Editor 回归保持通过。
+- `tea_house_b` 已因模型精细度明显低于原模型而判定失败，不进入 Catalog、WorldData 或运行时资产池；当前 active validation 资产恢复为原 `tea_house_a`，LOD0/1/2 均暂时保留源几何，等待质量简化器通过独立视觉门禁。
+- 当前茶馆按语义尺寸运行：约宽 9.27m、深 5.16m、屋脊高 7.61m，人物 validation proxy 参考高 1.55m、碰撞半径 0.28m；资产仍为 `validation/review_required`，未自动晋级。
+- Codex 已完成 TASK_090 最小充分复核：两项最相关 Godot 4.7.1 headless 测试和五份关键 JSON 解析通过；固定 45°源模型、LOD0 与运行时截图的比例和清晰度达到本轮返工目标。LOD0/1/2 当前均保留约 999,522 三角面与 4096 贴图，因此正式性能 LOD 仍是后续独立任务，不能宣称完成。
+- `TASK_091` 已将风险分级、最小充分测试、完整回归触发条件和禁止重复建设测试写入项目执行规范、任务模板、AI 管理规范和 AGENTS 规则。
+- 用户已确认 TASK_090 新画面可以接受，TASK_090 状态更新为 `completed`；同时确认当前三档高模保真方案存在明显性能风险，资产继续保持 `validation/review_required`。
+- `TASK_093` 已固化模型参考图与 Hunyuan3D/Image-to-3D 交接逻辑：以后 AI 必须先选择普通批量、高模母版或专项结构路线，再交付建模图、在线设置建议、肉眼检查和源目录说明。
+- 先前已建立第一章美术资源扩展路线图 `TASK_105`～`TASK_129`；路线图阶段没有批量生成正式模型、贴图、动作、VFX 或 UI 资源。当前 `TASK_105`、`TASK_106` 已完成，`TASK_107` 为唯一 `in_progress`，`TASK_108`～`TASK_129` 仍为 `planned`；TASK_107 当前只完成 `cloth_top` 单体验证，其他部件未处理。
+- 用户已验收 `TASK_105`；本轮只处理 `TASK_106`，唯一写入者为 Codex，当前仅执行人类身体母版合同、单体处理门禁和视觉验收；按用户请求生成一张严格正面、轻微 A-Pose 的普通背景人物参考图，不生成模型、动作或批量变体。
+- 当前不启动批量村庄、完整 AI World Designer、完整大地图 Streaming 或第二套 Loader/Registry/Database。
+
+## 当前控制面板
+
+更新时间：2026-08-05（TASK_111 用户验收通过已完成，main_write 释放；TASK_112 待授权）
+
+### 当前产品目标
+
+用户提供或选择模型，AI 自动完成 Asset Processor、注册、Prefab、World Generator、WorldData 和 Runtime 接入；用户通过截图和直接运行入口确认最终画面。游戏采用固定对角线斜俯视探索、五人同步指令回合制核心，以及中国元素风格化 3D 画面和部分 MMORPG 任务/副本/装备成长结构。
+
+### 当前任务与写入状态
+
+- `TASK_086`：单建筑正式资产闭环与 WorldData v2 运行时接通；技术证据保留，视觉验收受 TASK_090 影响。
+- `TASK_089`：WorldData v2 单 Chunk 可运行入口与固定 45°交互验收；技术测试通过，旧视觉结果被用户退回并由 TASK_090 接管，任务状态：`paused`。
+- `TASK_090`：单 Chunk 视觉比例与建筑资产质量返工；用户已确认画面，任务状态：`completed`。性能 LOD 不属于本任务完成结论。
+- `TASK_092`：用户已接受自动强降面路线失败的结论并结束该路线，任务状态：`completed`；不转入茶馆人工重拓扑。
+- `TASK_094`：世界生成器资源重建计划与首个悬崖母版门禁，任务状态：`completed`；LOD0 保留 50k 源几何，LOD1/2 使用 Blender QEM 拓扑保持简化，用户已确认返修画面。
+- TASK_094 合同尺寸已由 Asset Processor 写入 GameReady 包装场景；runtime bounds 复核为 `8m × 4m × 2.5m`，metadata 标记 `contract_dimensions_applied=true`。
+- `TASK_105`：按贴图语义修复 Asset Processor，状态 `completed`（用户已验收）；唯一写入者为 Codex，范围仅限处理器、最小测试/夹具和本任务报告。
+- `TASK_106`：人类身体基础母版，状态 `completed`（用户已明确授权继续 TASK_107）；唯一写入者为 Codex，LOD 拓扑风险另行保留。
+- TASK_094 完成边界：未要求用户重生成，未覆盖源 GLB，只修复 Asset Processor 必要门禁并重新处理同一个悬崖母版。
+- `TASK_095`～`TASK_104`：环境资源路线继续按 TASK_094 中既有含义和顺序保留，本轮未修改、未启动。
+- `TASK_105` 已从唯一下一项待执行任务转为 `completed`；其后仅按用户授权启动 `TASK_106`，不得把后续任务视为已自动启动。
+- `TASK_106` 已由用户明确授权继续 TASK_107，状态转为 `completed`；当前不得启动 `TASK_108`～`TASK_129` 或修改 `TASK_095`～`TASK_104` 环境路线。
+- `TASK_107`：第一版完整固定服装玩家角色母版 A，状态 `completed`；`TASK_108`：玄戈独立武器母版，状态 `waiting_user_acceptance`；`TASK_109`：符箓册母版准备包，状态 `completed`（用户确认，尚无GLB/处理/运行时接入）；`TASK_130`：Asset Processor处理速度优化，状态 `completed`；`TASK_131`：运行时原地化派生动画库，状态 `completed`（Codex 第 3 轮审核通过，`main_write` 已释放）；`TASK_110`：人形骨骼与基础动作母版，状态 `completed`（2026-08-05 用户视觉验收通过；接入 TASK_131 派生库，派生根位移 0.0000m、failures=[]、8 张截图 8/8 通过；down 悬浮 0.66m 作为已知风险接受；`main_write` 已释放）；`TASK_132`：统一源资产目录迁移，状态 `completed`（2026-08-05 Codex 阶段 B/C 复核 `pass`，`main_write` 已释放；80 文件迁移、57 哈希一致、TASK_131 永久合同测试复跑 `passed failures=0`）；`TASK_133`：项目臃肿清理与目录整理，状态 `completed`（2026-08-05 用户授权启动并确认清理结果，DeepSeek/main_write；677 文件 1.69GiB SHA-256 存证于 `tasks/TASK_133_cleanup_manifest.txt`；TASK_092_candidates/cloth_top_binding/_processor_validation/_task132_chain_test/midscene_run 先移 `backup/`（1.1G）后经用户确认物理删除；用户确认的 681M 待确认项+tmp+日志已物理删除，`archive/.gdignore` 已 `git rm`；pipeline_smoke `models=11 lods=3 collision=true failures=0`、退出码 0；`main_write` 已释放）；`TASK_111`～`TASK_129` 仍仅登记为 `planned`（TASK_111 前置条件已满足，不自动启动；TASK_111 图片生成可并行投放）。
+
+### 当前管理状态
+
+- `TASK_087`：产品、镜头、美术和回合制方向文档已完成同步。
+- `TASK_088`：单任务、单写入者、统一状态、用户验收、交付和恢复门禁已完成同步。
+- `TASK_091`：风险分级与最小充分测试约束已完成；后续任务不得默认全量回归或重复新建同类测试。
+- `TASK_093`：模型参考图与 Hunyuan3D 交接逻辑已完成文档同步；用户以后只负责生成/选择模型并放入源文件。
+- 第一章扩展路线的统一门禁已记录：每类先做一个母版，必须通过 Asset Processor、Godot 导入、比例/接地/动作/挂点、固定对角线斜俯视证据和用户确认后，才能制作同类变体。
+- 普通人物、NPC、敌人和怪物首轮统一锁定 Hunyuan `5万`；没有正式重拓扑和烘焙方案，不得改选 `50万`、`100万` 或 `150万`。
+- `TASK_106` 当前只登记一个人类身体基础母版；必须先通过 Asset Processor、Godot 导入、比例/接地/动作、固定斜俯视证据和用户确认，才能制作同类变体。武器、服装和法器保持独立资产路线。
+- 三河集通用 NPC、第一章普通敌人和怪物缺少可直接使用的单体文档/正式 ID 时，相关任务必须先补 Markdown、数据库和索引；不得由开发 AI 临时创造正式人物或运行时敌人。
+- 当前工作区包含大量跨历史任务的修改、删除和未跟踪文件；`TASK_086` 交付时必须区分本任务变化与既有变化，不能笼统归入本任务。
+
+### 等待用户验收
+
+- `TASK_094`：用户已确认返修画面，已从本区移除并更新为 `completed`；悬崖资源自身继续保持 `validation/review_required`，等待后续实际地形组合验证接缝与碰撞。
+- `TASK_086` 的技术报告和固定 45°截图已经提交；用户仍需确认比例、接地、朝向、材质和布局观感。确认前茶馆保持 `validation/review_required`。
+- `TASK_090` 的新截图已由用户确认；当前不再等待其视觉验收。用户已批准准备独立的质量保持型 LOD 与性能预算任务，但开发 AI 尚未接手并登记写入权。
+- `TASK_105`：语义回归测试、既有 Asset Processor headless 扫描、Godot 4.7.1 编辑器导入检查和既有 pipeline smoke 已通过；报告位于 `data/world_editor/asset_processor/task_105_texture_semantics_regression_report.json`，并已获用户验收，状态为 `completed`。
+- `TASK_106`：用户已替换源 GLB；交接记录位于 `data/world_editor/asset_processor/task_106_human_body_master_handoff.json`，预检记录位于 `data/world_editor/asset_processor/task_106_human_body_master_inspection.json`。源模型已达到 50,000 三角面、68 根骨骼和动作别名门禁；挂点已从 TASK_106 取消。角色 Profile、rig-safe Asset Processor、Godot 导入和固定斜俯视证据均已完成，用户已明确授权继续 TASK_107，状态为 `completed`。
+- `TASK_107`：用户已确认固定斜俯视证据，状态已更新为 `completed`；证据报告仍如实记录 49,976 三角面、1 个蒙皮、21 个动作条目、空手/无内嵌武器、唯一角色胶囊碰撞和 LOD `review_required`。
+- `TASK_108`：盾牌源 GLB 已接收、处理并导入，源文件现位于 `Assets_RAW/Source_GLB/TASK_108_xuange_shield_a.glb`（TASK_132 迁移后路径）；视觉验收未通过（过大、漂浮、握持方向错误、LOD0 12,442 面低于 20,000 目标），补救需经控制面板登记任务。只处理这一件盾牌母版，其他武器和后续任务保持暂停。
+- 历史 `TASK_081`～`TASK_085` 的部分视觉 validation 不作为新的并行开发任务；优先由 `TASK_086` 的单建筑闭环统一验证。
+
+### 当前阻塞与风险
+
+- `TASK_105` 已修复 blanket WebP 缺陷：默认按语义输出 PNG；Normal、Roughness、Metallic、AO、ORM、Mask、Height、Opacity/透明裁切保持无损；Base Color/Emission 只有显式请求高质量 WebP 时输出并标记 `review_required`。未知角色输出无损 PNG 但不能晋级完成；用户已验收并完成该任务。
+- `TASK_106` 已收到更新后的源 GLB 并完成只读预检；源为 50,000 三角面、68 根骨骼和 21 个动画条目，`idle/walk/run/attack/hit` 已存在，`cast` 可作为 `skill`、`death` 可作为 `down` 别名；挂点按用户确认从 TASK_106 取消，不进入本任务当前门禁。角色 `character_humanoid` Profile、rig-safe Asset Processor、Godot 导入和固定斜俯视证据已完成，用户已明确授权继续 TASK_107，当前状态为 `completed`。旧测试人物图已从项目移出；TASK_106 保留其已启动的 legacy A-Pose 记录，不作为新人物姿态范例。
+- 用户只负责生成/选择模型、旋转检查并放入指定源目录；不得要求用户手工编辑 GLB、JSON、碰撞、LOD、骨骼或 Godot 节点。用户源文件进入只读目录后，处理结果必须进入独立 Game Asset 目录。
+- 在 TASK_107 母版完成前，不得启动 `TASK_108`～`TASK_129`；`TASK_095`～`TASK_104` 环境路线继续保持原顺序与稳定含义。
+- 当前英雄资产的 LOD0/1/2 暂时保持源几何，避免已证明的顶点聚类破坏 UV 和瓦面；三档均约 999,522 三角面，性能成本偏高，不能据此宣称最终 LOD 优化完成。后台测试不能替代用户视觉验收。
+- TASK_092 的 Blender quadric 候选虽然能命中 60k～120k，但均出现屋瓦/立面黑点与破面；用户已决定停止该茶馆的人工重拓扑路线，后续用直接生成中等面数源模型的 TASK_094 路线替代。旧证据和 TASK_090 回滚资产继续保留。
+- 工作区变化规模较大；若恢复 TASK_089/TASK_090 开发，只能修改对应任务文件登记的入口、测试、报告和状态文档，并重新登记唯一写入者。
+- 用户不会维护代码、JSON 或复杂 Godot 节点；如果交付仍要求这些操作，不能宣称达到用户可用。
+
+### 明确禁止启动
+
+- 完整自然语言 AI World Designer。
+- 批量村庄或批量角色生产。
+- 完整 Terrain/3×3 Streaming/联网系统扩展。
+- 与 `TASK_086` 无关的战斗、职业、剧情或大规模架构重写。
+- 任何第二个会写入同一工作区的开发 AI 任务。
+- 本轮禁止批量生成或下载 TASK_105～TASK_129 的正式模型、GLB、贴图、动作、VFX 或 UI；TASK_107 仅允许准备独立部件参考图和合同，不得把参考图清单当成已完成资产。
+- `TASK_106` 期间禁止修改 WorldData、Catalog、Loader、角色/战斗系统或既有 TASK_095～TASK_104 文档；禁止生成同类变体。
+
+### 当前验收任务
+
+- `TASK_110` 已 `completed`（2026-08-05 用户视觉验收通过，`main_write` 已释放）：接入 TASK_131 派生库重捕 8 张固定斜俯视证据，failures=[]、派生根位移 0.0000m、挂点全部 `follows`；down 悬浮 0.66m 作为已知风险接受。TASK_111 前置条件已满足（不自动启动）。`TASK_132` 阶段 B/C 为当前 `main_write`（2026-08-05 用户确认启动，执行中）：迁移 + 1M 面源 GLB 清理，按已复核 dry-run 计划与用户决策执行。TASK_109已由用户确认完成并释放资产通道；迁移期间暂停新源资产投放。
+- `TASK_108` 状态为 `waiting_user_acceptance`：盾牌 GLB 已接收并处理完成，但视觉验收未通过（盾牌过大、漂浮、握持方向错误；LOD0 仅 12,442 面，低于 20,000 目标）；已删除"等待用户上传盾牌"的过期说明，修复需经控制面板登记补救任务。
+
+项目执行门禁见 `docs/PROJECT_EXECUTION_STANDARD.md`。以下内容为历史状态和详细记录，不替代本控制面板。
+
+## 2026-08-02 TASK_086 单建筑资产闭环实施进展
+
+已在不创建平行 Registry/Database/Loader 的前提下，升级现有 World Editor 数据链路：
+
+- per-asset `asset_metadata.json` 作为茶馆验证资产唯一权威记录，稳定 ID 为 `art.validation.environment.building.tea_house_a`；状态保持 `validation/review_required`。
+- 新增只读 `Asset Catalog Builder`，`data/world_editor/asset_database.json` 作为其生成索引，并接入现有 Registry、Asset Browser、Generator、Validator 和 WorldStreamRuntime。
+- 单建筑切片已使用真实 `runtime_bounds_m`、`footprint`、`clearance_m`、Terrain/Zone 规则、ground snap、入口 connector 和道路节点—边图；新增 WorldData v2 单 Chunk manifest/sidecar 夹具。
+- WorldData v2 现支持 bundle 原子 JSON 写入、重载、generated/authored/locked 分层和单 Chunk 局部重新生成保护。
+- 旧 Asset Import 写入已隔离到 `legacy_*` 路径，正式 Catalog 为 Builder 只读输出，Asset Browser 不再允许旧入口回写正式索引。
+- 新增 `mmorpg_world_editor_single_building_vertical_slice_headless_test.gd`，覆盖 Catalog、稳定 ID、确定性、Validator、bundle 重载、局部重新生成和 Runtime PackedScene/碰撞检查。
+
+当前仍未完成：
+
+- 本机命令行没有可调用的 Godot 4.7.1，尚未执行本轮 headless 回归和 Godot 实际导入。
+- 固定 45° 单资产、单 Chunk 总览、运行时碰撞三张截图尚未生成；材质 Base Color/Normal/Roughness、白模排除、实际接地和玩家绕行碰撞仍待 Godot 前台确认。
+- 在上述证据完成前，茶馆不得提升为 `confirmed`，不得进入正式 Generator 资产池。
+
+## 2026-08-02 TASK_088 项目执行与用户验收门禁已建立
+
+已新增 `docs/PROJECT_EXECUTION_STANDARD.md`，统一单一当前任务、单一工作区写入者、任务状态、开始/完成门禁、视觉验收、交付报告、恢复点和 WIP 上限。`PROJECT_STATUS.md` 顶部新增当前控制面板，`TASK_TEMPLATE.md` 已补充允许/禁止修改范围、用户操作、视觉证据、恢复点和交付清单。
+
+- 2026-08-02 时点唯一主要开发任务为 `TASK_086`（当时 `in_progress`，该任务现已完成，不再标记 in_progress）；其他历史 `进行中`/`validation` 文字不再自动授权并行写入。
+- 涉及画面或操作体验的任务必须进入 `waiting_user_acceptance`，后台测试不能替代用户确认。
+- 开发 AI 完成任务边界后必须停止，不得自动开始下一任务。
+- 本轮只修改流程和文档，没有修改游戏代码、场景、资产或运行时数据。
+
+具体记录见 `tasks/TASK_088_project_execution_governance.md`。
+
+## 2026-08-02 TASK_087 固定斜俯视、风格化 3D 与五人回合制产品方向已统一
+
+用户确认项目核心为类似经典固定斜俯视回合制网游的探索视角、地图阅读模式和五人回合制玩法，并吸收 WOW 式风格化 3D 画面、职业职责、任务、副本、装备和长期成长结构；不改为 WOW 式自由第三人称镜头或实时战斗。
+
+- 探索镜头统一为透视 `Camera3D` 固定对角线斜俯视：水平朝向约 45°，向下俯角首轮 validation 范围为 35°～40°，FOV 为 32°～38°；不是数学等距或正交投影。
+- 首轮不开放自由旋转但允许有限缩放；探索 Camera Rig 负责平滑跟随、前向留白、遮挡淡出、地形高度适配和防穿透。
+- 战斗使用独立 Battle Camera Rig，继承斜俯视视觉语言但独立配置距离、目标点、FOV 和固定构图；短促表现镜头不得改变回合规则。
+- 美术方向统一为中国元素风格化 3D、手绘材质、强轮廓、区域色彩和适度夸张比例；低多边形是性能优化手段，不是暴露尖锐切面的目标画风。
+- 建模参考视角与游戏验收视角分离；用户主要负责模型与最终视觉确认，AI/工具链负责处理、注册、Prefab、自动布局、验证和局部重新生成。
+
+本轮只同步权威文档和 AI 协作合同，没有修改 Camera3D 代码、场景参数、战斗规则实现或资产。具体记录见 `tasks/TASK_087_camera_visual_gameplay_direction_sync.md`；后续需要分别建立 Exploration/Battle Camera Profile 的 Godot 前台 validation 任务。
+
+## 2026-08-02 TASK_085 新生成 GLB 已固化为 Asset Processor 强制门禁
+
+后续所有 AI、Blender、Python、MCP 或人工工具生成的 GLB，必须先进入只读源目录，再执行 `scripts/tools/asset_processor_batch_runner.gd`，生成独立的 Game Asset、LOD、碰撞、贴图处理结果和规格统计报告。未经门禁和 Godot 导入检查，不得直接把原始 GLB 登记到正式运行时目录。
+
+- 新增通用门禁入口，支持源目录、输出目录、报告路径、质量、LOD、碰撞、贴图和材质处理参数。
+- 门禁报告使用 `asset_processor_post_glb_gate_v1`，成功为 `passed`，不支持或失败为 `blocked`，不允许绕过原始资产直接交付。
+- 规则已同步到 `AGENTS.md`、AI 团队管理、系统架构、资源交接、Prompt 标准和 TASK_077；具体任务登记见 `tasks/TASK_085_generated_glb_asset_processor_gate.md`。
+- 当前 TASK_085 保持 `validation`：通用入口已通过 Godot 4.7.1 headless 检查和空源目录真实执行，报告见 `data/world_editor/asset_processor/TASK_085_gate_smoke.json`；后续新增资源还需使用该入口完成真实批处理和视觉验收。
+
+## 2026-08-02 TASK_084 TASK_076 GameReady 目录整理完成
+
+已用 Asset Processor 重新批处理 `assets/source/environment/validation/task_076/source_glb/` 的 22 个源 GLB，生成普通资产的 LOD0/LOD1/LOD2、纹理 WebP、碰撞和元数据，并替换旧的普通 GameReady 导出。
+
+- `source_glb/` 保留 22 个源 GLB；Godot 必需的 `.glb.import` 导入索引保留。
+- `game_ready_glb/` 现在保留 66 个新 Asset Processor LOD GLB 和 21 个树木/流水结构化验证 GLB，共 87 个 GLB；旧普通导出、重复纹理和旧单资产测试输出已清理。
+- 普通 LOD0 合计约 21.2 MB，最大纹理为 Building 2048、Tree/Prop/Water 1024，格式为 WebP；前后统计见 `TASK_084_final_game_ready_audit.json`。
+- 源 GLB 哈希未变化；重复的内嵌纹理导出已移入 `assets/source/environment/validation/task_076/legacy_retired/task084_source_texture_exports/`，保留恢复路径。
+- Godot 4.7.1 headless 资产扫描和三河集市验证场景回归通过；相关资产保持 `validation`，历史任务尚未完成当时要求的前台视觉验收。恢复该任务前必须先按当前任务状态规范重新登记，不得与 `TASK_086` 并行写入。
+
+相关任务：`tasks/TASK_084_task076_asset_processor_rebuild.md`。
+
+## 2026-08-02 TASK_083 Asset Processor 已完成首轮闭环并进入 validation
+
+已在 `addons/mmorpg_world_editor/asset_processor/` 接入 Asset Processor Dock、原始资产扫描、模型规格分析、嵌入贴图 WebP 优化、LOD、碰撞、批处理、metadata 和优化报告。扫描器使用轻量 GLB 结构解析，不会为了展示统计而先导入 4K/8K 原始贴图。
+
+- 输入 `res://Assets_RAW/`，输出 `res://Assets_Game/`；原始文件只读，不覆盖现有 `assets/source/` 或 `game_ready_glb/`。
+- 已验证 TASK_076 的 22 个 source GLB：约 2,887 万三角面、最大贴图 4096×4096；扫描结果写入 `data/world_editor/asset_processor/asset_scan_database.json`。
+- 已验证单资产闭环：76.1 MB/1,000,000 triangles → LOD0 1.89 MB/34,868 triangles，贴图 4096 PNG → 2048 WebP，并生成 LOD1/LOD2、碰撞和 `asset_metadata.json`。
+- 现有 `game_ready_glb/` 已生成只读审计：`assets/source/environment/validation/task_076/reports/conversion/TASK_083_existing_game_ready_asset_audit.json`；确认旧输出体积偏大的主要原因是嵌入 4096 PNG。
+- 仍为 `validation`：骨骼/动画、多网格和 GLTF/FBX 写出需要专用后端；Atlas 在 UV 重写适配器完成前只生成阻断计划。
+
+相关任务：`tasks/TASK_083_asset_processor_pipeline.md`。
+
+## 2026-08-02 TASK_082 树木与流水结构化 GameReady/LOD 已生成并接入验证场景
+
+已完成树木与流水的结构审计、结构化输出和三河集验证场景接入。旧树木 GameReady 几何接近球形团块、旧流水几何为薄片状结构，因此本轮使用 Blender 5.2 生成语义清晰的验证版模块，而不是继续对旧网格单纯降面。
+
+- 生成 21 个同目录结构化 GLB：4 种树木变体 × LOD0/1/2，3 种流水变体 × LOD0/1/2；原始 `source_glb/` 未覆盖，全部保持 `review_required`。
+- 三河集输入已改用结构化 LOD0；场景现在引用 30 个外部 GLB PackedScene 实例，不把 GLB 网格复制进 `.tscn`，场景内嵌 `ArrayMesh` 数量为 0。
+- 树木使用树干专用碰撞，流水使用不可行走 `WaterNonWalkableArea`；Godot 后台回归通过：`external_instances=30 placeholders=0 structured_trees=16 structured_water=1 static_bodies=29 tree_trunk_collisions=16 water_areas=1`。
+- 仍待 Godot 前端固定 45 度镜头进行树冠轮廓、接地、河岸衔接、水面材质和遮挡验收；在用户确认前不得登记为正式 `final` 运行时资源。
+
+相关任务：`tasks/TASK_082_tree_water_structured_game_ready.md`、`tasks/TASK_081_sanhe_market_game_ready_ingest_and_tree_water_runtime.md`。
+
+## 2026-08-02 TASK_080 三河集初始地图壳已生成；TASK_079 青溪验证内容已退役
+
+已确认青溪村只是旧技术验证原型，不属于第一章正式地图；正式起始区域统一为 `map.chapter01.sanhe_market`。已移除青溪地图单体文档、活动内容登记、TASK_075 专属活动参考图记录，并将专属旧图移入 TASK_075 的 `legacy_retired/` 目录。历史任务中的青溪文本仅作为 legacy 追溯，不作为新的内容、资源或生成器来源。
+
+TASK_080 已使用现有 `WorldGenerator` 生成三河集验证输入和轻量场景壳：
+
+- 输入：`data/world_editor/maps/map.chapter01.sanhe_market.validation.input.json`。
+- 生成布局：`data/world_editor/maps/map.chapter01.sanhe_market.validation.generated.json`。
+- 生成场景：`scenes/generated/validation/maps/map.chapter01.sanhe_market.tscn`，保存地面、道路、河道、桥位、区域、出口和外部 GameReady GLB 实例，不内嵌高模网格；树木与流水已切换为结构化 LOD0 外部实例。
+- 固定 seed：`20260802`；本次生成 33 个对象记录（3 条道路、8 个建筑、16 个树木挂点、4 个道具、1 个水体模块、1 个桥梁模块）。
+- 三河集仍是 `planned` 内容；本场景保持 `validation`，不得视为正式运行时地图。
+
+## 2026-08-02 TASK_081 下一阶段资源接入任务已登记
+
+已登记 `tasks/TASK_081_sanhe_market_game_ready_ingest_and_tree_water_runtime.md`，当前已完成静态 GameReady 接入和树木/流水结构化后台接入，下一阶段转入 Godot 前台视觉验收，再接入人物 manifest/动作。当前仍保持 `validation`，不把三河集验证壳或结构化输出标记为正式运行时资源。
+
+TASK_081 已完成后台接入：30 个外部 GameReady 实例、29 个静态验证碰撞体；16 个结构化树木实例具有树干碰撞，1 个结构化流水实例具有河床/岸缘/水面/泡沫模块和不可行走 Area3D。新增场景实例化回归测试，报告为 `TASK_081_scene_runtime_test.txt`；下一步是 Godot 前台材质、比例、接地、河岸衔接和遮挡验收。
+
+## 2026-08-02 TASK_078 同目录 GLB 交接与树木/流水专项修复已执行
+
+用户已补充 TASK_076 图片资源同目录的环境源 GLB。当前实际文件位于 `source_glb/`，共 22 个；`source_1m_glb/` 当前为空，按实际路径登记，不移动或覆盖用户文件。本轮正式确定后续 GLB 管理方式：
+
+- source_1m_glb/：约 1M 面高质量源 GLB，只读，实际面数以扫描报告为准。
+- source_glb/：后续用户提供的其他原始 GLB 或人工修正版源文件，只读。
+- game_ready_glb/：后续优化后的 GameReady、LOD1、LOD2 validation GLB，仍与图片资源同目录归档。
+- reports/：源模型扫描、转换和 Godot 导入/实机验证报告。
+- 源文件不覆盖、不静默改写；同一个 asset_id 通过参考图、源 GLB、GameReady GLB 和报告互相追踪。
+
+已扫描 22 个 source_glb：4 个建筑、4 个植被、3 个水体模块、2 座桥梁和 9 个场景道具。所有源文件均为单网格/单 primitive 的烘焙视觉模型；实际三角形和顶点数已登记。TASK_082 已生成 4 类树木与 3 类流水的结构化 LOD0/1/2 validation 输出，全部保持 `review_required`，等待固定 45° 镜头专项质量检查后再进入正式游戏版转换。
+
+本轮没有修改用户源 GLB；已生成 22 个同目录 `game_ready_glb/*_game_ready_lod0.glb`。建筑/桥梁/普通道具已完成后台外部实例接入，仍待 Godot 前台材质、比例、接地和碰撞验收；树木/流水为专项几何降面预览，不自动登记到 `assets/3d/`。
+
+## 2026-08-02 TASK_076 第一章大地图与单图单资产环境参考图已完成
+
+已按用户要求先列清单、再逐步生成，并将“一项场景资产一张独立图片”正式记录到 docs/ART_RESOURCE_HANDOFF.md、docs/AI_PROMPT_STANDARD.md 和 TASK_076：
+
+- 生成并归档 1 张第一章大地图总览，作为河洛、巴蜀、吴伐水系、枯蝗荒原与祭坛区域的 foundation/reference。
+- 生成并归档 4 张建筑、4 张树木/植被、3 张河流/水体模块、2 张桥梁和 9 张场景道具，共 23 张 validation 图片。
+- B/C/D/E/F 每张图片只包含一个独立建模主体；不使用多物体拼板、道具合集、九宫格或混合资源图。
+- 归档目录：assets/source/environment/validation/task_076/；提示词、稳定 ID、文件大小与 SHA-256 见 PROMPTS.md 和 resource_catalog.json。
+- 本轮只生成建模参考图，没有把 PNG 当作运行时地图，也没有修改或恢复 TASK_074 正在清理的旧资源。
+
+当前限制：
+
+- 3D 材质、碰撞、导航、LOD1/LOD2 和 Godot 前台接地/遮挡验收仍待执行。
+- TASK_080 已生成验证地图壳；本轮没有生成正式运行时场景。
+
+## 2026-08-02 TASK_077 高模源到 GameReady/LOD 游戏版的批量优化规范登记
+
+已根据用户确认，将“资源可按约 `1m` 面高质量生成，再由程序批量转换为适合游戏运行的版本”登记为项目统一资源生产流程：
+
+- 新增 `tasks/TASK_077_high_poly_source_game_ready_batch_pipeline.md`，规定高模源、GameReady、LOD、贴图预算、骨骼/动作保护、报告和验收边界。
+- 更新 `AI_GAME_STUDIO_MANAGER.md`、`docs/ART_GUIDE.md`、`docs/ART_RESOURCE_HANDOFF.md` 和 `docs/AI_PROMPT_STANDARD.md`，后续 AI 必须先保留高模源，再创建不可覆盖的游戏版转换副本。
+- 高模源默认可按生成工具约 `1m` 面档位生成，但实际面数必须记录 `source_faces`/`source_triangles`；高模源不直接进入 Godot 运行时。
+- GameReady/LOD 初始预算按资源类别区分：场景/模块 80,000、建筑/硬表面 60,000、地形/岩石 40,000、主角/重要角色 60,000（验证上限 90,000）、普通 NPC 40,000、道具/武器 30,000 三角形；LOD1/LOD2 默认保留 50%/20%。
+- 该流程已接收到 TASK_076 `source_glb/` 的 22 个环境源 GLB；TASK_078 已生成扫描/转换报告和同目录 GameReady LOD0 validation 副本。
+
+当前限制和风险：
+
+- 自动降面不能保证 AI 生成网格的拓扑、权重、动作脚底和武器跟手质量；异常资源必须转 Blender 人工修正并保持 `validation`。
+- 高模源文件若放在项目内，必须与 `assets/3d/` 运行时目录分离，避免 Godot 和最终导出误加载高模资源。
+
+## 2026-08-02 已清理废弃的旧单图转 3D 工作流
+
+- 已删除项目内废弃的旧工作流 JSON、交接说明、专属任务记录、契约测试和动作视觉 QA 脚本。
+- 已从项目状态、任务记录和通用转模任务中移除旧工作流名称、节点名、路径和运行时约定。
+- 独立的 SPAR3D 对比流程及其第三方运行环境未删除；它不属于本次清理范围。
+- ComfyUI 安装目录中的外部节点、模型和运行环境未改动；如需卸载本机外部环境，应另行确认范围。
+
+## 2026-08-02 TASK_075 环境参考资源归档与自动验证场景管线登记
+
+已根据用户需求创建下一轮 3D 资源生产与自动场景生成任务：
+
+- 新增 `tasks/TASK_075_environment_reference_auto_scene_pipeline.md`，登记环境参考图、角色模型/动作自动发现、验证场景生成、测试和 OpenCode 交接边界。
+- 新增 `docs/ART_RESOURCE_HANDOFF.md`，规定参考图、角色描述、模型、动作、manifest、Asset Import Pipeline 和 `scenes/generated/validation/` 的目录合同。
+- 归档 5 张当前活动环境参考图到 `assets/source/environment/validation/task_075/`：三河集、枯蝗荒原、枯蝗祭坛战斗区、模块化地形板、村镇道具板；青溪村旧验证图已由 TASK_079 退役并移入 `legacy_retired/`。
+- 新增 `assets/source/characters/character.player_avatar/` 角色资源包，包含角色资源摘要、1 张中性空手 validation 参考图和 `character_manifest.json`；权威设定仍以 `docs/characters/character.player_avatar.md` 为准。
+- 已在 `GAME_CONTENT_DATABASE.md` 和相关地图/角色单体文档中登记资源 ID、状态和归档路径；所有新图片均为 `validation`，不作为正式运行时资源。
+
+当前限制和冲突记录：
+
+- `tasks/TASK_074_visual_resource_reset.md` 仍标记为进行中，但当前 `PROJECT_STATUS.md` 的历史段落已记录过清理结果；本轮没有删除或恢复任何旧资源，避免覆盖用户正在进行的清理操作。
+- 当前文件系统扫描仍能看到部分旧 `assets/3d/`、旧场景和旧导入文件，它们不被 TASK_075 作为输入；待 TASK_074 最终验收后再运行新管线。
+- Godot 自动绑定器、验证场景生成器和 headless 测试尚未实现；等待用户提供至少一个可导入角色模型和动作后执行。
+
+下一步：
+
+1. 完成 TASK_074 的清理验收。
+2. 用户将转换后的模型和动作放入 `assets/3d/characters/<content_id>/`。
+3. 执行 TASK_075 的 OpenCode 代码切片，先实现角色扫描/动作绑定，再接入环境 catalog 验证场景生成。
+
+## 2026-08-02 TASK_074 旧 2D/3D 美术与场景基线重置
+
+用户已确认当前 3D 场景和人物资源过时，要求保留 Godot 逻辑代码并从头制作 3D 美术资源。本轮已将旧活动资源移出项目至项目目录外的恢复备份：
+
+- 清理旧 `assets/3d/`、`assets/generated/`、`assets/manifests/`、`concept_art/`、运行时 `scenes/`、`data/world_editor/`、`.godot/` 和 `midscene_run/`。
+- 移除旧项目图标、根目录旧图片、旧主场景引用和旧肖像默认路径。
+- 从清理备份恢复 38 个骨骼/动作源到 `assets/animation_sources/`，包括旧玩家 `idle`/`walk`、Mixamo 动作片段和通用 AnimationLibrary；这些资源不作为当前运行时模型。
+- 保留 `scripts/`、`addons/`、战斗/角色/技能/遭遇/道具数据、文档、工作流和 `third_party/` 外部候选工程。
+- `TASK_069` 的战斗规则与六专精数据保留；旧 3D 表现层和 3D headless 场景测试暂停，等待新的表现层接入；骨骼动作源可用于后续新模型绑定。
+
+当前活动项目没有默认主场景和旧美术资源；下一步应先创建新的 3D 资源生产任务，再按导入规范接入新场景。
+
+## 2026-08-02 TASK_069 六专精 validation 数据首轮接入
+
+在不替换默认 debug 入口的前提下，完成第一章六专精的首轮运行时 validation 数据切片：
+
+- `ActorData`/`SkillData` 增加内容状态、职业 ID 和专精 ID；`ActorState` 支持通用专精资源，旧坦克资源接口保持兼容。
+- 新增镇岳、破军、五雷、玄诏、慈佑、镇劫 6 个 validation 角色、16 个 validation 技能和 `encounter.chapter01.validation.specializations_5v3`。
+- 当时新增独立 `scenes/battle/chapter01_specialization_validation_5v3_3d.tscn`，复用固定约 45° 3D 战斗表现层；该旧验证场景已由 TASK_074 移出活动项目。
+- 规则层加入专精技能归属校验、通用资源消耗/积累和战斗结束资源清空；旧 5 对 3 debug 规则数据保留，运行时场景已由 TASK_074 移出活动项目。
+- 六专精数据、旧独立 3D 场景以及原有战斗/保护/延迟/3D 回归曾通过 Godot 4.7.1 headless 测试；资源重置后 3D 场景回归暂停，等待新场景重建。
+
+当前限制：专精单体文档已确认职责和资源上限，但最终倍率、完整技能表和角色创建入口尚未确认；新增数据保持 `validation`，不代表正式 confirmed 职业数据。
+
 ## 2026-08-02 第一章后续工作排程
 
 本轮已完成后续工作的依赖排程，形成第一章“创建角色 → 开放世界任务 → 枯蝗祭坛副本 → 结算奖励 → 返回世界”的最小垂直切片目标。
 
 - 新增 `tasks/TASK_073_first_chapter_next_work_roadmap.md`，登记 P0/P1/P2 工作包、依赖图、阶段验收门和范围边界。
-- 当前最优先继续收口 `TASK_069` 和 `TASK_070`；二者可以并行，但开放世界和副本整合必须等待基础战斗接口、美术比例和战斗可读性稳定。
+- 当前优先收口 `TASK_069` 的战斗逻辑与数据；`TASK_070` 已暂停，新的 3D 美术资源与场景需另建任务。开放世界和副本整合必须等待基础战斗接口、美术比例和战斗可读性稳定。
 - `TASK_069` 完成后再创建角色创建/阵营入口任务；随后依次接入开放世界任务框架、第一章地图壳、枯蝗祭坛副本和最小成长奖励。
-- 本轮仅更新排程文档和项目状态，没有新增第二章内容，也没有修改 Godot 代码、场景或运行时数据。
+- 本轮排程文档更新后，已按 `TASK_069` 开始首个 validation 数据切片；未新增第二章内容。
 
 排程完成状态：
 
 - `TASK_073_first_chapter_next_work_roadmap.md`：已完成（仅完成工作安排，不代表工作包已经实现）。
-- 当前开发任务仍为 `TASK_069`、`TASK_070`；二者均为进行中。
+- `TASK_069` 保留为战斗逻辑与 validation 数据任务；`TASK_070` 已暂停，等待新的 3D 美术资源任务。
 
 ## 2026-08-02 主文档与子文档层级整理
 
@@ -78,21 +491,22 @@
 当前任务状态：
 
 - `TASK_068_first_chapter_design_and_content_sync.md`：已完成文档同步和本轮一致性检查。
-- `TASK_069_first_chapter_battle_foundation.md`：进行中；第一至四切片已完成首轮实现并通过战斗回归，正式六专精数据和最终表现仍待实现。
-- `TASK_070_first_chapter_art_validation_resources.md`：进行中；枯蝗祭坛战斗环境 validation 模块已接入 5 对 3 场景，角色本体、敌人和技能表现资源仍待补齐。
+- `TASK_069_first_chapter_battle_foundation.md`：进行中；战斗逻辑和六专精 validation 数据保留，旧 3D 表现层已由 TASK_074 清理，正式数值、新场景和新表现仍待补齐。
+- `TASK_070_first_chapter_art_validation_resources.md`：已暂停；旧 validation 美术与场景已由 TASK_074 清理，等待新的 3D 美术资源任务。
 
 2026-08-02 战斗基础首轮验证：
 
-- 已接入敌方攻击意图、反应窗口、打断独立冷却和 3D 战斗界面显示。
-- `battle_headless_test.gd`、`battle_edge_cases_test.gd`、`battle_reaction_window_headless_test.gd`、`battle_protection_delayed_headless_test.gd`、`battle_3d_scene_headless_test.gd`、`battle_3d_action_headless_test.gd`、`battle_3d_protection_visual_headless_test.gd` 均通过 Godot 4.7.1 无界面回归。
+- 已接入敌方攻击意图、反应窗口、打断独立冷却和 3D 战斗界面逻辑接口；旧 3D 表现资源已清理。
+- `battle_headless_test.gd`、`battle_edge_cases_test.gd`、`battle_reaction_window_headless_test.gd`、`battle_protection_delayed_headless_test.gd` 的规则回归保留；`battle_3d_*` 场景回归记录属于旧场景历史，待新场景重建后恢复。
+- `chapter01_specialization_data_headless_test.gd` 与 6 个专精角色、16 个技能的数据接口保留；`chapter01_specialization_3d_headless_test.gd` 随旧场景清理暂缓。
 - 当前战斗实现仍属于第一章基础切片，不能视为完整六专精或最终职业系统。
 
-2026-08-02 美术 validation 首轮：
+2026-08-02 美术 validation 首轮（已由 TASK_074 重置）：
 
-- 新增 `CN_Battle_Altar_WitheredLocust_Validation.tscn`，包含祭坛地台、黑水、压制符文、石柱、枯芦苇、枯麦和基础碰撞。
-- 通过 `assets/manifests/chapter01_art_validation_manifest.json` 登记，状态为 `validation`；不生产最终资源，不创建阵营专属装备变体。
+- 旧 `CN_Battle_Altar_WitheredLocust_Validation.tscn`、旧场景和旧资源登记已移出活动项目，不再作为当前美术基线。
+- 旧资源不恢复；从备份独立恢复 38 个骨骼/动作源到 `assets/animation_sources/`，仅供新模型绑定参考。
 
-第二章及后续资料片没有进入当前开发计划。现有 Godot 代码和旧 5 对 3 调试内容保留为技术基线，不能把旧四职业和旧确定性规则误当作第一章正式实现。
+第二章及后续资料片没有进入当前开发计划。现有 Godot 逻辑、战斗数据和 3D 表现脚本保留为技术基线；旧 5 对 3 运行时场景仅保留在项目外恢复备份中，不能把旧四职业和旧确定性规则误当作第一章正式实现。
 
 2026-08-01 用户确认后续建筑、地形、植被、装饰和交互道具素材也默认采用“建模优先”规则：遵守 C 方案模块化手绘低多边形中国环境风格，以单体或清晰分离的模块套件生成，保持主体轮廓、底部接地、连接接口、可行走面、碰撞和遮挡边界可读；除非明确要求风格板，不生成用复杂场景遮挡结构的概念图。
 
@@ -106,59 +520,39 @@
 
 2026-08-01 `TASK_062_hy20_turbo_max_steps.md` completed: local 3D Gen Studio workflow `Gen Mesh Only with Hy20` now uses 100 generation steps for Hunyuan3D 2.0 Turbo quality comparison; model, seed, guidance, scheduler, preprocessing, and mesh decode settings were preserved.
 
-2026-08-01 `TASK_061_pixal3d_manual_rig_finalize_workflow.md` 已完成：人物主工作流的“手动绑定（只生成 Blender 工程）”现在有完整后续闭环。新增 `Pixal3DManualBindingFinalize` 节点与 `workflow/pixal3d_manual_binding_finalize_workflow.json`；用户可在 Blender/Mixamo 中保存 `*_manual_bound.blend` 后再次执行最终化工作流。最终化会选择实际被网格引用的骨架，检查 Armature Modifier、顶点权重覆盖和动作数据，成功输出 `*_manual_final.glb`、最终工程、Manifest、绑定报告和完整导出清单；校验失败不会生成伪造的最终 GLB。人物仍不生成静态碰撞体。Python 编译、工作流契约、空路径节点、Blender 5.2 实际 GLB 烟测和 8190 API 注册均通过。
 
-2026-08-01 `TASK_060_pixal3d_source_image_folder_resolution.md` 已完成：修复 ComfyUI LoadImage 外部图片被复制到共享 input 后，Pixal3D 误把副本目录当作源图片目录的问题。`Pixal3DGameInput` 新增 `source_directory`，主工作流默认使用 `E:\godot\assets\pngs`；解析顺序为绝对/指定源目录、`PIXAL3D_SOURCE_IMAGE_DIRS` 配置目录、项目默认目录，最后才回退到 ComfyUI input。支持 `人物1 (1).png` 等上传副本名称回溯到 `人物1.png`，版本目录恢复为 `人物1`、`人物1_v2`、`人物1_v3`。上一版最新完整资产包已安全复制到 `E:\godot\assets\pngs\人物1`，共享 input 原文件保留；源图解析、版本分配、workflow contract、Python 编译和 8190 API 回归通过。
 
-2026-08-01 `TASK_059_pixal3d_material_clarity_texture_mode.md` 已完成：针对当前贴图局部色彩和纹理变化过密的问题，Pixal3D 主工作流新增“原始细节”“材质清晰（低噪声）”“材质清晰（强约束）”三档，默认使用低噪声材质档。UV 烘焙完成后的 CPU 导出阶段对 base color 使用边缘保留滤波与轻度色阶收敛，对 metallic/roughness 使用更弱的稳定化；明显的布料、皮革、金属材质边界保留，局部随机色斑减少。贴图风格、ID、平滑和色彩压缩参数会写入 mesh report、GameReady manifest 与 export index 的 profile_parameters；模型面数、骨骼、动作、碰撞和源母版分层导出不变。主 workflow、任务文档和契约测试已更新；Python 编译、JSON/contract、贴图后处理 smoke test 均通过，8190 API 已确认新选项和低噪声默认值。尚未替用户执行完整 GPU 生成，下一步用同一张源图比较“原始细节”与“材质清晰（低噪声）”，必要时再试强约束档。
 
 2026-08-01 已初始化项目 Git 仓库并推送到 `https://github.com/a1147211355/perterRPG.git`：默认分支为 `main`，初始项目快照 commit 为 `1b74a8c`，当前本地 `main` 与 `origin/main` 同步。根目录 `.gitignore` 排除了 Godot 导入缓存、本地 Python/ComfyUI 虚拟环境、运行输出、临时目录和第三方嵌套仓库元数据；项目源码、Godot 场景、文档、任务记录、美术资源和 Mixamo 动作绑定资源已纳入首个远程快照。
 
-2026-08-01 `TASK_057_pixal3d_preview_reference_annotation_fix.md` completed: Preview3D now receives ComfyUI annotated relative resource references (`relative/path.glb [input|output|temp]`) while export and package outputs keep absolute paths. The updated Pixal3D custom node loads on port 8189; existing raw, textured, and GameReady GLBs remain readable.
 
 2026-08-01 `TASK_056_mixamo_ranged_shield_charge_actions.md` 已完成：在 TASK_054 基础上从已登录 Mixamo 下载男性 Peasant Man 与女性 Peasant Girl 各 6 个 action-only 动作，新增 `shoot`、`shield_attack`、`shield_defend`、`charge_attack`、`charge_cast`、`heavy_attack`；来源分别为 `Shooting Arrow`、`Sword And Shield Attack (High Attack)`、`Sword And Shield Block Idle`、`Standing Aim Overdraw`、`Standing 2H Magic Attack 03`、`Heavy Weapon Swing`。所有新增文件为 FBX Binary、Without Skin、30 FPS，扩展库 `mixamo_action_library_expanded.blend` 在 Blender 5.2.0 LTS 中重载校验通过，男女各 16 个动作、共 32 个唯一 Action 数据块，Mixamo Rig 1.2.2 控制绑定约束/驱动校验通过。该资源仍为 validation，未接入当前项目 19 骨骼角色，也未覆盖 TASK_054、Godot 场景或现有角色文件；后续需用户确认盾牌挂点、武器穿插、根骨位移、动作过渡和重定向质量后，才进入 Godot 接入或 final 资源生产。
 
 2026-08-01 `TASK_054_mixamo_male_female_action_library.md` 已完成：Blender 5.2.0 LTS 已安装并启用 Mixamo Rig 1.2.2；在独立 `assets/3d/characters/external/mixamo_validation/TASK_054/` 建立男性 Peasant Man 与女性 Peasant Girl 两套 action-only 动作库，各含 `idle`、`walk`、`run`、`attack`、`defend`、`cast`、`hit`、`death`、`escape`、`jump`，下载格式为 FBX Binary、Without Skin、30 FPS。`mixamo_action_library.blend` 已保存两套 Mixamo 标准骨架和控制绑定，重载校验通过，共 20 个唯一 Action 数据块；`walk`/`run`/`jump` 使用原地策略。该资源仍为 validation，未接入当前项目 19 骨骼角色，也未覆盖现有 Godot 场景或角色文件；后续需用户确认动作姿态、脚底、比例和当前角色重定向质量后，才进入 Godot 接入或 final 资源生产。
 
-2026-07-31 `TASK_055_pixal3d_preview_reference_path_fix.md` 已完成：修复源图片目录版本化输出后 Preview3D 无法显示模型的路径回归。真实 GLB 绝对路径继续用于 GameReady、导出清单和外部工具；ImageToGeometry、ExportGLB、GameReadyExport、AppendCharacterActions 额外输出独立的 ComfyUI `api/view` 预览引用，主工作流和追加动作工作流的 Preview3D 已切换到这些引用。中文源目录和嵌套子目录会正确 URL 编码，外部路径只缓存预览副本到 temp，不改变交付文件位置。8188 已重启并通过工作流契约、JSON/Python 编译、预览引用解析、实际 `/view` 200 响应和 `/object_info` 输出检查；8189 未修改。
 
-2026-07-31 `TASK_053_pixal3d_texture_quality_and_source_folder_exports.md` 已完成：主 Pixal3D 工作流新增源图片输出上下文，源图 `foo.png` 会原子分配 `foo/`、再次生成分配 `foo_v2/`，几何诊断、贴图母版 GLB、GameReady GLB、碰撞体、Blender 工程、外部贴图、manifest、mesh report 和 export index 统一落在同一版本目录；没有源图上下文的旧工作流继续回退到 ComfyUI/output。新增“高模贴图（在线级）”档，贴图母版最多保留 650,000 三角面并保留 `*_textured_master.glb`、`*_textured_master.blend`、`*_geometry_master.blend` 和纹理目录，最终 GameReady 使用独立的智能降面预算，不覆盖高模母版：场景/模块 80,000、建筑/硬表面 60,000、地形/岩石 40,000、人物/角色 90,000、道具/武器 30,000 三角面；manifest 同时记录母版面数、游戏目标面数和 `smart_decimate_silhouette_preserving` 拓扑策略。8188 已重载并通过 object_info/API 回归，源目录 `foo/foo_v2` 分配器测试、已有 GLB GameReady 打包烟测、workflow contract、JSON 和 Python/Blender 编译均通过；8189 SPAR3D 未修改。当前未直接运行高模推理，需用户在界面选择“高模贴图（在线级）”进行真实显存/耗时/画质验证。
 
-2026-07-31 `TASK_052_pixal3d_detail_reconstruction_upgrade.md` 已完成：针对当前模型预览细节不足、开放诊断网格容易显示成镂空的问题，Pixal3D 的 NAF 缺失兜底升级为可回退的 `edge_interpolate_lr`，在空间插值基础上用低分辨率图像边缘引导细节残差；几何预览副本现在按“预览预算简化 → 重复面/非流形边清理 → 自适应封口”处理，并使用显式平滑法线和双面诊断材质；预览面数与最终交付面数分离，极限档为 150,000/90,000 三角面。1024 快速档和 1536 质量档均成功完成，最终清理回归报告为 18,865 顶点/19,906 三角面、0 boundary，Blender 5.2 实际导入数量一致，清理阶段的 CuMesh 拓扑报告为 `watertight=true`；源几何仍保留约 440 万顶点/1983 万三角面。8188 已重载新版代码，8189 SPAR3D 未修改。当前限制仍是 Windows 环境缺少与现有 Torch/CUDA 匹配的 NATTEN/libnatten，edge-guided 兜底不等同于官方训练 NAF；下一步应在匹配依赖后单独对比 NAF 实际细节收益。
 
-2026-07-31 `TASK_051_pixal3d_preview_precision_upgrade.md` 已完成：针对预览精度低的问题，NAF 缺失时改用空间插值特征兜底，不再简单复制低分辨率特征；原始诊断 GLB 增加显式平滑法线、双面材质和预览模式标记，并降低诊断材质亮度以避免细节过曝。8188 已重载并通过 1024 快速档与 1536/2K 高档实测，1536 档实际使用 `1536_cascade`、输出 44,174 三角面且无崩溃；8189 SPAR3D 未修改。当前限制仍是 Windows 环境缺少可用 CUDA NATTEN/libnatten，插值兜底不等同于官方训练 NAF；原始诊断网格也可能开放，最终质量以贴图后的封闭 GameReady GLB 和 mesh report 为准。
 
-2026-07-31 `TASK_050_pixal3d_source_master_and_textured_export_pipeline.md` 已完成：主流程现在按“Pixal3D 贴图结果 → 几何母版/贴图母版 → 最终 GameReady GLB”分层保存。每个资产会保留 `*_geometry_master.blend`、`*_textured_master.blend`、`*_textured_master.glb`、`textures/*.png`，再生成 `*_game_ready.glb`、manifest、网格报告和完整导出索引；索引会明确列出源母版、外部贴图、最终 GLB、动作和碰撞文件。Blender 5.2 实际打包回归通过，验证资产含 2 张外部 PNG 贴图；角色静态未绑定模式仍不生成动作和碰撞体，建筑/场景/地形/道具规则保持不变。8188 已重新加载新节点代码并通过 API 回归，8189 SPAR3D 未修改。当前限制是母版来自 Pixal3D 当前可用的贴图 GLB 导出阶段，不是原生 CuMesh/DCC 手工高模；后续可继续接入更高质量源格式。
 
-2026-07-31 `TASK_049_pixal3d_comfy_native_crash_stabilization.md` 已完成：定位到 8188 Pixal3D 贴图阶段在显存压力最高时执行 `image_cond_model.cpu()`，触发 Windows/PyTorch `c10.dll` 的 `0xc0000005` 原生访问冲突；新增贴图专用 `offload_image_cond=False`，贴图结束后由 `handle.offload()` 统一释放。质量测试 1（1536/2K，Prompt `e0a770dc-1460-4080-90be-bcb591e5f399`）和质量测试 2（1536/3K，Prompt `93fbce9b-d98b-42ad-85c5-cd42a981308a`）均完整生成 GLB、Blender 工程、manifest 和网格报告，分别耗时约 425.69 秒与 510.20 秒；两次均 `watertight=true`、0 boundary、0 non-manifold，修复后无新的访问冲突或相关 WER 事件。8188 保持 PID `36640`，独立 SPAR3D 8189 保持 PID `39216`；贴图阶段会暂时多占用条件模型显存，4K/极限档仍需谨慎逐级测试。
 
-2026-07-31 `TASK_048_pixal3d_character_style_variants.md` 已完成：主工作流人物生成预设现在提供两个版本，GameReady 继承并记录：`东方WOW（非Q版）`（默认，映射 `standard_v1`）和 `东方Q版（绑定优化）`（映射 `chibi_q_v1`）。8188 `/object_info/Pixal3DGamePreset` 已确认两个选项及默认值；标准静态包 `task046_wow_adaptive_v2`、Q 版 smoke 包 `task048_q_style_smoke` 和主预设驱动的 `task048_q_style_mainpreset_v2` manifest 映射通过，人物仍不生成碰撞体。可见模型风格仍由输入参考图决定，版本选择负责对应角色比例/骨架/动作元数据。
 
-2026-07-31 `TASK_046_pixal3d_closed_model_master_pipeline.md` 已完成：修复了 UV 展开后读取源拓扑造成的误报，最终质量门槛改为 UV 展开前的索引化 CuMesh 快照；主链路实际生成 `task046_wow_adaptive_v2` 的源拓扑为 0 boundary、0 non-manifold、`watertight=true`，UV seam 另存为渲染诊断。raw geometry 仍保留为诊断文件，GameReady 报告继承源拓扑门槛。
 
-2026-07-31 `TASK_047_spar3d_local_comfyui_workflow.md` 已完成 SPAR3D 独立对比流程：创建 `third_party/comfyui_spar3d/` 隔离 ComfyUI/Python 环境，使用 RTX 3060 12GB 的 `SPAR3D_LOW_VRAM=1`，独立服务端口为 8189，现有 Pixal3D 8188 流程保持不替换。官方 `SPAR3DLoader`、`SPAR3DSampler`、`SPAR3DSave`、`LoadImage` 节点已通过服务注册检查；官方工作流副本和 12GB 预设分别位于 `workflow/spar3d_example_official.json`、`workflow/spar3d_3060_12gb.json`，启动脚本和授权说明位于 `workflow/start_spar3d_comfyui.ps1`、`workflow/SPAR3D_LOCAL_SETUP.md`。Hugging Face 账户 `linlane` 已获授权并完成 7.33GB 模型下载。原生 Windows `uv_unwrapper` 和 `texture_baker` 在实际网格上触发访问冲突，已分别改用 `xatlas` 和 NumPy/PyTorch 兼容路径。512 纹理分辨率低显存真实推理成功，约 36 秒输出 526KB GLB：`C:\Users\peter\AppData\Local\Comfy-Desktop\ComfyUI-Shared\output\SPAR3D_validation_512_00001_.glb`，后续仍需 Blender/Godot 前台查看资产观感。
+2026-07-31 `TASK_047_spar3d_local_comfyui_workflow.md` 已完成 SPAR3D 独立流程：创建 `third_party/comfyui_spar3d/` 隔离 ComfyUI/Python 环境，使用 RTX 3060 12GB 的 `SPAR3D_LOW_VRAM=1`，独立服务端口为 8189。官方 `SPAR3DLoader`、`SPAR3DSampler`、`SPAR3DSave`、`LoadImage` 节点已通过服务注册检查；官方工作流副本和 12GB 预设分别位于 `workflow/spar3d_example_official.json`、`workflow/spar3d_3060_12gb.json`，启动脚本和授权说明位于 `workflow/start_spar3d_comfyui.ps1`、`workflow/SPAR3D_LOCAL_SETUP.md`。Hugging Face 账户 `linlane` 已获授权并完成 7.33GB 模型下载。原生 Windows `uv_unwrapper` 和 `texture_baker` 在实际网格上触发访问冲突，已分别改用 `xatlas` 和 NumPy/PyTorch 兼容路径。512 纹理分辨率低显存真实推理成功，约 36 秒输出 526KB GLB：`C:\Users\peter\AppData\Local\Comfy-Desktop\ComfyUI-Shared\output\SPAR3D_validation_512_00001_.glb`，后续仍需 Blender/Godot 前台查看资产观感。
 
-2026-07-31 `TASK_045_pixal3d_chibi_character_rig_optimization.md` 实现：用户确认新的 3～4 头身东方 Q 版 A-Pose 参考图适合转模和绑定；该阶段曾将主工作流临时设为 Q 版默认。Blender 新增 Q 版骨架比例、Q 版空间权重区域和 0.72 动作幅度收敛，manifest 记录 `character_style`、`rig_profile`、`motion_profile`；静态未绑定和手动绑定仍为显式选项，人物不生成碰撞 GLB。Q 版自动/静态/手动 Blender 导出、GLB 结构、工作流契约和 8188 API 回归通过；随后由 TASK_048 恢复 WOW 非 Q 版默认并保留双风格选择。
 
-2026-07-30 `TASK_041_pixal3d_quality_profile_ladder_and_linkage.md`：新增快速、平衡、质量测试 1、质量测试 2、质量优先和极限测试六档递进配置，统一覆盖 pipeline、形体/贴图步数、token、导出面数和贴图尺寸；主工作流默认从质量测试 1 开始。preset 现在也连接完整导出清单，GameReady UI、日志、manifest 和 `_export_index.json` 会记录实际解析参数，用于确认选项联动。当前需重启 ComfyUI 后端并按档位逐级生成验证，极限档可能触发 RTX 3060 12GB 显存不足。
 
-2026-07-30 `TASK_042_pixal3d_character_motion_fix.md` 已完成代码与验证：将 Pixal3D 程序动作升级为完整身体的 `procedural_validation_v2`，Walk/Run 各驱动 21 个骨骼并保持原地循环，Attack 驱动 13 个骨骼；修复 Blender 5.2 F-Curve 外推枚举兼容问题；保留 `ACT_*` 并新增 Godot `idle/walk/run/attack/...` 别名；manifest 增加动作诊断、根骨位移和绑定状态。GameReady 新增“自动绑定（逐网格）/手动绑定（只生成 Blender 工程）”选项：手动模式输出 `*_manual_bind.glb`、`*_project.blend` 并设置 `manual_binding_required=true`，不伪造自动权重结果。自动和手动新包均已通过 Blender 导出、GLB 重导入和 Godot 4.7.1 无界面动作读取检查，10 个运行时动作均存在且包含动画轨道；自动包仍有一个网格使用空间权重兜底，因此 `motion_ready=false`，需用户前台检查或在手动模式刷权重。修改后的 ComfyUI 自定义节点需要重启后端后才会显示新绑定选项。
 
 2026-07-31 `TASK_042` 追加验证：攻击准备/命中/回收姿势已降低过大的侧向翻转并增加右臂前伸，走路/跑步关键姿势的画面抽查通过；最新自动包与手动绑定包均通过 Godot 4.7.1 GLB 动画轨道回归和 World Editor 资产导入回归。当前不再继续扩大程序动作设计，最终武器跟手、服装穿插和动作观感以用户在 Preview3D/Godot 前台确认及手动权重修正为准。
 
-2026-07-31 `TASK_043_pixal3d_extreme_visual_quality_upgrade.md` 实现：新增“极限测试 A（保细节）/B（贴图增强）/C（综合增强）”三个高质量对比档。A/B/C 均关闭 remesh 以保留原始网格细节，B/C 分别提高贴图采样步数与贴图引导强度；GameReady manifest 和 `_export_index.json` 现在记录 `guidance`、`texture_guidance`、`remesh` 及 `detail_strategy`。已通过 Python 编译、工作流 JSON 解析、契约测试和 8188 后端接口回归；仍需用户用同一参考图按 A→B→C 逐档做前台视觉确认。
 
-2026-07-31 `TASK_044_pixal3d_static_character_glb_and_static_collisions.md` 实现：主工作流默认切换为“不绑定骨骼（仅 GLB）+不生成动作”。人物交付不创建 Armature、不写入自动权重、不生成动作和 collision GLB，manifest 标记 `static_unbound`、`manual_binding_required=true`、`collision_mode=none`；建筑、场景、地形和道具仍默认生成 `auto_box` 碰撞体。自动绑定与手动绑定选项保留为显式高级模式。静态人物 GLB 与静态资源碰撞体均已通过 Blender 实际交付回归。
 
-2026-07-30 `TASK_040_pixal3d_quality_and_character_animation.md` 第一轮实现：主 Pixal3D 工作流切换为质量优先测试档，启用 1536 cascade、16/18 步、65536 token、60000 面预算和 4096 贴图；保留 3060 12GB 平衡档作为回退。Blender 角色绑定改为按网格独立尝试自动/包络权重，失败对象才使用区域约束空间权重，并输出部分兜底诊断；动作接口和输出合同保持不变。当前仍需用户重启 ComfyUI 后重新生成并在 Blender/Preview3D 检查动作质量。
 
-2026-07-30 已完成 `TASK_039_pixal3d_candidate_label_default.md` 代码修改：确认 `candidate_label` 是固定字符串 `单模型`，截图中的 `true` 实际属于 `force_offload`；已将 Image To Geometry 的 `force_offload` 默认值和主工作流保存值改为 `false`，并补充契约测试。修改后的自定义节点仍需重启 ComfyUI 后端，已打开的旧工作流需要重新加载。
 
-2026-07-30 已完成 `TASK_038_pixal3d_main_workflow_actions_and_export.md` 第一轮实现：修正主工作流默认停在“模型后停止”导致的贴图、游戏 GLB 和动作不生成问题；人物默认执行自动贴图与完整动作包，最终 GameReady GLB 已连接到主预览节点，追加动作工作流也增加更新后模型预览。新增 `Pixal3DExportPackageIndex`，为模型、静态碰撞、可编辑 Blender 工程、Manifest、动作列表和输出目录生成完整导出索引 JSON；空白 `project_name` 会按输入 GLB 生成唯一输出目录，避免覆盖。工作流契约测试、JSON 解析、Python 编译、节点直接加载和临时导出索引测试均通过；修改后的自定义节点仍需重启 ComfyUI 后端后才会加载。
 
 项目当前状态记录
 
-更新时间：2026-07-31
+更新时间：2026-08-02
 
 当前阶段：Pre-Alpha（设计初始化与技术原型阶段）
 
@@ -168,9 +562,8 @@
 
 2026-07-30 已完成 `TASK_037_confirm_hybrid_art_direction.md`：用户确认 A 方案人物与 C 方案建筑/地形的混合美术基调。混合参考图已保存至 `assets/generated/concept/qingxi_village_style_baseline_a_character_c_environment_01.png`，并记录 Prompt；`docs/ART_GUIDE.md` 已更新至 v2.4，`docs/AI_PROMPT_STANDARD.md` 已更新至 v1.5。该图为 `confirmed_style_baseline`，只用于风格与资源拆分参考，不是运行时最终资源。下一步仍需制作低成本角色、建筑和地形 `validation` 资源，在固定约 45° 镜头下验证比例、接地、材质尺度、碰撞、遮挡、导航和战斗可读性。
 
-2026-07-30 已完成 `TASK_038_character_model_conversion_validation.md`：生成单角色 A-Pose 图生 3D 验证参考图 `assets/generated/validation/characters/qingxi_warrior_a_pose_validation_01.png`，并记录 Prompt。该图用于 Pixal3D/单图 Image-to-Geometry 的首轮形体测试，尚未转模、导出 GLB 或接入 Godot，资源状态保持 `validation`。
+2026-07-30 已完成 `TASK_038_character_model_conversion_validation.md`：生成单角色 A-Pose 图生 3D 验证参考图 `assets/generated/validation/characters/qingxi_warrior_a_pose_validation_01.png`，并记录 Prompt。该图用于单图转 3D 的首轮形体测试，尚未转模、导出 GLB 或接入 Godot，资源状态保持 `validation`。
 
-2026-07-30 已建立 Pixal3D 游戏资产生产工作流交接包，文件位于 `workflow/`：主工作流支持单模型、模型后停止/自动贴图、游戏 GLB、人物动作包和静态碰撞；独立追加动作工作流支持在不重新建模的情况下扩展角色动作；`workflow/PIXAL3D_GAME_ASSET_WORKFLOW.md` 记录 ComfyUI、Pixal3D、本机 Blender、模型路径、输出合同和 Godot 接入回归项。当前工作流已在 ComfyUI/Blender 环境完成静态资产、人物资产和追加动作节点验证；Godot 侧的 GLB 复制、动作名称映射、碰撞场景包装和 Asset Metadata 正式登记仍需后续接入，生成资产默认保持 `validation`。
 
 2026-07-30 已登记 MMORPG World Editor 平台扩展架构提案 `TASK_027_world_editor_platform_expansion.md`，新增 `docs/WORLD_EDITOR_ARCHITECTURE.md`。本提案将 WorldData v2 底座、Terrain、Asset Metadata、Prefab/Blueprint、Gameplay Layer、外部规则生成、AI World Designer、World Streaming 和地图验证拆为 `TASK_028`～`TASK_035`，并规定 `WorldData v1` 兼容读取、WorldData v2 分层契约、256m Chunk 复用、PackedScene 引用和 AI JSON 白名单边界。后续已按子任务开始实现数据基础；正式村庄场景仍未被修改，完整编辑器闭环也尚未完成。
 
@@ -418,13 +811,14 @@
 - 已继续通过 Blender MCP 完成起始村镇基础资产集：地形、牌坊、石桥、水井、灯笼、竹丛和树木，共 7 项独立 GLB；房屋 A 另有独立 `.blend`/`.glb` 与 manifest，已保存原有 Blender 总资产库。
 - 已新增 10 项扩展固定资产：扩展地形、草地、流水、池塘、木桥、住宅 B、茶馆、仓房、祠堂和芦苇；每项均有独立 `.blend`/`.glb` 路径，并写入 `expanded_village_asset_manifest.json`。
 - 已新增玩家验证资产：`CN_Player_Warrior_Brute_A.blend`、`CN_Player_Warrior_Brute_A.glb`、`player_character_asset_manifest.json` 和正面/行走预览；角色含 19 根骨骼、项目自有 `idle`/`walk` 动画，定位为东方重甲蛮力型战士，资产状态为 `validation`。
-- 已新增单图转 3D 验证参考图：`assets/generated/validation/characters/qingxi_warrior_a_pose_validation_01.png`；该图采用全身 A-Pose、纯色背景和可分离轮廓，供 Pixal3D 首轮形体测试使用，尚未转模或替换现有玩家 GLB。
+- 已新增单图转 3D 验证参考图：`assets/generated/validation/characters/qingxi_warrior_a_pose_validation_01.png`；该图采用全身 A-Pose、纯色背景和可分离轮廓，供首轮形体测试使用，尚未转模或替换现有玩家 GLB。
 - 已归档 Quaternius Universal Animation Library Standard 的本地 CC0 包作为后续动作重定向参考；当前玩家不依赖外部动画运行。
 - 已补齐村镇资产的独立 Blender 源文件索引：现有基础资产、扩展资产共 18 个独立 `.blend` 源文件，树木、竹丛、灯笼、房屋和水系模型均可单独打开、修改和重新导出。
 - 已在 Godot 扩展主场景中实例化原有住宅、牌坊、石桥、水井、灯笼、竹丛和树木，以及新增建筑、水系、草地、池塘和木桥，并建立扩展场景的地面/建筑/桥梁/水系碰撞代理。
 - `TASK_004` 与 `docs/MAP_ASSET_PIPELINE.md` 现在作为当前 3D 模块化地图生产合同保留；旧 2D/2.5D 验证包和运行时资源已删除。
 - 资源制作和整理进度暂时领先于玩法闭环进度；正式资源不得沿用 Q 版或非中国元素方向。
 - 已确认最终美术资源生产前必须先制作简单 `validation` 资源，逐项验证 Idle、Walk/Run、Attack、Skill、Hit、Down/Death 的关键姿态、动作过渡、帧布局、方向、脚底锚点、比例、碰撞、遮挡和游戏内可读性；只有全部必需动作通过并经用户确认验证结果后，才允许生成 `final` 最终资源。
+- 已登记 TASK_077 高模源到 GameReady/LOD 的批量优化规则：高模源可按约 `1m` 面留档，游戏版按资源类别降面、压缩贴图并生成 LOD，源文件、游戏版、manifest、mesh report 和 export index 分层保存。
 - 资源来源、生成记录和商业使用条款仍需在正式发布前单独确认。
 
 当前混合美术基调已经由用户确认，但资源生产尚未最终定稿，仍需实机验证和进一步细化：
@@ -557,6 +951,7 @@
 3. 将静态装备扩展为最小装备槽、属性计算、获得/奖励和保存，并记录装备前后战斗差异。
 4. 完成 3D 目标架构拆解，明确 `Node3D`、`CharacterBody3D`、`Camera3D`、碰撞、导航和遮挡迁移任务。
 5. 用户确认扩展村镇的镜头、比例、水系层次和资产组合后，继续 `TASK_004` 约定的 3D 模块化素材生产，制作低成本地图/动作 `validation` 资源，最后才进入 WOW 风格、仅使用中国元素的最终美术生产。`docs/DEVELOPMENT_PLAN.md` 仍按约定暂缓更新。
+6. 用户提供高模源资源后，先执行 `TASK_077` 的源资产扫描和第一批 GameReady/LOD 转换，完成 Godot 导入、固定 45° 镜头和角色动作/武器挂点验证，再扩大批处理范围。
 
 在设计确认之前，不建议进入大规模 NPC、装备、多职业、存档或新地图开发；当前背包和任务管理只保持最小验证范围。
 
@@ -578,13 +973,14 @@
 | 真人模型战斗动作 | 首轮实现完成，待用户前台审核 | `TASK_022` 已接入攻击前冲、防御姿态、受击、倒地和逃跑演示；当前为 validation 表现编排，正式骨骼动作资源后置 |
 | Mixamo 男女性动作库 | validation 已完成，待当前角色重定向与用户前台确认 | `TASK_054` 基础库 + `TASK_056` 扩展库：Peasant Man/Peasant Girl 各 16 个 action-only 动作，含远程射击、盾牌攻击/防御、蓄力攻击/施法和重攻击；扩展库为 `mixamo_action_library_expanded.blend`，未覆盖现有 19 骨骼玩家资产 |
 | 人物系统/成长 | 探索验证切片已接入 | `PlayerCharacterData`、`PlayerCharacterState`、`PlayerCharacterSystem`、C 键人物面板、经验/等级/铜钱/基础属性成长已接入；尚未同步战斗和存档 |
-| 美术设计 | 混合风格基调已确认，资源待实机验证 | ART_GUIDE v2.4 已记录 A 方案东方 WOW 风格人物、C 方案模块化手绘低多边形建筑/地形、固定约 45° 摄像机、3D 比例、纯中国元素、逐动作验证和模块化地图生产合同 |
+| 美术设计 | 混合风格基调已确认，资源待实机验证 | ART_GUIDE v2.6 已记录 A 方案东方 WOW 风格人物、C 方案模块化手绘低多边形建筑/地形、固定约 45° 摄像机、3D 比例、纯中国元素、逐动作验证、高模源到 GameReady/LOD 分层和模块化地图生产合同 |
+| 高模源批量优化 | 首批扫描、GameReady LOD0 和树木/流水结构化验证输出已完成 | TASK_077/TASK_078/TASK_082 已规定并执行同目录 source_1m_glb/source_glb/game_ready_glb/reports 分层；22 个源 GLB、22 个原始 LOD0 输出和 21 个结构化树木/流水 LOD 输出均已登记，仍待前端视觉验收 |
 | 系统架构 | 核心边界已确认，3D 表现层待迁移 | SYSTEM_ARCHITECTURE v1.3 已确定四层架构、五人队伍、BattleSession、统一指令结算、数据分层、固定 Camera3D、独立 3D 战斗表现层和未来联网控制器边界，尚未按目标架构重构代码 |
 | 内容数据库 | 首轮索引已更新 | GAME_CONTENT_DATABASE v1.4 已登记探索人物、3 个验证 NPC、1 个 prototype 战斗入口、1 条 prototype 任务和 2 个 prototype 物品；正式 NPC、任务链、装备和剧情仍后置 |
 | 编码规范 | 基线已确认 | CODING_STANDARD v1.2 已确定依赖方向、数据分层、3D 表现层边界、战斗编码边界、错误处理、测试要求和 AI 修改流程，旧原型暂不强制重构 |
-| AI 协作提示词 | 混合风格 3D 资源验证流程已确认 | AI_PROMPT_STANDARD v1.5 已确定 A 方案东方 WOW 风格人物、C 方案模块化手绘低多边形建筑/地形的 Prompt 方向，以及逐动作姿态与播放过渡验证、先 validation 后 final 的实机验证闭环 |
+| AI 协作提示词 | 混合风格 3D 资源与高模分层流程已确认 | AI_PROMPT_STANDARD v1.9 已确定 A 方案东方 WOW 风格人物、C 方案模块化手绘低多边形建筑/地形的 Prompt 方向，以及高模源→GameReady/LOD validation→final、逐动作姿态与播放过渡验证闭环 |
 | 版本管理 | Git 已初始化并推送，持续追踪 | VERSION_CONTROL v1.4 已记录 `main`、远程仓库、提交规则、动作验证矩阵、validation/final 资源版本、用户确认节点、实机测试和安全回滚规则 |
-| AI 团队管理 | WOW 风格 3D 方向与动作验证流程已确认 | AI_GAME_STUDIO_MANAGER v1.5 已同步角色职责、用户决策权、OpenCode/Codex 分工、WOW 风格纯中国元素基线、逐动作验证门槛、任务流程、后台调试默认方式和前台测试授权规则 |
+| AI 团队管理 | WOW 风格 3D 方向与高模批量资源流程已确认 | AI_GAME_STUDIO_MANAGER v1.8 已同步角色职责、用户决策权、OpenCode/Codex 分工、WOW 风格纯中国元素基线、逐动作验证门槛、高模源到 GameReady/LOD 分层、任务流程、后台调试默认方式和前台测试授权规则 |
 | 首轮战斗任务 | 开发中 | `TASK_001_five_member_battle_prototype.md` 已完成架构审核和 Codex 代码审核，规则层、数据层与占位 UI 第一切片已接入，后台规则/边界/旧场景回归通过，仍待用户操作确认和简单 validation 美术资源验证 |
 | 村庄镜头布局任务 | 已删除旧 2D 任务 | 旧 `TASK_002` 已随 2D 场景、地图数据和生产脚本一并删除；当前镜头由 `starting_village.tscn` 的固定 `Camera3D` 管理 |
 | 村庄参考图复刻任务 | 已删除旧 2D 任务 | 旧 `TASK_003` 及其参考图复刻运行时数据已删除；保留概念图仅作非运行时 3D 风格参考 |

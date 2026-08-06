@@ -1,0 +1,112 @@
+{
+  "contract_schema": "mmorpg_asset_request_texture_semantics_v1",
+  "contract_version": 1,
+  "task_id": "TASK_105",
+  "asset_id": "pipeline.asset_processor.texture_semantics.v1",
+  "display_name": "Asset Processor texture semantic regression fixture",
+  "source_dir": "res://data/asset_pipeline/contracts/TASK_105/fixtures/",
+  "hunyuan_option": "5万",
+  "profile": "prop",
+  "lod_triangles": {
+    "lod0": 50000,
+    "lod1": 20000,
+    "lod2": 8000
+  },
+  "dimensions_m": [
+    8.0,
+    4.0,
+    2.5
+  ],
+  "skeleton_id": "none",
+  "actions": [],
+  "texture_semantics": [
+    {
+      "path": "fixture_base_color.png",
+      "role": "base_color",
+      "color_space": "srgb",
+      "allowed_formats": [
+        "PNG",
+        "WebP_after_visual_gate"
+      ],
+      "lossless_required": false
+    },
+    {
+      "path": "fixture_emission.png",
+      "role": "emission",
+      "color_space": "srgb",
+      "allowed_formats": [
+        "PNG",
+        "WebP_after_visual_gate"
+      ],
+      "lossless_required": false
+    },
+    {
+      "path": "fixture_normal.png",
+      "role": "normal",
+      "color_space": "linear",
+      "normal_convention": "tangent_space_open_gl",
+      "allowed_formats": [
+        "PNG"
+      ],
+      "lossless_required": true
+    },
+    {
+      "path": "fixture_roughness.png",
+      "role": "roughness",
+      "color_space": "linear",
+      "allowed_formats": [
+        "PNG"
+      ],
+      "lossless_required": true
+    },
+    {
+      "path": "fixture_metallic_roughness.png",
+      "role": "metallic_roughness",
+      "color_space": "linear",
+      "channel_packing": {
+        "roughness": "G",
+        "metallic": "B"
+      },
+      "allowed_formats": [
+        "PNG"
+      ],
+      "lossless_required": true
+    },
+    {
+      "path": "fixture_ao_mask_height.png",
+      "role": "mask",
+      "color_space": "linear",
+      "allowed_formats": [
+        "PNG"
+      ],
+      "lossless_required": true
+    },
+    {
+      "path": "fixture_transparent_cutout.png",
+      "role": "transparent_cutout",
+      "color_space": "linear",
+      "allowed_formats": [
+        "PNG"
+      ],
+      "lossless_required": true
+    }
+  ],
+  "camera_profile": {
+    "id": "fixed_45_degree_oblique",
+    "projection": "perspective",
+    "horizontal_heading_degrees": 45,
+    "downward_pitch_degrees": 35,
+    "fov_degrees": 35,
+    "evidence": "near_far_comparison_screenshot"
+  },
+  "acceptance_questions": [
+    "Normal and data maps remain lossless and import as linear data with the declared channel packing.",
+    "Base Color and Emission retain acceptable color and edge detail; any WebP output is explicitly visually approved.",
+    "Unknown semantic roles block promotion to completed and remain review_required.",
+    "The read-only source directory is unchanged and the report records role, format, color space, mipmap, and Godot import evidence."
+  ],
+  "asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
+  "expected_output_dir": "res://Assets_Game/TASK_105/",
+  "source_read_only": true,
+  "status": "planned"
+}

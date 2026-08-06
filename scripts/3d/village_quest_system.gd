@@ -4,10 +4,10 @@ class_name VillageQuestSystem
 ## Compatibility adapter that registers the current village quest with the
 ## generic QuestManager while preserving the existing scene node name.
 
-const QUEST_ID := "quest.qingxi.field_request_01"
+const QUEST_ID := "quest.sanhe_market.field_request_01"
 const QUEST_TITLE := "田边的求助"
-const ELDER_NPC_ID := "npc.qingxi.village_elder"
-const FIELD_KEEPER_NPC_ID := "npc.qingxi.field_keeper"
+const ELDER_NPC_ID := "npc.sanhe_market.market_elder"
+const FIELD_KEEPER_NPC_ID := "npc.sanhe_market.field_keeper"
 const SMALL_TONIC_ID := "item.consumable.small_tonic"
 const REWARD_EXPERIENCE := 120
 const REWARD_GOLD := 20

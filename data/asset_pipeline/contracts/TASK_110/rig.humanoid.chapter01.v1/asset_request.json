@@ -1,0 +1,190 @@
+{
+  "contract_schema": "mmorpg_asset_request_skeleton_action_base_v1",
+  "contract_version": 2,
+  "task_id": "TASK_110",
+  "contract_status": "in_progress",
+  "status": "in_progress",
+  "asset_id": "rig.humanoid.chapter01.v1",
+  "content_id": "character.player_avatar",
+  "display_name": "第一章标准人形骨骼合同 V1（真实骨骼 + canonical alias 登记）",
+  "source_dir": "res://Assets_RAW/Source_GLB/",
+  "source_glb_path": "res://Assets_RAW/Source_GLB/TASK_107_fixed_outfit_player_a.glb",
+  "source_glb_filename": "TASK_107_fixed_outfit_player_a.glb",
+  "source_status": "cross_task_reuse_accepted_t107_master_read_only",
+  "reference_image_path": "res://Assets_RAW/Source_Images/TASK_107_fixed_outfit_player_a.png",
+  "reference_image_status": "reuse_t107_t_pose_reference_for_bone_contract",
+  "hunyuan_option": "5万",
+  "processing_profile": "character_humanoid",
+  "source_face_budget": 50000,
+  "lod_triangles": {
+    "lod0": 35000,
+    "lod1": 18000,
+    "lod2": 7000
+  },
+  "lod_simplification_method": "rig_safe_character_preserve",
+  "dimensions_m": [
+    0.876463,
+    1.17129,
+    0.22513
+  ],
+  "target_dimensions_m": [
+    1.272091,
+    1.7,
+    0.326752
+  ],
+  "height_m": 1.7,
+  "height_tolerance_m": 0.05,
+  "shoulder_width_m": 0.45,
+  "full_bounds_policy": "height_first_preserve_source_width_depth_ratio",
+  "foot_ground_y": 0.0,
+  "skeleton_id": "rig.humanoid.chapter01.v1",
+  "skeleton_root_bone": "root.x",
+  "skeleton_bone_count": 68,
+  "skin_count": 1,
+  "bone_naming_policy": "real_source_joint_names_only_no_invented_names",
+  "no_hips_bone_present": true,
+  "hips_compatibility_note": "源骨骼不含 Hips/pelvis 同名关节；禁止虚构 Hips。需要髋部引用时使用真实骨骼 spine_01.x（髋腰区域）或 root.x（全局根），并登记语义说明。",
+  "canonical_bone_aliases": {
+    "Root": {
+      "target": "root.x",
+      "kind": "bone",
+      "verified": true,
+      "semantic": "全局根节点，脚本/代码默认根引用"
+    },
+    "LeftHand": {
+      "target": "hand.l",
+      "kind": "bone",
+      "verified": true,
+      "semantic": "左手挂点骨骼（武器主挂点）"
+    },
+    "RightHand": {
+      "target": "hand.r",
+      "kind": "bone",
+      "verified": true,
+      "semantic": "右手挂点骨骼（武器/法器备选）"
+    },
+    "Back": {
+      "target": "spine_02.x",
+      "kind": "bone",
+      "verified": true,
+      "semantic": "背部挂点骨骼"
+    },
+    "Waist": {
+      "target": "spine_01.x",
+      "kind": "bone",
+      "verified": true,
+      "semantic": "髋腰区域真实骨骼；源无 pelvis，腰挂点使用 spine_01.x（备选 root.x）"
+    },
+    "Head": {
+      "target": "head.x",
+      "kind": "bone",
+      "verified": true,
+      "semantic": "头部骨骼"
+    },
+    "Neck": {
+      "target": "neck.x",
+      "kind": "bone",
+      "verified": true,
+      "semantic": "颈部骨骼"
+    }
+  },
+  "bone_alias_validation": {
+    "policy": "validator_must_read_source_skin_joints_and_verify_every_alias_target",
+    "empty_field_is_not_validation": true,
+    "not_required_alias_notes": [
+      "Root、Hips、LeftHand、RightHand、Back、Waist 在源 GLB 中不存在同名关节（已读取 skin joints 确认）。",
+      "canonical_bone_aliases 的 target 必须是 skin joints 中真实存在的关节名，否则合同校验失败。"
+    ]
+  },
+  "game_mount_points": {
+    "policy": "game_mount_id_maps_to_real_bone_via_bone_attachment",
+    "mounts": [
+      {
+        "mount_id": "LeftHand",
+        "bone": "hand.l",
+        "bone_attachment": "BoneAttachment3D",
+        "priority": "primary",
+        "verified": true
+      },
+      {
+        "mount_id": "Back",
+        "bone": "spine_02.x",
+        "bone_attachment": "BoneAttachment3D",
+        "priority": "secondary",
+        "verified": true
+      },
+      {
+        "mount_id": "Waist",
+        "bone": "spine_01.x",
+        "bone_attachment": "BoneAttachment3D",
+        "priority": "secondary",
+        "verified": true
+      }
+    ],
+    "note": "游戏挂点 ID 与真实骨骼名分离；运行时通过 BoneAttachment3D 把挂点 ID 映射到真实骨骼，禁止在模型上创建同名假骨骼。"
+  },
+  "root_motion_policy": "root_stable_no_character_drift",
+  "foot_ground_policy": "zero_foot_ground_y_no_slide",
+  "actions": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "skill",
+    "hit",
+    "down"
+  ],
+  "action_aliases": {
+    "idle": [
+      "idle_Slot",
+      "idle_remap_Slot 1"
+    ],
+    "walk": [
+      "walk_Slot",
+      "walk_remap_Slot 1"
+    ],
+    "run": [
+      "run_Slot",
+      "run_remap_Slot 1"
+    ],
+    "attack": [
+      "attack_Slot",
+      "attack_remap_Slot 1"
+    ],
+    "skill": [
+      "cast_Slot",
+      "cast_remap_Slot 1"
+    ],
+    "hit": [
+      "hit_Slot",
+      "hit_remap_Slot 1"
+    ],
+    "down": [
+      "death_Slot",
+      "death_remap_Slot 1"
+    ]
+  },
+  "texture_semantics": [
+    "base_color_srgb",
+    "normal_linear_lossless",
+    "roughness_metallic_ao_orm_linear_lossless"
+  ],
+  "camera_profile": {
+    "exploration": "fixed_45_degree_oblique",
+    "battle": "fixed_45_degree_oblique_battle"
+  },
+  "acceptance_questions": [
+    "canonical alias 的每个目标骨骼是否都在源 skin joints 中真实存在（validator 已读取验证，非仅字段非空）？",
+    "骨骼合同是否未虚构 Hips/Root 等源中不存在的同名骨骼？",
+    "游戏挂点 ID（LeftHand/Back/Waist）是否通过 BoneAttachment3D 映射到真实骨骼并跟随动画？",
+    "骨骼、权重、根运动、脚底偏移是否未被处理管线静默删除？",
+    "固定斜俯视镜头下根节点稳定、脚不滑地、轮廓可读？"
+  ],
+  "asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
+  "expected_output_dir": "res://Assets_Game/TASK_110/",
+  "source_read_only": true,
+  "variants_allowed": false,
+  "model_generation_by_codex": false,
+  "execution_gate": "in_progress",
+  "user_action": "无用户操作：本任务复用已验收的 TASK_107 只读源，不要求生成或投放新模型。"
+}

@@ -109,7 +109,6 @@
 | 后段 | [枯蝗荒原](maps/map.chapter01.withered_locust_waste.md) | 三方交界、野外冲突和副本前置 |
 | 副本内 | [枯蝗祭坛战斗区](maps/map.chapter01.withered_locust_altar_arena.md) | 独立战斗场景验证和正式副本战斗空间 |
 
-[青溪村验证地图](maps/map.misty_valley_village_v2.md) 是技术验证场景，不等同于正式三河集。
 
 ## 九、开放世界任务脉络
 

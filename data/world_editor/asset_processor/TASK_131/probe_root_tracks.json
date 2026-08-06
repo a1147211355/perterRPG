@@ -1,0 +1,504 @@
+{
+	"actions": {
+		"attack": {
+			"duration_seconds": 2.433,
+			"other_track_type_counts": {
+				"1": 68,
+				"2": 68,
+				"3": 68
+			},
+			"root_tracks": {
+				"1": {
+					"first_time": 0.0,
+					"first_value": [
+						-0.0167,
+						0.407,
+						0.0144
+					],
+					"key_count": 71,
+					"last_time": 2.433,
+					"last_value": [
+						-0.0167,
+						0.407,
+						0.0144
+					],
+					"max_x": 0.1194,
+					"max_y": 0.4315,
+					"max_z": 0.1045,
+					"min_x": -0.0289,
+					"min_y": 0.3105,
+					"min_z": -0.0393,
+					"track_index": 0,
+					"track_type": 1
+				},
+				"2": {
+					"first_time": 0.0,
+					"key_count": 80,
+					"last_time": 2.433,
+					"track_index": 1,
+					"track_type": 2,
+					"value_kind": "non_vector3"
+				},
+				"3": {
+					"first_time": 0.0,
+					"first_value": [
+						1.0,
+						1.0,
+						1.0
+					],
+					"key_count": 1,
+					"last_time": 0.0,
+					"last_value": [
+						1.0,
+						1.0,
+						1.0
+					],
+					"max_x": 1.0,
+					"max_y": 1.0,
+					"max_z": 1.0,
+					"min_x": 1.0,
+					"min_y": 1.0,
+					"min_z": 1.0,
+					"track_index": 2,
+					"track_type": 3
+				}
+			},
+			"source_animation": "attack_remap_Slot 1",
+			"track_count": 207
+		},
+		"down": {
+			"duration_seconds": 3.067,
+			"other_track_type_counts": {
+				"1": 68,
+				"2": 68,
+				"3": 68
+			},
+			"root_tracks": {
+				"1": {
+					"first_time": 0.0,
+					"first_value": [
+						0.0005,
+						0.5298,
+						0.0011
+					],
+					"key_count": 70,
+					"last_time": 3.067,
+					"last_value": [
+						0.2937,
+						-0.1679,
+						-0.9272
+					],
+					"max_x": 0.3756,
+					"max_y": 0.538,
+					"max_z": 0.0012,
+					"min_x": 0.0005,
+					"min_y": -0.1679,
+					"min_z": -0.9281,
+					"track_index": 0,
+					"track_type": 1
+				},
+				"2": {
+					"first_time": 0.0,
+					"key_count": 86,
+					"last_time": 3.067,
+					"track_index": 1,
+					"track_type": 2,
+					"value_kind": "non_vector3"
+				},
+				"3": {
+					"first_time": 0.0,
+					"first_value": [
+						1.0,
+						1.0,
+						1.0
+					],
+					"key_count": 1,
+					"last_time": 0.0,
+					"last_value": [
+						1.0,
+						1.0,
+						1.0
+					],
+					"max_x": 1.0,
+					"max_y": 1.0,
+					"max_z": 1.0,
+					"min_x": 1.0,
+					"min_y": 1.0,
+					"min_z": 1.0,
+					"track_index": 2,
+					"track_type": 3
+				}
+			},
+			"source_animation": "death_remap_Slot 1",
+			"track_count": 207
+		},
+		"hit": {
+			"duration_seconds": 1.867,
+			"other_track_type_counts": {
+				"1": 68,
+				"2": 68,
+				"3": 68
+			},
+			"root_tracks": {
+				"1": {
+					"first_time": 0.0,
+					"first_value": [
+						-0.0164,
+						0.0567,
+						0.0106
+					],
+					"key_count": 54,
+					"last_time": 1.867,
+					"last_value": [
+						-0.0164,
+						0.0567,
+						0.0106
+					],
+					"max_x": -0.0089,
+					"max_y": 0.0862,
+					"max_z": 0.0937,
+					"min_x": -0.1212,
+					"min_y": 0.0561,
+					"min_z": -0.0069,
+					"track_index": 0,
+					"track_type": 1
+				},
+				"2": {
+					"first_time": 0.0,
+					"key_count": 61,
+					"last_time": 1.867,
+					"track_index": 1,
+					"track_type": 2,
+					"value_kind": "non_vector3"
+				},
+				"3": {
+					"first_time": 0.0,
+					"first_value": [
+						1.0,
+						1.0,
+						1.0
+					],
+					"key_count": 1,
+					"last_time": 0.0,
+					"last_value": [
+						1.0,
+						1.0,
+						1.0
+					],
+					"max_x": 1.0,
+					"max_y": 1.0,
+					"max_z": 1.0,
+					"min_x": 1.0,
+					"min_y": 1.0,
+					"min_z": 1.0,
+					"track_index": 2,
+					"track_type": 3
+				}
+			},
+			"source_animation": "hit_remap_Slot 1",
+			"track_count": 207
+		},
+		"idle": {
+			"duration_seconds": 8.367,
+			"other_track_type_counts": {
+				"1": 68,
+				"2": 68,
+				"3": 68
+			},
+			"root_tracks": {
+				"1": {
+					"first_time": 0.0,
+					"first_value": [
+						0.0056,
+						0.5682,
+						0.0149
+					],
+					"key_count": 24,
+					"last_time": 8.367,
+					"last_value": [
+						0.0056,
+						0.5682,
+						0.0149
+					],
+					"max_x": 0.0065,
+					"max_y": 0.5689,
+					"max_z": 0.0225,
+					"min_x": -0.0012,
+					"min_y": 0.5666,
+					"min_z": 0.0133,
+					"track_index": 0,
+					"track_type": 1
+				},
+				"2": {
+					"first_time": 0.0,
+					"key_count": 56,
+					"last_time": 8.367,
+					"track_index": 1,
+					"track_type": 2,
+					"value_kind": "non_vector3"
+				},
+				"3": {
+					"first_time": 0.0,
+					"first_value": [
+						1.0,
+						1.0,
+						1.0
+					],
+					"key_count": 1,
+					"last_time": 0.0,
+					"last_value": [
+						1.0,
+						1.0,
+						1.0
+					],
+					"max_x": 1.0,
+					"max_y": 1.0,
+					"max_z": 1.0,
+					"min_x": 1.0,
+					"min_y": 1.0,
+					"min_z": 1.0,
+					"track_index": 2,
+					"track_type": 3
+				}
+			},
+			"source_animation": "idle_remap_Slot 1",
+			"track_count": 207
+		},
+		"run": {
+			"duration_seconds": 0.767,
+			"other_track_type_counts": {
+				"1": 68,
+				"2": 68,
+				"3": 68
+			},
+			"root_tracks": {
+				"1": {
+					"first_time": 0.0,
+					"first_value": [
+						0.0023,
+						0.3879,
+						0.0172
+					],
+					"key_count": 23,
+					"last_time": 0.767,
+					"last_value": [
+						0.0023,
+						0.3879,
+						0.0172
+					],
+					"max_x": 0.02,
+					"max_y": 0.4395,
+					"max_z": 0.032,
+					"min_x": 0.0023,
+					"min_y": 0.3688,
+					"min_z": -0.0734,
+					"track_index": 0,
+					"track_type": 1
+				},
+				"2": {
+					"first_time": 0.0,
+					"key_count": 24,
+					"last_time": 0.767,
+					"track_index": 1,
+					"track_type": 2,
+					"value_kind": "non_vector3"
+				},
+				"3": {
+					"first_time": 0.0,
+					"first_value": [
+						1.0,
+						1.0,
+						1.0
+					],
+					"key_count": 1,
+					"last_time": 0.0,
+					"last_value": [
+						1.0,
+						1.0,
+						1.0
+					],
+					"max_x": 1.0,
+					"max_y": 1.0,
+					"max_z": 1.0,
+					"min_x": 1.0,
+					"min_y": 1.0,
+					"min_z": 1.0,
+					"track_index": 2,
+					"track_type": 3
+				}
+			},
+			"source_animation": "run_remap_Slot 1",
+			"track_count": 207
+		},
+		"skill": {
+			"duration_seconds": 2.733,
+			"other_track_type_counts": {
+				"1": 68,
+				"2": 68,
+				"3": 68
+			},
+			"root_tracks": {
+				"1": {
+					"first_time": 0.0,
+					"first_value": [
+						-0.0158,
+						0.4474,
+						0.0082
+					],
+					"key_count": 80,
+					"last_time": 2.733,
+					"last_value": [
+						-0.0158,
+						0.4474,
+						0.0082
+					],
+					"max_x": -0.0158,
+					"max_y": 0.4787,
+					"max_z": 0.1153,
+					"min_x": -0.1217,
+					"min_y": 0.3466,
+					"min_z": -0.0553,
+					"track_index": 0,
+					"track_type": 1
+				},
+				"2": {
+					"first_time": 0.0,
+					"key_count": 91,
+					"last_time": 2.733,
+					"track_index": 1,
+					"track_type": 2,
+					"value_kind": "non_vector3"
+				},
+				"3": {
+					"first_time": 0.0,
+					"first_value": [
+						1.0,
+						1.0,
+						1.0
+					],
+					"key_count": 1,
+					"last_time": 0.0,
+					"last_value": [
+						1.0,
+						1.0,
+						1.0
+					],
+					"max_x": 1.0,
+					"max_y": 1.0,
+					"max_z": 1.0,
+					"min_x": 1.0,
+					"min_y": 1.0,
+					"min_z": 1.0,
+					"track_index": 2,
+					"track_type": 3
+				}
+			},
+			"source_animation": "cast_remap_Slot 1",
+			"track_count": 207
+		},
+		"walk": {
+			"duration_seconds": 1.2,
+			"other_track_type_counts": {
+				"1": 68,
+				"2": 68,
+				"3": 68
+			},
+			"root_tracks": {
+				"1": {
+					"first_time": 0.0,
+					"first_value": [
+						0.005,
+						0.5514,
+						0.0139
+					],
+					"key_count": 36,
+					"last_time": 1.2,
+					"last_value": [
+						0.005,
+						0.5514,
+						0.0139
+					],
+					"max_x": 0.0311,
+					"max_y": 0.5548,
+					"max_z": 0.0518,
+					"min_x": 0.0024,
+					"min_y": 0.4974,
+					"min_z": 0.0139,
+					"track_index": 0,
+					"track_type": 1
+				},
+				"2": {
+					"first_time": 0.0,
+					"key_count": 41,
+					"last_time": 1.2,
+					"track_index": 1,
+					"track_type": 2,
+					"value_kind": "non_vector3"
+				},
+				"3": {
+					"first_time": 0.0,
+					"first_value": [
+						1.0,
+						1.0,
+						1.0
+					],
+					"key_count": 1,
+					"last_time": 0.0,
+					"last_value": [
+						1.0,
+						1.0,
+						1.0
+					],
+					"max_x": 1.0,
+					"max_y": 1.0,
+					"max_z": 1.0,
+					"min_x": 1.0,
+					"min_y": 1.0,
+					"min_z": 1.0,
+					"track_index": 2,
+					"track_type": 3
+				}
+			},
+			"source_animation": "walk_remap_Slot 1",
+			"track_count": 207
+		}
+	},
+	"available_animations": [
+		"attack_Slot",
+		"attack_remap_Slot 1",
+		"cast_Slot",
+		"cast_remap_Slot 1",
+		"death_Slot",
+		"death_remap_Slot 1",
+		"defend_Slot",
+		"defend_remap_Slot 1",
+		"escape_Slot",
+		"escape_remap_Slot 1",
+		"hit_Slot",
+		"hit_remap_Slot 1",
+		"idle_Slot",
+		"idle_remap_Slot 1",
+		"jump_Slot",
+		"jump_remap_Slot 1",
+		"rigAction_rig",
+		"run_Slot",
+		"run_remap_Slot 1",
+		"walk_Slot",
+		"walk_remap_Slot 1"
+	],
+	"track_path_count": 207,
+	"track_path_samples": [
+		"根/Skeleton3D:root.x",
+		"根/Skeleton3D:root.x",
+		"根/Skeleton3D:root.x",
+		"根/Skeleton3D:spine_01.x",
+		"根/Skeleton3D:spine_01.x",
+		"根/Skeleton3D:spine_01.x",
+		"根/Skeleton3D:spine_02.x",
+		"根/Skeleton3D:spine_02.x",
+		"根/Skeleton3D:spine_02.x",
+		"根/Skeleton3D:spine_03.x",
+		"根/Skeleton3D:spine_03.x",
+		"根/Skeleton3D:spine_03.x"
+	]
+}

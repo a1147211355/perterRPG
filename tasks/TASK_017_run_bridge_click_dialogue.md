@@ -122,3 +122,9 @@
 - 已完成 Z 键走/跑切换、`run` 动画兼容回退、左键点地目标移动、桥梁坡面碰撞、四边不可见边界墙、右键 NPC 射线和默认对话框。
 - `scenes/3d/village_dialogue.tscn` 使用现有角色正面验证图作为临时 NPC 立绘；对话内容为本地验证文本，不进入战斗或存档数据。
 - Godot 4.7.1 无界面运行 `scripts/tests/player_headless_test.gd` 通过，包含实际石桥目标移动验证；未执行前台输入/视觉确认，等待用户授权和审核。
+
+## TASK_132 源目录迁移说明（2026-08-05）
+
+- 本任务正文中的 `Assets_RAW/TASK_###/` 混合目录路径是迁移前历史记录，保留用于追溯，机器不得继续依赖旧路径。
+- TASK_132 已执行统一源资产目录迁移（SHA-256 前后一致）：源图片 → `Assets_RAW/Source_Images/`，未修改源 GLB → `Assets_RAW/Source_GLB/`（canonical 同 basename `TASK_###_<content_slug>.<ext>`），PBR 材质贴图 → `Assets_PROCESSING/Textures/`，可变加工副本 → `Assets_PROCESSING/GLB/TASK_###/<content_slug>/`，合同 → `data/asset_pipeline/contracts/TASK_###/`，HANDOFF/README → `data/asset_pipeline/handoffs/TASK_###/`。
+- 新源资产一律按上述统一目录投放，禁止再创建混合 `Assets_RAW/TASK_###/` 目录；完整 old→new 映射见 `data/asset_pipeline/manifests/task132_source_asset_migration_manifest.json`。

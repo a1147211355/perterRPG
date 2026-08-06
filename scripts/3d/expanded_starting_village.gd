@@ -14,7 +14,7 @@ const CAMERA_TARGET_OFFSET := Vector3(0.0, 1.5, 3.0)
 const PLAYER_OCCLUSION_TARGET_OFFSET := Vector3(0.0, 1.2, 0.0)
 const BUILDING_FADE_TRANSPARENCY := 0.72
 const BUILDING_FADE_SPEED := 5.0
-const BATTLE_TRIAL_SCENE_PATH := "res://scenes/battle/debug_5v3_battle_3d.tscn"
+const BATTLE_TRIAL_SCENE_PATH := ""
 
 var _building_visuals: Array[Node3D] = []
 
@@ -27,6 +27,9 @@ func _ready() -> void:
 	_update_camera()
 
 func _on_battle_trial_requested() -> void:
+	if BATTLE_TRIAL_SCENE_PATH.is_empty():
+		push_warning("VILLAGE: battle trial presentation scene is not configured yet")
+		return
 	if not ResourceLoader.exists(BATTLE_TRIAL_SCENE_PATH):
 		push_error("VILLAGE: battle trial scene is missing: " + BATTLE_TRIAL_SCENE_PATH)
 		return

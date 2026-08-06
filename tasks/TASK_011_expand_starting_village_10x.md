@@ -126,3 +126,9 @@ TASK_011
 - 扩展场景复用了原有房屋 A、树木、竹丛、灯笼、水井、牌坊和石桥的独立 GLB/PackedScene 实例，并加入两段流水、两处池塘、草地片区、木桥、芦苇和四种新增建筑。
 - Godot 编辑器导入、扩展主场景无界面启动和资源引用检查通过；资产状态仍为 `validation`，尚未升级为 `final` 或 `confirmed`。
 - Blender 布局预览：`assets/3d/village/CN_Village_Extended_Layout_Preview_A.png`。该图用于布局 QA，不替代用户在 Godot 前台进行的镜头、比例、水岸关系、可读性和碰撞确认。
+
+## TASK_132 源目录迁移说明（2026-08-05）
+
+- 本任务正文中的 `Assets_RAW/TASK_###/` 混合目录路径是迁移前历史记录，保留用于追溯，机器不得继续依赖旧路径。
+- TASK_132 已执行统一源资产目录迁移（SHA-256 前后一致）：源图片 → `Assets_RAW/Source_Images/`，未修改源 GLB → `Assets_RAW/Source_GLB/`（canonical 同 basename `TASK_###_<content_slug>.<ext>`），PBR 材质贴图 → `Assets_PROCESSING/Textures/`，可变加工副本 → `Assets_PROCESSING/GLB/TASK_###/<content_slug>/`，合同 → `data/asset_pipeline/contracts/TASK_###/`，HANDOFF/README → `data/asset_pipeline/handoffs/TASK_###/`。
+- 新源资产一律按上述统一目录投放，禁止再创建混合 `Assets_RAW/TASK_###/` 目录；完整 old→new 映射见 `data/asset_pipeline/manifests/task132_source_asset_migration_manifest.json`。

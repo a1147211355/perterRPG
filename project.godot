@@ -11,9 +11,7 @@ config_version=5
 [application]
 
 config/name="peterRPG"
-run/main_scene="res://scenes/3d/expanded_starting_village.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
 
 [display]
 
@@ -87,3 +85,11 @@ toggle_quest_log={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+# 2026-08-06: 3D 渲染基线（对照 godot-3d-essentials / performance-optimization）
+anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/screen_space_aa="fxaa"
+textures/vram_compression/import_etc2_astc=true
+textures/default_filters/anisotropic_filtering_level=4
+shadows/positional_shadow/soft_shadow_filter_quality=1
+shadows/directional_shadow/soft_shadow_filter_quality=1
+shadows/directional_shadow/size=4096

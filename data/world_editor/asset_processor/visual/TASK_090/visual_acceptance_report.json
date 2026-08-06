@@ -1,0 +1,345 @@
+{
+	"asset_id": "art.validation.environment.building.tea_house_a",
+	"asset_status": "validation",
+	"camera_profile": {
+		"azimuth_deg": 45.0,
+		"fov_deg": 35.0,
+		"offset": [
+			14.0,
+			15.0,
+			14.0
+		],
+		"pitch_deg": 35.0,
+		"projection": "perspective",
+		"resolution": [
+			1280,
+			720
+		]
+	},
+	"lod": {
+		"actual_triangles": {
+			"lod0": 999522.0,
+			"lod1": 999522.0,
+			"lod2": 999522.0
+		},
+		"distances_m": [
+			0.0,
+			30.0,
+			80.0
+		],
+		"enabled": true,
+		"geometry_policy": "preserved_source_geometry_until_quality_lod_is_validated",
+		"hero_lod": "lod0",
+		"paths": {
+			"lod0": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game.glb",
+			"lod1": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod1.glb",
+			"lod2": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod2.glb"
+		},
+		"ratios": {
+			"lod0": 1.0,
+			"lod1": 0.5,
+			"lod2": 0.2
+		},
+		"texture_resolution": {
+			"lod0": [
+				4096.0,
+				4096.0
+			],
+			"lod1": [
+				4096.0,
+				4096.0
+			],
+			"lod2": [
+				4096.0,
+				4096.0
+			]
+		}
+	},
+	"manual_visual_acceptance_required": true,
+	"material_binding": {
+		"lod0": {
+			"material_count": 1,
+			"materials": [
+				{
+					"base_color_texture": {
+						"bound": true,
+						"path": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game_texture_pbr_20250901.png",
+						"size": [
+							4096,
+							4096
+						]
+					},
+					"material_override": false,
+					"normal_scale": 1.0,
+					"normal_texture": {
+						"bound": true,
+						"path": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game_texture_pbr_20250901_normal.png",
+						"size": [
+							4096,
+							4096
+						]
+					},
+					"roughness": 1.0,
+					"roughness_texture": {
+						"bound": true,
+						"path": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+						"size": [
+							4096,
+							4096
+						]
+					},
+					"type": "StandardMaterial3D"
+				}
+			],
+			"mesh_count": 1
+		},
+		"lod1": {
+			"material_count": 1,
+			"materials": [
+				{
+					"base_color_texture": {
+						"bound": true,
+						"path": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod1_texture_pbr_20250901.png",
+						"size": [
+							4096,
+							4096
+						]
+					},
+					"material_override": false,
+					"normal_scale": 1.0,
+					"normal_texture": {
+						"bound": true,
+						"path": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod1_texture_pbr_20250901_normal.png",
+						"size": [
+							4096,
+							4096
+						]
+					},
+					"roughness": 1.0,
+					"roughness_texture": {
+						"bound": true,
+						"path": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod1_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+						"size": [
+							4096,
+							4096
+						]
+					},
+					"type": "StandardMaterial3D"
+				}
+			],
+			"mesh_count": 1
+		},
+		"lod2": {
+			"material_count": 1,
+			"materials": [
+				{
+					"base_color_texture": {
+						"bound": true,
+						"path": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod2_texture_pbr_20250901.png",
+						"size": [
+							4096,
+							4096
+						]
+					},
+					"material_override": false,
+					"normal_scale": 1.0,
+					"normal_texture": {
+						"bound": true,
+						"path": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod2_texture_pbr_20250901_normal.png",
+						"size": [
+							4096,
+							4096
+						]
+					},
+					"roughness": 1.0,
+					"roughness_texture": {
+						"bound": true,
+						"path": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod2_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+						"size": [
+							4096,
+							4096
+						]
+					},
+					"type": "StandardMaterial3D"
+				}
+			],
+			"mesh_count": 1
+		},
+		"source": {
+			"material_count": 1,
+			"materials": [
+				{
+					"base_color_texture": {
+						"bound": true,
+						"path": "res://assets/source/environment/validation/task_076/legacy_retired/task084_source_texture_exports/building_tea_house_a_validation_01_texture_pbr_20250901.png",
+						"size": [
+							4096,
+							4096
+						]
+					},
+					"material_override": false,
+					"normal_scale": 1.0,
+					"normal_texture": {
+						"bound": true,
+						"path": "res://assets/source/environment/validation/task_076/legacy_retired/task084_source_texture_exports/building_tea_house_a_validation_01_texture_pbr_20250901_normal.png",
+						"size": [
+							4096,
+							4096
+						]
+					},
+					"roughness": 1.0,
+					"roughness_texture": {
+						"bound": true,
+						"path": "res://assets/source/environment/validation/task_076/legacy_retired/task084_source_texture_exports/building_tea_house_a_validation_01_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+						"size": [
+							4096,
+							4096
+						]
+					},
+					"type": "StandardMaterial3D"
+				}
+			],
+			"mesh_count": 1
+		}
+	},
+	"notes": [
+		"source and processed LOD comparison uses the same camera, distance, light, ground and semantic scale",
+		"LOD0/LOD1/LOD2 currently preserve source geometry because the prior simplifier visibly damaged the model; a quality-validated LOD reduction is still pending",
+		"runtime_capture_records.actual_lod records the LOD actually active for each runtime screenshot",
+		"tea_house_b is rejected and is not in this catalog"
+	],
+	"person_proxy": {
+		"collision_height_m": 1.55,
+		"collision_radius_m": 0.28,
+		"formal_character": false,
+		"reference_height_m": 1.55
+	},
+	"promotion": "not_performed",
+	"review_required": true,
+	"runtime": {
+		"active_lod_at_report_time": "LOD0",
+		"building_position": [
+			0.0,
+			0.0,
+			-2.58051156997681
+		],
+		"collision_shape_count": 1
+	},
+	"runtime_capture_records": [
+		{
+			"actual_lod": "LOD0",
+			"actual_player_position": [
+				0.0,
+				0.0,
+				5.0
+			],
+			"camera_position": [
+				14.0,
+				15.0,
+				19.0
+			],
+			"requested_player_position": [
+				0.0,
+				0.0,
+				5.0
+			]
+		},
+		{
+			"actual_lod": "LOD0",
+			"actual_player_position": [
+				0.0,
+				0.0,
+				2.20000004768372
+			],
+			"camera_position": [
+				14.0,
+				15.0,
+				16.2000007629395
+			],
+			"requested_player_position": [
+				0.0,
+				0.0,
+				2.20000004768372
+			]
+		},
+		{
+			"actual_lod": "LOD0",
+			"actual_player_position": [
+				0.0,
+				0.0,
+				0.800000011920929
+			],
+			"camera_position": [
+				14.0,
+				15.0,
+				14.8000001907349
+			],
+			"requested_player_position": [
+				0.0,
+				0.0,
+				0.800000011920929
+			]
+		},
+		{
+			"actual_lod": "LOD0",
+			"actual_player_position": [
+				6.80000019073486,
+				0.0,
+				0.200000002980232
+			],
+			"camera_position": [
+				20.7999992370605,
+				15.0,
+				14.1999998092651
+			],
+			"requested_player_position": [
+				6.80000019073486,
+				0.0,
+				0.200000002980232
+			]
+		},
+		{
+			"actual_lod": "LOD1",
+			"actual_player_position": [
+				0.0,
+				0.0,
+				0.800000011920929
+			],
+			"camera_position": [
+				14.0,
+				15.0,
+				14.8000001907349
+			],
+			"requested_player_position": [
+				0.0,
+				0.0,
+				0.800000011920929
+			]
+		}
+	],
+	"screenshots": [
+		"res://data/world_editor/asset_processor/visual/TASK_090/source_model_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_090/processed_lod0_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_090/processed_lod1_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_090/processed_lod2_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_090/runtime_single_chunk_overview_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_090/runtime_single_chunk_overview_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_090/runtime_proxy_front_door_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_090/runtime_proxy_front_door_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_090/runtime_proxy_steps_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_090/runtime_proxy_steps_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_090/runtime_proxy_side_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_090/runtime_proxy_side_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_090/runtime_collision_ground_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_090/runtime_collision_ground_45deg.png"
+	],
+	"semantic_dimensions_m": {
+		"depth": 5.16102308034897,
+		"door_clear_height": 2.25,
+		"height": 7.60728161036968,
+		"scale": 10.5,
+		"width": 9.26625023782253
+	},
+	"status": "waiting_user_acceptance",
+	"task_id": "TASK_090"
+}

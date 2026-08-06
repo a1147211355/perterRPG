@@ -6,9 +6,9 @@ extends CanvasLayer
 
 signal battle_trial_requested
 
-const BATTLE_TRIAL_NPC_ID := "npc.qingxi.battle_trial_master"
+const BATTLE_TRIAL_NPC_ID := "npc.sanhe_market.battle_trial_master"
 
-const PORTRAIT_PATH := "res://assets/3d/characters/player/CN_Player_Warrior_Brute_A_front.png"
+const PORTRAIT_PATH := ""
 
 var _backdrop: ColorRect
 var _panel: PanelContainer
@@ -37,7 +37,7 @@ func open_for_npc(npc: Node, dialogue_override: String = "", quest_info: Diction
 	_content_label.text = npc_text
 	_update_quest_info(quest_info)
 	_battle_button.visible = _active_npc_id == BATTLE_TRIAL_NPC_ID
-	_portrait.texture = load(PORTRAIT_PATH) as Texture2D
+	_portrait.texture = load(PORTRAIT_PATH) as Texture2D if not PORTRAIT_PATH.is_empty() else null
 	_backdrop.visible = true
 	_panel.visible = true
 
@@ -99,7 +99,7 @@ func _build_ui() -> void:
 	_portrait.custom_minimum_size = Vector2(128.0, 148.0)
 	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_portrait.texture = load(PORTRAIT_PATH) as Texture2D
+	_portrait.texture = load(PORTRAIT_PATH) as Texture2D if not PORTRAIT_PATH.is_empty() else null
 	row.add_child(_portrait)
 
 	var text_column := VBoxContainer.new()
@@ -190,9 +190,9 @@ func _update_quest_info(quest_info: Dictionary) -> void:
 
 func _default_dialogue(npc_name: String) -> String:
 	if npc_name == "村长":
-		return "山路和水桥都已经修整完毕。沿着田埂向东走，便能看到村外的青溪。"
+		return "集外的粮道和石桥都已经标记完毕。沿着东路走，便能进入河洛疫线。"
 	if npc_name == "田地管事":
 		return "今年的稻苗长得不错。小心别踩坏田埂，收成全靠这些水和土。"
 	if npc_name == "茶馆掌柜":
 		return "客官若要歇脚，茶馆随时留着位置。村里的消息，也都在这一壶茶里。"
-	return "欢迎来到青溪村。"
+	return "欢迎来到三河集。"

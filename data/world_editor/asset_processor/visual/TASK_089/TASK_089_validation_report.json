@@ -1,0 +1,57 @@
+{
+	"task_id": "TASK_089",
+	"status": "waiting_user_acceptance",
+	"asset_id": "art.validation.environment.building.tea_house_a",
+	"entry_scene": "res://scenes/generated/validation/runtime/task_089_single_chunk_runtime.tscn",
+	"world_data": "res://WorldData/chapter01/sanhe_market",
+	"catalog": "res://data/world_editor/asset_database.json",
+	"chunk_key": "Chunk_0_0",
+	"schema_version": 2,
+	"seed": 20260802,
+	"runtime": {
+		"state": "READY",
+		"synchronous_single_chunk": "pass",
+		"asset_id_resolution": "pass",
+		"runtime_packed_scene": "pass",
+		"material_binding": "pass",
+		"collision": "pass",
+		"lod0_lod1_lod2_load": "pass",
+		"player_controller_reuse": "pass",
+		"player_collision_probe": "pass",
+		"asset_status": "validation",
+		"review_required": true,
+		"promotion_performed": false
+	},
+	"camera_profile": {
+		"projection": "perspective",
+		"horizontal_azimuth_deg": 45.0,
+		"downward_pitch_deg": 35.0,
+		"fov_deg": 35.0,
+		"free_rotation": false
+	},
+	"tests": {
+		"task089_runtime_headless": "pass",
+		"task086_asset_processor_vertical_slice": "pass",
+		"task086_single_building_vertical_slice": "pass",
+		"world_editor_regression_count": 17,
+		"world_editor_regression_failed": 0,
+		"visual_capture_opengl_windows": "pass",
+		"visual_capture_headless_dummy": "not_applicable_empty_subviewport"
+	},
+	"screenshots": [
+		"res://data/world_editor/asset_processor/visual/TASK_089/runtime_start_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_089/runtime_side_collision_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_089/runtime_entrance_45deg.png"
+	],
+	"manual_review_required": true,
+	"user_checks": [
+		"确认茶馆比例、材质、接地和朝向",
+		"确认玩家围绕茶馆移动时不能穿透建筑",
+		"确认固定45度镜头下道路入口和建筑布局可读"
+	],
+	"promotion": {
+		"status": "validation",
+		"review_status": "pending",
+		"may_enter_confirmed_generator_pool": false
+	}
+}

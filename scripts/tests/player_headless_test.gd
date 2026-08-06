@@ -1,3 +1,4 @@
+# PAUSED（2026-08-06）：本测试引用的村庄/玩家场景（expanded_starting_village.tscn / player.tscn 等）已被 TASK_074 清理，旧村庄玩法回归待新场景重建后恢复（见 PROJECT_STATUS）；当前不运行不删除，保留恢复路径。
 extends SceneTree
 
 ## Import/runtime smoke test for the first playable 3D player slice.
@@ -92,7 +93,7 @@ func _run_test() -> void:
 		quit(1)
 		return
 	var battle_trial_npc := npcs.get_node_or_null("BattleTrialMaster") as Node3D
-	if battle_trial_npc == null or str(battle_trial_npc.get("npc_id")) != "npc.qingxi.battle_trial_master":
+	if battle_trial_npc == null or str(battle_trial_npc.get("npc_id")) != "npc.sanhe_market.battle_trial_master":
 		push_error("PLAYER_TEST_FAIL: battle trial NPC is missing or has the wrong id")
 		quit(1)
 		return

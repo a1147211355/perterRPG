@@ -34,7 +34,7 @@ flowchart LR
 
 当前项目已经确认的事实：
 
-- 引擎为 Godot 4.7.1，正式表现目标为 3D、固定约 45° `Camera3D` 和中国元素东方幻想风格。
+- 引擎为 Godot 4.7.1，正式表现目标为中国元素东方幻想 3D、固定对角线斜俯视透视 `Camera3D` 和五人回合制核心；探索镜头首轮以水平朝向约 45°、向下俯角 35°～40°、FOV 32°～38°为 validation 范围。
 - 当前编辑器位于 `addons/mmorpg_world_editor/`，主数据格式为 `format_version=1` 的单文件 `WorldData/<map_name>.json`。
 - 当前 Chunk 为 256m × 256m 的编辑器内存索引；尚未实现磁盘级运行时流式加载、LOD 或真正的可见性剔除。
 - 当前资产以 `PackedScene`/GLB 引用保存，不复制 Mesh；当前程序化生成规则写在 `world_generator.gd` 中。
@@ -87,7 +87,7 @@ WorldData/
 {
   "format_version": 2,
   "schema": "mmorpg_world",
-  "map_id": "qingxi_village",
+  "map_id": "map.chapter01.sanhe_market",
   "world": {
     "size_m": [2048.0, 2048.0],
     "origin": [0.0, 0.0, 0.0],
@@ -134,13 +134,13 @@ WorldData/
   "terrain": {
     "heightmap": "chunks/Chunk_0_0.height.json",
     "splatmap": "chunks/Chunk_0_0.splat.png",
-    "water_ids": ["water.qingxi.main_stream"]
+    "water_ids": ["water.sanhe_market.main_channel"]
   },
   "objects": [
     {
-      "object_id": "obj.qingxi.house.001",
+      "object_id": "obj.sanhe_market.house.001",
       "kind": "prefab",
-      "prefab_id": "prefab.qingxi.residence_a",
+      "prefab_id": "prefab.sanhe_market.residence_a",
       "asset_id": "",
       "transform": {
         "position": [12.0, 0.0, -6.0],
@@ -148,7 +148,7 @@ WorldData/
         "scale": [1.0, 1.0, 1.0]
       },
       "placement": {"surface": "terrain", "snap": "ground"},
-      "gameplay_ids": ["point.qingxi.house.001.entrance"]
+      "gameplay_ids": ["point.sanhe_market.house.001.entrance"]
     }
   ],
   "gameplay_ids": [],
@@ -266,8 +266,8 @@ AI 分类通过可替换的 `AssetAIClassifier` 适配器生成 `ai_suggestion`�
 Prefab 是可重复放置的“功能组合”，不等同于一个 Mesh。推荐使用 `PackedScene` 作为运行时根节点，并用伴随的 `.prefab.json` 描述可审计接口：
 
 ```text
-data/world_editor/prefabs/qingxi_residence_a.prefab.json
-scenes/prefabs/qingxi_residence_a.tscn
+data/world_editor/prefabs/sanhe_market_residence_a.prefab.json
+scenes/prefabs/sanhe_market_residence_a.tscn
 ```
 
 Blueprint 最低内容：
@@ -306,7 +306,7 @@ Gameplay Layer 只描述地图逻辑数据；NPC、任务、战斗和传送系�
 ```json
 {
   "format_version": 1,
-  "rule_set_id": "rule.qingxi.village.v1",
+  "rule_set_id": "rule.chapter01.sanhe_market.v1",
   "seed": 20260730,
   "parameters": {"map_size_m": 256.0},
   "zones": [
@@ -316,7 +316,7 @@ Gameplay Layer 只描述地图逻辑数据；NPC、任务、战斗和传送系�
   "layers": [
     {"id": "terrain", "generator": "height_noise", "parameters": {"amplitude": 6.0}},
     {"id": "water", "generator": "river_polyline", "parameters": {"width_m": 8.0}},
-    {"id": "settlement", "generator": "prefab_scatter", "prefab_pool": ["prefab.qingxi.residence_a"]},
+    {"id": "settlement", "generator": "prefab_scatter", "prefab_pool": ["prefab.sanhe_market.residence_a"]},
     {"id": "gameplay", "generator": "gameplay_points", "parameters": {"npc_count": 3}}
   ],
   "constraints": {
@@ -372,7 +372,7 @@ AI 不直接操作编辑器节点，不直接覆盖现有地图，不携带任�
 {
   "code": "WORLD_OBJECT_FLOATING",
   "severity": "error",
-  "object_id": "obj.qingxi.house.001",
+  "object_id": "obj.sanhe_market.house.001",
   "chunk_key": "Chunk_0_0",
   "message": "对象底部与地形相差 0.42m",
   "fix_hint": "重新执行 ground snap 或调整 prefab pivot"
@@ -419,7 +419,7 @@ AI 不直接操作编辑器节点，不直接覆盖现有地图，不携带任�
 - 水体使用平面/曲面网格、流向材质和角色通行规则的最终组合。
 - 运行时每 Chunk 的对象、三角形、draw call 和导航预算。
 - LOD 资源由美术提供多套模型，还是由 Godot 导入/运行时简化。
-- Gameplay Layer 首批是否只做编辑器数据，还是同步接入当前青溪村运行时 NPC/交互。
+- Gameplay Layer 首批是否只做编辑器数据，还是同步接入当前第一章起始地图运行时 NPC/交互。
 - AI World Designer 的调用入口是本地文件导入，还是后续接入外部服务；当前推荐只做本地 JSON 导入。
 
 推荐默认值：先使用 256m Chunk、1m 高度样本、4 层材质、确定性 seed、本地 JSON 导入和独立验证场景；这些默认值只用于第一轮技术原型，不冻结最终生产规格。

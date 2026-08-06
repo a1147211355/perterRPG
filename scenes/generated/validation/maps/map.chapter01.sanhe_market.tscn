@@ -1,0 +1,880 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/building_residence_a_validation_01_game_ready_lod0.glb" id="1_qmxt5"]
+[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/building_tea_house_a_validation_01_game_ready_lod0.glb" id="2_ovh01"]
+[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/building_grain_warehouse_a_validation_01_game_ready_lod0.glb" id="3_jc3kq"]
+[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/building_waystation_guesthouse_a_validation_01_game_ready_lod0.glb" id="4_mx2ul"]
+[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb" id="5_4ebdo"]
+[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb" id="6_i47vl"]
+[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb" id="7_8kmvj"]
+[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb" id="8_3cioe"]
+[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/prop_market_stall_a_validation_01_game_ready_lod0.glb" id="9_55vnt"]
+[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/prop_well_a_validation_01_game_ready_lod0.glb" id="10_682dl"]
+[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/prop_clay_jar_a_validation_01_game_ready_lod0.glb" id="11_43vpg"]
+[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/prop_bamboo_fence_segment_a_validation_01_game_ready_lod0.glb" id="12_kna36"]
+[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/water_stream_segment_a_validation_01_structured_game_ready_lod0.glb" id="13_v66qc"]
+[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/bridge_stone_arch_a_validation_01_game_ready_lod0.glb" id="14_5hkci"]
+
+[sub_resource type="Environment" id="Environment_nctgr"]
+background_mode = 1
+background_color = Color(0.09411765, 0.13333334, 0.16470589, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.7254902, 0.78039217, 0.7411765, 1)
+ambient_light_energy = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cn8gk"]
+albedo_color = Color(0.5411765, 0.4509804, 0.33333334, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="BoxMesh_olvne"]
+size = Vector3(160, 0.2, 160)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_msh2c"]
+size = Vector3(160, 0.2, 160)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4t3w2"]
+albedo_color = Color(0.18039216, 0.4, 0.4392157, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="BoxMesh_sysgg"]
+size = Vector3(144, 0.04, 8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_al2jx"]
+albedo_color = Color(0.41960785, 0.30588236, 0.21176471, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="BoxMesh_ck811"]
+size = Vector3(144, 0.08, 5.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l1rfp"]
+albedo_color = Color(0.41960785, 0.30588236, 0.21176471, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="BoxMesh_sgn8r"]
+size = Vector3(104, 0.08, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yt8tf"]
+albedo_color = Color(0.41960785, 0.30588236, 0.21176471, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="BoxMesh_l67w6"]
+size = Vector3(67.2, 0.08, 3.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u3g4s"]
+size = Vector3(2.2, 1.6, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pjovf"]
+size = Vector3(2.2, 1.6, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1fwvl"]
+size = Vector3(2.2, 1.6, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n2bfa"]
+size = Vector3(2.2, 1.6, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dlxfj"]
+size = Vector3(2.2, 1.6, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_otowl"]
+size = Vector3(2.2, 1.6, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dr5np"]
+size = Vector3(2.2, 1.6, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dxxm8"]
+size = Vector3(2.2, 1.6, 2.2)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o8q5j"]
+radius = 0.24
+height = 2.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_abcr5"]
+radius = 0.24
+height = 2.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_k7pav"]
+radius = 0.24
+height = 2.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qcar5"]
+radius = 0.24
+height = 2.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i87p4"]
+radius = 0.24
+height = 2.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xe6w0"]
+radius = 0.24
+height = 2.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ujdxc"]
+radius = 0.24
+height = 2.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a6h5d"]
+radius = 0.24
+height = 2.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h52rd"]
+radius = 0.24
+height = 2.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7bsla"]
+radius = 0.24
+height = 2.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yna6v"]
+radius = 0.24
+height = 2.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hjit6"]
+radius = 0.24
+height = 2.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_borb4"]
+radius = 0.24
+height = 2.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a4i7e"]
+radius = 0.24
+height = 2.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bvixc"]
+radius = 0.24
+height = 2.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_47q77"]
+radius = 0.24
+height = 2.8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_16glt"]
+size = Vector3(1.1, 0.9, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rmwvi"]
+size = Vector3(1.1, 0.9, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_inalo"]
+size = Vector3(1.1, 0.9, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cb02i"]
+size = Vector3(1.1, 0.9, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wusg8"]
+size = Vector3(8, 0.6, 3.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lc7cq"]
+size = Vector3(4, 0.35, 2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bfvxw"]
+radius = 18.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_70fik"]
+radius = 12.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o3dbs"]
+size = Vector3(42, 2, 8)
+
+[node name="SanheMarketValidation" type="Node3D" unique_id=642328238]
+metadata/map_id = "map.chapter01.sanhe_market"
+metadata/display_name = "三河集"
+metadata/status = "validation"
+metadata/generator_seed = 20260802
+metadata/scene_mode = "layered_runtime_validation"
+
+[node name="@WorldEnvironment@2" type="WorldEnvironment" parent="." unique_id=1396771253]
+environment = SubResource("Environment_nctgr")
+
+[node name="ValidationSun" type="DirectionalLight3D" parent="." unique_id=969174928]
+transform = Transform3D(0.81915206, 0.43938506, -0.36868784, 0, 0.64278764, 0.76604444, 0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
+light_energy = 1.2
+
+[node name="Foundation" type="Node3D" parent="." unique_id=316391327]
+
+[node name="PackedEarthGround" type="MeshInstance3D" parent="Foundation" unique_id=568822642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+material_override = SubResource("StandardMaterial3D_cn8gk")
+mesh = SubResource("BoxMesh_olvne")
+
+[node name="GroundCollision" type="StaticBody3D" parent="Foundation" unique_id=1267474840]
+
+[node name="@CollisionShape3D@3" type="CollisionShape3D" parent="Foundation/GroundCollision" unique_id=353744642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_msh2c")
+
+[node name="RiverChannelFoundation" type="MeshInstance3D" parent="Foundation" unique_id=550226342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 48)
+material_override = SubResource("StandardMaterial3D_4t3w2")
+mesh = SubResource("BoxMesh_sysgg")
+metadata/runtime_water_material = "water.flow_shader.pending"
+
+[node name="GeneratedObjects" type="Node3D" parent="." unique_id=1865454567]
+
+[node name="Road_00" type="MeshInstance3D" parent="GeneratedObjects" unique_id=1387205516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+material_override = SubResource("StandardMaterial3D_al2jx")
+mesh = SubResource("BoxMesh_ck811")
+
+[node name="Road_01" type="MeshInstance3D" parent="GeneratedObjects" unique_id=2023500820]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.2, 0.04, 0)
+material_override = SubResource("StandardMaterial3D_l1rfp")
+mesh = SubResource("BoxMesh_sgn8r")
+
+[node name="Road_02" type="MeshInstance3D" parent="GeneratedObjects" unique_id=503918437]
+transform = Transform3D(0.88294756, 0, -0.46947157, 0, 1, 0, 0.46947157, 0, 0.88294756, 32, 0.04, 28.8)
+material_override = SubResource("StandardMaterial3D_yt8tf")
+mesh = SubResource("BoxMesh_l67w6")
+
+[node name="building_residence_a_validation_01_00" type="Node3D" parent="GeneratedObjects" unique_id=52604516]
+transform = Transform3D(-5.8084574, 0, 3.2230208, 0, 6.6427436, 0, -3.2230208, 0, -5.8084574, 47.649006, 0, 12.959896)
+metadata/representation = "validation_external_glb_instance"
+metadata/asset_load_status = "external_packed_scene"
+metadata/asset_id = "art.validation.environment.building.building_residence_a_validation_01"
+metadata/generator_role = "building"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/building_residence_a_validation_01_game_ready_lod0.glb"
+
+[node name="building_residence_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/building_residence_a_validation_01_00" unique_id=1794388041 instance=ExtResource("1_qmxt5")]
+metadata/preserve_external_instance = true
+
+[node name="ValidationApproxCollision" type="StaticBody3D" parent="GeneratedObjects/building_residence_a_validation_01_00" unique_id=758300970]
+metadata/collision_policy = "approx_box_validation"
+
+[node name="@CollisionShape3D@4" type="CollisionShape3D" parent="GeneratedObjects/building_residence_a_validation_01_00/ValidationApproxCollision" unique_id=1371109522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_u3g4s")
+
+[node name="building_tea_house_a_validation_01_01" type="Node3D" parent="GeneratedObjects" unique_id=1441005921]
+transform = Transform3D(-6.9242516, 0, 0.04980866, 0, 6.924431, 0, -0.04980866, 0, -6.9242516, 20.998276, 0, -6.3423347)
+metadata/representation = "validation_external_glb_instance"
+metadata/asset_load_status = "external_packed_scene"
+metadata/asset_id = "art.validation.environment.building.building_tea_house_a_validation_01"
+metadata/generator_role = "building"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/building_tea_house_a_validation_01_game_ready_lod0.glb"
+
+[node name="building_tea_house_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/building_tea_house_a_validation_01_01" unique_id=1127438018 instance=ExtResource("2_ovh01")]
+metadata/preserve_external_instance = true
+
+[node name="ValidationApproxCollision" type="StaticBody3D" parent="GeneratedObjects/building_tea_house_a_validation_01_01" unique_id=1829974067]
+metadata/collision_policy = "approx_box_validation"
+
+[node name="@CollisionShape3D@5" type="CollisionShape3D" parent="GeneratedObjects/building_tea_house_a_validation_01_01/ValidationApproxCollision" unique_id=538234002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_pjovf")
+
+[node name="building_grain_warehouse_a_validation_01_02" type="Node3D" parent="GeneratedObjects" unique_id=949187792]
+transform = Transform3D(0.8266584, 0, 6.9696517, 0, 7.018505, 0, -6.9696517, 0, 0.8266584, -24.205873, 0, -22.513968)
+metadata/representation = "validation_external_glb_instance"
+metadata/asset_load_status = "external_packed_scene"
+metadata/asset_id = "art.validation.environment.building.building_grain_warehouse_a_validation_01"
+metadata/generator_role = "building"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/building_grain_warehouse_a_validation_01_game_ready_lod0.glb"
+
+[node name="building_grain_warehouse_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/building_grain_warehouse_a_validation_01_02" unique_id=550053707 instance=ExtResource("3_jc3kq")]
+metadata/preserve_external_instance = true
+
+[node name="ValidationApproxCollision" type="StaticBody3D" parent="GeneratedObjects/building_grain_warehouse_a_validation_01_02" unique_id=2068585820]
+metadata/collision_policy = "approx_box_validation"
+
+[node name="@CollisionShape3D@6" type="CollisionShape3D" parent="GeneratedObjects/building_grain_warehouse_a_validation_01_02/ValidationApproxCollision" unique_id=942248004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_1fwvl")
+
+[node name="building_waystation_guesthouse_a_validation_01_03" type="Node3D" parent="GeneratedObjects" unique_id=106942416]
+transform = Transform3D(6.303881, 0, 0.6503249, 0, 6.337337, 0, -0.6503249, 0, 6.303881, -31.479813, 0, 9.49854)
+metadata/representation = "validation_external_glb_instance"
+metadata/asset_load_status = "external_packed_scene"
+metadata/asset_id = "art.validation.environment.building.building_waystation_guesthouse_a_validation_01"
+metadata/generator_role = "building"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/building_waystation_guesthouse_a_validation_01_game_ready_lod0.glb"
+
+[node name="building_waystation_guesthouse_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/building_waystation_guesthouse_a_validation_01_03" unique_id=1029792158 instance=ExtResource("4_mx2ul")]
+metadata/preserve_external_instance = true
+
+[node name="ValidationApproxCollision" type="StaticBody3D" parent="GeneratedObjects/building_waystation_guesthouse_a_validation_01_03" unique_id=1464144650]
+metadata/collision_policy = "approx_box_validation"
+
+[node name="@CollisionShape3D@7" type="CollisionShape3D" parent="GeneratedObjects/building_waystation_guesthouse_a_validation_01_03/ValidationApproxCollision" unique_id=972083240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_n2bfa")
+
+[node name="building_residence_a_validation_01_04" type="Node3D" parent="GeneratedObjects" unique_id=821041191]
+transform = Transform3D(7.447622, 0, -0.17063232, 0, 7.4495764, 0, 0.17063232, 0, 7.447622, 38.609367, 0, 7.8306904)
+metadata/representation = "validation_external_glb_instance"
+metadata/asset_load_status = "external_packed_scene"
+metadata/asset_id = "art.validation.environment.building.building_residence_a_validation_01"
+metadata/generator_role = "building"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/building_residence_a_validation_01_game_ready_lod0.glb"
+
+[node name="building_residence_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/building_residence_a_validation_01_04" unique_id=413425098 instance=ExtResource("1_qmxt5")]
+metadata/preserve_external_instance = true
+
+[node name="ValidationApproxCollision" type="StaticBody3D" parent="GeneratedObjects/building_residence_a_validation_01_04" unique_id=2119783634]
+metadata/collision_policy = "approx_box_validation"
+
+[node name="@CollisionShape3D@8" type="CollisionShape3D" parent="GeneratedObjects/building_residence_a_validation_01_04/ValidationApproxCollision" unique_id=1926780532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_dlxfj")
+
+[node name="building_tea_house_a_validation_01_05" type="Node3D" parent="GeneratedObjects" unique_id=2092156314]
+transform = Transform3D(-7.118527, 0, 2.668047, 0, 7.6020985, 0, -2.668047, 0, -7.118527, 16.730726, 0, 27.808472)
+metadata/representation = "validation_external_glb_instance"
+metadata/asset_load_status = "external_packed_scene"
+metadata/asset_id = "art.validation.environment.building.building_tea_house_a_validation_01"
+metadata/generator_role = "building"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/building_tea_house_a_validation_01_game_ready_lod0.glb"
+
+[node name="building_tea_house_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/building_tea_house_a_validation_01_05" unique_id=893047890 instance=ExtResource("2_ovh01")]
+metadata/preserve_external_instance = true
+
+[node name="ValidationApproxCollision" type="StaticBody3D" parent="GeneratedObjects/building_tea_house_a_validation_01_05" unique_id=1376426059]
+metadata/collision_policy = "approx_box_validation"
+
+[node name="@CollisionShape3D@9" type="CollisionShape3D" parent="GeneratedObjects/building_tea_house_a_validation_01_05/ValidationApproxCollision" unique_id=140974803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_otowl")
+
+[node name="building_grain_warehouse_a_validation_01_06" type="Node3D" parent="GeneratedObjects" unique_id=814551548]
+transform = Transform3D(6.669152, 0, 0.6138944, 0, 6.6973467, 0, -0.6138944, 0, 6.669152, -44.9764, 0, 8.100165)
+metadata/representation = "validation_external_glb_instance"
+metadata/asset_load_status = "external_packed_scene"
+metadata/asset_id = "art.validation.environment.building.building_grain_warehouse_a_validation_01"
+metadata/generator_role = "building"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/building_grain_warehouse_a_validation_01_game_ready_lod0.glb"
+
+[node name="building_grain_warehouse_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/building_grain_warehouse_a_validation_01_06" unique_id=261601108 instance=ExtResource("3_jc3kq")]
+metadata/preserve_external_instance = true
+
+[node name="ValidationApproxCollision" type="StaticBody3D" parent="GeneratedObjects/building_grain_warehouse_a_validation_01_06" unique_id=1777442809]
+metadata/collision_policy = "approx_box_validation"
+
+[node name="@CollisionShape3D@10" type="CollisionShape3D" parent="GeneratedObjects/building_grain_warehouse_a_validation_01_06/ValidationApproxCollision" unique_id=1735318198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_dr5np")
+
+[node name="building_waystation_guesthouse_a_validation_01_07" type="Node3D" parent="GeneratedObjects" unique_id=1383772905]
+transform = Transform3D(0.6594705, 0, 6.351575, 0, 6.385719, 0, -6.351575, 0, 0.6594705, -27.337355, 0, -10.782309)
+metadata/representation = "validation_external_glb_instance"
+metadata/asset_load_status = "external_packed_scene"
+metadata/asset_id = "art.validation.environment.building.building_waystation_guesthouse_a_validation_01"
+metadata/generator_role = "building"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/building_waystation_guesthouse_a_validation_01_game_ready_lod0.glb"
+
+[node name="building_waystation_guesthouse_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/building_waystation_guesthouse_a_validation_01_07" unique_id=320582310 instance=ExtResource("4_mx2ul")]
+metadata/preserve_external_instance = true
+
+[node name="ValidationApproxCollision" type="StaticBody3D" parent="GeneratedObjects/building_waystation_guesthouse_a_validation_01_07" unique_id=1419633541]
+metadata/collision_policy = "approx_box_validation"
+
+[node name="@CollisionShape3D@11" type="CollisionShape3D" parent="GeneratedObjects/building_waystation_guesthouse_a_validation_01_07/ValidationApproxCollision" unique_id=1232224516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_dxxm8")
+
+[node name="vegetation_withered_tree_a_validation_01_structured_00" type="Node3D" parent="GeneratedObjects" unique_id=849837044]
+transform = Transform3D(2.189188, 0, 5.2051516, 0, 5.646782, 0, -5.2051516, 0, 2.189188, -48.35026, 0, 44.76055)
+metadata/representation = "validation_external_glb_instance"
+metadata/validation_structure = "structured_tree_lod0"
+metadata/runtime_asset_class = "tree_modular"
+metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
+metadata/asset_load_status = "external_structured_packed_scene"
+metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/asset_id = "art.validation.environment.vegetation.vegetation_withered_tree_a_validation_01_structured"
+metadata/generator_role = "tree"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
+
+[node name="vegetation_withered_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_withered_tree_a_validation_01_structured_00" unique_id=136217175 instance=ExtResource("5_4ebdo")]
+metadata/preserve_external_instance = true
+
+[node name="TreeTrunkCollision" type="StaticBody3D" parent="GeneratedObjects/vegetation_withered_tree_a_validation_01_structured_00" unique_id=652143215]
+metadata/collision_policy = "trunk_only_validation"
+
+[node name="@CollisionShape3D@12" type="CollisionShape3D" parent="GeneratedObjects/vegetation_withered_tree_a_validation_01_structured_00/TreeTrunkCollision" unique_id=2126359923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("CapsuleShape3D_o8q5j")
+
+[node name="vegetation_willow_tree_a_validation_01_structured_01" type="Node3D" parent="GeneratedObjects" unique_id=1039100942]
+transform = Transform3D(4.6960025, 0, 2.9863548, 0, 5.5651374, 0, -2.9863548, 0, 4.6960025, -9.289017, 0, 13.465309)
+metadata/representation = "validation_external_glb_instance"
+metadata/validation_structure = "structured_tree_lod0"
+metadata/runtime_asset_class = "tree_modular"
+metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
+metadata/asset_load_status = "external_structured_packed_scene"
+metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/asset_id = "art.validation.environment.vegetation.vegetation_willow_tree_a_validation_01_structured"
+metadata/generator_role = "tree"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
+
+[node name="vegetation_willow_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_willow_tree_a_validation_01_structured_01" unique_id=1301122569 instance=ExtResource("6_i47vl")]
+metadata/preserve_external_instance = true
+
+[node name="TreeTrunkCollision" type="StaticBody3D" parent="GeneratedObjects/vegetation_willow_tree_a_validation_01_structured_01" unique_id=2030750999]
+metadata/collision_policy = "trunk_only_validation"
+
+[node name="@CollisionShape3D@13" type="CollisionShape3D" parent="GeneratedObjects/vegetation_willow_tree_a_validation_01_structured_01/TreeTrunkCollision" unique_id=1241855932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("CapsuleShape3D_abcr5")
+
+[node name="vegetation_withered_tree_a_validation_01_structured_02" type="Node3D" parent="GeneratedObjects" unique_id=1628492275]
+transform = Transform3D(-4.3376575, 0, 0.07036093, 0, 4.338228, 0, -0.07036093, 0, -4.3376575, 12.768158, 0, -41.376057)
+metadata/representation = "validation_external_glb_instance"
+metadata/validation_structure = "structured_tree_lod0"
+metadata/runtime_asset_class = "tree_modular"
+metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
+metadata/asset_load_status = "external_structured_packed_scene"
+metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/asset_id = "art.validation.environment.vegetation.vegetation_withered_tree_a_validation_01_structured"
+metadata/generator_role = "tree"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
+
+[node name="vegetation_withered_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_withered_tree_a_validation_01_structured_02" unique_id=814453525 instance=ExtResource("5_4ebdo")]
+metadata/preserve_external_instance = true
+
+[node name="TreeTrunkCollision" type="StaticBody3D" parent="GeneratedObjects/vegetation_withered_tree_a_validation_01_structured_02" unique_id=1974989002]
+metadata/collision_policy = "trunk_only_validation"
+
+[node name="@CollisionShape3D@14" type="CollisionShape3D" parent="GeneratedObjects/vegetation_withered_tree_a_validation_01_structured_02/TreeTrunkCollision" unique_id=206665665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("CapsuleShape3D_k7pav")
+
+[node name="vegetation_broadleaf_tree_a_validation_01_structured_03" type="Node3D" parent="GeneratedObjects" unique_id=1008976594]
+transform = Transform3D(4.282652, 0, 0.5221747, 0, 4.3143682, 0, -0.5221747, 0, 4.282652, -59.50859, 0, 13.832405)
+metadata/representation = "validation_external_glb_instance"
+metadata/validation_structure = "structured_tree_lod0"
+metadata/runtime_asset_class = "tree_modular"
+metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
+metadata/asset_load_status = "external_structured_packed_scene"
+metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/asset_id = "art.validation.environment.vegetation.vegetation_broadleaf_tree_a_validation_01_structured"
+metadata/generator_role = "tree"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb"
+
+[node name="vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_broadleaf_tree_a_validation_01_structured_03" unique_id=42365656 instance=ExtResource("7_8kmvj")]
+metadata/preserve_external_instance = true
+
+[node name="TreeTrunkCollision" type="StaticBody3D" parent="GeneratedObjects/vegetation_broadleaf_tree_a_validation_01_structured_03" unique_id=1709798783]
+metadata/collision_policy = "trunk_only_validation"
+
+[node name="@CollisionShape3D@15" type="CollisionShape3D" parent="GeneratedObjects/vegetation_broadleaf_tree_a_validation_01_structured_03/TreeTrunkCollision" unique_id=871568086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("CapsuleShape3D_qcar5")
+
+[node name="vegetation_bamboo_cluster_a_validation_01_structured_04" type="Node3D" parent="GeneratedObjects" unique_id=1293543452]
+transform = Transform3D(0.6449086, 0, -5.3091183, 0, 5.348144, 0, 5.3091183, 0, 0.6449086, -44.281166, 0, 41.47892)
+metadata/representation = "validation_external_glb_instance"
+metadata/validation_structure = "structured_tree_lod0"
+metadata/runtime_asset_class = "tree_modular"
+metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
+metadata/asset_load_status = "external_structured_packed_scene"
+metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
+metadata/asset_id = "art.validation.environment.vegetation.vegetation_bamboo_cluster_a_validation_01_structured"
+metadata/generator_role = "tree"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
+
+[node name="vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_bamboo_cluster_a_validation_01_structured_04" unique_id=2089039577 instance=ExtResource("8_3cioe")]
+metadata/preserve_external_instance = true
+
+[node name="TreeTrunkCollision" type="StaticBody3D" parent="GeneratedObjects/vegetation_bamboo_cluster_a_validation_01_structured_04" unique_id=1673717717]
+metadata/collision_policy = "trunk_only_validation"
+
+[node name="@CollisionShape3D@16" type="CollisionShape3D" parent="GeneratedObjects/vegetation_bamboo_cluster_a_validation_01_structured_04/TreeTrunkCollision" unique_id=1178110648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("CapsuleShape3D_i87p4")
+
+[node name="vegetation_willow_tree_a_validation_01_structured_05" type="Node3D" parent="GeneratedObjects" unique_id=397428546]
+transform = Transform3D(3.178982, 0, -4.853458, 0, 5.8018947, 0, 4.853458, 0, 3.178982, 12.4789505, 0, -72.78007)
+metadata/representation = "validation_external_glb_instance"
+metadata/validation_structure = "structured_tree_lod0"
+metadata/runtime_asset_class = "tree_modular"
+metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
+metadata/asset_load_status = "external_structured_packed_scene"
+metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/asset_id = "art.validation.environment.vegetation.vegetation_willow_tree_a_validation_01_structured"
+metadata/generator_role = "tree"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
+
+[node name="vegetation_willow_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_willow_tree_a_validation_01_structured_05" unique_id=1424805242 instance=ExtResource("6_i47vl")]
+metadata/preserve_external_instance = true
+
+[node name="TreeTrunkCollision" type="StaticBody3D" parent="GeneratedObjects/vegetation_willow_tree_a_validation_01_structured_05" unique_id=1276040886]
+metadata/collision_policy = "trunk_only_validation"
+
+[node name="@CollisionShape3D@17" type="CollisionShape3D" parent="GeneratedObjects/vegetation_willow_tree_a_validation_01_structured_05/TreeTrunkCollision" unique_id=108950476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("CapsuleShape3D_xe6w0")
+
+[node name="vegetation_withered_tree_a_validation_01_structured_06" type="Node3D" parent="GeneratedObjects" unique_id=1062799362]
+transform = Transform3D(1.5333974, 0, 5.0653324, 0, 5.2923436, 0, -5.0653324, 0, 1.5333974, -46.770638, 0, -76.54672)
+metadata/representation = "validation_external_glb_instance"
+metadata/validation_structure = "structured_tree_lod0"
+metadata/runtime_asset_class = "tree_modular"
+metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
+metadata/asset_load_status = "external_structured_packed_scene"
+metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/asset_id = "art.validation.environment.vegetation.vegetation_withered_tree_a_validation_01_structured"
+metadata/generator_role = "tree"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
+
+[node name="vegetation_withered_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_withered_tree_a_validation_01_structured_06" unique_id=900092833 instance=ExtResource("5_4ebdo")]
+metadata/preserve_external_instance = true
+
+[node name="TreeTrunkCollision" type="StaticBody3D" parent="GeneratedObjects/vegetation_withered_tree_a_validation_01_structured_06" unique_id=2133569352]
+metadata/collision_policy = "trunk_only_validation"
+
+[node name="@CollisionShape3D@18" type="CollisionShape3D" parent="GeneratedObjects/vegetation_withered_tree_a_validation_01_structured_06/TreeTrunkCollision" unique_id=1290505753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("CapsuleShape3D_ujdxc")
+
+[node name="vegetation_broadleaf_tree_a_validation_01_structured_07" type="Node3D" parent="GeneratedObjects" unique_id=106702132]
+transform = Transform3D(0.62211967, 0, 5.9257894, 0, 5.9583564, 0, -5.9257894, 0, 0.62211967, -57.329662, 0, 53.438934)
+metadata/representation = "validation_external_glb_instance"
+metadata/validation_structure = "structured_tree_lod0"
+metadata/runtime_asset_class = "tree_modular"
+metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
+metadata/asset_load_status = "external_structured_packed_scene"
+metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/asset_id = "art.validation.environment.vegetation.vegetation_broadleaf_tree_a_validation_01_structured"
+metadata/generator_role = "tree"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb"
+
+[node name="vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_broadleaf_tree_a_validation_01_structured_07" unique_id=1673433185 instance=ExtResource("7_8kmvj")]
+metadata/preserve_external_instance = true
+
+[node name="TreeTrunkCollision" type="StaticBody3D" parent="GeneratedObjects/vegetation_broadleaf_tree_a_validation_01_structured_07" unique_id=765611058]
+metadata/collision_policy = "trunk_only_validation"
+
+[node name="@CollisionShape3D@19" type="CollisionShape3D" parent="GeneratedObjects/vegetation_broadleaf_tree_a_validation_01_structured_07/TreeTrunkCollision" unique_id=941924949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("CapsuleShape3D_a6h5d")
+
+[node name="vegetation_bamboo_cluster_a_validation_01_structured_08" type="Node3D" parent="GeneratedObjects" unique_id=1284689773]
+transform = Transform3D(-5.0350122, 0, 2.6512036, 0, 5.690363, 0, -2.6512036, 0, -5.0350122, -50.881405, 0, -40.908947)
+metadata/representation = "validation_external_glb_instance"
+metadata/validation_structure = "structured_tree_lod0"
+metadata/runtime_asset_class = "tree_modular"
+metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
+metadata/asset_load_status = "external_structured_packed_scene"
+metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
+metadata/asset_id = "art.validation.environment.vegetation.vegetation_bamboo_cluster_a_validation_01_structured"
+metadata/generator_role = "tree"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
+
+[node name="vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_bamboo_cluster_a_validation_01_structured_08" unique_id=2106283191 instance=ExtResource("8_3cioe")]
+metadata/preserve_external_instance = true
+
+[node name="TreeTrunkCollision" type="StaticBody3D" parent="GeneratedObjects/vegetation_bamboo_cluster_a_validation_01_structured_08" unique_id=1741709547]
+metadata/collision_policy = "trunk_only_validation"
+
+[node name="@CollisionShape3D@20" type="CollisionShape3D" parent="GeneratedObjects/vegetation_bamboo_cluster_a_validation_01_structured_08/TreeTrunkCollision" unique_id=845834252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("CapsuleShape3D_h52rd")
+
+[node name="vegetation_willow_tree_a_validation_01_structured_09" type="Node3D" parent="GeneratedObjects" unique_id=707606635]
+transform = Transform3D(-4.944989, 0, -0.9775721, 0, 5.040691, 0, 0.9775721, 0, -4.944989, -64.20381, 0, -35.550907)
+metadata/representation = "validation_external_glb_instance"
+metadata/validation_structure = "structured_tree_lod0"
+metadata/runtime_asset_class = "tree_modular"
+metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
+metadata/asset_load_status = "external_structured_packed_scene"
+metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/asset_id = "art.validation.environment.vegetation.vegetation_willow_tree_a_validation_01_structured"
+metadata/generator_role = "tree"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
+
+[node name="vegetation_willow_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_willow_tree_a_validation_01_structured_09" unique_id=1437123332 instance=ExtResource("6_i47vl")]
+metadata/preserve_external_instance = true
+
+[node name="TreeTrunkCollision" type="StaticBody3D" parent="GeneratedObjects/vegetation_willow_tree_a_validation_01_structured_09" unique_id=1142934571]
+metadata/collision_policy = "trunk_only_validation"
+
+[node name="@CollisionShape3D@21" type="CollisionShape3D" parent="GeneratedObjects/vegetation_willow_tree_a_validation_01_structured_09/TreeTrunkCollision" unique_id=243749310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("CapsuleShape3D_7bsla")
+
+[node name="vegetation_bamboo_cluster_a_validation_01_structured_10" type="Node3D" parent="GeneratedObjects" unique_id=673803714]
+transform = Transform3D(-5.8392363, 0, 1.7771101, 0, 6.103671, 0, -1.7771101, 0, -5.8392363, -38.237194, 0, 71.12401)
+metadata/representation = "validation_external_glb_instance"
+metadata/validation_structure = "structured_tree_lod0"
+metadata/runtime_asset_class = "tree_modular"
+metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
+metadata/asset_load_status = "external_structured_packed_scene"
+metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
+metadata/asset_id = "art.validation.environment.vegetation.vegetation_bamboo_cluster_a_validation_01_structured"
+metadata/generator_role = "tree"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
+
+[node name="vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_bamboo_cluster_a_validation_01_structured_10" unique_id=1646026214 instance=ExtResource("8_3cioe")]
+metadata/preserve_external_instance = true
+
+[node name="TreeTrunkCollision" type="StaticBody3D" parent="GeneratedObjects/vegetation_bamboo_cluster_a_validation_01_structured_10" unique_id=963058291]
+metadata/collision_policy = "trunk_only_validation"
+
+[node name="@CollisionShape3D@22" type="CollisionShape3D" parent="GeneratedObjects/vegetation_bamboo_cluster_a_validation_01_structured_10/TreeTrunkCollision" unique_id=1051060036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("CapsuleShape3D_yna6v")
+
+[node name="vegetation_willow_tree_a_validation_01_structured_11" type="Node3D" parent="GeneratedObjects" unique_id=957387775]
+transform = Transform3D(4.319747, 0, -1.9551191, 0, 4.741593, 0, 1.9551191, 0, 4.319747, -7.2470856, 0, -54.558773)
+metadata/representation = "validation_external_glb_instance"
+metadata/validation_structure = "structured_tree_lod0"
+metadata/runtime_asset_class = "tree_modular"
+metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
+metadata/asset_load_status = "external_structured_packed_scene"
+metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/asset_id = "art.validation.environment.vegetation.vegetation_willow_tree_a_validation_01_structured"
+metadata/generator_role = "tree"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
+
+[node name="vegetation_willow_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_willow_tree_a_validation_01_structured_11" unique_id=1920644298 instance=ExtResource("6_i47vl")]
+metadata/preserve_external_instance = true
+
+[node name="TreeTrunkCollision" type="StaticBody3D" parent="GeneratedObjects/vegetation_willow_tree_a_validation_01_structured_11" unique_id=1705130249]
+metadata/collision_policy = "trunk_only_validation"
+
+[node name="@CollisionShape3D@23" type="CollisionShape3D" parent="GeneratedObjects/vegetation_willow_tree_a_validation_01_structured_11/TreeTrunkCollision" unique_id=789343665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("CapsuleShape3D_hjit6")
+
+[node name="vegetation_withered_tree_a_validation_01_structured_12" type="Node3D" parent="GeneratedObjects" unique_id=1875210845]
+transform = Transform3D(-3.9596674, 0, 3.5821264, 0, 5.3395314, 0, -3.5821264, 0, -3.9596674, -37.810345, 0, 68.61485)
+metadata/representation = "validation_external_glb_instance"
+metadata/validation_structure = "structured_tree_lod0"
+metadata/runtime_asset_class = "tree_modular"
+metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
+metadata/asset_load_status = "external_structured_packed_scene"
+metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/asset_id = "art.validation.environment.vegetation.vegetation_withered_tree_a_validation_01_structured"
+metadata/generator_role = "tree"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
+
+[node name="vegetation_withered_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_withered_tree_a_validation_01_structured_12" unique_id=1158533440 instance=ExtResource("5_4ebdo")]
+metadata/preserve_external_instance = true
+
+[node name="TreeTrunkCollision" type="StaticBody3D" parent="GeneratedObjects/vegetation_withered_tree_a_validation_01_structured_12" unique_id=612838556]
+metadata/collision_policy = "trunk_only_validation"
+
+[node name="@CollisionShape3D@24" type="CollisionShape3D" parent="GeneratedObjects/vegetation_withered_tree_a_validation_01_structured_12/TreeTrunkCollision" unique_id=132106028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("CapsuleShape3D_borb4")
+
+[node name="vegetation_broadleaf_tree_a_validation_01_structured_13" type="Node3D" parent="GeneratedObjects" unique_id=1451458681]
+transform = Transform3D(0.5612157, 0, 5.4446826, 0, 5.4735303, 0, -5.4446826, 0, 0.5612157, 42.765846, 0, -71.29084)
+metadata/representation = "validation_external_glb_instance"
+metadata/validation_structure = "structured_tree_lod0"
+metadata/runtime_asset_class = "tree_modular"
+metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
+metadata/asset_load_status = "external_structured_packed_scene"
+metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/asset_id = "art.validation.environment.vegetation.vegetation_broadleaf_tree_a_validation_01_structured"
+metadata/generator_role = "tree"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb"
+
+[node name="vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_broadleaf_tree_a_validation_01_structured_13" unique_id=324662526 instance=ExtResource("7_8kmvj")]
+metadata/preserve_external_instance = true
+
+[node name="TreeTrunkCollision" type="StaticBody3D" parent="GeneratedObjects/vegetation_broadleaf_tree_a_validation_01_structured_13" unique_id=2062117284]
+metadata/collision_policy = "trunk_only_validation"
+
+[node name="@CollisionShape3D@25" type="CollisionShape3D" parent="GeneratedObjects/vegetation_broadleaf_tree_a_validation_01_structured_13/TreeTrunkCollision" unique_id=330473643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("CapsuleShape3D_a4i7e")
+
+[node name="vegetation_bamboo_cluster_a_validation_01_structured_14" type="Node3D" parent="GeneratedObjects" unique_id=1261255738]
+transform = Transform3D(-3.0384483, 0, -3.689484, 0, 4.7795877, 0, 3.689484, 0, -3.0384483, 19.115952, 0, 56.739044)
+metadata/representation = "validation_external_glb_instance"
+metadata/validation_structure = "structured_tree_lod0"
+metadata/runtime_asset_class = "tree_modular"
+metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
+metadata/asset_load_status = "external_structured_packed_scene"
+metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
+metadata/asset_id = "art.validation.environment.vegetation.vegetation_bamboo_cluster_a_validation_01_structured"
+metadata/generator_role = "tree"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
+
+[node name="vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_bamboo_cluster_a_validation_01_structured_14" unique_id=683209572 instance=ExtResource("8_3cioe")]
+metadata/preserve_external_instance = true
+
+[node name="TreeTrunkCollision" type="StaticBody3D" parent="GeneratedObjects/vegetation_bamboo_cluster_a_validation_01_structured_14" unique_id=1696357988]
+metadata/collision_policy = "trunk_only_validation"
+
+[node name="@CollisionShape3D@26" type="CollisionShape3D" parent="GeneratedObjects/vegetation_bamboo_cluster_a_validation_01_structured_14/TreeTrunkCollision" unique_id=1627501930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("CapsuleShape3D_bvixc")
+
+[node name="vegetation_willow_tree_a_validation_01_structured_15" type="Node3D" parent="GeneratedObjects" unique_id=253784062]
+transform = Transform3D(-3.0297205, 0, -4.372347, 0, 5.319457, 0, 4.372347, 0, -3.0297205, 29.776512, 0, -47.344234)
+metadata/representation = "validation_external_glb_instance"
+metadata/validation_structure = "structured_tree_lod0"
+metadata/runtime_asset_class = "tree_modular"
+metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
+metadata/asset_load_status = "external_structured_packed_scene"
+metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/asset_id = "art.validation.environment.vegetation.vegetation_willow_tree_a_validation_01_structured"
+metadata/generator_role = "tree"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
+
+[node name="vegetation_willow_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_willow_tree_a_validation_01_structured_15" unique_id=27458835 instance=ExtResource("6_i47vl")]
+metadata/preserve_external_instance = true
+
+[node name="TreeTrunkCollision" type="StaticBody3D" parent="GeneratedObjects/vegetation_willow_tree_a_validation_01_structured_15" unique_id=1512638865]
+metadata/collision_policy = "trunk_only_validation"
+
+[node name="@CollisionShape3D@27" type="CollisionShape3D" parent="GeneratedObjects/vegetation_willow_tree_a_validation_01_structured_15/TreeTrunkCollision" unique_id=1207465534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("CapsuleShape3D_47q77")
+
+[node name="prop_market_stall_a_validation_01_00" type="Node3D" parent="GeneratedObjects" unique_id=1864354196]
+transform = Transform3D(0.98330826, 0, 1.4201854, 0, 1.7273742, 0, -1.4201854, 0, 0.98330826, 46.05222, 0, 11.201746)
+metadata/representation = "validation_external_glb_instance"
+metadata/asset_load_status = "external_packed_scene"
+metadata/asset_id = "art.validation.environment.prop.prop_market_stall_a_validation_01"
+metadata/generator_role = "prop"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/prop_market_stall_a_validation_01_game_ready_lod0.glb"
+
+[node name="prop_market_stall_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/prop_market_stall_a_validation_01_00" unique_id=265975143 instance=ExtResource("9_55vnt")]
+metadata/preserve_external_instance = true
+
+[node name="ValidationApproxCollision" type="StaticBody3D" parent="GeneratedObjects/prop_market_stall_a_validation_01_00" unique_id=126877384]
+metadata/collision_policy = "approx_box_validation"
+
+[node name="@CollisionShape3D@28" type="CollisionShape3D" parent="GeneratedObjects/prop_market_stall_a_validation_01_00/ValidationApproxCollision" unique_id=1944747253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_16glt")
+
+[node name="prop_well_a_validation_01_02" type="Node3D" parent="GeneratedObjects" unique_id=2065801060]
+transform = Transform3D(1.4926217, 0, 1.500698, 0, 2.1166043, 0, -1.500698, 0, 1.4926217, -25.825119, 0, -24.990047)
+metadata/representation = "validation_external_glb_instance"
+metadata/asset_load_status = "external_packed_scene"
+metadata/asset_id = "art.validation.environment.prop.prop_well_a_validation_01"
+metadata/generator_role = "prop"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/prop_well_a_validation_01_game_ready_lod0.glb"
+
+[node name="prop_well_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/prop_well_a_validation_01_02" unique_id=1651150585 instance=ExtResource("10_682dl")]
+metadata/preserve_external_instance = true
+
+[node name="ValidationApproxCollision" type="StaticBody3D" parent="GeneratedObjects/prop_well_a_validation_01_02" unique_id=246462795]
+metadata/collision_policy = "approx_box_validation"
+
+[node name="@CollisionShape3D@29" type="CollisionShape3D" parent="GeneratedObjects/prop_well_a_validation_01_02/ValidationApproxCollision" unique_id=42642623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_rmwvi")
+
+[node name="prop_clay_jar_a_validation_01_04" type="Node3D" parent="GeneratedObjects" unique_id=1168973087]
+transform = Transform3D(2.1198623, 0, -0.81167436, 0, 2.2699409, 0, 0.81167436, 0, 2.1198623, 34.793564, 0, 8.04707)
+metadata/representation = "validation_external_glb_instance"
+metadata/asset_load_status = "external_packed_scene"
+metadata/asset_id = "art.validation.environment.prop.prop_clay_jar_a_validation_01"
+metadata/generator_role = "prop"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/prop_clay_jar_a_validation_01_game_ready_lod0.glb"
+
+[node name="prop_clay_jar_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/prop_clay_jar_a_validation_01_04" unique_id=1611736868 instance=ExtResource("11_43vpg")]
+metadata/preserve_external_instance = true
+
+[node name="ValidationApproxCollision" type="StaticBody3D" parent="GeneratedObjects/prop_clay_jar_a_validation_01_04" unique_id=2011332910]
+metadata/collision_policy = "approx_box_validation"
+
+[node name="@CollisionShape3D@30" type="CollisionShape3D" parent="GeneratedObjects/prop_clay_jar_a_validation_01_04/ValidationApproxCollision" unique_id=57220357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_inalo")
+
+[node name="prop_bamboo_fence_segment_a_validation_01_06" type="Node3D" parent="GeneratedObjects" unique_id=267854789]
+transform = Transform3D(0.57108206, 0, -2.0594277, 0, 2.1371424, 0, 2.0594277, 0, 0.57108206, -48.568523, 0, 6.9717216)
+metadata/representation = "validation_external_glb_instance"
+metadata/asset_load_status = "external_packed_scene"
+metadata/asset_id = "art.validation.environment.prop.prop_bamboo_fence_segment_a_validation_01"
+metadata/generator_role = "prop"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/prop_bamboo_fence_segment_a_validation_01_game_ready_lod0.glb"
+
+[node name="prop_bamboo_fence_segment_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/prop_bamboo_fence_segment_a_validation_01_06" unique_id=582146738 instance=ExtResource("12_kna36")]
+metadata/preserve_external_instance = true
+
+[node name="ValidationApproxCollision" type="StaticBody3D" parent="GeneratedObjects/prop_bamboo_fence_segment_a_validation_01_06" unique_id=1330034248]
+metadata/collision_policy = "approx_box_validation"
+
+[node name="@CollisionShape3D@31" type="CollisionShape3D" parent="GeneratedObjects/prop_bamboo_fence_segment_a_validation_01_06/ValidationApproxCollision" unique_id=1134205705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_cb02i")
+
+[node name="water_stream_segment_a_validation_01_structured_game_ready_lod0_31" type="Node3D" parent="GeneratedObjects" unique_id=1730853194]
+transform = Transform3D(18, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0.05, 48)
+metadata/representation = "validation_external_glb_instance"
+metadata/validation_structure = "structured_water_lod0"
+metadata/runtime_asset_class = "water_modular"
+metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
+metadata/asset_load_status = "external_structured_packed_scene"
+metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/water_stream_segment_a_validation_01_structured_game_ready_lod0.glb"
+metadata/asset_id = "art.validation.environment.water.stream_segment_a"
+metadata/generator_role = "water"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/water_stream_segment_a_validation_01_structured_game_ready_lod0.glb"
+
+[node name="water_stream_segment_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/water_stream_segment_a_validation_01_structured_game_ready_lod0_31" unique_id=1863935504 instance=ExtResource("13_v66qc")]
+metadata/preserve_external_instance = true
+
+[node name="WaterNonWalkableArea" type="Area3D" parent="GeneratedObjects/water_stream_segment_a_validation_01_structured_game_ready_lod0_31" unique_id=1033003607]
+metadata/walkable = false
+metadata/collision_policy = "area_query_pending_movement_integration"
+metadata/module_bounds_local = Vector3(8, 0.6, 3.2)
+
+[node name="@CollisionShape3D@32" type="CollisionShape3D" parent="GeneratedObjects/water_stream_segment_a_validation_01_structured_game_ready_lod0_31/WaterNonWalkableArea" unique_id=616628859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+shape = SubResource("BoxShape3D_wusg8")
+
+[node name="bridge_stone_arch_a_validation_01_game_ready_lod0_32" type="Node3D" parent="GeneratedObjects" unique_id=158051673]
+transform = Transform3D(-2.4041265e-07, 0, 4, 0, 2, 0, -5.5, 0, -1.7484555e-07, 0, 0.35, 48)
+metadata/representation = "validation_external_glb_instance"
+metadata/asset_load_status = "external_packed_scene"
+metadata/asset_id = "art.validation.environment.bridge.stone_arch_a"
+metadata/generator_role = "bridge"
+metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/bridge_stone_arch_a_validation_01_game_ready_lod0.glb"
+
+[node name="bridge_stone_arch_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/bridge_stone_arch_a_validation_01_game_ready_lod0_32" unique_id=664392435 instance=ExtResource("14_5hkci")]
+metadata/preserve_external_instance = true
+
+[node name="ValidationApproxCollision" type="StaticBody3D" parent="GeneratedObjects/bridge_stone_arch_a_validation_01_game_ready_lod0_32" unique_id=1947686745]
+metadata/collision_policy = "approx_box_validation"
+
+[node name="@CollisionShape3D@33" type="CollisionShape3D" parent="GeneratedObjects/bridge_stone_arch_a_validation_01_game_ready_lod0_32/ValidationApproxCollision" unique_id=1283241929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+shape = SubResource("BoxShape3D_lc7cq")
+
+[node name="GameplayZones" type="Node3D" parent="." unique_id=1179268103]
+
+[node name="sanhe_market_square" type="Area3D" parent="GameplayZones" unique_id=934868496]
+metadata/zone_id = "sanhe_market_square"
+metadata/kind = "rest_and_dialogue"
+
+[node name="@CollisionShape3D@34" type="CollisionShape3D" parent="GameplayZones/sanhe_market_square" unique_id=325982723]
+shape = SubResource("SphereShape3D_bfvxw")
+
+[node name="grain_yard" type="Area3D" parent="GameplayZones" unique_id=527674956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 0, -18)
+metadata/zone_id = "grain_yard"
+metadata/kind = "quest_anchor"
+
+[node name="@CollisionShape3D@35" type="CollisionShape3D" parent="GameplayZones/grain_yard" unique_id=77585692]
+shape = SubResource("SphereShape3D_70fik")
+
+[node name="stone_quay" type="Area3D" parent="GameplayZones" unique_id=342713490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 39)
+metadata/zone_id = "stone_quay"
+metadata/kind = "waterfront_interaction"
+
+[node name="@CollisionShape3D@36" type="CollisionShape3D" parent="GameplayZones/stone_quay" unique_id=951685335]
+shape = SubResource("BoxShape3D_o3dbs")
+
+[node name="MapExits" type="Node3D" parent="." unique_id=831573256]
+
+[node name="to_he_luo_front" type="Marker3D" parent="MapExits" unique_id=18623414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77, 0, 0)
+metadata/target_map_id = "map.chapter01.he_luo_front"
+
+[node name="to_ba_shu_north_gate" type="Marker3D" parent="MapExits" unique_id=1664898582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, -62)
+metadata/target_map_id = "map.chapter01.ba_shu_north_gate"
+
+[node name="to_wuhui_waterways" type="Marker3D" parent="MapExits" unique_id=668782327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 77)
+metadata/target_map_id = "map.chapter01.wuhui_waterways"
+
+[node name="Fixed45ValidationCamera" type="Camera3D" parent="." unique_id=1220034271]
+transform = Transform3D(0.70710677, -0.4224428, 0.5670468, 0, 0.8019253, 0.5974243, -0.70710677, -0.4224428, 0.5670468, 112, 118, 112)
+current = true
+fov = 35.0

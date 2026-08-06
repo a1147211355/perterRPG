@@ -1,0 +1,85 @@
+{
+	"action_resolution": {
+		"attack": "attack_Slot",
+		"down": "death_Slot",
+		"hit": "hit_Slot",
+		"idle": "idle_Slot",
+		"run": "run_Slot",
+		"skill": "cast_Slot",
+		"walk": "walk_Slot"
+	},
+	"animation_names_imported": [
+		"attack_Slot",
+		"attack_remap_Slot 1",
+		"cast_Slot",
+		"cast_remap_Slot 1",
+		"death_Slot",
+		"death_remap_Slot 1",
+		"defend_Slot",
+		"defend_remap_Slot 1",
+		"escape_Slot",
+		"escape_remap_Slot 1",
+		"hit_Slot",
+		"hit_remap_Slot 1",
+		"idle_Slot",
+		"idle_remap_Slot 1",
+		"jump_Slot",
+		"jump_remap_Slot 1",
+		"rigAction_rig",
+		"run_Slot",
+		"run_remap_Slot 1",
+		"walk_Slot",
+		"walk_remap_Slot 1"
+	],
+	"asset_id": "art.validation.chapter01.fixed_outfit_player_a",
+	"camera_profile": {
+		"camera_positions": [
+			[
+				2.2,
+				2.95,
+				2.2
+			],
+			[
+				-2.2,
+				2.95,
+				2.2
+			]
+		],
+		"downward_pitch_degrees": 35.0,
+		"fov_degrees": 35.0,
+		"horizontal_heading_degrees": 45.0,
+		"projection": "perspective",
+		"resolution": [
+			1280,
+			720
+		]
+	},
+	"collision_status": "character_capsule_single_runtime_collision",
+	"hands_empty_and_weapon_free": true,
+	"lod0_path": "res://Assets_Game/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
+	"lod_topology_status": "review_required_preserved_skinned_source_geometry",
+	"manual_visual_acceptance_required": true,
+	"notes": [
+		"The source GLB remains read-only.",
+		"The fixed camera is used for evidence only; no runtime camera or character registration was changed.",
+		"LOD topology reduction is not claimed complete because all outputs preserve the skinned source geometry.",
+		"No archived TASK_107 clothing component was processed or registered."
+	],
+	"reference_pose": "t_pose",
+	"runtime_bounds_m": [
+		1.272091,
+		1.7,
+		0.326752
+	],
+	"runtime_scale_xyz": [
+		1.4513920545578,
+		1.45139098167419,
+		1.45139396190643
+	],
+	"screenshots": [
+		"res://data/world_editor/asset_processor/visual/TASK_107/fixed_outfit_player_a/lod0_exploration_45deg.png",
+		"res://data/world_editor/asset_processor/visual/TASK_107/fixed_outfit_player_a/lod0_battle_45deg.png"
+	],
+	"status": "completed",
+	"task_id": "TASK_107"
+}

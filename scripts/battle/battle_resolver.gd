@@ -45,14 +45,14 @@ func resolve_command(session: BattleSession, command: BattleCommand) -> Array[Di
 			var guard_target := _resolve_single_target(session, actor, skill, command, events)
 			if guard_target == null:
 				return events
-			if not _spend_protection_resource(actor, skill):
+			if not _spend_resource(actor, skill):
 				return [_make_event("error", actor.data.display_name + " 保护资源不足", actor.runtime_id)]
 			_spend_mp(actor, skill)
 			actor.set_guard(guard_target.runtime_id, skill.protection_ratio, skill.transfer_ratio, skill.duration, session.round_number)
 			_register_protection(session, actor, guard_target, skill, skill.transfer_ratio)
 			events.append(_make_event("guard", actor.data.display_name + " 护卫 " + guard_target.data.display_name, actor.runtime_id, guard_target.runtime_id))
 		SkillData.EffectType.GROUP_GUARD:
-			if not _spend_protection_resource(actor, skill):
+			if not _spend_resource(actor, skill):
 				return [_make_event("error", actor.data.display_name + " 保护资源不足", actor.runtime_id)]
 			_spend_mp(actor, skill)
 			var group_targets := session.player_party.get_living_members() if actor.faction == "player" else session.enemy_party.get_living_members()
@@ -66,34 +66,47 @@ func resolve_command(session: BattleSession, command: BattleCommand) -> Array[Di
 			var armor_target := _resolve_single_target(session, actor, skill, command, events)
 			if armor_target == null:
 				return events
+			if not _spend_resource(actor, skill):
+				return [_make_event("error", actor.data.display_name + " 资源不足", actor.runtime_id)]
 			_spend_mp(actor, skill)
 			var armor_amount := skill.armor_break_amount if skill.armor_break_amount > 0 else 5
 			var armor_duration := skill.duration if skill.duration > 0 else 2
 			armor_target.set_armor_break(armor_amount, armor_duration, session.round_number)
+			actor.gain_resource(skill.resource_gain)
 			events.append(_make_event("break_armor", actor.data.display_name + " 使 " + armor_target.data.display_name + " 防御下降 " + str(armor_amount), actor.runtime_id, armor_target.runtime_id, armor_amount))
 		SkillData.EffectType.HEAL:
 			var heal_target := _resolve_single_target(session, actor, skill, command, events)
 			if heal_target == null:
 				return events
+			if not _spend_resource(actor, skill):
+				return [_make_event("error", actor.data.display_name + " 资源不足", actor.runtime_id)]
 			_spend_mp(actor, skill)
 			var heal_amount := mini(skill.power, heal_target.data.max_hp - heal_target.current_hp)
 			heal_amount = maxi(0, heal_amount)
 			heal_target.current_hp += heal_amount
+			if heal_amount > 0:
+				actor.gain_resource(skill.resource_gain)
 			events.append(_make_event("heal", actor.data.display_name + " 治疗 " + heal_target.data.display_name + " " + str(heal_amount) + " HP", actor.runtime_id, heal_target.runtime_id, heal_amount))
 		SkillData.EffectType.AREA_DAMAGE:
 			var area_targets := session.enemy_party.get_living_members() if actor.faction == "player" else session.player_party.get_living_members()
 			if area_targets.is_empty():
 				return [_make_event("skip", actor.data.display_name + " 没有可攻击的目标", actor.runtime_id)]
+			if not _spend_resource(actor, skill):
+				return [_make_event("error", actor.data.display_name + " 资源不足", actor.runtime_id)]
 			_spend_mp(actor, skill)
 			for target in area_targets:
 				_apply_damage(session, actor, target, skill, events)
 				events.append(_make_event("action", actor.data.display_name + " 对 " + target.data.display_name + " 施放范围法术", actor.runtime_id, target.runtime_id))
+			actor.gain_resource(skill.resource_gain)
 		SkillData.EffectType.DAMAGE:
 			var damage_target := _resolve_single_target(session, actor, skill, command, events)
 			if damage_target == null:
 				return events
+			if not _spend_resource(actor, skill):
+				return [_make_event("error", actor.data.display_name + " 资源不足", actor.runtime_id)]
 			_spend_mp(actor, skill)
 			_apply_damage(session, actor, damage_target, skill, events)
+			actor.gain_resource(skill.resource_gain)
 			events.append(_make_event("action", actor.data.display_name + " 攻击 " + damage_target.data.display_name, actor.runtime_id, damage_target.runtime_id))
 		_:
 			return [_make_event("error", "未知技能效果: " + str(skill.effect_type), actor.runtime_id)]
@@ -183,8 +196,13 @@ func _spend_mp(actor: ActorState, skill: SkillData) -> void:
 	actor.set_skill_cooldown(skill.skill_id, skill.cooldown_rounds)
 
 
+func _spend_resource(actor: ActorState, skill: SkillData) -> bool:
+	return actor.spend_resource(skill.resource_cost)
+
+
 func _spend_protection_resource(actor: ActorState, skill: SkillData) -> bool:
-	return actor.spend_protection_resource(skill.resource_cost)
+	# 旧版兼容别名；第一章技能统一使用通用专精资源。
+	return _spend_resource(actor, skill)
 
 
 func _register_protection(session: BattleSession, source: ActorState, target: ActorState, skill: SkillData, transfer_ratio: float) -> void:
@@ -203,6 +221,8 @@ func _register_protection(session: BattleSession, source: ActorState, target: Ac
 
 
 func _start_delayed_action(session: BattleSession, actor: ActorState, skill: SkillData, command: BattleCommand) -> Array[Dictionary]:
+	if not _spend_resource(actor, skill):
+		return [_make_event("error", actor.data.display_name + " 资源不足，无法开始 " + skill.display_name, actor.runtime_id)]
 	_spend_mp(actor, skill)
 	var delayed_rounds := maxi(1, skill.delay_rounds)
 	_delayed_sequence += 1
@@ -243,7 +263,13 @@ func _resolve_delayed_completion(session: BattleSession, command: BattleCommand)
 			events.append(_make_event("delayed_retarget", actor.data.display_name + " 的延迟技能转向备用目标 " + target.data.display_name, actor.runtime_id, target.runtime_id))
 	if target == null:
 		return [_make_event("delayed_failed", "没有合法的备用目标，延迟技能失败", actor.runtime_id)]
-	_apply_damage(session, actor, target, skill, events)
+	if skill.effect_type == SkillData.EffectType.AREA_DAMAGE:
+		var area_targets := session.enemy_party.get_living_members() if actor.faction == "player" else session.player_party.get_living_members()
+		for area_target in area_targets:
+			_apply_damage(session, actor, area_target, skill, events)
+	else:
+		_apply_damage(session, actor, target, skill, events)
+	actor.gain_resource(skill.resource_gain)
 	events.append(_make_event("delayed_action", actor.data.display_name + " 完成 " + skill.display_name, actor.runtime_id, target.runtime_id, skill.power))
 	return events
 

@@ -65,7 +65,13 @@
 # 七、测试与审核记录
 
 - 使用 `rg` 检查第一章名称、三方阵营、三职业六专精、统一装备和第二章范围是否在权威文档中出现。
-- 使用 Git 工作区检查，未覆盖用户已有的 Pixal3D、ComfyUI 和美术管线修改。
+- 使用 Git 工作区检查，未覆盖用户已有的 ComfyUI 和美术管线修改。
 - 本任务只修改设计、索引和状态文档，不修改 Godot 代码和运行时资源。
 
 ---
+
+## TASK_132 源目录迁移说明（2026-08-05）
+
+- 本任务正文中的 `Assets_RAW/TASK_###/` 混合目录路径是迁移前历史记录，保留用于追溯，机器不得继续依赖旧路径。
+- TASK_132 已执行统一源资产目录迁移（SHA-256 前后一致）：源图片 → `Assets_RAW/Source_Images/`，未修改源 GLB → `Assets_RAW/Source_GLB/`（canonical 同 basename `TASK_###_<content_slug>.<ext>`），PBR 材质贴图 → `Assets_PROCESSING/Textures/`，可变加工副本 → `Assets_PROCESSING/GLB/TASK_###/<content_slug>/`，合同 → `data/asset_pipeline/contracts/TASK_###/`，HANDOFF/README → `data/asset_pipeline/handoffs/TASK_###/`。
+- 新源资产一律按上述统一目录投放，禁止再创建混合 `Assets_RAW/TASK_###/` 目录；完整 old→new 映射见 `data/asset_pipeline/manifests/task132_source_asset_migration_manifest.json`。

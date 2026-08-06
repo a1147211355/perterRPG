@@ -1,0 +1,1227 @@
+{
+	"asset_request_path": "res://data/asset_pipeline/contracts/TASK_111/art.validation.chapter01.action.zhenjie_a/asset_request.json",
+	"asset_request_validation": {
+		"asset_id": "art.validation.chapter01.action.zhenjie_a",
+		"contract": {
+			"acceptance_questions": [
+				"idle/walk/run 在 Exploration 固定斜俯视镜头下是否接地且不滑脚？",
+				"attack/skill/hit/down 在 Battle 固定镜头下是否可播放且轮廓可读？",
+				"动作播放时根节点是否稳定、角色不漂移？",
+				"武器挂点（LeftHand 主、Back/Waist 备选）是否在骨骼与动作索引中明确？",
+				"动作索引是否如实记录缺失动作而不是猜测绑定？"
+			],
+			"action_aliases": {
+				"attack": [
+					"attack_remap_Slot 1",
+					"attack_Slot"
+				],
+				"down": [
+					"death_remap_Slot 1",
+					"death_Slot"
+				],
+				"hit": [
+					"hit_remap_Slot 1",
+					"hit_Slot"
+				],
+				"idle": [
+					"idle_remap_Slot 1",
+					"idle_Slot"
+				],
+				"run": [
+					"run_remap_Slot 1",
+					"run_Slot"
+				],
+				"skill": [
+					"cast_remap_Slot 1",
+					"cast_Slot"
+				],
+				"walk": [
+					"walk_remap_Slot 1",
+					"walk_Slot"
+				]
+			},
+			"action_playback_policy": "action_loop_or_once_recorded_no_guess",
+			"action_validation_requirements": [
+				"playback_required_idle_walk_run_attack_skill_hit_down",
+				"no_float_no_visible_slide",
+				"root_node_no_unexpected_displacement",
+				"pose_recovers_after_action_switch",
+				"mount_points_follow_animation"
+			],
+			"actions": [
+				"idle",
+				"walk",
+				"run",
+				"attack",
+				"skill",
+				"hit",
+				"down",
+				"defend"
+			],
+			"asset_id": "art.validation.chapter01.action.zhenjie_a",
+			"asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
+			"bone_naming_policy": "real_source_joint_names_only_no_invented_names",
+			"camera_profile": {
+				"battle": "fixed_45_degree_oblique_battle",
+				"exploration": "fixed_45_degree_oblique"
+			},
+			"canonical_bone_aliases": {
+				"Back": {
+					"kind": "bone",
+					"semantic": "背部挂点骨骼",
+					"target": "spine_02.x",
+					"verified": true
+				},
+				"LeftHand": {
+					"kind": "bone",
+					"semantic": "左手挂点骨骼（武器主挂点）",
+					"target": "hand.l",
+					"verified": true
+				},
+				"RightHand": {
+					"kind": "bone",
+					"semantic": "右手挂点骨骼",
+					"target": "hand.r",
+					"verified": true
+				},
+				"Root": {
+					"kind": "bone",
+					"semantic": "全局根节点",
+					"target": "root.x",
+					"verified": true
+				},
+				"Waist": {
+					"kind": "bone",
+					"semantic": "髋腰区域真实骨骼（源无 pelvis）",
+					"target": "spine_01.x",
+					"verified": true
+				}
+			},
+			"content_id": "spec.zhenjie",
+			"contract_schema": "mmorpg_asset_request_skeleton_action_base_v1",
+			"contract_status": "planned",
+			"contract_version": 2.0,
+			"dimensions_m": [
+				0.876463,
+				1.17129,
+				0.22513
+			],
+			"display_name": "镇劫专精动作母版（契约守护）",
+			"execution_gate": "in_progress",
+			"expected_output_dir": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a",
+			"foot_ground_policy": "zero_foot_ground_y_no_slide",
+			"foot_ground_y": 0.0,
+			"full_bounds_policy": "height_first_preserve_source_width_depth_ratio",
+			"game_mount_points": {
+				"mounts": [
+					{
+						"bone": "hand.l",
+						"bone_attachment": "BoneAttachment3D",
+						"mount_id": "LeftHand",
+						"priority": "primary",
+						"verified": true
+					},
+					{
+						"bone": "spine_02.x",
+						"bone_attachment": "BoneAttachment3D",
+						"mount_id": "Back",
+						"priority": "secondary",
+						"verified": true
+					},
+					{
+						"bone": "spine_01.x",
+						"bone_attachment": "BoneAttachment3D",
+						"mount_id": "Waist",
+						"priority": "secondary",
+						"verified": true
+					}
+				],
+				"note": "游戏挂点 ID 与真实骨骼名分离；运行时通过 BoneAttachment3D 映射，禁止虚构同名骨骼。",
+				"policy": "game_mount_id_maps_to_real_bone_via_bone_attachment"
+			},
+			"height_m": 1.7,
+			"height_tolerance_m": 0.05,
+			"hips_compatibility_note": "源骨骼不含 Hips/pelvis 同名关节；禁止虚构 Hips。需要髋部引用时使用真实骨骼 spine_01.x（髋腰区域）或 root.x（全局根）。",
+			"hunyuan_option": "5万",
+			"lod_simplification_method": "rig_safe_character_preserve",
+			"lod_triangles": {
+				"lod0": 35000.0,
+				"lod1": 18000.0,
+				"lod2": 7000.0
+			},
+			"model_generation_by_codex": false,
+			"no_hips_bone_present": true,
+			"notes": "镇劫：灵契坦克，契约承受、群体风险管理和灾劫分担。动作集含 契约守护 语义动作 defend；同一动作不混用其他专精语义。3D 生成通道（2026-08-05 修订）：无参考图，用户直接按提示词生成 GLB。",
+			"optional_actions": [
+				"jump",
+				"escape"
+			],
+			"processing_profile": "character_humanoid",
+			"reference_image_path": "",
+			"reference_image_status": "no_reference_image_3d_prompt_channel_20260805",
+			"root_motion_policy": "root_stable_no_character_drift",
+			"shoulder_width_m": 0.45,
+			"skeleton_id": "rig.humanoid.chapter01.v1",
+			"skeleton_root_bone": "root.x",
+			"source_dir": "res://Assets_RAW/Source_GLB/",
+			"source_face_budget": 50000.0,
+			"source_glb_filename": "TASK_111_zhenjie_a.glb",
+			"source_glb_path": "res://Assets_RAW/Source_GLB/TASK_111_zhenjie_a.glb",
+			"source_read_only": true,
+			"source_status": "user_generated_3d_prompt_channel",
+			"status": "in_progress",
+			"target_dimensions_m": [
+				1.272091,
+				1.7,
+				0.326752
+			],
+			"task_id": "TASK_111",
+			"texture_semantics": [
+				"base_color_srgb",
+				"normal_linear_lossless",
+				"roughness_metallic_ao_orm_linear_lossless"
+			],
+			"user_action": "按 TASK_111 合同提示词直接生成 3D 模型（灵契坦克，契约承受、群体风险管理和灾劫分担），标准 T-Pose、双手空置、无武器；输出 GLB + PBR，面数档 5万；文件名 TASK_111_zhenjie_a.glb；放入 res://Assets_RAW/Source_GLB/。不得编辑 GLB、骨骼、动作、LOD、碰撞、JSON 或 Godot 节点。",
+			"variants_allowed": false
+		},
+		"contract_hash": "1382930603",
+		"contract_path": "res://data/asset_pipeline/contracts/TASK_111/art.validation.chapter01.action.zhenjie_a/asset_request.json",
+		"errors": [],
+		"material_policy": {},
+		"ok": true,
+		"processing_profile": "character_humanoid",
+		"status": "valid",
+		"warnings": []
+	},
+	"errors": [],
+	"ok": false,
+	"processed": [
+		{
+			"asset_id": "art.validation.chapter01.action.zhenjie_a",
+			"backend": [
+				{
+					"backend_report": {
+						"copied_from_lod0": false,
+						"errors": [],
+						"geometry_method": "rig_safe_character_preserve",
+						"input": "E:\\godot\\project\\peter-rpg\\Assets_RAW\\Source_GLB\\TASK_111_zhenjie_a.glb",
+						"material_policy": {},
+						"max_texture_size": 2048.0,
+						"output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.zhenjie_a\\TASK_111_zhenjie_a_game.glb",
+						"output_sha256": "e2ebcf4ce5e26145674306aa16a45c420aa2218ba0753621aa6a8530dade6e7a",
+						"preserve_geometry": true,
+						"record": {
+							"animation_count": 33.0,
+							"animation_names": [
+								"attack_remap_Slot 1",
+								"attack_Slot",
+								"cast_remap_Slot 1",
+								"cast_Slot",
+								"charge_attack_remap_Slot 1",
+								"charge_attack_Slot",
+								"charge_cast_remap_Slot 1",
+								"charge_cast_Slot",
+								"death_remap_Slot 1",
+								"death_Slot",
+								"defend_remap_Slot 1",
+								"defend_Slot",
+								"escape_remap_Slot 1",
+								"escape_Slot",
+								"heavy_attack_remap_Slot 1",
+								"heavy_attack_Slot",
+								"hit_remap_Slot 1",
+								"hit_Slot",
+								"idle_remap_Slot 1",
+								"idle_Slot",
+								"jump_remap_Slot 1",
+								"jump_Slot",
+								"rigAction_rig",
+								"run_remap_Slot 1",
+								"run_Slot",
+								"shield_attack_remap_Slot 1",
+								"shield_attack_Slot",
+								"shield_defend_remap_Slot 1",
+								"shield_defend_Slot",
+								"shoot_remap_Slot 1",
+								"shoot_Slot",
+								"walk_remap_Slot 1",
+								"walk_Slot"
+							],
+							"category": "character_humanoid",
+							"cloth_deformation_safe_preserved": false,
+							"geometry_mode": "preserved_skinned_source_geometry",
+							"input": "TASK_111_zhenjie_a.glb",
+							"lod_geometry_warning": {
+								"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+								"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+								"output_triangles": 49998.0,
+								"severity": "review_required",
+								"skinning_status": "present",
+								"target_triangles": 35000.0
+							},
+							"material_gate": {
+								"corrections": [],
+								"materials": [],
+								"status": "not_requested",
+								"violations": []
+							},
+							"output": "TASK_111_zhenjie_a_game.glb",
+							"output_bytes": 22146080.0,
+							"output_sha256": "e2ebcf4ce5e26145674306aa16a45c420aa2218ba0753621aa6a8530dade6e7a",
+							"output_triangles": 49998.0,
+							"output_vertices": 38968.0,
+							"rig_safe_document_preserved": true,
+							"skeleton_count": 1.0,
+							"skinning_status": "present",
+							"source_bytes": 52041924.0,
+							"source_sha256": "ff13a31d5db474716db1dba9413bf49cb0c72453dae8d1a754e5c9adc6255920",
+							"source_triangles": 49998.0,
+							"source_vertices": 38968.0,
+							"status": "review_required",
+							"target_triangles": 35000.0,
+							"texture_records": [
+								{
+									"changed": true,
+									"color_space": "linear",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 0.0,
+									"name": "texture_pbr_20250901_normal",
+									"normal_convention": "tangent_space_open_gl",
+									"output_bytes": 3470089.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": true,
+									"role": "normal",
+									"role_source": "material_binding",
+									"semantic_role": "normal",
+									"semantic_status": "resolved",
+									"source_bytes": 11550734.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								},
+								{
+									"changed": true,
+									"color_space": "srgb",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 1.0,
+									"name": "texture_pbr_20250901",
+									"normal_convention": "",
+									"output_bytes": 5432661.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": false,
+									"role": "base_color",
+									"role_source": "material_binding",
+									"semantic_role": "base_color",
+									"semantic_status": "resolved",
+									"source_bytes": 20761215.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								},
+								{
+									"changed": true,
+									"channel_packing": {
+										"metallic_after": {
+											"max": 166.0,
+											"mean": 0.0276734660653507,
+											"min": 0.0
+										},
+										"metallic_before": {
+											"max": 166.0,
+											"mean": 0.0276734660653507,
+											"min": 0.0
+										},
+										"packing": {
+											"metallic": "B",
+											"roughness": "G"
+										},
+										"roughness_after": {
+											"max": 190.0,
+											"mean": 0.500962363972383,
+											"min": 4.0
+										},
+										"roughness_before": {
+											"max": 190.0,
+											"mean": 0.500962363972383,
+											"min": 4.0
+										}
+									},
+									"color_space": "linear",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 2.0,
+									"name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+									"normal_convention": "",
+									"output_bytes": 1750618.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": true,
+									"role": "metallic_roughness",
+									"role_source": "material_binding",
+									"semantic_role": "metallic_roughness",
+									"semantic_status": "resolved",
+									"source_bytes": 8237255.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								}
+							],
+							"texture_warnings": []
+						},
+						"rig_safe_character": true,
+						"source_sha256": "ff13a31d5db474716db1dba9413bf49cb0c72453dae8d1a754e5c9adc6255920",
+						"status": "completed",
+						"target_triangles": 35000.0,
+						"texture_quality": 0.82,
+						"timing": {
+							"level_ms": 0.0,
+							"texture_optimize_ms": 20331.0
+						},
+						"tool": "scripts/tools/asset_processor_backend.py",
+						"warnings": [
+							{
+								"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+								"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+								"output_triangles": 49998.0,
+								"severity": "review_required",
+								"skinning_status": "present",
+								"target_triangles": 35000.0
+							}
+						]
+					},
+					"cache_hit": false,
+					"copied_from_lod0": false,
+					"errors": [],
+					"level": "lod0",
+					"ok": true,
+					"output_path": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/TASK_111_zhenjie_a_game.glb",
+					"report_path": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/TASK_111_zhenjie_a_backend_lod0.json",
+					"source_path": "res://Assets_RAW/Source_GLB/TASK_111_zhenjie_a.glb",
+					"status": "completed",
+					"warnings": [
+						{
+							"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+							"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+							"output_triangles": 49998.0,
+							"severity": "review_required",
+							"skinning_status": "present",
+							"target_triangles": 35000.0
+						}
+					]
+				},
+				{
+					"backend_report": {
+						"copied_from_lod0": true,
+						"errors": [],
+						"geometry_method": "rig_safe_character_preserve",
+						"input": "E:\\godot\\project\\peter-rpg\\Assets_RAW\\Source_GLB\\TASK_111_zhenjie_a.glb",
+						"material_policy": {},
+						"max_texture_size": 2048.0,
+						"output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.zhenjie_a\\TASK_111_zhenjie_a_lod1.glb",
+						"output_sha256": "e2ebcf4ce5e26145674306aa16a45c420aa2218ba0753621aa6a8530dade6e7a",
+						"preserve_geometry": true,
+						"record": {
+							"animation_count": 33.0,
+							"animation_names": [
+								"attack_remap_Slot 1",
+								"attack_Slot",
+								"cast_remap_Slot 1",
+								"cast_Slot",
+								"charge_attack_remap_Slot 1",
+								"charge_attack_Slot",
+								"charge_cast_remap_Slot 1",
+								"charge_cast_Slot",
+								"death_remap_Slot 1",
+								"death_Slot",
+								"defend_remap_Slot 1",
+								"defend_Slot",
+								"escape_remap_Slot 1",
+								"escape_Slot",
+								"heavy_attack_remap_Slot 1",
+								"heavy_attack_Slot",
+								"hit_remap_Slot 1",
+								"hit_Slot",
+								"idle_remap_Slot 1",
+								"idle_Slot",
+								"jump_remap_Slot 1",
+								"jump_Slot",
+								"rigAction_rig",
+								"run_remap_Slot 1",
+								"run_Slot",
+								"shield_attack_remap_Slot 1",
+								"shield_attack_Slot",
+								"shield_defend_remap_Slot 1",
+								"shield_defend_Slot",
+								"shoot_remap_Slot 1",
+								"shoot_Slot",
+								"walk_remap_Slot 1",
+								"walk_Slot"
+							],
+							"category": "character_humanoid",
+							"cloth_deformation_safe_preserved": false,
+							"geometry_mode": "preserved_skinned_source_geometry",
+							"input": "TASK_111_zhenjie_a.glb",
+							"lod_geometry_warning": {
+								"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+								"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+								"output_triangles": 49998.0,
+								"severity": "review_required",
+								"skinning_status": "present",
+								"target_triangles": 35000.0
+							},
+							"material_gate": {
+								"corrections": [],
+								"materials": [],
+								"status": "not_requested",
+								"violations": []
+							},
+							"output": "TASK_111_zhenjie_a_lod1.glb",
+							"output_bytes": 22146080.0,
+							"output_sha256": "e2ebcf4ce5e26145674306aa16a45c420aa2218ba0753621aa6a8530dade6e7a",
+							"output_triangles": 49998.0,
+							"output_vertices": 38968.0,
+							"rig_safe_document_preserved": true,
+							"skeleton_count": 1.0,
+							"skinning_status": "present",
+							"source_bytes": 52041924.0,
+							"source_sha256": "ff13a31d5db474716db1dba9413bf49cb0c72453dae8d1a754e5c9adc6255920",
+							"source_triangles": 49998.0,
+							"source_vertices": 38968.0,
+							"status": "review_required",
+							"target_triangles": 18000.0,
+							"texture_records": [
+								{
+									"changed": true,
+									"color_space": "linear",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 0.0,
+									"name": "texture_pbr_20250901_normal",
+									"normal_convention": "tangent_space_open_gl",
+									"output_bytes": 3470089.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": true,
+									"role": "normal",
+									"role_source": "material_binding",
+									"semantic_role": "normal",
+									"semantic_status": "resolved",
+									"source_bytes": 11550734.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								},
+								{
+									"changed": true,
+									"color_space": "srgb",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 1.0,
+									"name": "texture_pbr_20250901",
+									"normal_convention": "",
+									"output_bytes": 5432661.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": false,
+									"role": "base_color",
+									"role_source": "material_binding",
+									"semantic_role": "base_color",
+									"semantic_status": "resolved",
+									"source_bytes": 20761215.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								},
+								{
+									"changed": true,
+									"channel_packing": {
+										"metallic_after": {
+											"max": 166.0,
+											"mean": 0.0276734660653507,
+											"min": 0.0
+										},
+										"metallic_before": {
+											"max": 166.0,
+											"mean": 0.0276734660653507,
+											"min": 0.0
+										},
+										"packing": {
+											"metallic": "B",
+											"roughness": "G"
+										},
+										"roughness_after": {
+											"max": 190.0,
+											"mean": 0.500962363972383,
+											"min": 4.0
+										},
+										"roughness_before": {
+											"max": 190.0,
+											"mean": 0.500962363972383,
+											"min": 4.0
+										}
+									},
+									"color_space": "linear",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 2.0,
+									"name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+									"normal_convention": "",
+									"output_bytes": 1750618.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": true,
+									"role": "metallic_roughness",
+									"role_source": "material_binding",
+									"semantic_role": "metallic_roughness",
+									"semantic_status": "resolved",
+									"source_bytes": 8237255.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								}
+							],
+							"texture_warnings": []
+						},
+						"rig_safe_character": true,
+						"source_sha256": "ff13a31d5db474716db1dba9413bf49cb0c72453dae8d1a754e5c9adc6255920",
+						"status": "completed",
+						"target_triangles": 18000.0,
+						"texture_quality": 0.82,
+						"timing": {
+							"level_ms": 0.0,
+							"texture_optimize_ms": 20331.0
+						},
+						"tool": "scripts/tools/asset_processor_backend.py",
+						"warnings": [
+							{
+								"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+								"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+								"output_triangles": 49998.0,
+								"severity": "review_required",
+								"skinning_status": "present",
+								"target_triangles": 35000.0
+							}
+						]
+					},
+					"cache_hit": false,
+					"copied_from_lod0": true,
+					"errors": [],
+					"level": "lod1",
+					"ok": true,
+					"output_path": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/TASK_111_zhenjie_a_lod1.glb",
+					"report_path": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/TASK_111_zhenjie_a_backend_lod1.json",
+					"source_path": "res://Assets_RAW/Source_GLB/TASK_111_zhenjie_a.glb",
+					"status": "completed",
+					"warnings": [
+						{
+							"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+							"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+							"output_triangles": 49998.0,
+							"severity": "review_required",
+							"skinning_status": "present",
+							"target_triangles": 35000.0
+						}
+					]
+				},
+				{
+					"backend_report": {
+						"copied_from_lod0": true,
+						"errors": [],
+						"geometry_method": "rig_safe_character_preserve",
+						"input": "E:\\godot\\project\\peter-rpg\\Assets_RAW\\Source_GLB\\TASK_111_zhenjie_a.glb",
+						"material_policy": {},
+						"max_texture_size": 2048.0,
+						"output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.zhenjie_a\\TASK_111_zhenjie_a_lod2.glb",
+						"output_sha256": "e2ebcf4ce5e26145674306aa16a45c420aa2218ba0753621aa6a8530dade6e7a",
+						"preserve_geometry": true,
+						"record": {
+							"animation_count": 33.0,
+							"animation_names": [
+								"attack_remap_Slot 1",
+								"attack_Slot",
+								"cast_remap_Slot 1",
+								"cast_Slot",
+								"charge_attack_remap_Slot 1",
+								"charge_attack_Slot",
+								"charge_cast_remap_Slot 1",
+								"charge_cast_Slot",
+								"death_remap_Slot 1",
+								"death_Slot",
+								"defend_remap_Slot 1",
+								"defend_Slot",
+								"escape_remap_Slot 1",
+								"escape_Slot",
+								"heavy_attack_remap_Slot 1",
+								"heavy_attack_Slot",
+								"hit_remap_Slot 1",
+								"hit_Slot",
+								"idle_remap_Slot 1",
+								"idle_Slot",
+								"jump_remap_Slot 1",
+								"jump_Slot",
+								"rigAction_rig",
+								"run_remap_Slot 1",
+								"run_Slot",
+								"shield_attack_remap_Slot 1",
+								"shield_attack_Slot",
+								"shield_defend_remap_Slot 1",
+								"shield_defend_Slot",
+								"shoot_remap_Slot 1",
+								"shoot_Slot",
+								"walk_remap_Slot 1",
+								"walk_Slot"
+							],
+							"category": "character_humanoid",
+							"cloth_deformation_safe_preserved": false,
+							"geometry_mode": "preserved_skinned_source_geometry",
+							"input": "TASK_111_zhenjie_a.glb",
+							"lod_geometry_warning": {
+								"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+								"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+								"output_triangles": 49998.0,
+								"severity": "review_required",
+								"skinning_status": "present",
+								"target_triangles": 35000.0
+							},
+							"material_gate": {
+								"corrections": [],
+								"materials": [],
+								"status": "not_requested",
+								"violations": []
+							},
+							"output": "TASK_111_zhenjie_a_lod2.glb",
+							"output_bytes": 22146080.0,
+							"output_sha256": "e2ebcf4ce5e26145674306aa16a45c420aa2218ba0753621aa6a8530dade6e7a",
+							"output_triangles": 49998.0,
+							"output_vertices": 38968.0,
+							"rig_safe_document_preserved": true,
+							"skeleton_count": 1.0,
+							"skinning_status": "present",
+							"source_bytes": 52041924.0,
+							"source_sha256": "ff13a31d5db474716db1dba9413bf49cb0c72453dae8d1a754e5c9adc6255920",
+							"source_triangles": 49998.0,
+							"source_vertices": 38968.0,
+							"status": "review_required",
+							"target_triangles": 7000.0,
+							"texture_records": [
+								{
+									"changed": true,
+									"color_space": "linear",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 0.0,
+									"name": "texture_pbr_20250901_normal",
+									"normal_convention": "tangent_space_open_gl",
+									"output_bytes": 3470089.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": true,
+									"role": "normal",
+									"role_source": "material_binding",
+									"semantic_role": "normal",
+									"semantic_status": "resolved",
+									"source_bytes": 11550734.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								},
+								{
+									"changed": true,
+									"color_space": "srgb",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 1.0,
+									"name": "texture_pbr_20250901",
+									"normal_convention": "",
+									"output_bytes": 5432661.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": false,
+									"role": "base_color",
+									"role_source": "material_binding",
+									"semantic_role": "base_color",
+									"semantic_status": "resolved",
+									"source_bytes": 20761215.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								},
+								{
+									"changed": true,
+									"channel_packing": {
+										"metallic_after": {
+											"max": 166.0,
+											"mean": 0.0276734660653507,
+											"min": 0.0
+										},
+										"metallic_before": {
+											"max": 166.0,
+											"mean": 0.0276734660653507,
+											"min": 0.0
+										},
+										"packing": {
+											"metallic": "B",
+											"roughness": "G"
+										},
+										"roughness_after": {
+											"max": 190.0,
+											"mean": 0.500962363972383,
+											"min": 4.0
+										},
+										"roughness_before": {
+											"max": 190.0,
+											"mean": 0.500962363972383,
+											"min": 4.0
+										}
+									},
+									"color_space": "linear",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 2.0,
+									"name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+									"normal_convention": "",
+									"output_bytes": 1750618.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": true,
+									"role": "metallic_roughness",
+									"role_source": "material_binding",
+									"semantic_role": "metallic_roughness",
+									"semantic_status": "resolved",
+									"source_bytes": 8237255.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								}
+							],
+							"texture_warnings": []
+						},
+						"rig_safe_character": true,
+						"source_sha256": "ff13a31d5db474716db1dba9413bf49cb0c72453dae8d1a754e5c9adc6255920",
+						"status": "completed",
+						"target_triangles": 7000.0,
+						"texture_quality": 0.82,
+						"timing": {
+							"level_ms": 0.0,
+							"texture_optimize_ms": 20331.0
+						},
+						"tool": "scripts/tools/asset_processor_backend.py",
+						"warnings": [
+							{
+								"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+								"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+								"output_triangles": 49998.0,
+								"severity": "review_required",
+								"skinning_status": "present",
+								"target_triangles": 35000.0
+							}
+						]
+					},
+					"cache_hit": false,
+					"copied_from_lod0": true,
+					"errors": [],
+					"level": "lod2",
+					"ok": true,
+					"output_path": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/TASK_111_zhenjie_a_lod2.glb",
+					"report_path": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/TASK_111_zhenjie_a_backend_lod2.json",
+					"source_path": "res://Assets_RAW/Source_GLB/TASK_111_zhenjie_a.glb",
+					"status": "completed",
+					"warnings": [
+						{
+							"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+							"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+							"output_triangles": 49998.0,
+							"severity": "review_required",
+							"skinning_status": "present",
+							"target_triangles": 35000.0
+						}
+					]
+				}
+			],
+			"backend_calls": 1,
+			"backend_timing": {
+				"backend_total_ms": 20586,
+				"call_wall_ms": 20838
+			},
+			"cache": {
+				"hit": false,
+				"source_sha256": "ff13a31d5db474716db1dba9413bf49cb0c72453dae8d1a754e5c9adc6255920",
+				"spec_sha256": "ff9591be87cfe47559c637648479ddb8dd7f955fd6b528caa528da21e567be45"
+			},
+			"category_suggestion": "prop",
+			"collision": {
+				"body_type": "CharacterBody3D_ready",
+				"faces_used": 0,
+				"fallback": "bounds",
+				"mode": "capsule",
+				"shape_path": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/task_111_zhenjie_a_collision.tres",
+				"shape_type": "CapsuleShape3D",
+				"wrapper_scene": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/task_111_zhenjie_a_game.tscn"
+			},
+			"contract_asset_id": "art.validation.chapter01.action.zhenjie_a",
+			"contract_path": "res://data/asset_pipeline/contracts/TASK_111/art.validation.chapter01.action.zhenjie_a/asset_request.json",
+			"contract_validation": {
+				"asset_id": "art.validation.chapter01.action.zhenjie_a",
+				"contract": {
+					"acceptance_questions": [
+						"idle/walk/run 在 Exploration 固定斜俯视镜头下是否接地且不滑脚？",
+						"attack/skill/hit/down 在 Battle 固定镜头下是否可播放且轮廓可读？",
+						"动作播放时根节点是否稳定、角色不漂移？",
+						"武器挂点（LeftHand 主、Back/Waist 备选）是否在骨骼与动作索引中明确？",
+						"动作索引是否如实记录缺失动作而不是猜测绑定？"
+					],
+					"action_aliases": {
+						"attack": [
+							"attack_remap_Slot 1",
+							"attack_Slot"
+						],
+						"down": [
+							"death_remap_Slot 1",
+							"death_Slot"
+						],
+						"hit": [
+							"hit_remap_Slot 1",
+							"hit_Slot"
+						],
+						"idle": [
+							"idle_remap_Slot 1",
+							"idle_Slot"
+						],
+						"run": [
+							"run_remap_Slot 1",
+							"run_Slot"
+						],
+						"skill": [
+							"cast_remap_Slot 1",
+							"cast_Slot"
+						],
+						"walk": [
+							"walk_remap_Slot 1",
+							"walk_Slot"
+						]
+					},
+					"action_playback_policy": "action_loop_or_once_recorded_no_guess",
+					"action_validation_requirements": [
+						"playback_required_idle_walk_run_attack_skill_hit_down",
+						"no_float_no_visible_slide",
+						"root_node_no_unexpected_displacement",
+						"pose_recovers_after_action_switch",
+						"mount_points_follow_animation"
+					],
+					"actions": [
+						"idle",
+						"walk",
+						"run",
+						"attack",
+						"skill",
+						"hit",
+						"down",
+						"defend"
+					],
+					"asset_id": "art.validation.chapter01.action.zhenjie_a",
+					"asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
+					"bone_naming_policy": "real_source_joint_names_only_no_invented_names",
+					"camera_profile": {
+						"battle": "fixed_45_degree_oblique_battle",
+						"exploration": "fixed_45_degree_oblique"
+					},
+					"canonical_bone_aliases": {
+						"Back": {
+							"kind": "bone",
+							"semantic": "背部挂点骨骼",
+							"target": "spine_02.x",
+							"verified": true
+						},
+						"LeftHand": {
+							"kind": "bone",
+							"semantic": "左手挂点骨骼（武器主挂点）",
+							"target": "hand.l",
+							"verified": true
+						},
+						"RightHand": {
+							"kind": "bone",
+							"semantic": "右手挂点骨骼",
+							"target": "hand.r",
+							"verified": true
+						},
+						"Root": {
+							"kind": "bone",
+							"semantic": "全局根节点",
+							"target": "root.x",
+							"verified": true
+						},
+						"Waist": {
+							"kind": "bone",
+							"semantic": "髋腰区域真实骨骼（源无 pelvis）",
+							"target": "spine_01.x",
+							"verified": true
+						}
+					},
+					"content_id": "spec.zhenjie",
+					"contract_schema": "mmorpg_asset_request_skeleton_action_base_v1",
+					"contract_status": "planned",
+					"contract_version": 2.0,
+					"dimensions_m": [
+						0.876463,
+						1.17129,
+						0.22513
+					],
+					"display_name": "镇劫专精动作母版（契约守护）",
+					"execution_gate": "in_progress",
+					"expected_output_dir": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a",
+					"foot_ground_policy": "zero_foot_ground_y_no_slide",
+					"foot_ground_y": 0.0,
+					"full_bounds_policy": "height_first_preserve_source_width_depth_ratio",
+					"game_mount_points": {
+						"mounts": [
+							{
+								"bone": "hand.l",
+								"bone_attachment": "BoneAttachment3D",
+								"mount_id": "LeftHand",
+								"priority": "primary",
+								"verified": true
+							},
+							{
+								"bone": "spine_02.x",
+								"bone_attachment": "BoneAttachment3D",
+								"mount_id": "Back",
+								"priority": "secondary",
+								"verified": true
+							},
+							{
+								"bone": "spine_01.x",
+								"bone_attachment": "BoneAttachment3D",
+								"mount_id": "Waist",
+								"priority": "secondary",
+								"verified": true
+							}
+						],
+						"note": "游戏挂点 ID 与真实骨骼名分离；运行时通过 BoneAttachment3D 映射，禁止虚构同名骨骼。",
+						"policy": "game_mount_id_maps_to_real_bone_via_bone_attachment"
+					},
+					"height_m": 1.7,
+					"height_tolerance_m": 0.05,
+					"hips_compatibility_note": "源骨骼不含 Hips/pelvis 同名关节；禁止虚构 Hips。需要髋部引用时使用真实骨骼 spine_01.x（髋腰区域）或 root.x（全局根）。",
+					"hunyuan_option": "5万",
+					"lod_simplification_method": "rig_safe_character_preserve",
+					"lod_triangles": {
+						"lod0": 35000.0,
+						"lod1": 18000.0,
+						"lod2": 7000.0
+					},
+					"model_generation_by_codex": false,
+					"no_hips_bone_present": true,
+					"notes": "镇劫：灵契坦克，契约承受、群体风险管理和灾劫分担。动作集含 契约守护 语义动作 defend；同一动作不混用其他专精语义。3D 生成通道（2026-08-05 修订）：无参考图，用户直接按提示词生成 GLB。",
+					"optional_actions": [
+						"jump",
+						"escape"
+					],
+					"processing_profile": "character_humanoid",
+					"reference_image_path": "",
+					"reference_image_status": "no_reference_image_3d_prompt_channel_20260805",
+					"root_motion_policy": "root_stable_no_character_drift",
+					"shoulder_width_m": 0.45,
+					"skeleton_id": "rig.humanoid.chapter01.v1",
+					"skeleton_root_bone": "root.x",
+					"source_dir": "res://Assets_RAW/Source_GLB/",
+					"source_face_budget": 50000.0,
+					"source_glb_filename": "TASK_111_zhenjie_a.glb",
+					"source_glb_path": "res://Assets_RAW/Source_GLB/TASK_111_zhenjie_a.glb",
+					"source_read_only": true,
+					"source_status": "user_generated_3d_prompt_channel",
+					"status": "in_progress",
+					"target_dimensions_m": [
+						1.272091,
+						1.7,
+						0.326752
+					],
+					"task_id": "TASK_111",
+					"texture_semantics": [
+						"base_color_srgb",
+						"normal_linear_lossless",
+						"roughness_metallic_ao_orm_linear_lossless"
+					],
+					"user_action": "按 TASK_111 合同提示词直接生成 3D 模型（灵契坦克，契约承受、群体风险管理和灾劫分担），标准 T-Pose、双手空置、无武器；输出 GLB + PBR，面数档 5万；文件名 TASK_111_zhenjie_a.glb；放入 res://Assets_RAW/Source_GLB/。不得编辑 GLB、骨骼、动作、LOD、碰撞、JSON 或 Godot 节点。",
+					"variants_allowed": false
+				},
+				"contract_hash": "1382930603",
+				"contract_path": "res://data/asset_pipeline/contracts/TASK_111/art.validation.chapter01.action.zhenjie_a/asset_request.json",
+				"errors": [],
+				"material_policy": {},
+				"ok": true,
+				"processing_profile": "character_humanoid",
+				"status": "valid",
+				"warnings": []
+			},
+			"errors": [],
+			"metadata_path": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/asset_metadata.json",
+			"ok": true,
+			"output_directory": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a",
+			"output_paths": {
+				"lod0": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/TASK_111_zhenjie_a_game.glb",
+				"lod1": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/TASK_111_zhenjie_a_lod1.glb",
+				"lod2": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/TASK_111_zhenjie_a_lod2.glb"
+			},
+			"report_path": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/optimization_report.json",
+			"source_path": "res://Assets_RAW/Source_GLB/TASK_111_zhenjie_a.glb",
+			"status": "review_required",
+			"texture_semantic_summary": {},
+			"textures": [],
+			"warnings": [
+				{
+					"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+					"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+					"output_triangles": 49998.0,
+					"severity": "review_required",
+					"skinning_status": "present",
+					"target_triangles": 35000.0
+				},
+				{
+					"code": "LOD_OUTPUT_ABOVE_CONTRACT_BUDGET",
+					"message": "lod0 output 49998 triangles remains above contract target 35000; topology reduction is a separate approved gate",
+					"path": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/TASK_111_zhenjie_a_game.glb",
+					"severity": "review"
+				},
+				{
+					"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+					"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+					"output_triangles": 49998.0,
+					"severity": "review_required",
+					"skinning_status": "present",
+					"target_triangles": 35000.0
+				},
+				{
+					"code": "LOD_OUTPUT_ABOVE_CONTRACT_BUDGET",
+					"message": "lod1 output 49998 triangles remains above contract target 18000; topology reduction is a separate approved gate",
+					"path": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/TASK_111_zhenjie_a_lod1.glb",
+					"severity": "review"
+				},
+				{
+					"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+					"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+					"output_triangles": 49998.0,
+					"severity": "review_required",
+					"skinning_status": "present",
+					"target_triangles": 35000.0
+				},
+				{
+					"code": "LOD_OUTPUT_ABOVE_CONTRACT_BUDGET",
+					"message": "lod2 output 49998 triangles remains above contract target 7000; topology reduction is a separate approved gate",
+					"path": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/TASK_111_zhenjie_a_lod2.glb",
+					"severity": "review"
+				},
+				{
+					"code": "COLLISION_BOUNDS_FALLBACK",
+					"message": "LOD0 尚未完成 Godot 导入，已使用资产尺寸生成碰撞兜底；可在导入完成后重新生成精确碰撞。",
+					"path": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/TASK_111_zhenjie_a_game.glb",
+					"severity": "warning"
+				}
+			]
+		}
+	],
+	"root": "res://Assets_RAW/Source_GLB",
+	"summary": {
+		"asset_count": 1,
+		"backend_calls": 1,
+		"blocked": 0,
+		"bytes_reduction_percent": 57.4,
+		"cache_hits": 0,
+		"completed": 1,
+		"output_bytes": 22146080,
+		"output_triangles": 49998,
+		"review_required": 1,
+		"source_bytes": 52041924,
+		"source_triangles": 49998,
+		"triangles_reduction_percent": 0.0
+	},
+	"warnings": [
+		{
+			"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+			"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+			"output_triangles": 49998.0,
+			"severity": "review_required",
+			"skinning_status": "present",
+			"target_triangles": 35000.0
+		},
+		{
+			"code": "LOD_OUTPUT_ABOVE_CONTRACT_BUDGET",
+			"message": "lod0 output 49998 triangles remains above contract target 35000; topology reduction is a separate approved gate",
+			"path": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/TASK_111_zhenjie_a_game.glb",
+			"severity": "review"
+		},
+		{
+			"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+			"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+			"output_triangles": 49998.0,
+			"severity": "review_required",
+			"skinning_status": "present",
+			"target_triangles": 35000.0
+		},
+		{
+			"code": "LOD_OUTPUT_ABOVE_CONTRACT_BUDGET",
+			"message": "lod1 output 49998 triangles remains above contract target 18000; topology reduction is a separate approved gate",
+			"path": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/TASK_111_zhenjie_a_lod1.glb",
+			"severity": "review"
+		},
+		{
+			"code": "SKINNED_LOD_GEOMETRY_PRESERVED",
+			"message": "Skins and animation channels were preserved; topology reduction for character LOD remains a separate rig-safe review gate.",
+			"output_triangles": 49998.0,
+			"severity": "review_required",
+			"skinning_status": "present",
+			"target_triangles": 35000.0
+		},
+		{
+			"code": "LOD_OUTPUT_ABOVE_CONTRACT_BUDGET",
+			"message": "lod2 output 49998 triangles remains above contract target 7000; topology reduction is a separate approved gate",
+			"path": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/TASK_111_zhenjie_a_lod2.glb",
+			"severity": "review"
+		},
+		{
+			"code": "COLLISION_BOUNDS_FALLBACK",
+			"message": "LOD0 尚未完成 Godot 导入，已使用资产尺寸生成碰撞兜底；可在导入完成后重新生成精确碰撞。",
+			"path": "res://Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a/TASK_111_zhenjie_a_game.glb",
+			"severity": "warning"
+		}
+	]
+}

@@ -1,0 +1,145 @@
+{
+  "contract_schema": "mmorpg_asset_request_equipment_weapon_v1",
+  "contract_version": 1,
+  "task_id": "TASK_109",
+  "contract_status": "draft",
+  "status": "draft",
+  "asset_id": "art.validation.chapter01.tianlu_lingqi.equipment.talisman_book_a",
+  "content_id": "class.tianlu",
+  "class_ids": [
+    "class.tianlu",
+    "class.lingqi"
+  ],
+  "specialization_ids": [
+    "spec.tianlu.wulei",
+    "spec.tianlu.xuanzhao",
+    "spec.lingqi.ciyou",
+    "spec.lingqi.zhenjie"
+  ],
+  "display_name": "天箓灵契符箓册母版 A",
+  "equipment_kind": "focus",
+  "equipment_family": "talisman_book",
+  "equipment_visual_policy": "focus_mount_appearance_only_no_stat_change",
+  "source_dir": "res://Assets_RAW/Source_GLB/",
+  "source_glb_path": "res://Assets_RAW/Source_GLB/TASK_109_talisman_book_a.glb",
+  "source_glb_filename": "TASK_109_talisman_book_a.glb",
+  "source_status": "blocked_pending_reference_acceptance_and_schema_extension",
+  "reference_image_path": "res://Assets_RAW/Source_Images/TASK_109_talisman_book_a.png",
+  "reference_image_status": "ready_for_image_to_3d",
+  "reference_image_method": "project_imagegen_builtin",
+  "reference_image_production_route": "designated_development_ai=gpt-5.6-luna; reasoning=max; bitmap_tool=project_imagegen_builtin",
+  "reference_image_fidelity_note": "高保真 3D 工作室产品渲染的单体建模参考图：单一完整闭合符箓册，主体约占画布 80%，封面、书脊、页块厚度、封底边缘、底部闭合、宽布带扣件和近身碧玉连接件可推断；无人物、无其它装备、无可读文字/Logo/水印。",
+  "reference_role": "isolated_equipment_object",
+  "reference_view": "front",
+  "reference_view_detail": "front_right_three_quarter_mild_perspective",
+  "reference_pose": "object_neutral",
+  "reference_projection": "mild_perspective_front_right_three_quarter",
+  "reference_must_exclude": [
+    "human_body",
+    "head",
+    "face",
+    "hair",
+    "skin",
+    "hands",
+    "feet",
+    "full_character",
+    "other_equipment",
+    "readable_text",
+    "watermark"
+  ],
+  "hunyuan_option": "5万",
+  "output_format": "GLB + PBR",
+  "processing_profile": "equipment_hard_surface",
+  "action_model": false,
+  "skinning_required": false,
+  "target_skeleton_id": "rig.humanoid.chapter01.v1",
+  "attachment_mode": "bone_mount_point",
+  "mount_point_candidates": [
+    "RightHand",
+    "LeftHand",
+    "Back",
+    "Waist"
+  ],
+  "mount_point_policy": "primary_hand_for_cast_secondary_back_or_waist_for_stow",
+  "mount_point_bone_aliases": {
+    "RightHand": "hand.r",
+    "LeftHand": "hand.l",
+    "Back": "spine_02.x",
+    "Waist": "spine_01.x"
+  },
+  "mount_point_aliases_status": "candidate_mappings_from_t110_rig_contract_unverified",
+  "mount_point_verified": false,
+  "mount_point_verification_status": "waiting_TASK_110_rig_skeleton_index_and_TASK_112_weapon_mount_gate",
+  "mount_point_verification_note": "不猜测绑定：hand.r / hand.l / spine_02.x / spine_01.x 仅按 TASK_110 骨骼合同登记为候选映射，未在任何骨骼索引或动作上验证。正式挂点、旋转、缩放与动作跟手验证统一由 TASK_110（骨骼/动作母版）与 TASK_112（武器挂点与动作重定向门禁）执行。",
+  "action_follow_targets": [
+    "attack",
+    "skill",
+    "defend",
+    "hit"
+  ],
+  "action_follow_note": "skill 对应 TASK_110 动作别名 cast_Slot；验证 skill/cast/attack/hit 期间跟手。",
+  "embedded_character": false,
+  "source_axis_order": "x_width,y_depth,z_height_before_node_rotation",
+  "axis_conversion": "source_z_up_to_godot_y_up_node_rotation",
+  "target_dimensions_m": [
+    0.22,
+    0.05,
+    0.1
+  ],
+  "semantic_dimensions_m": [
+    0.22,
+    0.1,
+    0.05
+  ],
+  "dimension_policy": "processor_uses_source_axis_order; game_semantics_are_width_height_depth; talisman_book_length_is_0.22m; preserve_cover_to_thickness_ratio; final_scale_grounding_and_grip_clearance_validated_in_TASK_112",
+  "source_face_budget": 50000,
+  "lod_triangles": {
+    "lod0": 18000,
+    "lod1": 9000,
+    "lod2": 3500
+  },
+  "lod_simplification_method": "topology_preserving_qem",
+  "physics_collision_policy": "wearable_bounds_only_no_independent_game_collision",
+  "generate_physics_collision": false,
+  "collision_profile": "wearable_bounds_only",
+  "texture_budget": {
+    "max_size": 2048,
+    "main_size": 2048,
+    "format": "PNG",
+    "normal_map_convention": "tangent_space_open_gl"
+  },
+  "texture_semantics": [
+    "base_color_srgb",
+    "emission_srgb_rune_glow",
+    "normal_linear_lossless",
+    "roughness_metallic_ao_orm_linear_lossless",
+    "paper_cloth_metal_jade_material_separation"
+  ],
+  "materials": [
+    "paper_pages",
+    "cloth_cover",
+    "metal_gold_trim",
+    "jade_pendant"
+  ],
+  "emission_note": "符文发光单独 Emission；不得把 Mask/Roughness/Metallic 等数据贴图压成有损图。",
+  "camera_profile": {
+    "exploration": "fixed_45_degree_oblique",
+    "battle": "fixed_45_degree_oblique_battle"
+  },
+  "acceptance_questions": [
+    "参考图转出的模型是否只有一本封闭符箓册，没有人物、手臂、皮肤或其它装备？",
+    "符箓册封面、书口纸页、金线包边、朱砂符印、布带结扣和玉坠是否完整无破洞、底部闭合？",
+    "模型是否接近 0.22m × 0.10m × 0.05m（长×高×厚），比例没有被非等比压扁？",
+    "纸/布/金/玉贴图语义是否正确，Normal/Roughness/Metallic/AO/Mask 是否保持无损，符文发光是否单独 Emission？",
+    "固定斜俯视镜头下符箓册是否清晰，施法/攻击/受击动作期间挂点跟手、不漂浮、不穿手、不遮挡角色核心轮廓？"
+  ],
+  "schema_extension_required": "当前 mmorpg_asset_request_equipment_weapon_v1 校验器将 task_id 硬编码为 TASK_108、asset_id 前缀硬编码为 xuange.equipment，并要求 reference_image_status=generated_by_codex 与 reference_view=front；TASK_109 执行前必须扩展校验器接受 TASK_109、tianlu_lingqi.equipment 前缀、本合同的参考图准备状态和 front_right_three_quarter 细节，否则处理器将 blocked。本草案不启动 Asset Processor。",
+  "plan_item_note": "data/world_editor/asset_generation_plan.json 当前为 TASK_094 环境资源范围，未含 TASK_109 法器条目；执行前需在生成计划登记本 asset_id 或按装备合同单独登记。",
+  "asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
+  "expected_output_dir": "res://Assets_Game/TASK_109/art.validation.chapter01.tianlu_lingqi.equipment.talisman_book_a/",
+  "source_read_only": true,
+  "variants_allowed": false,
+  "model_generation_by_codex": false,
+  "execution_gate": "reference_ready_waiting_user_acceptance_and_schema_extension_no_processing_authorized",
+  "user_action": "当前不要生成或投放 GLB。请先确认这张新参考图是否作为 Image-to-3D 输入；待用户确认、TASK_109 资产登记和校验器扩展完成后，才按本合同使用 Hunyuan 5万、GLB + PBR，并将未修改源文件放入 res://Assets_RAW/Source_GLB/TASK_109_talisman_book_a.glb。不得编辑 GLB、JSON、碰撞、LOD、骨骼或 Godot 节点。"
+}
