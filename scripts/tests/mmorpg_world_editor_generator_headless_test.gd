@@ -13,10 +13,10 @@ func _init() -> void:
 func _run_test() -> void:
 	var generator = GENERATOR_SCRIPT.new()
 	var assets: Array = [
-		{"path": "res://assets/3d/village/houses/CN_Village_Building_Residence_A.glb", "name": "Residence_A", "asset_id": "test.building", "category": "Buildings"},
-		{"path": "res://assets/3d/village/nature/CN_Village_Nature_Tree_A.glb", "name": "Tree_A", "asset_id": "test.tree", "category": "Trees"},
-		{"path": "res://assets/3d/village/props/CN_Village_Prop_Lantern_A.glb", "name": "Lantern_A", "asset_id": "test.prop", "category": "Props"},
-		{"path": "res://assets/3d/characters/player/CN_Player_Warrior_Brute_A.glb", "name": "NPC_A", "asset_id": "test.npc", "category": "NPC"}
+		{"path": "res://tmp/test_assets/3d/village/houses/CN_Village_Building_Residence_A.glb", "name": "Residence_A", "asset_id": "test.building", "category": "Buildings", "status": "confirmed"},
+		{"path": "res://tmp/test_assets/3d/village/nature/CN_Village_Nature_Tree_A.glb", "name": "Tree_A", "asset_id": "test.tree", "category": "Trees", "status": "confirmed"},
+		{"path": "res://tmp/test_assets/3d/village/props/CN_Village_Prop_Lantern_A.glb", "name": "Lantern_A", "asset_id": "test.prop", "category": "Props", "status": "confirmed"},
+		{"path": "res://tmp/test_assets/3d/characters/player/CN_Player_Warrior_Brute_A.glb", "name": "NPC_A", "asset_id": "test.npc", "category": "NPC", "status": "confirmed"}
 	]
 	var parameters := {
 		"map_type": "Chinese Village",

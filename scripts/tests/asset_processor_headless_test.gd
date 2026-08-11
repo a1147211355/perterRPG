@@ -1,5 +1,8 @@
 extends SceneTree
 
+# PAUSED（2026-08-07）：本测试扫描 task_076 的 source_glb fixture（期望 22 个源模型），
+# 该目录已被 TASK_133 清理清空（models=0 失败）；待 fixture 重建后恢复。当前不运行不删除，保留恢复路径。
+
 const PIPELINE_SCRIPT := preload("res://addons/mmorpg_world_editor/asset_processor/asset_processor_pipeline.gd")
 
 func _init() -> void:
@@ -9,7 +12,7 @@ func _init() -> void:
 func _run() -> void:
 	var failures: Array[String] = []
 	var pipeline: RefCounted = PIPELINE_SCRIPT.new()
-	var root := "res://assets/source/environment/validation/task_076/source_glb"
+	var root := "res://tmp/test_assets/task_076/source_glb"
 	var result: Dictionary = pipeline.scan(root)
 	if not bool(result.get("ok", false)):
 		failures.append("scan failed: %s" % str(result.get("errors", [])))

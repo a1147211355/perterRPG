@@ -3,7 +3,9 @@ extends VBoxContainer
 
 const EDITOR_VERSION := "0.8.0"
 const PRIMARY_ASSET_ROOT := "res://Assets"
-const PROJECT_ASSET_ROOT := "res://assets/3d"
+# ASSET_DIRECTORY_STANDARD v1.0：源 GLB 位于 Assets_RAW/Source_GLB/<category>/（.gdignore 保护，
+# Godot 不导入，不可作为预览加载源）；Dock 资产浏览/缩略图使用正式 GameReady 输出 Assets_Game/。
+const PROJECT_ASSET_ROOT := "res://Assets_Game"
 const DOCK_UTILS_SCRIPT := preload("res://addons/mmorpg_world_editor/mmorpg_world_editor_dock_utils.gd")
 const ASSET_LIST_SCRIPT := preload("res://addons/mmorpg_world_editor/asset_browser/asset_browser_list.gd")
 const DROP_AREA_SCRIPT := preload("res://addons/mmorpg_world_editor/scene_tools/preview_drop_area.gd")
@@ -53,6 +55,8 @@ var _preview_drop_area: Control
 var _preview_camera: Camera3D
 var _preview_mode: OptionButton
 var _preview_status: Label
+var _current_section: VBoxContainer
+var _viewport_tabs: TabContainer
 var _property_status: Label
 var _placed_object_list: ItemList
 var _scene_search_edit: LineEdit
@@ -121,6 +125,7 @@ var _terrain_mesh_node: MeshInstance3D
 var _rule_json_path_edit: LineEdit
 var _ai_design_path_edit: LineEdit
 var _world_design_status: Label
+var _design_json_path_edit: LineEdit
 
 var _preview_grid: MeshInstance3D
 var _preview_axes: MeshInstance3D
@@ -393,7 +398,7 @@ func _build_asset_browser_panel() -> VBoxContainer:
 	_asset_root_edit = LineEdit.new()
 	_asset_root_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_asset_root_edit.text = _default_asset_root()
-	_asset_root_edit.tooltip_text = "优先扫描 res://Assets/；当前项目没有该目录时使用 res://assets/3d/。"
+	_asset_root_edit.tooltip_text = "优先扫描 res://Assets/；当前项目没有该目录时使用 res://Assets_RAW/Source_GLB/。"
 	root_row.add_child(_asset_root_edit)
 	var scan_button := Button.new()
 	scan_button.text = "扫描并分析"
@@ -456,6 +461,15 @@ func _build_viewport_panel() -> VBoxContainer:
 	title.add_theme_font_size_override("font_size", 15)
 	panel.add_child(title)
 
+	# 语义化分组：每个功能分区一个 tab（ScrollContainer 内垂直滚动），
+	# 替代旧的固定索引重组（加控件即偏移，导致界面错乱且无法滚动）
+	var tabs := TabContainer.new()
+	tabs.name = "WorldEditorWorkspaces"
+	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.add_child(tabs)
+	_viewport_tabs = tabs
+	_begin_section(tabs, "场景编辑")
+
 	_preview_drop_area = DROP_AREA_SCRIPT.new() as Control
 	_preview_drop_area.name = "Native3DViewportDropArea"
 	_preview_drop_area.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -468,20 +482,19 @@ func _build_viewport_panel() -> VBoxContainer:
 	_preview_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	_preview_viewport.transparent_bg = false
 	_preview_drop_area.add_child(_preview_viewport)
-	panel.add_child(_preview_drop_area)
+	_current_section.add_child(_preview_drop_area)
 
 	var object_title := Label.new()
 	object_title.text = "预览场景对象"
-	panel.add_child(object_title)
+	_current_section.add_child(object_title)
 	_placed_object_list = ItemList.new()
 	_placed_object_list.name = "PlacedObjectList"
 	_placed_object_list.custom_minimum_size.y = 0
-	_placed_object_list.visible = false
 	_placed_object_list.item_selected.connect(_on_placed_object_selected)
-	panel.add_child(_placed_object_list)
+	_current_section.add_child(_placed_object_list)
 
 	var mode_row := HBoxContainer.new()
-	panel.add_child(mode_row)
+	_current_section.add_child(mode_row)
 	var mode_label := Label.new()
 	mode_label.text = "显示"
 	mode_row.add_child(mode_label)
@@ -493,7 +506,7 @@ func _build_viewport_panel() -> VBoxContainer:
 	mode_row.add_child(_preview_mode)
 
 	var tool_row := HBoxContainer.new()
-	panel.add_child(tool_row)
+	_current_section.add_child(tool_row)
 	var tool_label := Label.new()
 	tool_label.text = "工具"
 	tool_row.add_child(tool_label)
@@ -514,7 +527,7 @@ func _build_viewport_panel() -> VBoxContainer:
 	tool_row.add_child(_tool_mode_label)
 
 	var snap_row := HBoxContainer.new()
-	panel.add_child(snap_row)
+	_current_section.add_child(snap_row)
 	_grid_snap_check = CheckBox.new()
 	_grid_snap_check.text = "Grid Snap"
 	_grid_snap_check.button_pressed = true
@@ -544,22 +557,23 @@ func _build_viewport_panel() -> VBoxContainer:
 	_preview_status.text = "原生 SubViewport 已准备。"
 	_preview_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_preview_status.modulate = Color(0.72, 0.78, 0.86)
-	panel.add_child(_preview_status)
+	_current_section.add_child(_preview_status)
 
+	_begin_section(tabs, "地图保存")
 	var save_separator := HSeparator.new()
-	panel.add_child(save_separator)
+	_current_section.add_child(save_separator)
 	var save_title := Label.new()
 	save_title.text = "地图保存（第四阶段）"
 	save_title.add_theme_font_size_override("font_size", 14)
-	panel.add_child(save_title)
+	_current_section.add_child(save_title)
 	var save_hint := Label.new()
 	save_hint.text = "保存为独立 Godot 场景，并同步写入 WorldData JSON。"
 	save_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	save_hint.modulate = Color(0.68, 0.74, 0.82)
-	panel.add_child(save_hint)
+	_current_section.add_child(save_hint)
 
 	var map_name_row := HBoxContainer.new()
-	panel.add_child(map_name_row)
+	_current_section.add_child(map_name_row)
 	var map_name_label := Label.new()
 	map_name_label.text = "地图名"
 	map_name_row.add_child(map_name_label)
@@ -571,7 +585,7 @@ func _build_viewport_panel() -> VBoxContainer:
 	map_name_row.add_child(_map_name_edit)
 
 	var scene_path_row := HBoxContainer.new()
-	panel.add_child(scene_path_row)
+	_current_section.add_child(scene_path_row)
 	var scene_path_label := Label.new()
 	scene_path_label.text = "场景"
 	scene_path_row.add_child(scene_path_label)
@@ -581,7 +595,7 @@ func _build_viewport_panel() -> VBoxContainer:
 	scene_path_row.add_child(_scene_path_edit)
 
 	var json_path_row := HBoxContainer.new()
-	panel.add_child(json_path_row)
+	_current_section.add_child(json_path_row)
 	var json_path_label := Label.new()
 	json_path_label.text = "JSON"
 	json_path_row.add_child(json_path_label)
@@ -591,7 +605,7 @@ func _build_viewport_panel() -> VBoxContainer:
 	json_path_row.add_child(_json_path_edit)
 
 	var save_action_row := HBoxContainer.new()
-	panel.add_child(save_action_row)
+	_current_section.add_child(save_action_row)
 	var save_button := Button.new()
 	save_button.text = "保存场景 + JSON"
 	save_button.pressed.connect(_save_current_world)
@@ -605,20 +619,21 @@ func _build_viewport_panel() -> VBoxContainer:
 	open_button.pressed.connect(_open_saved_world_scene)
 	save_action_row.add_child(open_button)
 
+	_begin_section(tabs, "生成器")
 	var generator_separator := HSeparator.new()
-	panel.add_child(generator_separator)
+	_current_section.add_child(generator_separator)
 	var generator_title := Label.new()
 	generator_title.text = "程序化生成（第五阶段）"
 	generator_title.add_theme_font_size_override("font_size", 14)
-	panel.add_child(generator_title)
+	_current_section.add_child(generator_title)
 	var generator_hint := Label.new()
 	generator_hint.text = "按规则生成道路、建筑、树木、装饰和 NPC 出生点；生成后仍可继续手工编辑。"
 	generator_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	generator_hint.modulate = Color(0.68, 0.74, 0.82)
-	panel.add_child(generator_hint)
+	_current_section.add_child(generator_hint)
 
 	var generator_type_row := HBoxContainer.new()
-	panel.add_child(generator_type_row)
+	_current_section.add_child(generator_type_row)
 	var generator_type_label := Label.new()
 	generator_type_label.text = "地图类型"
 	generator_type_row.add_child(generator_type_label)
@@ -630,7 +645,7 @@ func _build_viewport_panel() -> VBoxContainer:
 	generator_type_row.add_child(_generator_type_option)
 
 	var generator_size_row := HBoxContainer.new()
-	panel.add_child(generator_size_row)
+	_current_section.add_child(generator_size_row)
 	var generator_size_label := Label.new()
 	generator_size_label.text = "地图大小"
 	generator_size_row.add_child(generator_size_label)
@@ -638,7 +653,7 @@ func _build_viewport_panel() -> VBoxContainer:
 	generator_size_row.add_child(_generator_size_spin)
 
 	var generator_building_row := HBoxContainer.new()
-	panel.add_child(generator_building_row)
+	_current_section.add_child(generator_building_row)
 	var generator_building_label := Label.new()
 	generator_building_label.text = "建筑数量"
 	generator_building_row.add_child(generator_building_label)
@@ -646,7 +661,7 @@ func _build_viewport_panel() -> VBoxContainer:
 	generator_building_row.add_child(_generator_building_spin)
 
 	var generator_density_row := HBoxContainer.new()
-	panel.add_child(generator_density_row)
+	_current_section.add_child(generator_density_row)
 	var generator_density_label := Label.new()
 	generator_density_label.text = "树木密度"
 	generator_density_row.add_child(generator_density_label)
@@ -654,34 +669,49 @@ func _build_viewport_panel() -> VBoxContainer:
 	generator_density_row.add_child(_generator_tree_density_spin)
 
 	var generator_seed_row := HBoxContainer.new()
-	panel.add_child(generator_seed_row)
+	_current_section.add_child(generator_seed_row)
 	var generator_seed_label := Label.new()
 	generator_seed_label.text = "随机种子"
 	generator_seed_row.add_child(generator_seed_label)
 	_generator_seed_spin = _create_generator_spin(20260730.0, 1.0, 2147483647.0, 1.0, "")
 	generator_seed_row.add_child(_generator_seed_spin)
 
+	var generator_design_row := HBoxContainer.new()
+	_current_section.add_child(generator_design_row)
+	var generator_design_label := Label.new()
+	generator_design_label.text = "设计JSON"
+	generator_design_row.add_child(generator_design_label)
+	_design_json_path_edit = LineEdit.new()
+	_design_json_path_edit.text = "res://data/world_editor/maps/map.chapter01.sanhe_market.design.json"
+	_design_json_path_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	generator_design_row.add_child(_design_json_path_edit)
+	var generate_design_button := Button.new()
+	generate_design_button.text = "按设计生成"
+	generate_design_button.pressed.connect(_generate_world_from_design)
+	generator_design_row.add_child(generate_design_button)
+
 	var generator_action_row := HBoxContainer.new()
-	panel.add_child(generator_action_row)
+	_current_section.add_child(generator_action_row)
 	var generate_button := Button.new()
 	generate_button.text = "生成地图"
 	generate_button.pressed.connect(_generate_world_from_rules)
 	generator_action_row.add_child(generate_button)
 
+	_begin_section(tabs, "地形")
 	var terrain_separator := HSeparator.new()
-	panel.add_child(terrain_separator)
+	_current_section.add_child(terrain_separator)
 	var terrain_title := Label.new()
 	terrain_title.text = "Terrain 地形（数据原型）"
 	terrain_title.add_theme_font_size_override("font_size", 14)
-	panel.add_child(terrain_title)
+	_current_section.add_child(terrain_title)
 	var terrain_hint := Label.new()
 	terrain_hint.text = "可创建高度场、生成确定性地貌、应用高度/材质笔刷并在预览中显示；碰撞、导航和连续鼠标笔刷仍需运行时整合。"
 	terrain_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	terrain_hint.modulate = Color(0.68, 0.74, 0.82)
-	panel.add_child(terrain_hint)
+	_current_section.add_child(terrain_hint)
 
 	var terrain_resolution_row := HBoxContainer.new()
-	panel.add_child(terrain_resolution_row)
+	_current_section.add_child(terrain_resolution_row)
 	var terrain_resolution_label := Label.new()
 	terrain_resolution_label.text = "分辨率"
 	terrain_resolution_row.add_child(terrain_resolution_label)
@@ -693,7 +723,7 @@ func _build_viewport_panel() -> VBoxContainer:
 	terrain_resolution_row.add_child(terrain_create_button)
 
 	var terrain_brush_row := HBoxContainer.new()
-	panel.add_child(terrain_brush_row)
+	_current_section.add_child(terrain_brush_row)
 	var terrain_brush_label := Label.new()
 	terrain_brush_label.text = "高度笔刷"
 	terrain_brush_row.add_child(terrain_brush_label)
@@ -712,7 +742,7 @@ func _build_viewport_panel() -> VBoxContainer:
 	terrain_brush_row.add_child(terrain_brush_button)
 
 	var terrain_material_row := HBoxContainer.new()
-	panel.add_child(terrain_material_row)
+	_current_section.add_child(terrain_material_row)
 	var terrain_material_label := Label.new()
 	terrain_material_label.text = "材质"
 	terrain_material_row.add_child(terrain_material_label)
@@ -730,7 +760,7 @@ func _build_viewport_panel() -> VBoxContainer:
 	terrain_material_row.add_child(terrain_material_button)
 
 	var terrain_action_row := HBoxContainer.new()
-	panel.add_child(terrain_action_row)
+	_current_section.add_child(terrain_action_row)
 	var terrain_landform_button := Button.new()
 	terrain_landform_button.text = "按种子生成地貌"
 	terrain_landform_button.pressed.connect(_generate_preview_landform)
@@ -746,21 +776,22 @@ func _build_viewport_panel() -> VBoxContainer:
 	_terrain_status = Label.new()
 	_terrain_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_terrain_status.modulate = Color(0.72, 0.78, 0.86)
-	panel.add_child(_terrain_status)
+	_current_section.add_child(_terrain_status)
 
+	_begin_section(tabs, "规则集")
 	var world_design_separator := HSeparator.new()
-	panel.add_child(world_design_separator)
+	_current_section.add_child(world_design_separator)
 	var world_design_title := Label.new()
 	world_design_title.text = "Rule Set / AI World Designer"
 	world_design_title.add_theme_font_size_override("font_size", 14)
-	panel.add_child(world_design_title)
+	_current_section.add_child(world_design_title)
 	var world_design_hint := Label.new()
 	world_design_hint.text = "导入本地 JSON 后只生成预览计划；脚本字段、缺失引用和未确认方案会被拦截。"
 	world_design_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	world_design_hint.modulate = Color(0.68, 0.74, 0.82)
-	panel.add_child(world_design_hint)
+	_current_section.add_child(world_design_hint)
 	var rule_path_row := HBoxContainer.new()
-	panel.add_child(rule_path_row)
+	_current_section.add_child(rule_path_row)
 	var rule_path_label := Label.new()
 	rule_path_label.text = "Rule"
 	rule_path_row.add_child(rule_path_label)
@@ -773,7 +804,7 @@ func _build_viewport_panel() -> VBoxContainer:
 	rule_preview_button.pressed.connect(_preview_rule_json_file)
 	rule_path_row.add_child(rule_preview_button)
 	var ai_path_row := HBoxContainer.new()
-	panel.add_child(ai_path_row)
+	_current_section.add_child(ai_path_row)
 	var ai_path_label := Label.new()
 	ai_path_label.text = "AI"
 	ai_path_row.add_child(ai_path_label)
@@ -788,22 +819,23 @@ func _build_viewport_panel() -> VBoxContainer:
 	_world_design_status = Label.new()
 	_world_design_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_world_design_status.modulate = Color(0.72, 0.78, 0.86)
-	panel.add_child(_world_design_status)
+	_current_section.add_child(_world_design_status)
 
+	_begin_section(tabs, "Chunk")
 	var chunk_separator := HSeparator.new()
-	panel.add_child(chunk_separator)
+	_current_section.add_child(chunk_separator)
 	var chunk_title := Label.new()
 	chunk_title.text = "World Map / Chunk（第六阶段）"
 	chunk_title.add_theme_font_size_override("font_size", 14)
-	panel.add_child(chunk_title)
+	_current_section.add_child(chunk_title)
 	var chunk_hint := Label.new()
 	chunk_hint.text = "每个 Chunk 为 256m × 256m；Chunk_0_0 以世界原点为中心。卸载只移除预览节点，保留内存中的对象数据。"
 	chunk_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	chunk_hint.modulate = Color(0.68, 0.74, 0.82)
-	panel.add_child(chunk_hint)
+	_current_section.add_child(chunk_hint)
 
 	var chunk_coordinate_row := HBoxContainer.new()
-	panel.add_child(chunk_coordinate_row)
+	_current_section.add_child(chunk_coordinate_row)
 	var chunk_x_label := Label.new()
 	chunk_x_label.text = "坐标 X"
 	chunk_coordinate_row.add_child(chunk_x_label)
@@ -820,7 +852,7 @@ func _build_viewport_panel() -> VBoxContainer:
 	chunk_coordinate_row.add_child(create_chunk_button)
 
 	var chunk_partition_row := HBoxContainer.new()
-	panel.add_child(chunk_partition_row)
+	_current_section.add_child(chunk_partition_row)
 	var partition_button := Button.new()
 	partition_button.text = "按当前对象划分"
 	partition_button.pressed.connect(_partition_current_world)
@@ -835,10 +867,10 @@ func _build_viewport_panel() -> VBoxContainer:
 	_chunk_list.custom_minimum_size.y = 100
 	_chunk_list.allow_reselect = true
 	_chunk_list.item_selected.connect(_on_chunk_selected)
-	panel.add_child(_chunk_list)
+	_current_section.add_child(_chunk_list)
 
 	var chunk_action_row := HBoxContainer.new()
-	panel.add_child(chunk_action_row)
+	_current_section.add_child(chunk_action_row)
 	var load_chunk_button := Button.new()
 	load_chunk_button.text = "加载选中"
 	load_chunk_button.pressed.connect(_load_selected_chunk)
@@ -855,22 +887,23 @@ func _build_viewport_panel() -> VBoxContainer:
 	_chunk_status = Label.new()
 	_chunk_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_chunk_status.modulate = Color(0.72, 0.78, 0.86)
-	panel.add_child(_chunk_status)
+	_current_section.add_child(_chunk_status)
 
+	_begin_section(tabs, "植被")
 	var vegetation_separator := HSeparator.new()
-	panel.add_child(vegetation_separator)
+	_current_section.add_child(vegetation_separator)
 	var vegetation_title := Label.new()
 	vegetation_title.text = "Vegetation Painter（第七阶段）"
 	vegetation_title.add_theme_font_size_override("font_size", 14)
-	panel.add_child(vegetation_title)
+	_current_section.add_child(vegetation_title)
 	var vegetation_hint := Label.new()
 	vegetation_hint.text = "在当前 Chunk 生成树木 MultiMesh；道路附近降低密度，河流附近提高密度，最多支持 10000 个实例。"
 	vegetation_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vegetation_hint.modulate = Color(0.68, 0.74, 0.82)
-	panel.add_child(vegetation_hint)
+	_current_section.add_child(vegetation_hint)
 
 	var vegetation_asset_row := HBoxContainer.new()
-	panel.add_child(vegetation_asset_row)
+	_current_section.add_child(vegetation_asset_row)
 	var vegetation_asset_label := Label.new()
 	vegetation_asset_label.text = "树木资源"
 	vegetation_asset_row.add_child(vegetation_asset_label)
@@ -880,7 +913,7 @@ func _build_viewport_panel() -> VBoxContainer:
 	vegetation_asset_row.add_child(_vegetation_asset_option)
 
 	var vegetation_density_row := HBoxContainer.new()
-	panel.add_child(vegetation_density_row)
+	_current_section.add_child(vegetation_density_row)
 	var vegetation_density_label := Label.new()
 	vegetation_density_label.text = "密度"
 	vegetation_density_row.add_child(vegetation_density_label)
@@ -893,7 +926,7 @@ func _build_viewport_panel() -> VBoxContainer:
 	vegetation_density_row.add_child(_vegetation_max_spin)
 
 	var vegetation_seed_row := HBoxContainer.new()
-	panel.add_child(vegetation_seed_row)
+	_current_section.add_child(vegetation_seed_row)
 	var vegetation_seed_label := Label.new()
 	vegetation_seed_label.text = "种子"
 	vegetation_seed_row.add_child(vegetation_seed_label)
@@ -906,7 +939,7 @@ func _build_viewport_panel() -> VBoxContainer:
 	vegetation_seed_row.add_child(_vegetation_scale_variation_spin)
 
 	var vegetation_toggle_row := HBoxContainer.new()
-	panel.add_child(vegetation_toggle_row)
+	_current_section.add_child(vegetation_toggle_row)
 	_vegetation_rotation_check = CheckBox.new()
 	_vegetation_rotation_check.text = "随机旋转"
 	_vegetation_rotation_check.button_pressed = true
@@ -917,7 +950,7 @@ func _build_viewport_panel() -> VBoxContainer:
 	vegetation_toggle_row.add_child(_vegetation_scale_check)
 
 	var vegetation_action_row := HBoxContainer.new()
-	panel.add_child(vegetation_action_row)
+	_current_section.add_child(vegetation_action_row)
 	var paint_button := Button.new()
 	paint_button.text = "刷当前 Chunk"
 	paint_button.pressed.connect(_paint_current_chunk_vegetation)
@@ -930,73 +963,19 @@ func _build_viewport_panel() -> VBoxContainer:
 	_vegetation_status = Label.new()
 	_vegetation_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_vegetation_status.modulate = Color(0.72, 0.78, 0.86)
-	panel.add_child(_vegetation_status)
-	_organize_viewport_workflow_tabs(panel)
+	_current_section.add_child(_vegetation_status)
 	_set_tool_mode("move")
 	return panel
 
-func _organize_viewport_workflow_tabs(panel: VBoxContainer) -> void:
-	var children := panel.get_children()
-	if children.size() < 41:
-		return
-
-	# The viewport and object list stay at the top; the lower controls become
-	# focused workspaces so map editing does not compete with generation tools.
-	(children[2] as Control).visible = false
-	(children[3] as Control).visible = false
-
-	var tabs := TabContainer.new()
-	tabs.name = "WorldEditorWorkspaces"
-	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	tabs.custom_minimum_size = Vector2(0, 190)
-
-	var scene_page := VBoxContainer.new()
-	scene_page.name = "场景编辑"
-	scene_page.add_theme_constant_override("separation", 4)
-	tabs.add_child(scene_page)
-
-	var map_scroll := ScrollContainer.new()
-	map_scroll.name = "地图数据"
-	map_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	tabs.add_child(map_scroll)
-	var map_page := VBoxContainer.new()
-	map_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	map_scroll.add_child(map_page)
-
-	var chunk_scroll := ScrollContainer.new()
-	chunk_scroll.name = "Chunk"
-	chunk_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	tabs.add_child(chunk_scroll)
-	var chunk_page := VBoxContainer.new()
-	chunk_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	chunk_scroll.add_child(chunk_page)
-
-	var vegetation_scroll := ScrollContainer.new()
-	vegetation_scroll.name = "植被"
-	vegetation_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	tabs.add_child(vegetation_scroll)
-	var vegetation_page := VBoxContainer.new()
-	vegetation_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vegetation_scroll.add_child(vegetation_page)
-
-	for index in [4, 5, 6, 7]:
-		var child := children[index] as Control
-		panel.remove_child(child)
-		scene_page.add_child(child)
-	for index in range(8, 24):
-		var child := children[index] as Control
-		panel.remove_child(child)
-		map_page.add_child(child)
-	for index in range(24, 32):
-		var child := children[index] as Control
-		panel.remove_child(child)
-		chunk_page.add_child(child)
-	for index in range(32, 41):
-		var child := children[index] as Control
-		panel.remove_child(child)
-		vegetation_page.add_child(child)
-
-	panel.add_child(tabs)
+func _begin_section(tabs: TabContainer, name: String) -> void:
+	var scroll := ScrollContainer.new()
+	scroll.name = name
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	tabs.add_child(scroll)
+	var page := VBoxContainer.new()
+	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(page)
+	_current_section = page
 
 func _build_property_panel() -> VBoxContainer:
 	var panel := VBoxContainer.new()
@@ -1700,11 +1679,14 @@ func _generate_world_from_rules() -> void:
 		"map_size_m": _generator_size_spin.value,
 		"building_count": int(_generator_building_spin.value),
 		"tree_density": _generator_tree_density_spin.value / 100.0,
-		"seed": int(_generator_seed_spin.value)
+		"seed": int(_generator_seed_spin.value),
+		# 编辑器生成是预览/摆位流程：当前资产库多为未验收（validation/unregistered），
+		# 门禁默认只放行 confirmed，预览模式放行未验收资产并在消息中标注
+		"allow_validation_preview": true
 	}
 	var result: Dictionary = _world_generator.generate(parameters, generator_assets)
 	if not bool(result.get("ok", false)):
-		_status(str(result.get("message", "程序化生成失败。")), true)
+		_status("程序化生成失败：%s" % str(result.get("errors", "未知错误")), true)
 		return
 	var rebuild_result: Dictionary = _rebuild_preview_objects(result.get("objects", []))
 	if not bool(rebuild_result.get("ok", false)):
@@ -1712,18 +1694,98 @@ func _generate_world_from_rules() -> void:
 		return
 	var counts: Dictionary = result.get("counts", {})
 	var warnings: Array = result.get("warnings", [])
-	var message := "已生成 %s：道路 %d，建筑 %d，树木 %d，装饰 %d，NPC %d。" % [
+	var message := "已生成 %s（预览模式，含未验收资产）：道路 %d，建筑 %d，树木 %d，装饰 %d，NPC %d，岩石 %d，特效 %d。" % [
 		selected_map_type,
 		int(counts.get("roads", 0)),
 		int(counts.get("buildings", 0)),
 		int(counts.get("trees", 0)),
 		int(counts.get("props", 0)),
-		int(counts.get("npcs", 0))
+		int(counts.get("npcs", 0)),
+		int(counts.get("rocks", 0)),
+		int(counts.get("effects", 0))
 	]
 	if not warnings.is_empty():
 		message += " 提示：" + "；".join(PackedStringArray(warnings))
 	_mark_dirty()
 	_status(message)
+	# 状态消息与预览对象都在「场景编辑」tab，自动切换便于看到结果
+	if is_instance_valid(_viewport_tabs):
+		_viewport_tabs.current_tab = 0
+
+func _generate_world_from_design() -> void:
+	# 入口即切到「场景编辑」tab：状态消息与预览结果都在那里，任何结果都有可见反馈
+	if is_instance_valid(_viewport_tabs):
+		_viewport_tabs.current_tab = 0
+	if not is_instance_valid(_world_generator):
+		_status("程序化生成模块尚未准备好。", true)
+		return
+	if not is_instance_valid(_design_json_path_edit):
+		_status("设计 JSON 路径控件尚未准备好。", true)
+		return
+	var design_path := _design_json_path_edit.text.strip_edges()
+	if design_path == "":
+		_status("请先填写设计 JSON 路径。", true)
+		return
+	if not FileAccess.file_exists(design_path):
+		_status("设计 JSON 不存在：%s" % design_path, true)
+		return
+	var generator_assets: Array = []
+	for value in _asset_records:
+		var record: Dictionary = value.duplicate(true)
+		record["category"] = _normalize_category(record)
+		generator_assets.append(record)
+	var parameters := {
+		"design_path": design_path,
+		"building_count": int(_generator_building_spin.value),
+		"tree_density": _generator_tree_density_spin.value / 100.0,
+		"rock_density": 0.15,
+		"effect_density": 0.1,
+		"seed": int(_generator_seed_spin.value),
+		"chunk_size_m": _generator_size_spin.value,
+		# 预览模式：见 _generate_world_from_rules 注释
+		"allow_validation_preview": true
+	}
+	var result: Dictionary = _world_generator.generate(parameters, generator_assets)
+	if not bool(result.get("ok", false)):
+		var validation: Dictionary = result.get("validation", {})
+		if not validation.is_empty():
+			_status("按设计生成失败：%s" % str(validation.get("errors", result.get("errors", []))), true)
+		else:
+			_status("按设计生成失败：%s" % str(result.get("errors", "未知错误")), true)
+		return
+	var rebuild_result: Dictionary = _rebuild_preview_objects(result.get("objects", []))
+	if not bool(rebuild_result.get("ok", false)):
+		_status(str(rebuild_result.get("message", "生成结果无法加入预览。")), true)
+		return
+	var counts: Dictionary = result.get("counts", {})
+	var warnings: Array = result.get("warnings", [])
+	var validation: Dictionary = result.get("validation", {})
+	var validation_counts: Dictionary = validation.get("counts", {})
+	var skipped_preview := int(rebuild_result.get("skipped_count", 0))
+	var loaded_preview := int(rebuild_result.get("loaded_count", 0))
+	var message := "已按设计生成 %s（预览模式，含未验收资产）：道路 %d，分区 %d，建筑 %d，地标 %d（占位 %d），出生 %d，出口 %d，树木 %d，岩石 %d，特效 %d，校验错误 %d；实例化 %d，跳过 %d。" % [
+		str(result.get("map_id", "")),
+		int(counts.get("roads", 0)),
+		int(counts.get("zones", 0)),
+		int(counts.get("buildings", 0)),
+		int(counts.get("landmarks", 0)),
+		int(counts.get("placeholders", 0)),
+		int(counts.get("spawns", 0)),
+		int(counts.get("exits", 0)),
+		int(counts.get("trees", 0)),
+		int(counts.get("rocks", 0)),
+		int(counts.get("effects", 0)),
+		int(validation_counts.get("errors", 0)),
+		loaded_preview,
+		skipped_preview
+	]
+	if not warnings.is_empty():
+		message += " 提示：" + "；".join(PackedStringArray(warnings))
+	_mark_dirty()
+	_status(message)
+	# 状态消息与预览对象都在「场景编辑」tab，自动切换便于看到结果
+	if is_instance_valid(_viewport_tabs):
+		_viewport_tabs.current_tab = 0
 
 func _preview_rule_json_file() -> void:
 	if not is_instance_valid(_rule_json_path_edit):
@@ -2325,6 +2387,7 @@ func _rebuild_preview_objects(objects) -> Dictionary:
 				str(object_data.get("asset", ""))
 			)
 			if asset_path == "":
+				push_warning("预览对象跳过：资产路径无法解析 %s（%s）" % [str(object_data.get("asset_name", "")), str(object_data.get("asset_id", ""))])
 				skipped_count += 1
 				continue
 			var record: Dictionary = _asset_by_path.get(asset_path, {})
@@ -2337,6 +2400,8 @@ func _rebuild_preview_objects(objects) -> Dictionary:
 					"status": "loaded_from_json"
 				}
 			wrapper = _create_preview_wrapper(record, asset_path, loaded_count + 1)
+			if wrapper == null:
+				push_warning("预览对象实例化失败：%s" % asset_path)
 		if wrapper == null:
 			skipped_count += 1
 			continue
@@ -2388,37 +2453,59 @@ func _color_from_value(value, fallback: Color) -> Color:
 
 func _create_procedural_preview_wrapper(object_data: Dictionary, ordinal: int) -> Node3D:
 	var primitive_type: String = str(object_data.get("primitive_type", ""))
-	if primitive_type != "road":
+	if primitive_type not in ["road", "zone", "landmark", "spawn", "exit"]:
 		_status("跳过未知程序化对象：%s" % primitive_type, true)
 		return null
 	var wrapper := Node3D.new()
-	var object_name: String = str(object_data.get("asset_name", "Road"))
+	var object_name: String = str(object_data.get("asset_name", "Primitive"))
 	wrapper.name = "Generated_%s_%02d" % [object_name, ordinal]
 	wrapper.set_meta("object_kind", "primitive")
 	wrapper.set_meta("primitive_type", primitive_type)
-	wrapper.set_meta("asset_id", str(object_data.get("asset_id", "generator.road")))
+	wrapper.set_meta("asset_id", str(object_data.get("asset_id", "generator.primitive")))
 	wrapper.set_meta("asset_path", "")
 	wrapper.set_meta("asset_name", object_name)
 	wrapper.set_meta("category", str(object_data.get("category", "Props")))
 	wrapper.set_meta("dimensions", object_data.get("dimensions", [1.0, 0.08, 1.0]))
 	wrapper.set_meta("color", object_data.get("color", [0.25, 0.19, 0.13, 1.0]))
-	wrapper.set_meta("generator_role", str(object_data.get("generator_role", "road")))
+	wrapper.set_meta("generator_role", str(object_data.get("generator_role", primitive_type)))
 	wrapper.set_meta("generator_index", int(object_data.get("generator_index", ordinal)))
 	wrapper.set_meta("generator_version", str(object_data.get("generator_version", "")))
 	wrapper.set_meta("chunk_key", str(object_data.get("chunk_key", "")))
 	wrapper.set_meta("chunk_coordinate", object_data.get("chunk_coordinate", [0, 0]))
 	wrapper.set_meta("chunk_size_m", float(object_data.get("chunk_size_m", 256.0)))
+	# 设计模式附加元数据（landmark/zone/spawn/exit），保证 _collect_preview_objects 回存兼容
+	for meta_key in ["landmark_id", "location_zone", "asset_required", "exit_id", "zone_id", "intensity", "to"]:
+		if object_data.has(meta_key):
+			wrapper.set_meta(meta_key, object_data[meta_key])
 	var mesh_instance := MeshInstance3D.new()
-	mesh_instance.name = "GeneratedRoadMesh"
-	var road_mesh := BoxMesh.new()
-	road_mesh.size = _vector3_from_value(object_data.get("dimensions", [1.0, 0.08, 1.0]), Vector3(1.0, 0.08, 1.0))
-	mesh_instance.mesh = road_mesh
+	mesh_instance.name = "GeneratedPrimitiveMesh"
+	var primitive_mesh := BoxMesh.new()
+	var default_size := Vector3(1.0, 0.08, 1.0) if primitive_type == "road" else Vector3(8.0, 0.4, 8.0)
+	primitive_mesh.size = _vector3_from_value(object_data.get("dimensions", [default_size.x, default_size.y, default_size.z]), default_size)
+	mesh_instance.mesh = primitive_mesh
 	var material := StandardMaterial3D.new()
-	material.albedo_color = _color_from_value(object_data.get("color", [0.25, 0.19, 0.13, 1.0]), Color(0.25, 0.19, 0.13, 1.0))
+	material.albedo_color = _color_from_value(object_data.get("color", _primitive_default_color(primitive_type)), _primitive_default_color(primitive_type))
 	material.roughness = 0.95
+	if primitive_type == "zone":
+		# 分区占位半透明，便于透视后续对象
+		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		material.alpha = 0.45
 	mesh_instance.material_override = material
 	wrapper.add_child(mesh_instance)
 	return wrapper
+
+func _primitive_default_color(primitive_type: String) -> Color:
+	match primitive_type:
+		"zone":
+			return Color(0.45, 0.55, 0.7, 0.45)
+		"landmark":
+			return Color(0.95, 0.55, 0.15, 1.0)
+		"spawn":
+			return Color(0.25, 0.85, 0.35, 1.0)
+		"exit":
+			return Color(0.3, 0.5, 0.95, 1.0)
+		_:
+			return Color(0.25, 0.19, 0.13, 1.0)
 
 func _create_vegetation_preview_wrapper(object_data: Dictionary, ordinal: int) -> Node3D:
 	var asset_path := str(object_data.get("asset_path", "")).strip_edges()

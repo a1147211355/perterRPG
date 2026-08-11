@@ -193,7 +193,7 @@ visual_required：false
 
 ## 1M 面源 GLB 清理登记（2026-08-05 用户决策，随阶段 B/C 执行）
 
-用户确认：`assets/source/environment/validation/task_076/source_glb/` 的 22 个约 1M 面源 GLB 无法正常使用，在本次迁移任务中一并删除；相关附带文件清除；**原图片资源保留**。
+用户确认：`tmp/test_assets/task_076/source_glb/` 的 22 个约 1M 面源 GLB 无法正常使用，在本次迁移任务中一并删除；相关附带文件清除；**原图片资源保留**。
 
 ### 删除范围（已只读盘点确认）
 

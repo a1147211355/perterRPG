@@ -27,6 +27,9 @@
 | `enemy.chapter01.yellow_scarf.common_a` | 黄巾步卒（普通敌人母版） | `planned` | [enemy.chapter01.yellow_scarf.common_a.md](characters/enemy.chapter01.yellow_scarf.common_a.md) |
 | `monster.chapter01.locust_swarm` | 枯蝗实体（怪物母版） | `planned` | [monster.chapter01.locust_swarm.md](monsters/monster.chapter01.locust_swarm.md) |
 | `monster.chapter01.corrupted_wildlife_a` | 腐化野兽（怪物母版） | `planned` | [monster.chapter01.corrupted_wildlife_a.md](monsters/monster.chapter01.corrupted_wildlife_a.md) |
+| `npc.chapter01.sanhe_market.merchant_a` | 三河集商贩（支援 NPC） | `planned` | [npc.chapter01.sanhe_market.merchant_a.md](characters/npc.chapter01.sanhe_market.merchant_a.md) |
+| `npc.chapter01.sanhe_market.guard_a` | 三河集守卫（支援 NPC） | `planned` | [npc.chapter01.sanhe_market.guard_a.md](characters/npc.chapter01.sanhe_market.guard_a.md) |
+| `npc.chapter01.sanhe_market.refugee_a` | 三河集难民病患（支援 NPC） | `planned` | [npc.chapter01.sanhe_market.refugee_a.md](characters/npc.chapter01.sanhe_market.refugee_a.md) |
 
 ## 种族
 

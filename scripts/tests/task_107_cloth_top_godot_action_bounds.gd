@@ -1,7 +1,7 @@
 extends SceneTree
 
-const PATH := "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_validation/cloth_top_bound_source_game.glb"
-const BODY_PATH := "res://Assets_Game/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source/human_body_base_source_game.glb"
+const PATH := "res://Assets_Game\character\art.validation.chapter01.shared_armor_set_a/cloth_top/binding_validation/cloth_top_bound_source_game.glb"
+const BODY_PATH := "res://Assets_Game\character\art.validation.chapter01.human_body_base/human_body_base_source/human_body_base_source_game.glb"
 
 func _init() -> void:
 	call_deferred("_run")

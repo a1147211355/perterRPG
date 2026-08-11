@@ -42,21 +42,21 @@
   },
   {
    "old_path": "Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source_texture_pbr_20250901.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_106_human_body_base_material_base_color.png",
+   "new_path": "Assets_PROCESSING\Textures\character\human_body_base_material_mqg6.png",
    "sha256_before": "aeadb1487fb82e61a6cc236e699b5e384f3c38acd37932a97ee7eb283cae2715",
    "sha256_after": "aeadb1487fb82e61a6cc236e699b5e384f3c38acd37932a97ee7eb283cae2715",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_106_human_body_base_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\Textures\character\human_body_base_material_t7pf.png",
    "sha256_before": "0bfcd64307ae917d35d4d8b26b07aaacd132503703b9f523bbec6807b2dad6d6",
    "sha256_after": "0bfcd64307ae917d35d4d8b26b07aaacd132503703b9f523bbec6807b2dad6d6",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source_texture_pbr_20250901_normal.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_106_human_body_base_material_normal.png",
+   "new_path": "Assets_PROCESSING\Textures\character\human_body_base_material_yuyt.png",
    "sha256_before": "0a99a04fb4bcf4dffe642bbd1e1675f895900fa21b2e798a97ad37ffc18da73e",
    "sha256_after": "0a99a04fb4bcf4dffe642bbd1e1675f895900fa21b2e798a97ad37ffc18da73e",
    "hash_match": true
@@ -89,21 +89,21 @@
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source_texture_pbr_20250901.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_fixed_outfit_player_a_material_base_color.png",
+   "new_path": "Assets_PROCESSING\Textures\character\fixed_outfit_player_a_ma_9xn9.png",
    "sha256_before": "0aecd0d5c2df884c30d52f2d30d0ab64e40da9a138e822e9178cdf51a5254afe",
    "sha256_after": "0aecd0d5c2df884c30d52f2d30d0ab64e40da9a138e822e9178cdf51a5254afe",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_fixed_outfit_player_a_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\Textures\character\fixed_outfit_player_a_ma_pyzh.png",
    "sha256_before": "a95115842c8951cdd324381c793eb3c183e59f22a52662d07bc4a9e1090b4d42",
    "sha256_after": "a95115842c8951cdd324381c793eb3c183e59f22a52662d07bc4a9e1090b4d42",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source_texture_pbr_20250901_normal.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_fixed_outfit_player_a_material_normal.png",
+   "new_path": "Assets_PROCESSING\Textures\character\fixed_outfit_player_a_ma_u2yj.png",
    "sha256_before": "46d71f11c9a145dc0412fbfcf158ee7535e38b8c68127dd8f5c82657731f1834",
    "sha256_after": "46d71f11c9a145dc0412fbfcf158ee7535e38b8c68127dd8f5c82657731f1834",
    "hash_match": true
@@ -170,21 +170,21 @@
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/boots_source_texture_pbr_20250901.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_boots_material_base_color.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_boots_ps6c.png",
    "sha256_before": "0015d75d688b7ac95dd21dde71b0884b987bd59196e09c42ede0b9bd5278de20",
    "sha256_after": "0015d75d688b7ac95dd21dde71b0884b987bd59196e09c42ede0b9bd5278de20",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/boots_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_boots_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_boots_4nyg.png",
    "sha256_before": "481001ffa821b298d509cee09dd173d09c8dbdae375a6f9d12330865348efb8a",
    "sha256_after": "481001ffa821b298d509cee09dd173d09c8dbdae375a6f9d12330865348efb8a",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/boots_source_texture_pbr_20250901_normal.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_boots_material_normal.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_boots_cndq.png",
    "sha256_before": "51b4875b5ef50278c25fe48751ae3cc6371d54d156756ce752d17295b8a582bd",
    "sha256_after": "51b4875b5ef50278c25fe48751ae3cc6371d54d156756ce752d17295b8a582bd",
    "hash_match": true
@@ -198,21 +198,21 @@
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/bracers_source_texture_pbr_20250901.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_bracers_material_base_color.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_brace_puwe.png",
    "sha256_before": "d2da60f63a99769ca76234f60bd3d42ecb4cca4e9d94825a33cbd26b2bd3c9e8",
    "sha256_after": "d2da60f63a99769ca76234f60bd3d42ecb4cca4e9d94825a33cbd26b2bd3c9e8",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/bracers_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_bracers_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_brace_dwkf.png",
    "sha256_before": "0ae233b7207e20d5f9f8a5927103859e4f29f1b5886c253efa135e3ddc3f5b41",
    "sha256_after": "0ae233b7207e20d5f9f8a5927103859e4f29f1b5886c253efa135e3ddc3f5b41",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/bracers_source_texture_pbr_20250901_normal.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_bracers_material_normal.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_brace_ypzp.png",
    "sha256_before": "ef42278bf5b19b685c31c8cb244a7bf2071ce020e73ef89b84725ef0866685af",
    "sha256_after": "ef42278bf5b19b685c31c8cb244a7bf2071ce020e73ef89b84725ef0866685af",
    "hash_match": true
@@ -226,21 +226,21 @@
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cape_or_sash_source_texture_pbr_20250901.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_cape_or_sash_material_base_color.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_cape__edbh.png",
    "sha256_before": "ef1b7f5d958c77867c1d7c36bcf31f32f1f091fbb30eccf789fc2b2cee1382c9",
    "sha256_after": "ef1b7f5d958c77867c1d7c36bcf31f32f1f091fbb30eccf789fc2b2cee1382c9",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cape_or_sash_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_cape_or_sash_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_cape__qqun.png",
    "sha256_before": "601aefe91282d185f62ff2afe085384fb883e247b870d76fe865b2b9bffdc9b8",
    "sha256_after": "601aefe91282d185f62ff2afe085384fb883e247b870d76fe865b2b9bffdc9b8",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cape_or_sash_source_texture_pbr_20250901_normal.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_cape_or_sash_material_normal.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_cape__pd4b.png",
    "sha256_before": "230837ff1611cd01904038b239ff330e3105ff351c756cc988f63ca976d3c24d",
    "sha256_after": "230837ff1611cd01904038b239ff330e3105ff351c756cc988f63ca976d3c24d",
    "hash_match": true
@@ -254,21 +254,21 @@
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cloth_top_source_texture_pbr_20250901.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_cloth_top_material_base_color.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_cloth_tcyg.png",
    "sha256_before": "a7fc08b0ac73a0938cf1d98281bfb9a8e2b327807e7bbe5562491e24e3d898cd",
    "sha256_after": "a7fc08b0ac73a0938cf1d98281bfb9a8e2b327807e7bbe5562491e24e3d898cd",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cloth_top_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_cloth_top_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_cloth_kqva.png",
    "sha256_before": "7600515ad529755660af9993b2ca5cabfb9ded30cba270dc698e3d325a063386",
    "sha256_after": "7600515ad529755660af9993b2ca5cabfb9ded30cba270dc698e3d325a063386",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cloth_top_source_texture_pbr_20250901_normal.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_cloth_top_material_normal.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_cloth_uekc.png",
    "sha256_before": "7397f86536fa870ac87db8b478896646552c761805152196e2c8f26aa3af8fc5",
    "sha256_after": "7397f86536fa870ac87db8b478896646552c761805152196e2c8f26aa3af8fc5",
    "hash_match": true
@@ -282,21 +282,21 @@
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/shoulder_left_source_texture_pbr_20250901.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_shoulder_left_material_base_color.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_shoul_2a62.png",
    "sha256_before": "54360bf438a4112d58009037c61cfc2284aeefcaa4b11d8fd7eaac05325c1e1d",
    "sha256_after": "54360bf438a4112d58009037c61cfc2284aeefcaa4b11d8fd7eaac05325c1e1d",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/shoulder_left_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_shoulder_left_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_shoul_tmug.png",
    "sha256_before": "8358ecee794f22cecdb7c5ae4854c3068edba348bf123a03c55a000517c115f1",
    "sha256_after": "8358ecee794f22cecdb7c5ae4854c3068edba348bf123a03c55a000517c115f1",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/shoulder_left_source_texture_pbr_20250901_normal.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_shoulder_left_material_normal.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_shoul_w2kd.png",
    "sha256_before": "5e9a15689fcfc9a27fc34624c4d7eec89f0bec9891b2a4a365558d36b02eb2ae",
    "sha256_after": "5e9a15689fcfc9a27fc34624c4d7eec89f0bec9891b2a4a365558d36b02eb2ae",
    "hash_match": true
@@ -310,21 +310,21 @@
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/shoulder_right_source_texture_pbr_20250901.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_shoulder_right_material_base_color.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_shoul_wuq8.png",
    "sha256_before": "ee8a0251c8671b2812d8eb01735f204f5c033df7f744a2769a40c7dfab4047fc",
    "sha256_after": "ee8a0251c8671b2812d8eb01735f204f5c033df7f744a2769a40c7dfab4047fc",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/shoulder_right_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_shoulder_right_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_shoul_kdkf.png",
    "sha256_before": "b49e3149e99279815fa37789e5b8901506ce2325fc357f13741beaacee9ddb90",
    "sha256_after": "b49e3149e99279815fa37789e5b8901506ce2325fc357f13741beaacee9ddb90",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/shoulder_right_source_texture_pbr_20250901_normal.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_shoulder_right_material_normal.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_shoul_dc4w.png",
    "sha256_before": "a917f1db0763c9cbc5685877242b8ce73e146596eb410831e0d9c9aa93913045",
    "sha256_after": "a917f1db0763c9cbc5685877242b8ce73e146596eb410831e0d9c9aa93913045",
    "hash_match": true
@@ -338,21 +338,21 @@
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/trousers_source_texture_pbr_20250901.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_trousers_material_base_color.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_trous_xrj4.png",
    "sha256_before": "7ea9f92cf6f0226718a75a041916dbcfd27c8366d1eab80e09898e20febcde20",
    "sha256_after": "7ea9f92cf6f0226718a75a041916dbcfd27c8366d1eab80e09898e20febcde20",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/trousers_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_trousers_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_trous_hbtc.png",
    "sha256_before": "e7ece2e3c07fd60a3efafe9491ded1f32ba913f23fa7c46362858a307ca98dc5",
    "sha256_after": "e7ece2e3c07fd60a3efafe9491ded1f32ba913f23fa7c46362858a307ca98dc5",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/trousers_source_texture_pbr_20250901_normal.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_trousers_material_normal.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_trous_yzqy.png",
    "sha256_before": "86e7219f6f4e5291be6fa32dc97eaf23dc3bf7b003fee2ff2ffcd24820ea5254",
    "sha256_after": "86e7219f6f4e5291be6fa32dc97eaf23dc3bf7b003fee2ff2ffcd24820ea5254",
    "hash_match": true
@@ -366,21 +366,21 @@
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/waist_belt_source_texture_pbr_20250901.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_waist_belt_material_base_color.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_waist_9494.png",
    "sha256_before": "482ca723f24ec4d157f265a725be224105696ae2aec394c67a535698664b38d4",
    "sha256_after": "482ca723f24ec4d157f265a725be224105696ae2aec394c67a535698664b38d4",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/waist_belt_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_waist_belt_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_waist_rv8t.png",
    "sha256_before": "c0cf7540014fbcf0f7090f096b1f5213e883f8e1347aaab3f0b610f3b2e6c2fa",
    "sha256_after": "c0cf7540014fbcf0f7090f096b1f5213e883f8e1347aaab3f0b610f3b2e6c2fa",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/waist_belt_source_texture_pbr_20250901_normal.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_waist_belt_material_normal.png",
+   "new_path": "Assets_PROCESSING\Textures\character\shared_armor_set_a_waist_2wcu.png",
    "sha256_before": "57345001783701647282260cbdf6d9fdd7ca0f6b403baf462d08f8ad04f58a1b",
    "sha256_after": "57345001783701647282260cbdf6d9fdd7ca0f6b403baf462d08f8ad04f58a1b",
    "hash_match": true
@@ -463,21 +463,21 @@
   },
   {
    "old_path": "Assets_RAW/TASK_108/source_glb/xuange_shield_a_source_texture_pbr_20250901.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_108_xuange_shield_a_material_base_color.png",
+   "new_path": "Assets_PROCESSING\Textures\prop\xuange_shield_a_material_fka8.png",
    "sha256_before": "591a55d85e1cf44a64e8379324ddc12e00df17032e232cf393ee0caefef52a75",
    "sha256_after": "591a55d85e1cf44a64e8379324ddc12e00df17032e232cf393ee0caefef52a75",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_108/source_glb/xuange_shield_a_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_108_xuange_shield_a_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\Textures\prop\xuange_shield_a_material_uwbg.png",
    "sha256_before": "1767d26e92759850f229eb8f28d37548aba6897235308bd64325df6c8e0148d8",
    "sha256_after": "1767d26e92759850f229eb8f28d37548aba6897235308bd64325df6c8e0148d8",
    "hash_match": true
   },
   {
    "old_path": "Assets_RAW/TASK_108/source_glb/xuange_shield_a_source_texture_pbr_20250901_normal.png",
-   "new_path": "Assets_PROCESSING/Textures/TASK_108_xuange_shield_a_material_normal.png",
+   "new_path": "Assets_PROCESSING\Textures\prop\xuange_shield_a_material_5pgm.png",
    "sha256_before": "9a3c40b7d39cd977b33f3a9969bcf489e952fcca8e36cea28c3a977bde849de2",
    "sha256_after": "9a3c40b7d39cd977b33f3a9969bcf489e952fcca8e36cea28c3a977bde849de2",
    "hash_match": true
@@ -518,17 +518,17 @@
   "data/asset_pipeline/contracts/TASK_105/fixtures/README.md": "Assets_RAW/TASK_105/fixtures/README.md",
   "data/asset_pipeline/handoffs/TASK_106/art.validation.chapter01.human_body_base/README.md": "Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/README.md",
   "Assets_RAW/Source_GLB/TASK_106_human_body_base.glb": "Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source.glb",
-  "Assets_PROCESSING/Textures/TASK_106_human_body_base_material_base_color.png": "Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source_texture_pbr_20250901.png",
-  "Assets_PROCESSING/Textures/TASK_106_human_body_base_material_metallic_roughness.png": "Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-  "Assets_PROCESSING/Textures/TASK_106_human_body_base_material_normal.png": "Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source_texture_pbr_20250901_normal.png",
+  "Assets_PROCESSING\Textures\character\human_body_base_material_mqg6.png": "Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source_texture_pbr_20250901.png",
+  "Assets_PROCESSING\Textures\character\human_body_base_material_t7pf.png": "Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+  "Assets_PROCESSING\Textures\character\human_body_base_material_yuyt.png": "Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source_texture_pbr_20250901_normal.png",
   "Assets_RAW/legacy/TASK_106/chapter01_background_human_reference_01.png": "Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/references/chapter01_background_human_reference_01.png",
   "data/asset_pipeline/contracts/TASK_106/art.validation.chapter01.human_body_base/asset_request.json": "Assets_RAW/TASK_106/contracts/art.validation.chapter01.human_body_base/asset_request.json",
   "data/asset_pipeline/handoffs/TASK_107/README.md": "Assets_RAW/TASK_107/README.md",
   "data/asset_pipeline/handoffs/TASK_107/art.validation.chapter01.fixed_outfit_player_a/README.md": "Assets_RAW/TASK_107/art.validation.chapter01.fixed_outfit_player_a/README.md",
   "Assets_RAW/Source_GLB/TASK_107_fixed_outfit_player_a.glb": "Assets_RAW/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source.glb",
-  "Assets_PROCESSING/Textures/TASK_107_fixed_outfit_player_a_material_base_color.png": "Assets_RAW/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source_texture_pbr_20250901.png",
-  "Assets_PROCESSING/Textures/TASK_107_fixed_outfit_player_a_material_metallic_roughness.png": "Assets_RAW/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-  "Assets_PROCESSING/Textures/TASK_107_fixed_outfit_player_a_material_normal.png": "Assets_RAW/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source_texture_pbr_20250901_normal.png",
+  "Assets_PROCESSING\Textures\character\fixed_outfit_player_a_ma_9xn9.png": "Assets_RAW/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source_texture_pbr_20250901.png",
+  "Assets_PROCESSING\Textures\character\fixed_outfit_player_a_ma_pyzh.png": "Assets_RAW/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+  "Assets_PROCESSING\Textures\character\fixed_outfit_player_a_ma_u2yj.png": "Assets_RAW/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source_texture_pbr_20250901_normal.png",
   "Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_boots.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/boots/references/boots_reference.png",
   "Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_bracers.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/bracers/references/bracers_reference.png",
   "Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_cape_or_sash.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/cape_or_sash/references/cape_or_sash_reference.png",
@@ -538,37 +538,37 @@
   "Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_shoulder_right.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/shoulder_right/references/shoulder_right_reference.png",
   "data/asset_pipeline/handoffs/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/README.md": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/README.md",
   "Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_boots.glb": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/boots_source.glb",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_boots_material_base_color.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/boots_source_texture_pbr_20250901.png",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_boots_material_metallic_roughness.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/boots_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_boots_material_normal.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/boots_source_texture_pbr_20250901_normal.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_boots_ps6c.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/boots_source_texture_pbr_20250901.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_boots_4nyg.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/boots_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_boots_cndq.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/boots_source_texture_pbr_20250901_normal.png",
   "Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_bracers.glb": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/bracers_source.glb",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_bracers_material_base_color.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/bracers_source_texture_pbr_20250901.png",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_bracers_material_metallic_roughness.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/bracers_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_bracers_material_normal.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/bracers_source_texture_pbr_20250901_normal.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_brace_puwe.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/bracers_source_texture_pbr_20250901.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_brace_dwkf.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/bracers_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_brace_ypzp.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/bracers_source_texture_pbr_20250901_normal.png",
   "Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_cape_or_sash.glb": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cape_or_sash_source.glb",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_cape_or_sash_material_base_color.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cape_or_sash_source_texture_pbr_20250901.png",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_cape_or_sash_material_metallic_roughness.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cape_or_sash_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_cape_or_sash_material_normal.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cape_or_sash_source_texture_pbr_20250901_normal.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_cape__edbh.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cape_or_sash_source_texture_pbr_20250901.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_cape__qqun.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cape_or_sash_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_cape__pd4b.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cape_or_sash_source_texture_pbr_20250901_normal.png",
   "Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_cloth_top.glb": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cloth_top_source.glb",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_cloth_top_material_base_color.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cloth_top_source_texture_pbr_20250901.png",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_cloth_top_material_metallic_roughness.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cloth_top_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_cloth_top_material_normal.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cloth_top_source_texture_pbr_20250901_normal.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_cloth_tcyg.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cloth_top_source_texture_pbr_20250901.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_cloth_kqva.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cloth_top_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_cloth_uekc.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cloth_top_source_texture_pbr_20250901_normal.png",
   "Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_shoulder_left.glb": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/shoulder_left_source.glb",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_shoulder_left_material_base_color.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/shoulder_left_source_texture_pbr_20250901.png",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_shoulder_left_material_metallic_roughness.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/shoulder_left_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_shoulder_left_material_normal.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/shoulder_left_source_texture_pbr_20250901_normal.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_shoul_2a62.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/shoulder_left_source_texture_pbr_20250901.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_shoul_tmug.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/shoulder_left_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_shoul_w2kd.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/shoulder_left_source_texture_pbr_20250901_normal.png",
   "Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_shoulder_right.glb": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/shoulder_right_source.glb",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_shoulder_right_material_base_color.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/shoulder_right_source_texture_pbr_20250901.png",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_shoulder_right_material_metallic_roughness.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/shoulder_right_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_shoulder_right_material_normal.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/shoulder_right_source_texture_pbr_20250901_normal.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_shoul_wuq8.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/shoulder_right_source_texture_pbr_20250901.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_shoul_kdkf.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/shoulder_right_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_shoul_dc4w.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/shoulder_right_source_texture_pbr_20250901_normal.png",
   "Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_trousers.glb": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/trousers_source.glb",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_trousers_material_base_color.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/trousers_source_texture_pbr_20250901.png",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_trousers_material_metallic_roughness.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/trousers_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_trousers_material_normal.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/trousers_source_texture_pbr_20250901_normal.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_trous_xrj4.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/trousers_source_texture_pbr_20250901.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_trous_hbtc.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/trousers_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_trous_yzqy.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/trousers_source_texture_pbr_20250901_normal.png",
   "Assets_RAW/Source_GLB/TASK_107_shared_armor_set_a_waist_belt.glb": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/waist_belt_source.glb",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_waist_belt_material_base_color.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/waist_belt_source_texture_pbr_20250901.png",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_waist_belt_material_metallic_roughness.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/waist_belt_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-  "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_waist_belt_material_normal.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/waist_belt_source_texture_pbr_20250901_normal.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_waist_9494.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/waist_belt_source_texture_pbr_20250901.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_waist_rv8t.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/waist_belt_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+  "Assets_PROCESSING\Textures\character\shared_armor_set_a_waist_2wcu.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/waist_belt_source_texture_pbr_20250901_normal.png",
   "Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_trousers.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/trousers/references/trousers_reference.png",
   "Assets_RAW/Source_Images/TASK_107_shared_armor_set_a_waist_belt.png": "Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/waist_belt/references/waist_belt_reference.png",
   "data/asset_pipeline/contracts/TASK_107/art.validation.chapter01.fixed_outfit_player_a/asset_request.json": "Assets_RAW/TASK_107/contracts/art.validation.chapter01.fixed_outfit_player_a/asset_request.json",
@@ -585,9 +585,9 @@
   "data/asset_pipeline/contracts/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/asset_request.json": "Assets_RAW/TASK_108/contracts/art.validation.chapter01.xuange.equipment.shield_a/asset_request.json",
   "Assets_RAW/Source_Images/TASK_108_xuange_shield_a.png": "Assets_RAW/TASK_108/references/xuange_shield_a_model_reference.png",
   "Assets_RAW/Source_GLB/TASK_108_xuange_shield_a.glb": "Assets_RAW/TASK_108/source_glb/xuange_shield_a_source.glb",
-  "Assets_PROCESSING/Textures/TASK_108_xuange_shield_a_material_base_color.png": "Assets_RAW/TASK_108/source_glb/xuange_shield_a_source_texture_pbr_20250901.png",
-  "Assets_PROCESSING/Textures/TASK_108_xuange_shield_a_material_metallic_roughness.png": "Assets_RAW/TASK_108/source_glb/xuange_shield_a_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
-  "Assets_PROCESSING/Textures/TASK_108_xuange_shield_a_material_normal.png": "Assets_RAW/TASK_108/source_glb/xuange_shield_a_source_texture_pbr_20250901_normal.png",
+  "Assets_PROCESSING\Textures\prop\xuange_shield_a_material_fka8.png": "Assets_RAW/TASK_108/source_glb/xuange_shield_a_source_texture_pbr_20250901.png",
+  "Assets_PROCESSING\Textures\prop\xuange_shield_a_material_uwbg.png": "Assets_RAW/TASK_108/source_glb/xuange_shield_a_source_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+  "Assets_PROCESSING\Textures\prop\xuange_shield_a_material_5pgm.png": "Assets_RAW/TASK_108/source_glb/xuange_shield_a_source_texture_pbr_20250901_normal.png",
   "data/asset_pipeline/handoffs/TASK_109/art.validation.chapter01.tianlu_lingqi.equipment.talisman_book_a/HANDOFF.md": "Assets_RAW/TASK_109/art.validation.chapter01.tianlu_lingqi.equipment.talisman_book_a/HANDOFF.md",
   "Assets_RAW/Source_Images/TASK_109_talisman_book_a.png": "Assets_RAW/TASK_109/art.validation.chapter01.tianlu_lingqi.equipment.talisman_book_a/references/talisman_book_a_model_reference.png",
   "Assets_RAW/Source_Images/TASK_109_talisman_book_a_legacy_v1.png": "Assets_RAW/TASK_109/art.validation.chapter01.tianlu_lingqi.equipment.talisman_book_a/references/talisman_book_a_model_reference_legacy_flat_vector_v1.png",
@@ -646,7 +646,7 @@
   "t106_duplicate_reference": {
    "file": "Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/references/chapter01_background_human_reference_01.png",
    "decision": "legacy archive to Assets_RAW/legacy/TASK_106/ (user decision 1)",
-   "duplicate_of": "assets/source/characters/character.player_avatar/references/character_player_avatar_reference_background_01.png",
+   "duplicate_of": "tmp/test_assets/character.player_avatar/references/character_player_avatar_reference_background_01.png",
    "sha256": "316fc5f00ce58473a8273758a41446a5c2c71cfa1a65415a4661b288452733d7"
   },
   "t106_generation_settings_dangling": {

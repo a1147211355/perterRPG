@@ -86,15 +86,16 @@ func process_record(record: Dictionary, options: Dictionary = {}) -> Dictionary:
 	# TASK_132 unified raw sources under Assets_RAW/Source_GLB (flat names
 	# `TASK_###_<content_slug>.glb`), the source relative path can no longer
 	# carry the `TASK_###/<asset_id>/` hierarchy; the contract (expected_output_dir
-	# or task_id + asset_id) is authoritative instead. An explicit caller
-	# output_root always wins, so scratch/isolated runs never touch formal
-	# Assets_Game/TASK_* outputs. Non-contract scans keep the legacy
-	# source-relative layout.
+	# or task_id + asset_id) is authoritative instead. A contract that declares
+	# expected_output_dir under the caller output_root wins, so ASSET_DIRECTORY_STANDARD
+	# layouts (Assets_Game/env/<asset_id>/) are honored; an explicit caller
+	# output_root still protects scratch/isolated runs that target a foreign
+	# root. Non-contract scans keep the legacy source-relative layout.
 	if require_contract:
 		var explicit_output_root := str(options.get("output_root", "")).strip_edges()
-		var expected_output_dir := ""
-		if explicit_output_root.is_empty():
-			expected_output_dir = str(contract.get("expected_output_dir", "")).strip_edges().trim_suffix("/")
+		var expected_output_dir := str(contract.get("expected_output_dir", "")).strip_edges().replace("\\", "/").trim_suffix("/")
+		if not explicit_output_root.is_empty() and not expected_output_dir.begins_with(explicit_output_root):
+			expected_output_dir = ""
 		if expected_output_dir.is_empty():
 			var contract_task := str(contract.get("task_id", "")).strip_edges()
 			var contract_asset := str(contract.get("asset_id", "")).strip_edges()
@@ -381,9 +382,10 @@ func _build_metadata(record: Dictionary, output: Dictionary, category: String, q
 	var axis_conversion := str(contract.get("axis_conversion", "")).strip_edges()
 	var scale_suggestion: Dictionary = record.get("analysis", {}).get("scale_suggestion", {}) if record.get("analysis", {}) is Dictionary else {}
 	# Contract dimensions are authoritative for character and other generated
-	# masters. Do not apply the scanner's generic category-height suggestion a
-	# second time or the runtime bounds will be scaled twice.
-	var scale := 1.0 if has_contract_target_dimensions else (float(scale_suggestion.get("recommended_scale", 1.0)) if bool(scale_suggestion.get("needed", false)) else 1.0)
+	# masters. The category-height suggestion is audit-only since 1.6.0: it is
+	# NOT applied to contract-less assets, so runtime bounds stay in source
+	# meters and the world generator never sees a wrongly scaled footprint.
+	var scale := 1.0 if has_contract_target_dimensions else 1.0
 	var output_paths: Dictionary = output.get("output_paths", {}) if output.get("output_paths", {}) is Dictionary else {}
 	var collision_value = output.get("collision", {})
 	var collision: Dictionary = collision_value if collision_value is Dictionary else {}
@@ -402,15 +404,21 @@ func _build_metadata(record: Dictionary, output: Dictionary, category: String, q
 		contract_scale_xyz[1] * scale,
 		contract_scale_xyz[2] * scale,
 	]
+	# 分析器输出的 bounds 已是世界空间（Godot 放置空间，节点变换已计入），
+	# 无需再做源轴→Godot 轴的交换；source_dimensions_m/dimensions_m 随之
+	# 为世界尺寸（字段名保留，语义见上）。axis_conversion 仍透传供审计。
 	runtime_bounds = [
 		source_dimensions[0] * float(runtime_scale_xyz[0]),
 		source_dimensions[1] * float(runtime_scale_xyz[1]),
 		source_dimensions[2] * float(runtime_scale_xyz[2]),
 	]
-	if axis_conversion == "source_z_up_to_godot_y_up_node_rotation":
-		# The GLB node rotates the source Z-up mesh into Godot's Y-up world. Keep
-		# local processor scales in source axes, but report game-facing W/H/D.
-		runtime_bounds = [runtime_bounds[0], runtime_bounds[2], runtime_bounds[1]]
+	# ground_offset_m 从几何 AABB 自动推导（世界 Y 最低点贴地）；人工登记值由
+	# authored_fields 循环覆盖。offset 为米、不随 standard_scale/contract_scale
+	# 缩放——全库实例化均不应用缩放，缩放反而会导致悬空/陷地。
+	var record_analysis_value = record.get("analysis", {})
+	var record_analysis: Dictionary = record_analysis_value if record_analysis_value is Dictionary else {}
+	var analysis_bounds: Dictionary = record_analysis.get("bounds", {}) if record_analysis.get("bounds", {}) is Dictionary else {}
+	var auto_ground := _auto_ground_offset(analysis_bounds.get("min", []), analysis_bounds.get("max", []))
 	var metadata := {
 		"format_version": 1,
 		"schema_version": 2,
@@ -438,6 +446,8 @@ func _build_metadata(record: Dictionary, output: Dictionary, category: String, q
 		"semantic_dimensions_m": semantic_target_dimensions,
 		"source_axis_order": contract.get("source_axis_order", ""),
 		"axis_conversion": axis_conversion,
+		"ground_offset_m": float(auto_ground.get("offset_m", 0.0)),
+		"ground_offset_source": str(auto_ground.get("source", "default")),
 		"contract_scale_xyz": contract_scale_xyz,
 		"runtime_scale_xyz": runtime_scale_xyz,
 		"contract_dimensions_applied": has_semantic_target_dimensions and _array_close(runtime_bounds, semantic_target_dimensions),
@@ -502,7 +512,35 @@ func _build_metadata(record: Dictionary, output: Dictionary, category: String, q
 	for field_name in authored_fields:
 		if previous.has(field_name):
 			metadata[field_name] = previous[field_name]
+	# ground_offset_source 标签：值被人工覆盖时标记 authored；旧 metadata 只有值
+	# 无标签（历史人工登记）→ authored；previous 带 auto_bounds_min（上次自动推导）
+	# → 保留 auto 标签，重入处理不误标。
+	if previous.has("ground_offset_m"):
+		metadata["ground_offset_source"] = str(previous.get("ground_offset_source", "authored"))
 	return metadata
+
+## 从几何 AABB 推导 ground_offset_m（世界 Y 最低点贴地）。
+## bounds 语义为世界空间（两条分析路径一致：外部检查器对 8 角点做节点变换聚合，
+## 内置分析器经 root-local 变换聚合），世界 Y 即 Godot 放置轴，无需轴分支。
+static func _auto_ground_offset(bounds_min: Variant, bounds_max: Variant) -> Dictionary:
+	if not _bounds_array_valid(bounds_min) or not _bounds_array_valid(bounds_max):
+		return {"offset_m": 0.0, "source": "default"}
+	var min_value := float((bounds_min as Array)[1])
+	var max_value := float((bounds_max as Array)[1])
+	if not is_finite(min_value) or not is_finite(max_value):
+		return {"offset_m": 0.0, "source": "default"}
+	if max_value - min_value <= 0.0001:
+		# 放置轴无厚度：无 POSITION 哨兵、退化网格、翻转 bounds 均落此
+		return {"offset_m": 0.0, "source": "default"}
+	return {"offset_m": -min_value, "source": "auto_bounds_min"}
+
+static func _bounds_array_valid(value: Variant) -> bool:
+	if not value is Array or (value as Array).size() < 3:
+		return false
+	for component in value as Array:
+		if not is_finite(float(component)):
+			return false
+	return true
 
 func _contract_scale_xyz(record: Dictionary, source_dimensions: Array) -> Array:
 	var contract_value = record.get("contract", {})

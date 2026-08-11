@@ -18,11 +18,11 @@
   },
   "current_scope": {
     "only_item_id": "art.validation.environment.terrain.cliff_straight_a",
-    "reference_path": "res://assets/source/environment/validation/task_094/references/terrain_cliff_straight_a_validation_01.png",
-    "expected_source_glb": "res://assets/source/environment/validation/task_094/source_glb/terrain_cliff_straight_a_validation_01.glb",
-    "game_ready_root": "res://Assets_Game/TASK_094/terrain_cliff_straight_a_validation_01/",
-    "report_root": "res://assets/source/environment/validation/task_094/reports/",
-    "asset_request_path": "res://assets/source/environment/validation/task_094/contracts/terrain_cliff_straight_a/asset_request.json",
+    "reference_path": "res://tmp/test_assets/task_094/references/terrain_cliff_straight_a_validation_01.png",
+    "expected_source_glb": "res://tmp/test_assets/task_094/source_glb/terrain_cliff_straight_a_validation_01.glb",
+    "game_ready_root": "res://Assets_Game\env\terrain_cliff_straight_a_validation_01/",
+    "report_root": "res://tmp/test_assets/task_094/reports/",
+    "asset_request_path": "res://tmp/test_assets/task_094/contracts/terrain_cliff_straight_a/asset_request.json",
     "gate_runner": "res://scripts/tools/asset_processor_batch_runner.gd",
     "next_action": "wait_for_user_visual_acceptance"
   },
@@ -540,7 +540,7 @@
       "purpose": "可拼接悬崖直段母版",
       "owner_task": "TASK_094",
       "online_source_option": "5万",
-      "asset_request_path": "res://assets/source/environment/validation/task_094/contracts/terrain_cliff_straight_a/asset_request.json",
+      "asset_request_path": "res://tmp/test_assets/task_094/contracts/terrain_cliff_straight_a/asset_request.json",
       "semantic_category": "environment/terrain/cliff",
       "material_class": "natural_stone",
       "non_metal": true,
@@ -555,8 +555,8 @@
       "normal_map_convention": "tangent_space_open_gl",
       "processing_profile": "terrain_cliff",
       "lod_simplification_method": "blender_decimate_collapse_qem",
-      "source_glb_path": "res://assets/source/environment/validation/task_094/source_glb/terrain_cliff_straight_a_validation_01.glb",
-      "reference_image_path": "res://assets/source/environment/validation/task_094/references/terrain_cliff_straight_a_validation_01.png",
+      "source_glb_path": "res://tmp/test_assets/task_094/source_glb/terrain_cliff_straight_a_validation_01.glb",
+      "reference_image_path": "res://tmp/test_assets/task_094/references/terrain_cliff_straight_a_validation_01.png",
       "source_dimensions_m": [1.024191, 0.469003, 0.46494],
       "target_dimensions_m": [8.0, 4.0, 2.5],
       "forward_axis": "+Z",
@@ -2979,7 +2979,7 @@
   "legacy_assets": [
     {
       "asset_id": "art.validation.environment.building.residence_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -2991,7 +2991,7 @@
     },
     {
       "asset_id": "art.validation.environment.building.tea_house_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -3001,7 +3001,7 @@
     },
     {
       "asset_id": "art.validation.environment.building.grain_warehouse_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -3011,7 +3011,7 @@
     },
     {
       "asset_id": "art.validation.environment.building.waystation_guesthouse_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -3021,7 +3021,7 @@
     },
     {
       "asset_id": "art.validation.environment.vegetation.broadleaf_tree_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -3031,7 +3031,7 @@
     },
     {
       "asset_id": "art.validation.environment.vegetation.willow_tree_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -3041,7 +3041,7 @@
     },
     {
       "asset_id": "art.validation.environment.vegetation.bamboo_cluster_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -3051,7 +3051,7 @@
     },
     {
       "asset_id": "art.validation.environment.vegetation.withered_tree_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -3061,7 +3061,7 @@
     },
     {
       "asset_id": "art.validation.environment.water.stream_segment_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -3071,7 +3071,7 @@
     },
     {
       "asset_id": "art.validation.environment.water.stream_bend_bank_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -3082,7 +3082,7 @@
     },
     {
       "asset_id": "art.validation.environment.water.waterfall_edge_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -3094,7 +3094,7 @@
     },
     {
       "asset_id": "art.validation.environment.bridge.wood_small_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -3104,7 +3104,7 @@
     },
     {
       "asset_id": "art.validation.environment.bridge.stone_arch_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -3114,7 +3114,7 @@
     },
     {
       "asset_id": "art.validation.environment.prop.lantern_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -3124,7 +3124,7 @@
     },
     {
       "asset_id": "art.validation.environment.prop.well_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -3134,7 +3134,7 @@
     },
     {
       "asset_id": "art.validation.environment.prop.market_stall_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -3144,7 +3144,7 @@
     },
     {
       "asset_id": "art.validation.environment.prop.grain_basket_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -3154,7 +3154,7 @@
     },
     {
       "asset_id": "art.validation.environment.prop.clay_jar_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -3164,7 +3164,7 @@
     },
     {
       "asset_id": "art.validation.environment.prop.handcart_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -3174,7 +3174,7 @@
     },
     {
       "asset_id": "art.validation.environment.prop.bamboo_fence_segment_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -3184,7 +3184,7 @@
     },
     {
       "asset_id": "art.validation.environment.prop.dock_mooring_post_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",
@@ -3194,7 +3194,7 @@
     },
     {
       "asset_id": "art.validation.environment.prop.talisman_brazier_a",
-      "source_catalog": "res://assets/source/environment/validation/task_076/resource_catalog.json",
+      "source_catalog": "res://tmp/test_assets/task_076/resource_catalog.json",
       "current_status": "validation",
       "retirement_status": "legacy_pending_retirement",
       "retirement_rule": "不得删除、覆盖、移动或改名；仅在替代项全部通过用户验收后另建精确退役清单",

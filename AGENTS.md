@@ -137,7 +137,7 @@ AI游戏制作人 / 系统架构师 / 技术美术 / 最终验收者
 
 ### 开发 AI 模型路由强制规则
 
-- 3D 模型生成通道（2026-08-05 最终确认）：**用户直接文生3D，但文生3D 对姿态约束弱，须以 T-Pose 参考图辅助**。开发 AI 交付：① 可执行 3D 生成提示词（≤150 字，单主体名词精确禁组合词，含稳定 `asset_id`、模型规格/姿态/风格、面数档如 `5万`、输出 `GLB + PBR`、文件名 `TASK_###_<content_slug>.glb`、投放目录 `Assets_RAW/Source_GLB/`）；② 用 `imagegen` skill 生成建模友好 T-Pose 参考图（标准 T-Pose、简洁无特效、无突兀饰牌、纯色背景）存入 `Assets_RAW/Source_Images/TASK_###_<slug>_tpose_reference.png`。用户按"参考图 + 提示词"生成 GLB 放入 `Assets_RAW/Source_GLB/`，输出须核对 T-Pose，不符重新生成。
+- 3D 模型生成通道（2026-08-05 最终确认）：**用户直接文生3D，但文生3D 对姿态约束弱，须以 T-Pose 参考图辅助**。开发 AI 交付：① 可执行 3D 生成提示词（≤150 字，单主体名词精确禁组合词，含稳定 `asset_id`、模型规格/姿态/风格、面数档如 `5万`、输出 `GLB + PBR`、文件名 `<role>_<id>.glb`（规范见 ASSET_DIRECTORY_STANDARD.md）、投放目录 `Assets_RAW/Source_GLB/<category>/`（`character`/`prop`/`env`））；② 用 `imagegen` skill 生成建模友好 T-Pose 参考图（标准 T-Pose、简洁无特效、无突兀饰牌、纯色背景）存入 `Assets_RAW/Source_Images/<category>/<role>_<id>_tpose_reference.png`。用户按"参考图 + 提示词"生成 GLB 放入 `Assets_RAW/Source_GLB/<category>/`，输出须核对 T-Pose，不符重新生成。提示词文档写入 `data/asset_pipeline/prompts/<category>/<role>_<id>.md`，短 id 由 provenance.json 分配。
 - 图片生成能力（2026-08-05 已接入并实测通过）：`imagegen` skill 调用千问 AI 平台 token-plan 多模态生成端点（模型 `wan2.7-image-pro`，sk-sp key 与 vision 共用；端点 `https://token-plan.cn-beijing.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation`）。概念图、UI 视觉、VFX 贴图、海报等图片产物任务，开发 AI 可直接调用 `imagegen` skill 生成（实测出图、vision 复核内容正确）；复杂视觉生成或提示词规划仍可指定 `gpt-5.6-luna`，推理强度使用 `max`。
 - 视觉判读类任务（截图判读、视觉QA、接地/构图/动作轮廓/挂点判断、场景镜头检查、视觉证据审查等只需“看图判断”的任务），DeepSeek 已接入视觉 skill（识图端点 qwen3.8-max），可由 DeepSeek 执行；任务登记须注明判读方式和使用的 skill，截图等视觉证据仍按项目证据规范提交。
 - 纯代码、数据、架构、文档、后台工具、无界面自动测试、性能数据分析和其他不依赖视觉判断的任务，指定给 `DeepSeek` 开发 AI；使用用户当前配置的 DeepSeek 开发模型和推理强度，不得猜测具体模型 ID 或静默改用其他模型家族。
@@ -883,18 +883,21 @@ QA测试
 
 任何 AI、Blender、Python、MCP 或人工工具生成的 GLB，在生成任务中都必须继续执行 `res://scripts/tools/asset_processor_batch_runner.gd`。源 GLB 进入只读源目录，处理结果进入独立 Game Asset 目录，并提交 LOD、碰撞、贴图、规格统计和门禁报告；未经 Asset Processor 和 Godot 导入检查，不得直接登记为正式运行时资产。
 
-## 统一源资产目录与命名强制规则
+## 统一资产目录与命名强制规则（v1.0，2026-08-07 起现行）
 
-TASK_132 迁移完成后，所有新源资产统一按文件类型存放，不再为每个 TASK 建立混合 `Assets_RAW/TASK_###/` 目录：
+完整规范见 `docs/ASSET_DIRECTORY_STANDARD.md`。所有资产按三类分目录，命名 `<role>_<id>`（作用名 + 4 位短 id，id 由 `data/asset_pipeline/provenance/provenance.json` 唯一分配）：
 
-- 源图片：`Assets_RAW/Source_Images/`，只允许图片。
-- 未修改源模型：`Assets_RAW/Source_GLB/`，只允许 `.glb`。
-- canonical 图片与 GLB 使用相同 basename：`TASK_<三位序号>_<content_slug>.<ext>`，例如 `TASK_109_talisman_book_a.png` 与 `TASK_109_talisman_book_a.glb`。
-- 合同、HANDOFF、manifest 和报告不得放入以上两个源目录；统一进入 `data/asset_pipeline/` 的对应分区。
-- 任何需要修改、转换、重导出或可能被工具改写的 GLB，都必须先复制到 `Assets_PROCESSING/GLB/TASK_###/<content_slug>/`。禁止直接加工或覆盖 `Source_GLB`。
-- GameReady、LOD、碰撞和 runtime metadata 仍只输出到 `Assets_Game/TASK_###/<asset_id>/`。
-- 两个源目录不得混入 `.import`、JSON、Markdown、LOD、报告、加工副本或运行时资源；稳定 `asset_id`、路径和 SHA-256 由合同/manifest绑定，禁止只靠文件名猜测。
-- TASK_132 完成前，既有路径按迁移清单保持兼容；禁止新旧两套目录并行投放或未经映射自行移动历史源文件。
+- 分类：`character`（人物/穿戴装备/动作/rig）、`prop`（独立道具）、`env`（场景/地形/植被/建筑/摆件）。
+- 源图片：`Assets_RAW/Source_Images/<category>/`，命名 `<role>_<id>.png`（如 `player_fixed_outfit_a7x3.png`）。不再使用 `character_done/`、`env_done/` 目录。
+- 源模型：`Assets_RAW/Source_GLB/<category>/`，命名 `<role>_<id>.glb`。目录一律小写（`character`/`prop`/`env`）。
+- PBR 贴图：`Assets_PROCESSING/Textures/<category>/`；待处理 GLB：`Assets_PROCESSING/GLB/<category>/`。
+- Game 资产（processor 输出）：`Assets_Game/<category>/<asset_id>/`（LOD/碰撞/metadata/tscn）。
+- 提示词与生成信息：`data/asset_pipeline/prompts/<category>/<role>_<id>.md`。
+- 溯源：所有资产登记 `data/asset_pipeline/provenance/provenance.json`（old_path/new_path/short_id/task_source/category）。
+- 仅测试用旧资源放 `tmp/test_assets/`，不落盘正式目录。
+- 已完成历史任务文档归档 `tasks/archive/`。
+- 两个源目录不得混入 `.import`、JSON、Markdown、LOD、报告或运行时资源。
+- 禁止新旧两套目录并行投放或未经 provenance 映射自行移动历史源文件。
 
 ## 模型参考图与在线 3D 生成强制规则
 

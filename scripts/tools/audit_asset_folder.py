@@ -50,6 +50,121 @@ def accessor_bounds(document: dict, accessor_index: int) -> tuple[list[float], l
     return list(accessor.get("min", [])), list(accessor.get("max", []))
 
 
+def _quat_rot(q_xyzw: list[float]) -> list[list[float]]:
+    """glTF quaternion (x, y, z, w) -> row-major 3x3 rotation matrix."""
+    x, y, z, w = (float(v) for v in q_xyzw)
+    length = (x * x + y * y + z * z + w * w) ** 0.5
+    if length < 1e-12:
+        return [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+    x, y, z, w = x / length, y / length, z / length, w / length
+    return [
+        [1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)],
+        [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)],
+        [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)],
+    ]
+
+
+def _mat4_identity() -> list[list[float]]:
+    return [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]]
+
+
+def _mat4_mul(left: list[list[float]], right: list[list[float]]) -> list[list[float]]:
+    return [
+        [sum(left[r][k] * right[k][c] for k in range(4)) for c in range(4)]
+        for r in range(4)
+    ]
+
+
+def _node_local(document: dict, node_index: int) -> list[list[float]]:
+    """Local TRS/matrix transform of a glTF node (row-major 4x4, column-major source)."""
+    nodes = document.get("nodes", [])
+    if node_index < 0 or node_index >= len(nodes):
+        return _mat4_identity()
+    node = nodes[node_index]
+    matrix = node.get("matrix")
+    if matrix is not None and len(matrix) == 16:
+        # glTF stores matrices column-major: M[r][c] = m[c*4 + r]
+        return [[float(matrix[c * 4 + r]) for c in range(4)] for r in range(4)]
+    translation = [float(v) for v in node.get("translation", [0.0, 0.0, 0.0])]
+    scale = [float(v) for v in node.get("scale", [1.0, 1.0, 1.0])]
+    rotation = _quat_rot(node.get("rotation", [0.0, 0.0, 0.0, 1.0]))
+    m = _mat4_identity()
+    for r in range(3):
+        for c in range(3):
+            m[r][c] = rotation[r][c] * scale[c]
+        m[r][3] = translation[r]
+    return m
+
+
+def _world_bounds(document: dict) -> tuple[list[float], list[float]]:
+    """Aggregate world-space AABB over all mesh nodes (node transforms applied).
+
+    POSITION accessors live in mesh-local space; glTF nodes may rotate/scale/
+    translate them (e.g. Z-up to Y-up root rotation). The 8 AABB corners of
+    each accessor are transformed by the accumulated node matrix, so bounds
+    are in the same space Godot renders them in.
+    """
+    minimum = [float("inf")] * 3
+    maximum = [float("-inf")] * 3
+    seen: set[int] = set()
+    nodes = document.get("nodes", [])
+    scenes = document.get("scenes", [])
+    roots: list[int] = []
+    for scene in scenes:
+        for root in scene.get("nodes", []):
+            if root not in roots:
+                roots.append(root)
+    if not roots and nodes:
+        roots = list(range(len(nodes)))
+
+    def visit(node_index: int, parent: list[list[float]]) -> None:
+        if node_index in seen:
+            return
+        seen.add(node_index)
+        if node_index < 0 or node_index >= len(nodes):
+            return
+        node = nodes[node_index]
+        local = _node_local(document, node_index)
+        world = _mat4_mul(parent, local)
+        mesh_index = node.get("mesh")
+        if isinstance(mesh_index, int) and 0 <= mesh_index < len(document.get("meshes", [])):
+            mesh = document["meshes"][mesh_index]
+            for primitive in mesh.get("primitives", []):
+                attributes = primitive.get("attributes", {})
+                position_index = attributes.get("POSITION")
+                if position_index is None:
+                    continue
+                mins, maxs = accessor_bounds(document, position_index)
+                if len(mins) != 3 or len(maxs) != 3:
+                    continue
+                for corner in (
+                    (mins[0], mins[1], mins[2]),
+                    (maxs[0], mins[1], mins[2]),
+                    (mins[0], maxs[1], mins[2]),
+                    (mins[0], mins[1], maxs[2]),
+                    (maxs[0], maxs[1], mins[2]),
+                    (maxs[0], mins[1], maxs[2]),
+                    (mins[0], maxs[1], maxs[2]),
+                    (maxs[0], maxs[1], maxs[2]),
+                ):
+                    world_corner = [
+                        world[0][0] * corner[0] + world[0][1] * corner[1] + world[0][2] * corner[2] + world[0][3],
+                        world[1][0] * corner[0] + world[1][1] * corner[1] + world[1][2] * corner[2] + world[1][3],
+                        world[2][0] * corner[0] + world[2][1] * corner[1] + world[2][2] * corner[2] + world[2][3],
+                    ]
+                    for axis in range(3):
+                        minimum[axis] = min(minimum[axis], world_corner[axis])
+                        maximum[axis] = max(maximum[axis], world_corner[axis])
+        for child in node.get("children", []):
+            visit(child, world)
+
+    for root in roots:
+        visit(root, _mat4_identity())
+    if minimum[0] == float("inf"):
+        return [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]
+    return minimum, maximum
+
+
 def inspect_glb(path: pathlib.Path) -> dict:
     source = read_glb(path)
     document = source.document
@@ -58,8 +173,6 @@ def inspect_glb(path: pathlib.Path) -> dict:
     surfaces = 0
     has_uv = False
     has_normals = False
-    minimum = [float("inf")] * 3
-    maximum = [float("-inf")] * 3
     for mesh in document.get("meshes", []):
         for primitive in mesh.get("primitives", []):
             surfaces += 1
@@ -69,14 +182,16 @@ def inspect_glb(path: pathlib.Path) -> dict:
             position_index = attributes.get("POSITION")
             if position_index is not None:
                 vertices += int(document.get("accessors", [])[position_index].get("count", 0))
-                mins, maxs = accessor_bounds(document, position_index)
-                if len(mins) == 3 and len(maxs) == 3:
-                    minimum = [min(a, b) for a, b in zip(minimum, mins)]
-                    maximum = [max(a, b) for a, b in zip(maximum, maxs)]
             index_count = int(document.get("accessors", [])[primitive["indices"]].get("count", 0)) if "indices" in primitive else 0
             count = index_count or int(document.get("accessors", [])[position_index].get("count", 0)) if position_index is not None else 0
             mode = int(primitive.get("mode", 4))
             triangles += count // 3 if mode == 4 else max(0, count - 2) if mode in (5, 6) else 0
+    # 世界空间 AABB：节点变换（旋转/缩放/平移）已计入，与 Godot 渲染尺寸一致。
+    # 旧版本输出的是 POSITION 局部空间 min/max；语义变更后旧 scan 数据需重扫。
+    minimum, maximum = _world_bounds(document)
+    if minimum[0] == float("inf"):
+        minimum = [0.0, 0.0, 0.0]
+        maximum = [0.0, 0.0, 0.0]
     image_records = []
     embedded_texture_bytes = 0
     for image_index, image in enumerate(document.get("images", [])):
@@ -131,6 +246,8 @@ def inspect_glb(path: pathlib.Path) -> dict:
         "embedded_texture_bytes": embedded_texture_bytes,
         "largest_texture": {"width": largest.get("width", 0), "height": largest.get("height", 0), "bytes": largest.get("bytes", 0)},
         "dimensions_m": dimensions,
+        "bounds_min_m": minimum,
+        "bounds_max_m": maximum,
         "animations": len(document.get("animations", [])),
         "skins": len(document.get("skins", [])),
         "bones": bone_count,

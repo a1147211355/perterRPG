@@ -242,7 +242,7 @@ Terrain 采用 Chunk 对齐的高度场，而不是把每次笔刷操作保存�
 
 ### 5.1 Asset Import Pipeline
 
-Asset Import Pipeline 是 Asset Metadata 的唯一自动生产入口。编辑器扫描根目录时优先使用大小写严格匹配的 `res://Assets/`，当前项目不存在该目录时回退到 `res://assets/3d/`；首轮只登记 `.glb`、`.gltf` 和 `.tscn`，贴图源文件与 `.import` 文件不作为可实例化资产。
+Asset Import Pipeline 是 Asset Metadata 的唯一自动生产入口。编辑器扫描根目录时优先使用大小写严格匹配的 `res://Assets/`，当前项目不存在该目录时回退到 `res://tmp/test_assets/3d/`；首轮只登记 `.glb`、`.gltf` 和 `.tscn`，贴图源文件与 `.import` 文件不作为可实例化资产。
 
 每条扫描记录由两部分组成：
 

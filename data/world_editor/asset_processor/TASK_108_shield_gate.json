@@ -35,7 +35,7 @@
 			"embedded_character": false,
 			"equipment_kind": "shield",
 			"execution_gate": "source_received_preflight_ready",
-			"expected_output_dir": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/",
+			"expected_output_dir": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/",
 			"generate_physics_collision": false,
 			"hunyuan_option": "5万",
 			"lod_simplification_method": "topology_preserving_qem",
@@ -128,7 +128,7 @@
 	"post_generation_gate": {
 		"blocked": 0,
 		"completed": 1,
-		"output_root": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/",
+		"output_root": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/",
 		"processed_assets": 1,
 		"report_path": "res://data/world_editor/asset_processor/TASK_108_shield_gate.json",
 		"required": true,
@@ -288,8 +288,8 @@
 					"errors": [],
 					"exit_code": 0,
 					"ok": true,
-					"output_path": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_game.glb",
-					"report_path": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_backend_lod0.json",
+					"output_path": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_game.glb",
+					"report_path": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_backend_lod0.json",
 					"source_path": "res://Assets_RAW/TASK_108/source_glb/xuange_shield_a_source.glb",
 					"status": "completed",
 					"stdout": "{\"tool\": \"scripts/tools/asset_processor_backend.py\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\Assets_RAW\\\\TASK_108\\\\source_glb\\\\xuange_shield_a_source.glb\", \"output\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\Assets_Game\\\\TASK_108\\\\art.validation.chapter01.xuange.equipment.shield_a\\\\xuange_shield_a_source_game.glb\", \"target_triangles\": 20000, \"max_texture_size\": 2048, \"texture_quality\": 0.82, \"preserve_geometry\": false, \"geometry_method\": \"topology_preserving_qem\", \"rig_safe_character\": false, \"material_policy\": {}, \"status\": \"completed\", \"errors\": [], \"warnings\": [], \"record\": {\"input\": \"xuange_shield_a_source.glb\", \"output\": \"xuange_shield_a_source_game.glb\", \"category\": \"xuange\", \"source_bytes\": 40215536, \"output_bytes\": 10749072, \"source_sha256\": \"a5806b30302442169815af555b157ebb33b2da9f145fe6e4363f439cb4355085\", \"output_sha256\": \"50dd8ab1162b6baf59c10564fe73fbe805ec3dc6a03d222ef1b266b358435ca8\", \"source_triangles\": 50000, \"output_triangles\": 12442, \"source_vertices\": 34861, \"output_vertices\": 4458, \"target_triangles\": 20000, \"cluster_cell_size\": 0.017548154430817017, \"geometry_mode\": \"legacy_vertex_cluster_uncontracted\", \"material_gate\": {\"status\": \"not_requested\", \"violations\": [], \"corrections\": [], \"materials\": []}, \"status\": \"pending_godot_validation\", \"texture_records\": [{\"image_index\": 0, \"name\": \"texture_pbr_20250901_normal\", \"role\": \"normal\", \"semantic_role\": \"normal\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"linear\", \"normal_convention\": \"tangent_space_open_gl\", \"requires_lossless\": true, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 9068574, \"output_bytes\": 2704338, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 1, \"name\": \"texture_pbr_20250901\", \"role\": \"base_color\", \"semantic_role\": \"base_color\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"srgb\", \"normal_convention\": \"\", \"requires_lossless\": false, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 15428455, \"output_bytes\": 4181423, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 2, \"name\": \"texture_pbr_20250901_metallic-texture_pbr_20250901_roughness\", \"role\": \"metallic_roughness\", \"semantic_role\": \"metallic_roughness\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"linear\", \"normal_convention\": \"\", \"requires_lossless\": true, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 14300982, \"output_bytes\": 3569072, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false, \"channel_packing\": {\"packing\": {\"roughness\": \"G\", \"metallic\": \"B\"}, \"roughness_before\": {\"min\": 1, \"max\": 253, \"mean\": 0.41250283577862906}, \"metallic_before\": {\"min\": 0, \"max\": 255, \"mean\": 0.2311060157476687}, \"roughness_after\": {\"min\": 1, \"max\": 253, \"mean\": 0.41250283577862906}, \"metallic_after\": {\"min\": 0, \"max\": 255, \"mean\": 0.2311060157476687}}}], \"texture_warnings\": []}, \"source_sha256\": \"a5806b30302442169815af555b157ebb33b2da9f145fe6e4363f439cb4355085\", \"output_sha256\": \"50dd8ab1162b6baf59c10564fe73fbe805ec3dc6a03d222ef1b266b358435ca8\"}\r\n",
@@ -443,8 +443,8 @@
 					"errors": [],
 					"exit_code": 0,
 					"ok": true,
-					"output_path": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod1.glb",
-					"report_path": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_backend_lod1.json",
+					"output_path": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod1.glb",
+					"report_path": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_backend_lod1.json",
 					"source_path": "res://Assets_RAW/TASK_108/source_glb/xuange_shield_a_source.glb",
 					"status": "completed",
 					"stdout": "{\"tool\": \"scripts/tools/asset_processor_backend.py\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\Assets_RAW\\\\TASK_108\\\\source_glb\\\\xuange_shield_a_source.glb\", \"output\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\Assets_Game\\\\TASK_108\\\\art.validation.chapter01.xuange.equipment.shield_a\\\\xuange_shield_a_source_lod1.glb\", \"target_triangles\": 10000, \"max_texture_size\": 2048, \"texture_quality\": 0.82, \"preserve_geometry\": false, \"geometry_method\": \"topology_preserving_qem\", \"rig_safe_character\": false, \"material_policy\": {}, \"status\": \"completed\", \"errors\": [], \"warnings\": [], \"record\": {\"input\": \"xuange_shield_a_source.glb\", \"output\": \"xuange_shield_a_source_lod1.glb\", \"category\": \"xuange\", \"source_bytes\": 40215536, \"output_bytes\": 10592564, \"source_sha256\": \"a5806b30302442169815af555b157ebb33b2da9f145fe6e4363f439cb4355085\", \"output_sha256\": \"ee6a71151d7c3fd8c755d79a9ca64bc5801e0d69a5f47d4787242fc7e41785fa\", \"source_triangles\": 50000, \"output_triangles\": 6104, \"source_vertices\": 34861, \"output_vertices\": 1944, \"target_triangles\": 10000, \"cluster_cell_size\": 0.027733892315018886, \"geometry_mode\": \"legacy_vertex_cluster_uncontracted\", \"material_gate\": {\"status\": \"not_requested\", \"violations\": [], \"corrections\": [], \"materials\": []}, \"status\": \"pending_godot_validation\", \"texture_records\": [{\"image_index\": 0, \"name\": \"texture_pbr_20250901_normal\", \"role\": \"normal\", \"semantic_role\": \"normal\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"linear\", \"normal_convention\": \"tangent_space_open_gl\", \"requires_lossless\": true, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 9068574, \"output_bytes\": 2704338, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 1, \"name\": \"texture_pbr_20250901\", \"role\": \"base_color\", \"semantic_role\": \"base_color\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"srgb\", \"normal_convention\": \"\", \"requires_lossless\": false, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 15428455, \"output_bytes\": 4181423, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 2, \"name\": \"texture_pbr_20250901_metallic-texture_pbr_20250901_roughness\", \"role\": \"metallic_roughness\", \"semantic_role\": \"metallic_roughness\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"linear\", \"normal_convention\": \"\", \"requires_lossless\": true, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 14300982, \"output_bytes\": 3569072, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false, \"channel_packing\": {\"packing\": {\"roughness\": \"G\", \"metallic\": \"B\"}, \"roughness_before\": {\"min\": 1, \"max\": 253, \"mean\": 0.41250283577862906}, \"metallic_before\": {\"min\": 0, \"max\": 255, \"mean\": 0.2311060157476687}, \"roughness_after\": {\"min\": 1, \"max\": 253, \"mean\": 0.41250283577862906}, \"metallic_after\": {\"min\": 0, \"max\": 255, \"mean\": 0.2311060157476687}}}], \"texture_warnings\": []}, \"source_sha256\": \"a5806b30302442169815af555b157ebb33b2da9f145fe6e4363f439cb4355085\", \"output_sha256\": \"ee6a71151d7c3fd8c755d79a9ca64bc5801e0d69a5f47d4787242fc7e41785fa\"}\r\n",
@@ -598,8 +598,8 @@
 					"errors": [],
 					"exit_code": 0,
 					"ok": true,
-					"output_path": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod2.glb",
-					"report_path": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_backend_lod2.json",
+					"output_path": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod2.glb",
+					"report_path": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_backend_lod2.json",
 					"source_path": "res://Assets_RAW/TASK_108/source_glb/xuange_shield_a_source.glb",
 					"status": "completed",
 					"stdout": "{\"tool\": \"scripts/tools/asset_processor_backend.py\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\Assets_RAW\\\\TASK_108\\\\source_glb\\\\xuange_shield_a_source.glb\", \"output\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\Assets_Game\\\\TASK_108\\\\art.validation.chapter01.xuange.equipment.shield_a\\\\xuange_shield_a_source_lod2.glb\", \"target_triangles\": 4000, \"max_texture_size\": 2048, \"texture_quality\": 0.82, \"preserve_geometry\": false, \"geometry_method\": \"topology_preserving_qem\", \"rig_safe_character\": false, \"material_policy\": {}, \"status\": \"completed\", \"errors\": [], \"warnings\": [], \"record\": {\"input\": \"xuange_shield_a_source.glb\", \"output\": \"xuange_shield_a_source_lod2.glb\", \"category\": \"xuange\", \"source_bytes\": 40215536, \"output_bytes\": 10508376, \"source_sha256\": \"a5806b30302442169815af555b157ebb33b2da9f145fe6e4363f439cb4355085\", \"output_sha256\": \"8f04b8eb91f9cc636c3c08d94b7bf318e304d134237b554f0cfaebba0320053f\", \"source_triangles\": 50000, \"output_triangles\": 2380, \"source_vertices\": 34861, \"output_vertices\": 710, \"target_triangles\": 4000, \"cluster_cell_size\": 0.042157564890914684, \"geometry_mode\": \"legacy_vertex_cluster_uncontracted\", \"material_gate\": {\"status\": \"not_requested\", \"violations\": [], \"corrections\": [], \"materials\": []}, \"status\": \"pending_godot_validation\", \"texture_records\": [{\"image_index\": 0, \"name\": \"texture_pbr_20250901_normal\", \"role\": \"normal\", \"semantic_role\": \"normal\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"linear\", \"normal_convention\": \"tangent_space_open_gl\", \"requires_lossless\": true, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 9068574, \"output_bytes\": 2704338, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 1, \"name\": \"texture_pbr_20250901\", \"role\": \"base_color\", \"semantic_role\": \"base_color\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"srgb\", \"normal_convention\": \"\", \"requires_lossless\": false, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 15428455, \"output_bytes\": 4181423, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 2, \"name\": \"texture_pbr_20250901_metallic-texture_pbr_20250901_roughness\", \"role\": \"metallic_roughness\", \"semantic_role\": \"metallic_roughness\", \"role_source\": \"material_binding\", \"semantic_status\": \"resolved\", \"color_space\": \"linear\", \"normal_convention\": \"\", \"requires_lossless\": true, \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 14300982, \"output_bytes\": 3569072, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false, \"channel_packing\": {\"packing\": {\"roughness\": \"G\", \"metallic\": \"B\"}, \"roughness_before\": {\"min\": 1, \"max\": 253, \"mean\": 0.41250283577862906}, \"metallic_before\": {\"min\": 0, \"max\": 255, \"mean\": 0.2311060157476687}, \"roughness_after\": {\"min\": 1, \"max\": 253, \"mean\": 0.41250283577862906}, \"metallic_after\": {\"min\": 0, \"max\": 255, \"mean\": 0.2311060157476687}}}], \"texture_warnings\": []}, \"source_sha256\": \"a5806b30302442169815af555b157ebb33b2da9f145fe6e4363f439cb4355085\", \"output_sha256\": \"8f04b8eb91f9cc636c3c08d94b7bf318e304d134237b554f0cfaebba0320053f\"}\r\n",
@@ -664,7 +664,7 @@
 					"embedded_character": false,
 					"equipment_kind": "shield",
 					"execution_gate": "source_received_preflight_ready",
-					"expected_output_dir": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/",
+					"expected_output_dir": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/",
 					"generate_physics_collision": false,
 					"hunyuan_option": "5万",
 					"lod_simplification_method": "topology_preserving_qem",
@@ -753,15 +753,15 @@
 				"warnings": []
 			},
 			"errors": [],
-			"metadata_path": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/asset_metadata.json",
+			"metadata_path": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/asset_metadata.json",
 			"ok": true,
-			"output_directory": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a",
+			"output_directory": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a",
 			"output_paths": {
-				"lod0": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_game.glb",
-				"lod1": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod1.glb",
-				"lod2": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod2.glb"
+				"lod0": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_game.glb",
+				"lod1": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod1.glb",
+				"lod2": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod2.glb"
 			},
-			"report_path": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/optimization_report.json",
+			"report_path": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/optimization_report.json",
 			"source_path": "res://Assets_RAW/TASK_108/source_glb/xuange_shield_a_source.glb",
 			"status": "review_required",
 			"texture_semantic_summary": {},
@@ -770,19 +770,19 @@
 				{
 					"code": "LOD_QUALITY_BELOW_CONTRACT_BUDGET",
 					"message": "lod0 output 12442 triangles is below the 80% quality floor for target 20000",
-					"path": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_game.glb",
+					"path": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_game.glb",
 					"severity": "review"
 				},
 				{
 					"code": "LOD_QUALITY_BELOW_CONTRACT_BUDGET",
 					"message": "lod1 output 6104 triangles is below the 80% quality floor for target 10000",
-					"path": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod1.glb",
+					"path": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod1.glb",
 					"severity": "review"
 				},
 				{
 					"code": "LOD_QUALITY_BELOW_CONTRACT_BUDGET",
 					"message": "lod2 output 2380 triangles is below the 80% quality floor for target 4000",
-					"path": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod2.glb",
+					"path": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod2.glb",
 					"severity": "review"
 				}
 			]
@@ -805,19 +805,19 @@
 		{
 			"code": "LOD_QUALITY_BELOW_CONTRACT_BUDGET",
 			"message": "lod0 output 12442 triangles is below the 80% quality floor for target 20000",
-			"path": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_game.glb",
+			"path": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_game.glb",
 			"severity": "review"
 		},
 		{
 			"code": "LOD_QUALITY_BELOW_CONTRACT_BUDGET",
 			"message": "lod1 output 6104 triangles is below the 80% quality floor for target 10000",
-			"path": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod1.glb",
+			"path": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod1.glb",
 			"severity": "review"
 		},
 		{
 			"code": "LOD_QUALITY_BELOW_CONTRACT_BUDGET",
 			"message": "lod2 output 2380 triangles is below the 80% quality floor for target 4000",
-			"path": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod2.glb",
+			"path": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod2.glb",
 			"severity": "review"
 		}
 	]

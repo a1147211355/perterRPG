@@ -10,10 +10,10 @@ extends SceneTree
 ## content, broken action mapping, root drift regression or read-only input
 ## tampering. It performs no visual judgment and captures no screenshots.
 
-const LIBRARY_PATH := "res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres"
-const MANIFEST_PATH := "res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_action_manifest.json"
-const LOD0_PATH := "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb"
-const INDEX_PATH := "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/action_index.json"
+const LIBRARY_PATH := "res://Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres"
+const MANIFEST_PATH := "res://Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_action_manifest.json"
+const LOD0_PATH := "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb"
+const INDEX_PATH := "res://Assets_Game\character\fixed_outfit_player_a_source/action_index.json"
 const VALIDATION_PATH := "res://data/world_editor/asset_processor/TASK_110/action_validation.json"
 const SOURCE_GLB_PATH := "res://Assets_RAW/Source_GLB/TASK_107_fixed_outfit_player_a.glb"  # migrated by TASK_132; hash-identical to TASK_107 source
 const HASH_BASELINE_PATH := "res://data/world_editor/asset_processor/TASK_131/input_hash_baseline.json"

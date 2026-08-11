@@ -40,7 +40,7 @@
 	"asset_id": "art.validation.chapter01.shared_armor_set_a.cloth_top",
 	"body_fit_status": "pending_user_visual_acceptance",
 	"body_mesh_exported": false,
-	"body_path": "res://Assets_Game/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source/human_body_base_source_game.glb",
+	"body_path": "res://Assets_Game\character\art.validation.chapter01.human_body_base/human_body_base_source/human_body_base_source_game.glb",
 	"camera_profile": {
 		"camera_positions": [
 			[

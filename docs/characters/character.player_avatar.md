@@ -46,7 +46,7 @@
 
 - 运行时角色创建、阵营和种族数据：尚待独立角色系统任务接入。
 - 当前角色模型和第一章起始地图场景属于 `validation`，不等于全部正式种族资源完成。
-- 角色图片、模型交接位置、动作清单和验证记录见 [玩家角色资源包](../../assets/source/characters/character.player_avatar/README.md)。资源包不替代本文的角色设定；其状态仍为 `validation`。
+- 角色图片、模型交接位置、动作清单和验证记录见 [玩家角色资源包](../../tmp/test_assets/character.player_avatar/README.md)。资源包不替代本文的角色设定；其状态仍为 `validation`。
 
 ## 来源文档
 

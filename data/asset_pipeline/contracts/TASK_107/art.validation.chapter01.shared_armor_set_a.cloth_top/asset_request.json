@@ -85,7 +85,7 @@
     "是否没有独立游戏物理碰撞，只保留穿戴包围盒？"
   ],
   "asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
-  "expected_output_dir": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/",
+  "expected_output_dir": "res://Assets_Game\character\art.validation.chapter01.shared_armor_set_a/cloth_top/",
   "source_read_only": true,
   "variants_allowed": false,
   "model_generation_by_codex": false,

@@ -14,8 +14,8 @@ func _init() -> void:
 		},
 		{
 			"name": "cliff",
-			"root": "res://assets/source/environment/validation/task_094/source_glb",
-			"contract": "res://assets/source/environment/validation/task_094/contracts/terrain_cliff_straight_a/asset_request.json",
+			"root": "res://tmp/test_assets/task_094/source_glb",
+			"contract": "res://tmp/test_assets/task_094/contracts/terrain_cliff_straight_a/asset_request.json",
 			"output_root": "res://Assets_Game/_task130_speed_test/after_cliff",
 		},
 	]:

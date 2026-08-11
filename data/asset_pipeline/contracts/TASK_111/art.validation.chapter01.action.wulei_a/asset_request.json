@@ -173,7 +173,7 @@
     "动作索引是否如实记录缺失动作而不是猜测绑定？"
   ],
   "asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
-  "expected_output_dir": "res://Assets_Game/TASK_111/art.validation.chapter01.action.wulei_a",
+  "expected_output_dir": "res://Assets_Game\character\art.validation.chapter01.action.wulei_a",
   "source_read_only": true,
   "variants_allowed": false,
   "model_generation_by_codex": false,

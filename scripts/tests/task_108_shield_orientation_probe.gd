@@ -2,7 +2,7 @@ extends SceneTree
 ## TASK_108 orientation probe: renders the shield front (+Z toward camera)
 ## and back (-Z toward camera) for a deterministic face-direction check.
 
-const SHIELD_LOD0_PATH := "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/TASK_108_xuange_shield_a_game.glb"
+const SHIELD_LOD0_PATH := "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/TASK_108_xuange_shield_a_game.glb"
 const OUTPUT_ROOT := "res://data/world_editor/asset_processor/visual/TASK_108/xuange_shield_a/orientation_probe"
 const OUTPUT_SIZE := Vector2i(640, 640)
 const SHIELD_SCALE := Vector3(0.5872, 0.6044, 0.5986)

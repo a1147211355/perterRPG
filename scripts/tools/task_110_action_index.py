@@ -40,7 +40,7 @@ ACTION_RESOLUTION = {
     "down": ["death_Slot", "death_remap_Slot 1"],
 }
 
-RUNTIME_ACTION_LIBRARY = "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/action_base_in_place_animation_library.tres"
+RUNTIME_ACTION_LIBRARY = "res://Assets_Game\character\fixed_outfit_player_a_source/action_base_in_place_animation_library.tres"
 
 
 def read_glb(path: pathlib.Path) -> tuple[dict, bytes]:

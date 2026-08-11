@@ -10,7 +10,7 @@
   "source_dir": "res://Assets_RAW/Source_GLB/",
   "source_glb_path": "res://Assets_RAW/Source_GLB/TASK_106_human_body_base.glb",
   "source_glb_filename": "TASK_106_human_body_base.glb",
-  "reference_image_path": "res://assets/source/characters/character.player_avatar/references/character_player_avatar_reference_background_01.png",
+  "reference_image_path": "res://tmp/test_assets/character.player_avatar/references/character_player_avatar_reference_background_01.png",
   "reference_role": "background_human_model_reference_not_formal_npc_registration",
   "clothing_fitting_body": true,
   "export_body_mesh": false,
@@ -227,7 +227,7 @@
     "源 GLB 未被覆盖，Normal/ORM/Roughness/Metallic/AO/Mask/Opacity 保持无损线性语义，且没有制作变体？"
   ],
   "asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
-  "expected_output_dir": "res://Assets_Game/TASK_106/art.validation.chapter01.human_body_base/",
+  "expected_output_dir": "res://Assets_Game\character\art.validation.chapter01.human_body_base/",
   "source_read_only": true,
   "variants_allowed": false,
   "model_generation_by_codex": false,

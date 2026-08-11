@@ -1,8 +1,8 @@
 extends SceneTree
 
 const PIPELINE_SCRIPT := preload("res://addons/mmorpg_world_editor/asset_processor/asset_processor_pipeline.gd")
-const SOURCE_ROOT := "res://assets/source/environment/validation/task_076/source_glb"
-const SOURCE_PATH := "res://assets/source/environment/validation/task_076/source_glb/building_tea_house_a_validation_01.glb"
+const SOURCE_ROOT := "res://tmp/test_assets/task_076/source_glb"
+const SOURCE_PATH := "res://tmp/test_assets/task_076/source_glb/building_tea_house_a_validation_01.glb"
 const OUTPUT_ROOT := "res://Assets_Game/_task084_task076"
 const OUTPUT_DIRECTORY := "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01"
 const REPORT_PATH := "res://data/world_editor/asset_processor/TASK_086_single_asset_processor_report.json"

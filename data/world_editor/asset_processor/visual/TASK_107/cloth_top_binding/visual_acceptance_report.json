@@ -40,7 +40,7 @@
 	"asset_id": "art.validation.chapter01.shared_armor_set_a.cloth_top",
 	"body_fit_status": "pending_user_visual_acceptance",
 	"body_mesh_exported": false,
-	"body_path": "res://Assets_Game/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source/human_body_base_source_game.glb",
+	"body_path": "res://Assets_Game\character\art.validation.chapter01.human_body_base/human_body_base_source/human_body_base_source_game.glb",
 	"camera_profile": {
 		"camera_positions": [
 			[
@@ -63,7 +63,7 @@
 			720
 		]
 	},
-	"cloth_binding_validation_path": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_validation/cloth_top_bound_source_game.glb",
+	"cloth_binding_validation_path": "res://Assets_Game\character\art.validation.chapter01.shared_armor_set_a/cloth_top/binding_validation/cloth_top_bound_source_game.glb",
 	"component_id": "cloth_top",
 	"manual_visual_acceptance_required": true,
 	"notes": [

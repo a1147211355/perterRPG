@@ -3,6 +3,8 @@ class_name WorldEditorDockUtils
 ## TASK_134: 从 mmorpg_world_editor_dock.gd 抽取的纯工具函数（无状态依赖）。
 ## 2026-08-06 拆分第一阶段：仅移动代码，不改语义。
 
+const GENERATOR_SCRIPT := preload("res://addons/mmorpg_world_editor/generator/world_generator.gd")
+
 static func is_valid_vector3(value: Vector3) -> bool:
 	return not is_nan(value.x) and not is_inf(value.x) \
 		and not is_nan(value.y) and not is_inf(value.y) \
@@ -30,24 +32,9 @@ static func infer_category(path: String) -> String:
 
 
 static func normalize_category(record: Dictionary) -> String:
-	var editor_category := str(record.get("editor_category", ""))
-	if editor_category in ["Buildings", "Trees", "Rocks", "Props", "NPC", "Effects"]:
-		return editor_category
-	var category := str(record.get("category", ""))
-	var path := str(record.get("path", "")).to_lower()
-	if category.to_lower() in ["character", "npc", "player", "enemy"]:
-		return "NPC"
-	if category.to_lower() in ["building", "house"]:
-		return "Buildings"
-	if category.to_lower() == "nature":
-		return "Trees" if path.contains("tree") or path.contains("bamboo") or path.contains("reed") else "Props"
-	if category.to_lower() in ["rock", "stone"]:
-		return "Rocks"
-	if category.to_lower() in ["effect", "vfx"]:
-		return "Effects"
-	if category.to_lower() in ["structure", "prop", "water", "terrain", "unknown", ""]:
-		return infer_category(path)
-	return category
+	# 2026-08-07: 统一复用生成器的 _normalize_category（category-first + 复数类别 +
+	# editor_category 优先），避免 dock 与生成器分类分歧。
+	return GENERATOR_SCRIPT._normalize_category(record)
 
 
 static func first_issue_message(issues) -> String:

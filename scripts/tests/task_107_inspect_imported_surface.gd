@@ -1,6 +1,6 @@
 extends SceneTree
 
-const BODY_PATH := "res://Assets_Game/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source/human_body_base_source_game.glb"
+const BODY_PATH := "res://Assets_Game\character\art.validation.chapter01.human_body_base/human_body_base_source/human_body_base_source_game.glb"
 var cloth_path := "res://data/world_editor/asset_processor/TASK_107/cloth_top_binding/cloth_top_bound_root_source.glb"
 
 func _init() -> void:

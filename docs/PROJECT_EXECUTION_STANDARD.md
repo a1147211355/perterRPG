@@ -30,7 +30,7 @@
 - 一个通道完成、暂停或转入等待后，技术负责人必须立即从当前里程碑选择下一个无冲突任务补位；无法安全补位时，控制面板必须记录空闲原因、解除条件和候选任务。
 - 纯代码、纯文档或纯资产需求不要求制造虚假子任务。缺少同类工作时，应从当前里程碑选择另一项独立真实待办；不得用重复测试、无用资产、占位代码或只改状态的伪任务凑数。
 - `main_write` 主写入通道：最多一个任务、一个写入者；只有该通道可以修改公共代码、公共场景、`project.godot`、共享数据库/Registry、`PROJECT_STATUS.md` 和最终运行时集成。
-- `asset_production` 独立资产通道：最多一个任务；TASK_132迁移完成后只允许按任务登记写 `Assets_RAW/Source_Images/TASK_###_*`，或写项目外生成位置；源GLB由用户投放，合同进入 `data/asset_pipeline/`。不得修改公共代码、共享数据库、运行时场景、其他任务源文件或主任务输出。
+- `asset_production` 独立资产通道：最多一个任务；TASK_132迁移完成后只允许按任务登记写 `Assets_RAW/Source_Images/<category>/TASK_###_*`（`<category>` 为 `character`/`env`；定稿后移入 `<category>_done/`），或写项目外生成位置；源GLB由用户投放，合同进入 `data/asset_pipeline/`。不得修改公共代码、共享数据库、运行时场景、其他任务源文件或主任务输出。
 - `review_preparation` 审核准备通道：最多一个任务；在同一工作区只能只读调查、审核和输出建议。若确需写任务文档、合同草案或报告，必须使用独立 worktree/工作区，并在合入前由主写入通道检查。
 - 同一物理工作区仍然最多一个 AI/工具拥有一般写入权。独立资产通道仅拥有明确列出的任务目录局部写入权，不视为公共写入权。
 - 用户可以在主任务等待模型、外部服务或视觉确认时授权另外两个通道继续独立工作；等待不再自动冻结全项目。
@@ -96,10 +96,10 @@
 
 ### 5.1 源图片、源 GLB 与加工副本
 
-- TASK_132迁移完成后，新源图片只进入 `Assets_RAW/Source_Images/`，新源 GLB 只进入 `Assets_RAW/Source_GLB/`；禁止继续创建混合的 `Assets_RAW/TASK_###/` 源目录。
+- TASK_132迁移完成后，新源图片只进入 `Assets_RAW/Source_Images/<category>/`，新源 GLB 只进入 `Assets_RAW/Source_GLB/<category>/`（`<category>` 按资产类别取 `character`、`env`，GLB 侧环境目录名为 `ENV`）；参考图定稿不再迭代后移入 `Assets_RAW/Source_Images/<category>_done/`；禁止继续创建混合的 `Assets_RAW/TASK_###/` 源目录。
 - canonical 源图片和源 GLB 必须使用相同 basename：`TASK_<三位序号>_<content_slug>`；扩展名区分媒体类型，稳定ID由合同/manifest确认。
 - 两个源目录只放源文件，不得放 `.import`、合同、HANDOFF、JSON、Markdown、报告、LOD、加工副本或运行时资源。
-- 合同、交接和源资产manifest进入 `data/asset_pipeline/`；所有可变GLB处理副本进入 `Assets_PROCESSING/GLB/TASK_###/<content_slug>/`；正式输出仍进入 `Assets_Game/TASK_###/<asset_id>/`。
+- 合同、交接和源资产manifest进入 `data/asset_pipeline/`；所有可变GLB处理副本进入 `Assets_PROCESSING/GLB/TASK_###/<content_slug>/`；正式输出仍进入 `Assets_Game/<category>/<asset_id>/（规范见 ASSET_DIRECTORY_STANDARD.md）`。
 - 源文件迁移或复制前后必须校验 SHA-256。处理器不得原地修改源GLB；如果第三方工具不能保证只读，必须只向它提供加工副本。
 - 公共目录迁移属于 `high` 风险 `main_write` 任务，必须先生成 dry-run 映射、检查重名和引用，再执行可恢复移动；不得与视觉资产投放并行。
 

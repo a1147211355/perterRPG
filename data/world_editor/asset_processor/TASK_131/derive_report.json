@@ -93,8 +93,8 @@
 		}
 	},
 	"failures": [],
-	"library_path": "res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres",
-	"manifest_path": "res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_action_manifest.json",
+	"library_path": "res://Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres",
+	"manifest_path": "res://Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_action_manifest.json",
 	"notes": [
 		"Derivation reads the imported TASK_110 LOD0 scene and the TASK_110 action index; no source bytes are modified.",
 		"Animation names in the derived library use the TASK131_ prefix plus canonical action names."

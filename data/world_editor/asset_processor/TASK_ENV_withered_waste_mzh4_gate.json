@@ -1,0 +1,1283 @@
+{
+	"asset_request_path": "res://data/asset_pipeline/contracts/TASK_ENV/art.validation.environment.withered_waste_mzh4/asset_request.json",
+	"asset_request_validation": {
+		"asset_id": "art.validation.environment.withered_waste_mzh4",
+		"contract": {
+			"acceptance_camera_profile": {
+				"downward_pitch_degrees": 35.0,
+				"fov_degrees": 35.0,
+				"horizontal_heading_degrees": 45.0,
+				"projection": "perspective"
+			},
+			"acceptance_questions": [
+				"实际尺寸/比例符合 target_dimensions_m 并在参考图与模型之间一致",
+				"接地正确（ground_offset_m 贴地，无悬浮/穿模）",
+				"LOD0/LOD1/LOD2 三角面预算符合合同且远中近景视觉可接受",
+				"材质贴图语义正确（非金属强制零金属度，粗糙度/高光范围合法）",
+				"碰撞形状符合 profile 且不影响可行走面",
+				"固定 45° 斜俯视镜头下完整入画、无破面/黑点/漂浮碎片"
+			],
+			"asset_id": "art.validation.environment.withered_waste_mzh4",
+			"asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
+			"collision_profile": "mesh",
+			"contract_schema": "mmorpg_asset_request_environment_v1",
+			"contract_status": "in_progress",
+			"contract_version": 1.0,
+			"display_name": "withered_waste_mzh4",
+			"expected_output_dir": "res://Assets_Game/env/art.validation.environment.withered_waste_mzh4/",
+			"lod_simplification_method": "blender_decimate_collapse_qem",
+			"lod_triangles": {
+				"lod0": 50000.0,
+				"lod1": 25000.0,
+				"lod2": 10000.0
+			},
+			"material_class": "natural_stone",
+			"metallic_policy": "forced_zero",
+			"model_generation_by_codex": false,
+			"non_metal": true,
+			"processing_profile": "terrain_cliff",
+			"reference_image_path": "res://Assets_RAW/Source_Images/env/withered_waste_8t3u.png",
+			"roughness_range": [
+				0.65,
+				0.9
+			],
+			"semantic_category": "environment/terrain_cliff",
+			"source_dimensions_m": [
+				1.11182898283005,
+				0.999391973018646,
+				0.635440975427628
+			],
+			"source_glb_filename": "withered_waste_mzh4.glb",
+			"source_glb_path": "res://Assets_RAW/Source_GLB/env/withered_waste_mzh4.glb",
+			"source_read_only": true,
+			"specular_range": [
+				0.25,
+				0.5
+			],
+			"target_dimensions_m": [
+				2.224,
+				1.999,
+				1.271
+			],
+			"task_id": "TASK_ENV",
+			"texture_budget": {
+				"format": "PNG_or_WebP_compatible_PBR",
+				"maps": [
+					"base_color",
+					"normal",
+					"metallic_roughness"
+				],
+				"max_size": 2048.0
+			},
+			"texture_semantics": [
+				"base_color",
+				"normal",
+				"metallic_roughness"
+			],
+			"variants_allowed": false
+		},
+		"contract_hash": "3199254710",
+		"contract_path": "res://data/asset_pipeline/contracts/TASK_ENV/art.validation.environment.withered_waste_mzh4/asset_request.json",
+		"errors": [],
+		"material_policy": {
+			"material_class": "natural_stone",
+			"metallic_policy": "forced_zero",
+			"non_metal": true,
+			"roughness_range": [
+				0.65,
+				0.9
+			],
+			"specular_range": [
+				0.25,
+				0.5
+			]
+		},
+		"ok": true,
+		"processing_profile": "terrain_cliff",
+		"status": "valid",
+		"warnings": []
+	},
+	"errors": [],
+	"ok": false,
+	"post_generation_gate": {
+		"blocked": 0,
+		"completed": 1,
+		"output_root": "res://Assets_Game",
+		"processed_assets": 1,
+		"report_path": "res://data/world_editor/asset_processor/TASK_ENV_withered_waste_mzh4_gate.json",
+		"required": true,
+		"schema": "asset_processor_post_glb_gate_v1",
+		"source_root": "res://Assets_RAW/Source_GLB/env",
+		"status": "review_required"
+	},
+	"processed": [
+		{
+			"asset_id": "art.validation.environment.withered_waste_mzh4",
+			"backend": [
+				{
+					"backend_report": {
+						"copied_from_lod0": false,
+						"errors": [],
+						"geometry_method": "blender_decimate_collapse_qem",
+						"input": "E:\\godot\\project\\peter-rpg\\Assets_RAW\\Source_GLB\\env\\withered_waste_mzh4.glb",
+						"material_policy": {
+							"metallic_policy": "forced_zero",
+							"non_metal": true,
+							"roughness_range": [
+								0.65,
+								0.9
+							],
+							"specular_range": [
+								0.25,
+								0.5
+							]
+						},
+						"max_texture_size": 2048.0,
+						"output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.withered_waste_mzh4\\withered_waste_mzh4_game.glb",
+						"output_sha256": "a0c83a1017cf2bbd151620024b24a7eb47986fb4d1442e71c471fc02130da58f",
+						"preserve_geometry": true,
+						"record": {
+							"category": "withered",
+							"cluster_cell_size": 0.0,
+							"geometry_mode": "preserved_source_geometry",
+							"input": "withered_waste_mzh4.glb",
+							"material_gate": {
+								"corrections": [
+									{
+										"material_index": 0.0,
+										"metallicFactor": 0.0,
+										"roughnessFactor": 1.0,
+										"specularColorFactor": [
+											0.5,
+											0.5,
+											0.5
+										],
+										"specularFactor": 0.35
+									}
+								],
+								"materials": [
+									{
+										"corrected": {
+											"metallicFactor": 0.0,
+											"roughnessFactor": 1.0,
+											"specularColorFactor": [
+												0.5,
+												0.5,
+												0.5
+											],
+											"specularFactor": 0.35
+										},
+										"material_index": 0.0,
+										"name": "Material.001",
+										"original": {
+											"metallicFactor": null,
+											"roughnessFactor": null,
+											"specularColorFactor": [
+												2.0,
+												2.0,
+												2.0
+											],
+											"specularFactor": null
+										}
+									}
+								],
+								"policy": {
+									"metallic_policy": "forced_zero",
+									"non_metal": true,
+									"roughness_range": [
+										0.65,
+										0.9
+									],
+									"specular_range": [
+										0.25,
+										0.5
+									]
+								},
+								"status": "review_required",
+								"violations": [
+									{
+										"code": "NONMETAL_METALLIC_FACTOR_INVALID",
+										"material_index": 0.0,
+										"value": null
+									},
+									{
+										"code": "STONE_ROUGHNESS_FACTOR_INVALID",
+										"material_index": 0.0,
+										"value": null
+									},
+									{
+										"code": "SPECULAR_COLOR_OUT_OF_RANGE",
+										"material_index": 0.0,
+										"value": [
+											2.0,
+											2.0,
+											2.0
+										]
+									},
+									{
+										"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+										"image_index": 2.0,
+										"message": "B channel contains metallic values; forced_zero policy corrected it",
+										"severity": "review_required"
+									}
+								]
+							},
+							"output": "withered_waste_mzh4_game.glb",
+							"output_bytes": 15314818.0,
+							"output_sha256": "a0c83a1017cf2bbd151620024b24a7eb47986fb4d1442e71c471fc02130da58f",
+							"output_triangles": 49110.0,
+							"output_vertices": 58527.0,
+							"source_bytes": 57251628.0,
+							"source_sha256": "5e50c6f3117545a10a3354eb59f8e5a50f65124cbaae20f4d8ffacfaeaaa89df",
+							"source_triangles": 49110.0,
+							"source_vertices": 58527.0,
+							"status": "pending_godot_validation",
+							"target_triangles": 50000.0,
+							"texture_records": [
+								{
+									"changed": true,
+									"color_space": "linear",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 0.0,
+									"name": "texture_pbr_20250901_normal",
+									"normal_convention": "tangent_space_open_gl",
+									"output_bytes": 5465565.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": true,
+									"role": "normal",
+									"role_source": "material_binding",
+									"semantic_role": "normal",
+									"semantic_status": "resolved",
+									"source_bytes": 16191297.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								},
+								{
+									"changed": true,
+									"color_space": "srgb",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 1.0,
+									"name": "texture_pbr_20250901",
+									"normal_convention": "",
+									"output_bytes": 7309398.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": false,
+									"role": "base_color",
+									"role_source": "material_binding",
+									"semantic_role": "base_color",
+									"semantic_status": "resolved",
+									"source_bytes": 27622719.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								},
+								{
+									"changed": true,
+									"channel_packing": {
+										"metallic_after": {
+											"max": 0.0,
+											"mean": 0.0,
+											"min": 0.0
+										},
+										"metallic_before": {
+											"max": 100.0,
+											"mean": 0.0629752832300523,
+											"min": 0.0
+										},
+										"packing": {
+											"metallic": "B",
+											"roughness": "G"
+										},
+										"roughness_after": {
+											"max": 229.0,
+											"mean": 0.896813071007822,
+											"min": 166.0
+										},
+										"roughness_before": {
+											"max": 255.0,
+											"mean": 0.952235113405714,
+											"min": 17.0
+										}
+									},
+									"color_space": "linear",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 2.0,
+									"name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+									"normal_convention": "",
+									"output_bytes": 75334.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": true,
+									"role": "metallic_roughness",
+									"role_source": "material_binding",
+									"semantic_role": "metallic_roughness",
+									"semantic_status": "resolved",
+									"source_bytes": 11268116.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								}
+							],
+							"texture_warnings": [
+								{
+									"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+									"image_index": 2.0,
+									"message": "B channel contains metallic values; forced_zero policy corrected it",
+									"severity": "review_required"
+								}
+							]
+						},
+						"rig_safe_character": false,
+						"source_sha256": "5e50c6f3117545a10a3354eb59f8e5a50f65124cbaae20f4d8ffacfaeaaa89df",
+						"source_triangles_before": 49110.0,
+						"status": "completed",
+						"target_triangles": 50000.0,
+						"texture_quality": 0.82,
+						"timing": {
+							"level_ms": 6648.0,
+							"texture_optimize_ms": 6366.0
+						},
+						"tool": "scripts/tools/asset_processor_backend.py",
+						"warnings": [
+							{
+								"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+								"image_index": 2.0,
+								"message": "B channel contains metallic values; forced_zero policy corrected it",
+								"severity": "review_required"
+							}
+						]
+					},
+					"cache_hit": false,
+					"copied_from_lod0": false,
+					"errors": [],
+					"level": "lod0",
+					"ok": true,
+					"output_path": "res://Assets_Game/env/art.validation.environment.withered_waste_mzh4/withered_waste_mzh4_game.glb",
+					"report_path": "res://Assets_Game/env/art.validation.environment.withered_waste_mzh4/withered_waste_mzh4_backend_lod0.json",
+					"source_path": "res://Assets_RAW/Source_GLB/env/withered_waste_mzh4.glb",
+					"status": "completed",
+					"warnings": [
+						{
+							"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+							"image_index": 2.0,
+							"message": "B channel contains metallic values; forced_zero policy corrected it",
+							"severity": "review_required"
+						}
+					]
+				},
+				{
+					"backend_report": {
+						"copied_from_lod0": false,
+						"errors": [],
+						"geometry_method": "blender_decimate_collapse_qem",
+						"geometry_simplifier": {
+							"errors": [],
+							"geometry_mode": "blender_decimate_collapse_qem",
+							"input": "E:\\godot\\project\\peter-rpg\\Assets_RAW\\Source_GLB\\env\\withered_waste_mzh4.glb",
+							"method": "blender_decimate_collapse_qem",
+							"output": "C:\\Users\\peter\\AppData\\Local\\Temp\\asset_processor_lod__2_3b2cz\\qem_25000.glb",
+							"output_triangles": 25000.0,
+							"source_triangles": 49110.0,
+							"status": "completed",
+							"target_reached": true,
+							"target_triangles": 25000.0,
+							"timing_ms": 1504.0,
+							"tool": "scripts/tools/blender_qem_decimate.py",
+							"topology_preservation": {
+								"algorithm": "quadric_error_metrics_edge_collapse",
+								"material_boundaries_preserved": true,
+								"modifier": "DECIMATE/COLLAPSE",
+								"normals_exported": true,
+								"protected_boundaries_applied": [
+									"MATERIAL",
+									"NORMAL",
+									"SEAM",
+									"UV"
+								],
+								"protected_boundaries_requested": [
+									"NORMAL",
+									"MATERIAL",
+									"SEAM",
+									"UV"
+								],
+								"uv_preserved": true
+							},
+							"warnings": []
+						},
+						"input": "E:\\godot\\project\\peter-rpg\\Assets_RAW\\Source_GLB\\env\\withered_waste_mzh4.glb",
+						"material_policy": {
+							"metallic_policy": "forced_zero",
+							"non_metal": true,
+							"roughness_range": [
+								0.65,
+								0.9
+							],
+							"specular_range": [
+								0.25,
+								0.5
+							]
+						},
+						"max_texture_size": 2048.0,
+						"output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.withered_waste_mzh4\\withered_waste_mzh4_lod1.glb",
+						"output_sha256": "68b04f67d7b0ffb95364eac35146079b8cdb9a7a571996f2aba7674dc12c0e57",
+						"preserve_geometry": false,
+						"record": {
+							"category": "qem",
+							"cluster_cell_size": 0.0,
+							"geometry_mode": "blender_decimate_collapse_qem",
+							"geometry_simplifier": {
+								"errors": [],
+								"geometry_mode": "blender_decimate_collapse_qem",
+								"input": "E:\\godot\\project\\peter-rpg\\Assets_RAW\\Source_GLB\\env\\withered_waste_mzh4.glb",
+								"method": "blender_decimate_collapse_qem",
+								"output": "C:\\Users\\peter\\AppData\\Local\\Temp\\asset_processor_lod__2_3b2cz\\qem_25000.glb",
+								"output_triangles": 25000.0,
+								"source_triangles": 49110.0,
+								"status": "completed",
+								"target_reached": true,
+								"target_triangles": 25000.0,
+								"timing_ms": 1504.0,
+								"tool": "scripts/tools/blender_qem_decimate.py",
+								"topology_preservation": {
+									"algorithm": "quadric_error_metrics_edge_collapse",
+									"material_boundaries_preserved": true,
+									"modifier": "DECIMATE/COLLAPSE",
+									"normals_exported": true,
+									"protected_boundaries_applied": [
+										"MATERIAL",
+										"NORMAL",
+										"SEAM",
+										"UV"
+									],
+									"protected_boundaries_requested": [
+										"NORMAL",
+										"MATERIAL",
+										"SEAM",
+										"UV"
+									],
+									"uv_preserved": true
+								},
+								"warnings": []
+							},
+							"input": "qem_25000.glb",
+							"material_gate": {
+								"corrections": [
+									{
+										"material_index": 0.0,
+										"metallicFactor": 0.0,
+										"roughnessFactor": 1.0,
+										"specularColorFactor": [
+											0.5,
+											0.5,
+											0.5
+										],
+										"specularFactor": 0.35
+									}
+								],
+								"materials": [
+									{
+										"corrected": {
+											"metallicFactor": 0.0,
+											"roughnessFactor": 1.0,
+											"specularColorFactor": [
+												0.5,
+												0.5,
+												0.5
+											],
+											"specularFactor": 0.35
+										},
+										"material_index": 0.0,
+										"name": "Material.001",
+										"original": {
+											"metallicFactor": null,
+											"roughnessFactor": null,
+											"specularColorFactor": [
+												2.0,
+												2.0,
+												2.0
+											],
+											"specularFactor": null
+										}
+									}
+								],
+								"policy": {
+									"metallic_policy": "forced_zero",
+									"non_metal": true,
+									"roughness_range": [
+										0.65,
+										0.9
+									],
+									"specular_range": [
+										0.25,
+										0.5
+									]
+								},
+								"status": "review_required",
+								"violations": [
+									{
+										"code": "NONMETAL_METALLIC_FACTOR_INVALID",
+										"material_index": 0.0,
+										"value": null
+									},
+									{
+										"code": "STONE_ROUGHNESS_FACTOR_INVALID",
+										"material_index": 0.0,
+										"value": null
+									},
+									{
+										"code": "SPECULAR_COLOR_OUT_OF_RANGE",
+										"material_index": 0.0,
+										"value": [
+											2.0,
+											2.0,
+											2.0
+										]
+									},
+									{
+										"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+										"image_index": 2.0,
+										"message": "B channel contains metallic values; forced_zero policy corrected it",
+										"severity": "review_required"
+									},
+									{
+										"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+										"image_index": 2.0,
+										"message": "B channel contains metallic values; forced_zero policy corrected it",
+										"severity": "review_required"
+									}
+								]
+							},
+							"output": "withered_waste_mzh4_lod1.glb",
+							"output_bytes": 14283662.0,
+							"output_sha256": "68b04f67d7b0ffb95364eac35146079b8cdb9a7a571996f2aba7674dc12c0e57",
+							"output_triangles": 25000.0,
+							"output_vertices": 35344.0,
+							"source_bytes": 56930784.0,
+							"source_sha256": "5e50c6f3117545a10a3354eb59f8e5a50f65124cbaae20f4d8ffacfaeaaa89df",
+							"source_triangles": 25000.0,
+							"source_triangles_before_simplifier": 49110.0,
+							"source_vertices": 35344.0,
+							"status": "pending_godot_validation",
+							"target_triangles": 25000.0,
+							"texture_records": [
+								{
+									"changed": true,
+									"color_space": "linear",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 0.0,
+									"name": "texture_pbr_20250901_normal",
+									"normal_convention": "tangent_space_open_gl",
+									"output_bytes": 5465565.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": true,
+									"role": "normal",
+									"role_source": "material_binding",
+									"semantic_role": "normal",
+									"semantic_status": "resolved",
+									"source_bytes": 16191297.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								},
+								{
+									"changed": true,
+									"color_space": "srgb",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 1.0,
+									"name": "texture_pbr_20250901",
+									"normal_convention": "",
+									"output_bytes": 7309398.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": false,
+									"role": "base_color",
+									"role_source": "material_binding",
+									"semantic_role": "base_color",
+									"semantic_status": "resolved",
+									"source_bytes": 27622719.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								},
+								{
+									"changed": true,
+									"channel_packing": {
+										"metallic_after": {
+											"max": 0.0,
+											"mean": 0.0,
+											"min": 0.0
+										},
+										"metallic_before": {
+											"max": 100.0,
+											"mean": 0.0629752832300523,
+											"min": 0.0
+										},
+										"packing": {
+											"metallic": "B",
+											"roughness": "G"
+										},
+										"roughness_after": {
+											"max": 229.0,
+											"mean": 0.896813071007822,
+											"min": 166.0
+										},
+										"roughness_before": {
+											"max": 255.0,
+											"mean": 0.952235113405714,
+											"min": 17.0
+										}
+									},
+									"color_space": "linear",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 2.0,
+									"name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+									"normal_convention": "",
+									"output_bytes": 75334.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": true,
+									"role": "metallic_roughness",
+									"role_source": "material_binding",
+									"semantic_role": "metallic_roughness",
+									"semantic_status": "resolved",
+									"source_bytes": 11268116.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								}
+							],
+							"texture_warnings": [
+								{
+									"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+									"image_index": 2.0,
+									"message": "B channel contains metallic values; forced_zero policy corrected it",
+									"severity": "review_required"
+								}
+							]
+						},
+						"rig_safe_character": false,
+						"source_sha256": "5e50c6f3117545a10a3354eb59f8e5a50f65124cbaae20f4d8ffacfaeaaa89df",
+						"source_triangles_before": 49110.0,
+						"status": "completed",
+						"target_triangles": 25000.0,
+						"texture_quality": 0.82,
+						"timing": {
+							"level_ms": 6260.0,
+							"texture_optimize_ms": 12348.0
+						},
+						"tool": "scripts/tools/asset_processor_backend.py",
+						"warnings": [
+							{
+								"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+								"image_index": 2.0,
+								"message": "B channel contains metallic values; forced_zero policy corrected it",
+								"severity": "review_required"
+							}
+						]
+					},
+					"cache_hit": false,
+					"copied_from_lod0": false,
+					"errors": [],
+					"level": "lod1",
+					"ok": true,
+					"output_path": "res://Assets_Game/env/art.validation.environment.withered_waste_mzh4/withered_waste_mzh4_lod1.glb",
+					"report_path": "res://Assets_Game/env/art.validation.environment.withered_waste_mzh4/withered_waste_mzh4_backend_lod1.json",
+					"source_path": "res://Assets_RAW/Source_GLB/env/withered_waste_mzh4.glb",
+					"status": "completed",
+					"warnings": [
+						{
+							"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+							"image_index": 2.0,
+							"message": "B channel contains metallic values; forced_zero policy corrected it",
+							"severity": "review_required"
+						}
+					]
+				},
+				{
+					"backend_report": {
+						"copied_from_lod0": false,
+						"errors": [],
+						"geometry_method": "blender_decimate_collapse_qem",
+						"geometry_simplifier": {
+							"errors": [],
+							"geometry_mode": "blender_decimate_collapse_qem",
+							"input": "E:\\godot\\project\\peter-rpg\\Assets_RAW\\Source_GLB\\env\\withered_waste_mzh4.glb",
+							"method": "blender_decimate_collapse_qem",
+							"output": "C:\\Users\\peter\\AppData\\Local\\Temp\\asset_processor_lod__2_3b2cz\\qem_10000.glb",
+							"output_triangles": 10000.0,
+							"source_triangles": 49110.0,
+							"status": "completed",
+							"target_reached": true,
+							"target_triangles": 10000.0,
+							"timing_ms": 666.0,
+							"tool": "scripts/tools/blender_qem_decimate.py",
+							"topology_preservation": {
+								"algorithm": "quadric_error_metrics_edge_collapse",
+								"material_boundaries_preserved": true,
+								"modifier": "DECIMATE/COLLAPSE",
+								"normals_exported": true,
+								"protected_boundaries_applied": [
+									"MATERIAL",
+									"NORMAL",
+									"SEAM",
+									"UV"
+								],
+								"protected_boundaries_requested": [
+									"NORMAL",
+									"MATERIAL",
+									"SEAM",
+									"UV"
+								],
+								"uv_preserved": true
+							},
+							"warnings": []
+						},
+						"input": "E:\\godot\\project\\peter-rpg\\Assets_RAW\\Source_GLB\\env\\withered_waste_mzh4.glb",
+						"material_policy": {
+							"metallic_policy": "forced_zero",
+							"non_metal": true,
+							"roughness_range": [
+								0.65,
+								0.9
+							],
+							"specular_range": [
+								0.25,
+								0.5
+							]
+						},
+						"max_texture_size": 2048.0,
+						"output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.withered_waste_mzh4\\withered_waste_mzh4_lod2.glb",
+						"output_sha256": "098a6c51b5a2929db62b734aa8fb5cafa15d08e78acc2332d2cb8439828a7ca2",
+						"preserve_geometry": false,
+						"record": {
+							"category": "qem",
+							"cluster_cell_size": 0.0,
+							"geometry_mode": "blender_decimate_collapse_qem",
+							"geometry_simplifier": {
+								"errors": [],
+								"geometry_mode": "blender_decimate_collapse_qem",
+								"input": "E:\\godot\\project\\peter-rpg\\Assets_RAW\\Source_GLB\\env\\withered_waste_mzh4.glb",
+								"method": "blender_decimate_collapse_qem",
+								"output": "C:\\Users\\peter\\AppData\\Local\\Temp\\asset_processor_lod__2_3b2cz\\qem_10000.glb",
+								"output_triangles": 10000.0,
+								"source_triangles": 49110.0,
+								"status": "completed",
+								"target_reached": true,
+								"target_triangles": 10000.0,
+								"timing_ms": 666.0,
+								"tool": "scripts/tools/blender_qem_decimate.py",
+								"topology_preservation": {
+									"algorithm": "quadric_error_metrics_edge_collapse",
+									"material_boundaries_preserved": true,
+									"modifier": "DECIMATE/COLLAPSE",
+									"normals_exported": true,
+									"protected_boundaries_applied": [
+										"MATERIAL",
+										"NORMAL",
+										"SEAM",
+										"UV"
+									],
+									"protected_boundaries_requested": [
+										"NORMAL",
+										"MATERIAL",
+										"SEAM",
+										"UV"
+									],
+									"uv_preserved": true
+								},
+								"warnings": []
+							},
+							"input": "qem_10000.glb",
+							"material_gate": {
+								"corrections": [
+									{
+										"material_index": 0.0,
+										"metallicFactor": 0.0,
+										"roughnessFactor": 1.0,
+										"specularColorFactor": [
+											0.5,
+											0.5,
+											0.5
+										],
+										"specularFactor": 0.35
+									}
+								],
+								"materials": [
+									{
+										"corrected": {
+											"metallicFactor": 0.0,
+											"roughnessFactor": 1.0,
+											"specularColorFactor": [
+												0.5,
+												0.5,
+												0.5
+											],
+											"specularFactor": 0.35
+										},
+										"material_index": 0.0,
+										"name": "Material.001",
+										"original": {
+											"metallicFactor": null,
+											"roughnessFactor": null,
+											"specularColorFactor": [
+												2.0,
+												2.0,
+												2.0
+											],
+											"specularFactor": null
+										}
+									}
+								],
+								"policy": {
+									"metallic_policy": "forced_zero",
+									"non_metal": true,
+									"roughness_range": [
+										0.65,
+										0.9
+									],
+									"specular_range": [
+										0.25,
+										0.5
+									]
+								},
+								"status": "review_required",
+								"violations": [
+									{
+										"code": "NONMETAL_METALLIC_FACTOR_INVALID",
+										"material_index": 0.0,
+										"value": null
+									},
+									{
+										"code": "STONE_ROUGHNESS_FACTOR_INVALID",
+										"material_index": 0.0,
+										"value": null
+									},
+									{
+										"code": "SPECULAR_COLOR_OUT_OF_RANGE",
+										"material_index": 0.0,
+										"value": [
+											2.0,
+											2.0,
+											2.0
+										]
+									},
+									{
+										"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+										"image_index": 2.0,
+										"message": "B channel contains metallic values; forced_zero policy corrected it",
+										"severity": "review_required"
+									},
+									{
+										"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+										"image_index": 2.0,
+										"message": "B channel contains metallic values; forced_zero policy corrected it",
+										"severity": "review_required"
+									},
+									{
+										"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+										"image_index": 2.0,
+										"message": "B channel contains metallic values; forced_zero policy corrected it",
+										"severity": "review_required"
+									}
+								]
+							},
+							"output": "withered_waste_mzh4_lod2.glb",
+							"output_bytes": 13470442.0,
+							"output_sha256": "098a6c51b5a2929db62b734aa8fb5cafa15d08e78acc2332d2cb8439828a7ca2",
+							"output_triangles": 10000.0,
+							"output_vertices": 15556.0,
+							"source_bytes": 55890956.0,
+							"source_sha256": "5e50c6f3117545a10a3354eb59f8e5a50f65124cbaae20f4d8ffacfaeaaa89df",
+							"source_triangles": 10000.0,
+							"source_triangles_before_simplifier": 49110.0,
+							"source_vertices": 15556.0,
+							"status": "pending_godot_validation",
+							"target_triangles": 10000.0,
+							"texture_records": [
+								{
+									"changed": true,
+									"color_space": "linear",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 0.0,
+									"name": "texture_pbr_20250901_normal",
+									"normal_convention": "tangent_space_open_gl",
+									"output_bytes": 5465565.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": true,
+									"role": "normal",
+									"role_source": "material_binding",
+									"semantic_role": "normal",
+									"semantic_status": "resolved",
+									"source_bytes": 16191297.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								},
+								{
+									"changed": true,
+									"color_space": "srgb",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 1.0,
+									"name": "texture_pbr_20250901",
+									"normal_convention": "",
+									"output_bytes": 7309398.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": false,
+									"role": "base_color",
+									"role_source": "material_binding",
+									"semantic_role": "base_color",
+									"semantic_status": "resolved",
+									"source_bytes": 27622719.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								},
+								{
+									"changed": true,
+									"channel_packing": {
+										"metallic_after": {
+											"max": 0.0,
+											"mean": 0.0,
+											"min": 0.0
+										},
+										"metallic_before": {
+											"max": 100.0,
+											"mean": 0.0629752832300523,
+											"min": 0.0
+										},
+										"packing": {
+											"metallic": "B",
+											"roughness": "G"
+										},
+										"roughness_after": {
+											"max": 229.0,
+											"mean": 0.896813071007822,
+											"min": 166.0
+										},
+										"roughness_before": {
+											"max": 255.0,
+											"mean": 0.952235113405714,
+											"min": 17.0
+										}
+									},
+									"color_space": "linear",
+									"format_after": "image/png",
+									"format_before": "image/png",
+									"has_alpha": false,
+									"image_index": 2.0,
+									"name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+									"normal_convention": "",
+									"output_bytes": 75334.0,
+									"output_size": [
+										2048.0,
+										2048.0
+									],
+									"requires_lossless": true,
+									"role": "metallic_roughness",
+									"role_source": "material_binding",
+									"semantic_role": "metallic_roughness",
+									"semantic_status": "resolved",
+									"source_bytes": 11268116.0,
+									"source_size": [
+										4096.0,
+										4096.0
+									]
+								}
+							],
+							"texture_warnings": [
+								{
+									"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+									"image_index": 2.0,
+									"message": "B channel contains metallic values; forced_zero policy corrected it",
+									"severity": "review_required"
+								}
+							]
+						},
+						"rig_safe_character": false,
+						"source_sha256": "5e50c6f3117545a10a3354eb59f8e5a50f65124cbaae20f4d8ffacfaeaaa89df",
+						"source_triangles_before": 49110.0,
+						"status": "completed",
+						"target_triangles": 10000.0,
+						"texture_quality": 0.82,
+						"timing": {
+							"level_ms": 6289.0,
+							"texture_optimize_ms": 18361.0
+						},
+						"tool": "scripts/tools/asset_processor_backend.py",
+						"warnings": [
+							{
+								"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+								"image_index": 2.0,
+								"message": "B channel contains metallic values; forced_zero policy corrected it",
+								"severity": "review_required"
+							}
+						]
+					},
+					"cache_hit": false,
+					"copied_from_lod0": false,
+					"errors": [],
+					"level": "lod2",
+					"ok": true,
+					"output_path": "res://Assets_Game/env/art.validation.environment.withered_waste_mzh4/withered_waste_mzh4_lod2.glb",
+					"report_path": "res://Assets_Game/env/art.validation.environment.withered_waste_mzh4/withered_waste_mzh4_backend_lod2.json",
+					"source_path": "res://Assets_RAW/Source_GLB/env/withered_waste_mzh4.glb",
+					"status": "completed",
+					"warnings": [
+						{
+							"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+							"image_index": 2.0,
+							"message": "B channel contains metallic values; forced_zero policy corrected it",
+							"severity": "review_required"
+						}
+					]
+				}
+			],
+			"backend_calls": 1,
+			"backend_timing": {
+				"backend_total_ms": 24851,
+				"call_wall_ms": 25088
+			},
+			"cache": {
+				"hit": false,
+				"source_sha256": "5e50c6f3117545a10a3354eb59f8e5a50f65124cbaae20f4d8ffacfaeaaa89df",
+				"spec_sha256": "5ee2d5c183e5ff318d8ff5e28f63bb9efe12e6bb74567c100d85ead039a6525d"
+			},
+			"category_suggestion": "prop",
+			"collision": {
+				"body_type": "StaticBody3D",
+				"faces_used": 12,
+				"fallback": "bounds",
+				"mode": "mesh",
+				"shape_path": "res://Assets_Game/env/art.validation.environment.withered_waste_mzh4/withered_waste_mzh4_collision.tres",
+				"shape_type": "ConcavePolygonShape3D",
+				"wrapper_scene": "res://Assets_Game/env/art.validation.environment.withered_waste_mzh4/withered_waste_mzh4_game.tscn"
+			},
+			"contract_asset_id": "art.validation.environment.withered_waste_mzh4",
+			"contract_path": "res://data/asset_pipeline/contracts/TASK_ENV/art.validation.environment.withered_waste_mzh4/asset_request.json",
+			"contract_validation": {
+				"asset_id": "art.validation.environment.withered_waste_mzh4",
+				"contract": {
+					"acceptance_camera_profile": {
+						"downward_pitch_degrees": 35.0,
+						"fov_degrees": 35.0,
+						"horizontal_heading_degrees": 45.0,
+						"projection": "perspective"
+					},
+					"acceptance_questions": [
+						"实际尺寸/比例符合 target_dimensions_m 并在参考图与模型之间一致",
+						"接地正确（ground_offset_m 贴地，无悬浮/穿模）",
+						"LOD0/LOD1/LOD2 三角面预算符合合同且远中近景视觉可接受",
+						"材质贴图语义正确（非金属强制零金属度，粗糙度/高光范围合法）",
+						"碰撞形状符合 profile 且不影响可行走面",
+						"固定 45° 斜俯视镜头下完整入画、无破面/黑点/漂浮碎片"
+					],
+					"asset_id": "art.validation.environment.withered_waste_mzh4",
+					"asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
+					"collision_profile": "mesh",
+					"contract_schema": "mmorpg_asset_request_environment_v1",
+					"contract_status": "in_progress",
+					"contract_version": 1.0,
+					"display_name": "withered_waste_mzh4",
+					"expected_output_dir": "res://Assets_Game/env/art.validation.environment.withered_waste_mzh4/",
+					"lod_simplification_method": "blender_decimate_collapse_qem",
+					"lod_triangles": {
+						"lod0": 50000.0,
+						"lod1": 25000.0,
+						"lod2": 10000.0
+					},
+					"material_class": "natural_stone",
+					"metallic_policy": "forced_zero",
+					"model_generation_by_codex": false,
+					"non_metal": true,
+					"processing_profile": "terrain_cliff",
+					"reference_image_path": "res://Assets_RAW/Source_Images/env/withered_waste_8t3u.png",
+					"roughness_range": [
+						0.65,
+						0.9
+					],
+					"semantic_category": "environment/terrain_cliff",
+					"source_dimensions_m": [
+						1.11182898283005,
+						0.999391973018646,
+						0.635440975427628
+					],
+					"source_glb_filename": "withered_waste_mzh4.glb",
+					"source_glb_path": "res://Assets_RAW/Source_GLB/env/withered_waste_mzh4.glb",
+					"source_read_only": true,
+					"specular_range": [
+						0.25,
+						0.5
+					],
+					"target_dimensions_m": [
+						2.224,
+						1.999,
+						1.271
+					],
+					"task_id": "TASK_ENV",
+					"texture_budget": {
+						"format": "PNG_or_WebP_compatible_PBR",
+						"maps": [
+							"base_color",
+							"normal",
+							"metallic_roughness"
+						],
+						"max_size": 2048.0
+					},
+					"texture_semantics": [
+						"base_color",
+						"normal",
+						"metallic_roughness"
+					],
+					"variants_allowed": false
+				},
+				"contract_hash": "3199254710",
+				"contract_path": "res://data/asset_pipeline/contracts/TASK_ENV/art.validation.environment.withered_waste_mzh4/asset_request.json",
+				"errors": [],
+				"material_policy": {
+					"material_class": "natural_stone",
+					"metallic_policy": "forced_zero",
+					"non_metal": true,
+					"roughness_range": [
+						0.65,
+						0.9
+					],
+					"specular_range": [
+						0.25,
+						0.5
+					]
+				},
+				"ok": true,
+				"processing_profile": "terrain_cliff",
+				"status": "valid",
+				"warnings": []
+			},
+			"errors": [],
+			"metadata_path": "res://Assets_Game/env/art.validation.environment.withered_waste_mzh4/asset_metadata.json",
+			"ok": true,
+			"output_directory": "res://Assets_Game/env/art.validation.environment.withered_waste_mzh4",
+			"output_paths": {
+				"lod0": "res://Assets_Game/env/art.validation.environment.withered_waste_mzh4/withered_waste_mzh4_game.glb",
+				"lod1": "res://Assets_Game/env/art.validation.environment.withered_waste_mzh4/withered_waste_mzh4_lod1.glb",
+				"lod2": "res://Assets_Game/env/art.validation.environment.withered_waste_mzh4/withered_waste_mzh4_lod2.glb"
+			},
+			"report_path": "res://Assets_Game/env/art.validation.environment.withered_waste_mzh4/optimization_report.json",
+			"source_path": "res://Assets_RAW/Source_GLB/env/withered_waste_mzh4.glb",
+			"status": "review_required",
+			"texture_semantic_summary": {},
+			"textures": [],
+			"warnings": [
+				{
+					"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+					"image_index": 2.0,
+					"message": "B channel contains metallic values; forced_zero policy corrected it",
+					"severity": "review_required"
+				},
+				{
+					"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+					"image_index": 2.0,
+					"message": "B channel contains metallic values; forced_zero policy corrected it",
+					"severity": "review_required"
+				},
+				{
+					"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+					"image_index": 2.0,
+					"message": "B channel contains metallic values; forced_zero policy corrected it",
+					"severity": "review_required"
+				},
+				{
+					"code": "COLLISION_BOUNDS_FALLBACK",
+					"message": "LOD0 尚未完成 Godot 导入，已使用资产尺寸生成碰撞兜底；可在导入完成后重新生成精确碰撞。",
+					"path": "res://Assets_Game/env/art.validation.environment.withered_waste_mzh4/withered_waste_mzh4_game.glb",
+					"severity": "warning"
+				}
+			]
+		}
+	],
+	"root": "res://Assets_RAW/Source_GLB/env",
+	"summary": {
+		"asset_count": 1,
+		"backend_calls": 1,
+		"blocked": 0,
+		"bytes_reduction_percent": 73.2,
+		"cache_hits": 0,
+		"completed": 1,
+		"output_bytes": 15314818,
+		"output_triangles": 49110,
+		"review_required": 1,
+		"source_bytes": 57251628,
+		"source_triangles": 49110,
+		"triangles_reduction_percent": 0.0
+	},
+	"warnings": [
+		{
+			"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+			"image_index": 2.0,
+			"message": "B channel contains metallic values; forced_zero policy corrected it",
+			"severity": "review_required"
+		},
+		{
+			"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+			"image_index": 2.0,
+			"message": "B channel contains metallic values; forced_zero policy corrected it",
+			"severity": "review_required"
+		},
+		{
+			"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+			"image_index": 2.0,
+			"message": "B channel contains metallic values; forced_zero policy corrected it",
+			"severity": "review_required"
+		},
+		{
+			"code": "COLLISION_BOUNDS_FALLBACK",
+			"message": "LOD0 尚未完成 Godot 导入，已使用资产尺寸生成碰撞兜底；可在导入完成后重新生成精确碰撞。",
+			"path": "res://Assets_Game/env/art.validation.environment.withered_waste_mzh4/withered_waste_mzh4_game.glb",
+			"severity": "warning"
+		}
+	]
+}

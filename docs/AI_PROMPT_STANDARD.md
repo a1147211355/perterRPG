@@ -399,24 +399,26 @@ AI 每次交付这类参考图时，必须用非技术语言附带：
 
 ### 6.6.3.1 AI 必须先交建模图
 
-> **2026-08-05 用户修订（最终版）：3D 生成 = 直接文生3D + T-Pose 参考图辅助。** 用户直接文生3D（无图生3D 参考图环节），但文生3D 对姿态约束弱，须以 T-Pose 参考图辅助。开发 AI 交付：① 可执行 3D 生成提示词（≤150 字，单主体名词精确禁组合词如"刀盾"，含稳定 `asset_id`、模型规格/姿态/风格、面数档、输出 `GLB + PBR`、文件名 `TASK_###_<content_slug>.glb`、投放目录 `Assets_RAW/Source_GLB/`）；② 用 `imagegen` skill 生成建模友好 T-Pose 参考图（标准 T-Pose、简洁无特效、无突兀饰牌、纯色背景）存入 `Assets_RAW/Source_Images/TASK_###_<slug>_tpose_reference.png`。用户按"参考图 + 提示词"生成 GLB 放入 `Assets_RAW/Source_GLB/`，输出须核对 T-Pose，不符重新生成。以下为图生3D 时代历史规则，保留用于追溯已验收任务（如 TASK_107）；新任务以本节修订为准。
+> **2026-08-05 用户修订（最终版）：3D 生成 = 直接文生3D + T-Pose 参考图辅助。** 用户直接文生3D（无图生3D 参考图环节），但文生3D 对姿态约束弱，须以 T-Pose 参考图辅助。开发 AI 交付：① 可执行 3D 生成提示词（≤150 字，单主体名词精确禁组合词如"刀盾"，含稳定 `asset_id`、模型规格/姿态/风格、面数档、输出 `GLB + PBR`、文件名 `TASK_###_<content_slug>.glb`、投放目录 `Assets_RAW/Source_GLB/<category>/`）；② 用 `imagegen` skill 生成建模友好 T-Pose 参考图（标准 T-Pose、简洁无特效、无突兀饰牌、纯色背景）存入 `Assets_RAW/Source_Images/<category>/TASK_###_<slug>_tpose_reference.png`（`<category>` 为 `character` 或 `env`）。用户按"参考图 + 提示词"生成 GLB 放入 `Assets_RAW/Source_GLB/<category>/`，输出须核对 T-Pose，不符重新生成。以下为图生3D 时代历史规则，保留用于追溯已验收任务（如 TASK_107）；新任务以本节修订为准。
 
-当用户准备把图片转换为 3D 时，AI 必须先生成/提供并登记适合单体 Image-to-3D 的参考图，再请用户生成 GLB。以当前 TASK_107 为例，AI 交付的图片是 `Assets_RAW/Source_Images/TASK_107_fixed_outfit_player_a.png`，合同是 `data/asset_pipeline/contracts/TASK_107/art.validation.chapter01.fixed_outfit_player_a/asset_request.json`；用户只需使用 Hunyuan `5万`、输出 `GLB + PBR`，生成 `TASK_107_fixed_outfit_player_a.glb` 并放入 `Assets_RAW/Source_GLB/`。用户不得编辑 GLB、骨骼、动作、LOD、碰撞、JSON 或 Godot 节点，后续门禁由 AI/工具执行。
+当用户准备把图片转换为 3D 时，AI 必须先生成/提供并登记适合单体 Image-to-3D 的参考图，再请用户生成 GLB。以当前 TASK_107 为例，AI 交付的图片是 `Assets_RAW\Source_Images\character\fixed_outfit_player_a_bm38.png`，合同是 `data/asset_pipeline/contracts/TASK_107/art.validation.chapter01.fixed_outfit_player_a/asset_request.json`；用户只需使用 Hunyuan `5万`、输出 `GLB + PBR`，生成 `TASK_107_fixed_outfit_player_a.glb` 并放入 `Assets_RAW/Source_GLB/character/`。用户不得编辑 GLB、骨骼、动作、LOD、碰撞、JSON 或 Godot 节点，后续门禁由 AI/工具执行。
 
-> 上述TASK_107路径为迁移前历史记录。TASK_132完成后，新任务必须将canonical参考图写入 `Assets_RAW/Source_Images/TASK_###_<content_slug>.<ext>`，要求用户将同basename GLB放入 `Assets_RAW/Source_GLB/TASK_###_<content_slug>.glb`。合同放入 `data/asset_pipeline/contracts/TASK_###/`，任何可变处理副本放入 `Assets_PROCESSING/GLB/TASK_###/<content_slug>/`；不得再创建混合TASK源目录。
+> 上述TASK_107路径为迁移前历史记录。TASK_132完成后，新任务必须将canonical参考图写入 `Assets_RAW/Source_Images/<category>/TASK_###_<content_slug>.<ext>`（定稿后移入 `<category>_done/`），要求用户将同basename GLB放入 `Assets_RAW/Source_GLB/<category>/TASK_###_<content_slug>.glb`（`<category>`：`character` / `env`，GLB 侧环境目录名为 `ENV`）。合同放入 `data/asset_pipeline/contracts/TASK_###/`，任何可变处理副本放入 `Assets_PROCESSING/GLB/TASK_###/<content_slug>/`；不得再创建混合TASK源目录。
 
-同一任务的多件独立武器/道具统一投放到 `Assets_RAW/Source_GLB/`；每件资产仍必须一图一合同、一文件名一稳定 ID，不能因为共用目录而合并建模图、合同或处理范围。
+同一任务的多件独立武器/道具统一投放到 `Assets_RAW/Source_GLB/<category>/`；每件资产仍必须一图一合同、一文件名一稳定 ID，不能因为共用目录而合并建模图、合同或处理范围。
 
 ### 6.6.4 默认交接目录
 
 TASK_132迁移完成后，用户交付的在线生成结果固定放入：
 
 ```text
-Assets_RAW/Source_Images/TASK_###_<content_slug>.png
-Assets_RAW/Source_Images/TASK_###_<content_slug>_settings.png   # 在线设置截图，可选
-Assets_RAW/Source_GLB/TASK_###_<content_slug>.glb
+Assets_RAW/Source_Images/<category>/TASK_###_<content_slug>.png
+Assets_RAW/Source_Images/<category>/TASK_###_<content_slug>_settings.png   # 在线设置截图，可选
+Assets_RAW/Source_GLB/<category>/TASK_###_<content_slug>.glb
 data/asset_pipeline/contracts/TASK_###/<asset_id>/asset_request.json
 ```
+
+`<category>` 按资产类别取 `character` 或 `env`（GLB 侧环境目录名为 `ENV`）；图片定稿不再迭代后移入 `Assets_RAW/Source_Images/<category>_done/`。
 
 用户只负责放入文件。AI 不得要求用户手工改 GLB、JSON、碰撞、LOD 或 Godot 节点；后续自动处理仍必须遵守 Asset Processor 强制门禁。
 

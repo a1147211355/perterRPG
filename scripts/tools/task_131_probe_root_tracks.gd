@@ -4,8 +4,8 @@ extends SceneTree
 ## the imported TASK_110 LOD0 scene. No writes except the probe report under
 ## data/world_editor/asset_processor/TASK_131/. Read-only inputs are never touched.
 
-const LOD0_PATH := "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb"
-const INDEX_PATH := "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/action_index.json"
+const LOD0_PATH := "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb"
+const INDEX_PATH := "res://Assets_Game\character\fixed_outfit_player_a_source/action_index.json"
 const REPORT_PATH := "res://data/world_editor/asset_processor/TASK_131/probe_root_tracks.json"
 
 const ACTIONS := ["idle", "walk", "run", "attack", "skill", "hit", "down"]

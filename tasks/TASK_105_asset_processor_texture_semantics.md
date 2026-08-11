@@ -22,7 +22,7 @@
 | 稳定 ID | 夹具/用途 | 源目录 |
 |---|---|---|
 | `pipeline.asset_processor.texture_semantics.v1` | 公共处理器合同 | `res://Assets_RAW/TASK_105/fixtures/`（只读） |
-| `art.validation.environment.terrain.cliff.straight_a` | 既有悬崖回归夹具 | `res://assets/source/environment/validation/task_094/`（只读） |
+| `art.validation.environment.terrain.cliff.straight_a` | 既有悬崖回归夹具 | `res://tmp/test_assets/task_094/`（只读） |
 
 ### `asset_request` 合同
 

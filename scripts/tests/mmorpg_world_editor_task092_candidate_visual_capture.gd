@@ -12,7 +12,7 @@ const CAMERA_TARGET_OFFSET := Vector3(0.0, 1.2, 0.0)
 const CAMERA_FOV_DEG := 35.0
 
 const MODELS := [
-	{"id": "source", "path": "res://assets/source/environment/validation/task_076/source_glb/building_tea_house_a_validation_01.glb"},
+	{"id": "source", "path": "res://tmp/test_assets/task_076/source_glb/building_tea_house_a_validation_01.glb"},
 	{"id": "task090", "path": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game.glb"},
 	{"id": "lod0_60000", "path": "res://data/world_editor/asset_processor/TASK_092_candidates/tea_house_lod0_60000.glb"},
 	{"id": "lod0_80000", "path": "res://data/world_editor/asset_processor/TASK_092_candidates/tea_house_lod0_80000.glb"},

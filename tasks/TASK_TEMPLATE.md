@@ -36,9 +36,9 @@ visual_required：`true` / `false`
 
 允许路径：
 
-源图片路径（如适用）：`Assets_RAW/Source_Images/TASK_###_<content_slug>.<ext>`
+源图片路径（如适用）：`Assets_RAW/Source_Images/<category>/TASK_###_<content_slug>.<ext>`（`<category>`：`character`/`env`，定稿后移入 `<category>_done/`）
 
-源GLB路径（如适用）：`Assets_RAW/Source_GLB/TASK_###_<content_slug>.glb`
+源GLB路径（如适用）：`Assets_RAW/Source_GLB/<category>/TASK_###_<content_slug>.glb`（`character`/`ENV`）
 
 加工副本路径（如适用）：`Assets_PROCESSING/GLB/TASK_###/<content_slug>/`
 

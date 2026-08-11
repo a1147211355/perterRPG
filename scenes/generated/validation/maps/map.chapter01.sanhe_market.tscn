@@ -1,19 +1,19 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/building_residence_a_validation_01_game_ready_lod0.glb" id="1_qmxt5"]
-[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/building_tea_house_a_validation_01_game_ready_lod0.glb" id="2_ovh01"]
-[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/building_grain_warehouse_a_validation_01_game_ready_lod0.glb" id="3_jc3kq"]
-[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/building_waystation_guesthouse_a_validation_01_game_ready_lod0.glb" id="4_mx2ul"]
-[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb" id="5_4ebdo"]
-[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb" id="6_i47vl"]
-[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb" id="7_8kmvj"]
-[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb" id="8_3cioe"]
-[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/prop_market_stall_a_validation_01_game_ready_lod0.glb" id="9_55vnt"]
-[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/prop_well_a_validation_01_game_ready_lod0.glb" id="10_682dl"]
-[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/prop_clay_jar_a_validation_01_game_ready_lod0.glb" id="11_43vpg"]
-[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/prop_bamboo_fence_segment_a_validation_01_game_ready_lod0.glb" id="12_kna36"]
-[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/water_stream_segment_a_validation_01_structured_game_ready_lod0.glb" id="13_v66qc"]
-[ext_resource type="PackedScene" path="res://assets/source/environment/validation/task_076/game_ready_glb/bridge_stone_arch_a_validation_01_game_ready_lod0.glb" id="14_5hkci"]
+[ext_resource type="PackedScene" path="res://tmp/test_assets/task_076/game_ready_glb/building_residence_a_validation_01_game_ready_lod0.glb" id="1_qmxt5"]
+[ext_resource type="PackedScene" path="res://tmp/test_assets/task_076/game_ready_glb/building_tea_house_a_validation_01_game_ready_lod0.glb" id="2_ovh01"]
+[ext_resource type="PackedScene" path="res://tmp/test_assets/task_076/game_ready_glb/building_grain_warehouse_a_validation_01_game_ready_lod0.glb" id="3_jc3kq"]
+[ext_resource type="PackedScene" path="res://tmp/test_assets/task_076/game_ready_glb/building_waystation_guesthouse_a_validation_01_game_ready_lod0.glb" id="4_mx2ul"]
+[ext_resource type="PackedScene" path="res://tmp/test_assets/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb" id="5_4ebdo"]
+[ext_resource type="PackedScene" path="res://tmp/test_assets/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb" id="6_i47vl"]
+[ext_resource type="PackedScene" path="res://tmp/test_assets/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb" id="7_8kmvj"]
+[ext_resource type="PackedScene" path="res://tmp/test_assets/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb" id="8_3cioe"]
+[ext_resource type="PackedScene" path="res://tmp/test_assets/task_076/game_ready_glb/prop_market_stall_a_validation_01_game_ready_lod0.glb" id="9_55vnt"]
+[ext_resource type="PackedScene" path="res://tmp/test_assets/task_076/game_ready_glb/prop_well_a_validation_01_game_ready_lod0.glb" id="10_682dl"]
+[ext_resource type="PackedScene" path="res://tmp/test_assets/task_076/game_ready_glb/prop_clay_jar_a_validation_01_game_ready_lod0.glb" id="11_43vpg"]
+[ext_resource type="PackedScene" path="res://tmp/test_assets/task_076/game_ready_glb/prop_bamboo_fence_segment_a_validation_01_game_ready_lod0.glb" id="12_kna36"]
+[ext_resource type="PackedScene" path="res://tmp/test_assets/task_076/game_ready_glb/water_stream_segment_a_validation_01_structured_game_ready_lod0.glb" id="13_v66qc"]
+[ext_resource type="PackedScene" path="res://tmp/test_assets/task_076/game_ready_glb/bridge_stone_arch_a_validation_01_game_ready_lod0.glb" id="14_5hkci"]
 
 [sub_resource type="Environment" id="Environment_nctgr"]
 background_mode = 1
@@ -231,7 +231,7 @@ metadata/representation = "validation_external_glb_instance"
 metadata/asset_load_status = "external_packed_scene"
 metadata/asset_id = "art.validation.environment.building.building_residence_a_validation_01"
 metadata/generator_role = "building"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/building_residence_a_validation_01_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/building_residence_a_validation_01_game_ready_lod0.glb"
 
 [node name="building_residence_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/building_residence_a_validation_01_00" unique_id=1794388041 instance=ExtResource("1_qmxt5")]
 metadata/preserve_external_instance = true
@@ -249,7 +249,7 @@ metadata/representation = "validation_external_glb_instance"
 metadata/asset_load_status = "external_packed_scene"
 metadata/asset_id = "art.validation.environment.building.building_tea_house_a_validation_01"
 metadata/generator_role = "building"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/building_tea_house_a_validation_01_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/building_tea_house_a_validation_01_game_ready_lod0.glb"
 
 [node name="building_tea_house_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/building_tea_house_a_validation_01_01" unique_id=1127438018 instance=ExtResource("2_ovh01")]
 metadata/preserve_external_instance = true
@@ -267,7 +267,7 @@ metadata/representation = "validation_external_glb_instance"
 metadata/asset_load_status = "external_packed_scene"
 metadata/asset_id = "art.validation.environment.building.building_grain_warehouse_a_validation_01"
 metadata/generator_role = "building"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/building_grain_warehouse_a_validation_01_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/building_grain_warehouse_a_validation_01_game_ready_lod0.glb"
 
 [node name="building_grain_warehouse_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/building_grain_warehouse_a_validation_01_02" unique_id=550053707 instance=ExtResource("3_jc3kq")]
 metadata/preserve_external_instance = true
@@ -285,7 +285,7 @@ metadata/representation = "validation_external_glb_instance"
 metadata/asset_load_status = "external_packed_scene"
 metadata/asset_id = "art.validation.environment.building.building_waystation_guesthouse_a_validation_01"
 metadata/generator_role = "building"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/building_waystation_guesthouse_a_validation_01_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/building_waystation_guesthouse_a_validation_01_game_ready_lod0.glb"
 
 [node name="building_waystation_guesthouse_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/building_waystation_guesthouse_a_validation_01_03" unique_id=1029792158 instance=ExtResource("4_mx2ul")]
 metadata/preserve_external_instance = true
@@ -303,7 +303,7 @@ metadata/representation = "validation_external_glb_instance"
 metadata/asset_load_status = "external_packed_scene"
 metadata/asset_id = "art.validation.environment.building.building_residence_a_validation_01"
 metadata/generator_role = "building"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/building_residence_a_validation_01_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/building_residence_a_validation_01_game_ready_lod0.glb"
 
 [node name="building_residence_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/building_residence_a_validation_01_04" unique_id=413425098 instance=ExtResource("1_qmxt5")]
 metadata/preserve_external_instance = true
@@ -321,7 +321,7 @@ metadata/representation = "validation_external_glb_instance"
 metadata/asset_load_status = "external_packed_scene"
 metadata/asset_id = "art.validation.environment.building.building_tea_house_a_validation_01"
 metadata/generator_role = "building"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/building_tea_house_a_validation_01_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/building_tea_house_a_validation_01_game_ready_lod0.glb"
 
 [node name="building_tea_house_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/building_tea_house_a_validation_01_05" unique_id=893047890 instance=ExtResource("2_ovh01")]
 metadata/preserve_external_instance = true
@@ -339,7 +339,7 @@ metadata/representation = "validation_external_glb_instance"
 metadata/asset_load_status = "external_packed_scene"
 metadata/asset_id = "art.validation.environment.building.building_grain_warehouse_a_validation_01"
 metadata/generator_role = "building"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/building_grain_warehouse_a_validation_01_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/building_grain_warehouse_a_validation_01_game_ready_lod0.glb"
 
 [node name="building_grain_warehouse_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/building_grain_warehouse_a_validation_01_06" unique_id=261601108 instance=ExtResource("3_jc3kq")]
 metadata/preserve_external_instance = true
@@ -357,7 +357,7 @@ metadata/representation = "validation_external_glb_instance"
 metadata/asset_load_status = "external_packed_scene"
 metadata/asset_id = "art.validation.environment.building.building_waystation_guesthouse_a_validation_01"
 metadata/generator_role = "building"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/building_waystation_guesthouse_a_validation_01_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/building_waystation_guesthouse_a_validation_01_game_ready_lod0.glb"
 
 [node name="building_waystation_guesthouse_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/building_waystation_guesthouse_a_validation_01_07" unique_id=320582310 instance=ExtResource("4_mx2ul")]
 metadata/preserve_external_instance = true
@@ -376,10 +376,10 @@ metadata/validation_structure = "structured_tree_lod0"
 metadata/runtime_asset_class = "tree_modular"
 metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
 metadata/asset_load_status = "external_structured_packed_scene"
-metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_game_ready_asset = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
 metadata/asset_id = "art.validation.environment.vegetation.vegetation_withered_tree_a_validation_01_structured"
 metadata/generator_role = "tree"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
 
 [node name="vegetation_withered_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_withered_tree_a_validation_01_structured_00" unique_id=136217175 instance=ExtResource("5_4ebdo")]
 metadata/preserve_external_instance = true
@@ -398,10 +398,10 @@ metadata/validation_structure = "structured_tree_lod0"
 metadata/runtime_asset_class = "tree_modular"
 metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
 metadata/asset_load_status = "external_structured_packed_scene"
-metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_game_ready_asset = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
 metadata/asset_id = "art.validation.environment.vegetation.vegetation_willow_tree_a_validation_01_structured"
 metadata/generator_role = "tree"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
 
 [node name="vegetation_willow_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_willow_tree_a_validation_01_structured_01" unique_id=1301122569 instance=ExtResource("6_i47vl")]
 metadata/preserve_external_instance = true
@@ -420,10 +420,10 @@ metadata/validation_structure = "structured_tree_lod0"
 metadata/runtime_asset_class = "tree_modular"
 metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
 metadata/asset_load_status = "external_structured_packed_scene"
-metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_game_ready_asset = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
 metadata/asset_id = "art.validation.environment.vegetation.vegetation_withered_tree_a_validation_01_structured"
 metadata/generator_role = "tree"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
 
 [node name="vegetation_withered_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_withered_tree_a_validation_01_structured_02" unique_id=814453525 instance=ExtResource("5_4ebdo")]
 metadata/preserve_external_instance = true
@@ -442,10 +442,10 @@ metadata/validation_structure = "structured_tree_lod0"
 metadata/runtime_asset_class = "tree_modular"
 metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
 metadata/asset_load_status = "external_structured_packed_scene"
-metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_game_ready_asset = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb"
 metadata/asset_id = "art.validation.environment.vegetation.vegetation_broadleaf_tree_a_validation_01_structured"
 metadata/generator_role = "tree"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb"
 
 [node name="vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_broadleaf_tree_a_validation_01_structured_03" unique_id=42365656 instance=ExtResource("7_8kmvj")]
 metadata/preserve_external_instance = true
@@ -464,10 +464,10 @@ metadata/validation_structure = "structured_tree_lod0"
 metadata/runtime_asset_class = "tree_modular"
 metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
 metadata/asset_load_status = "external_structured_packed_scene"
-metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_game_ready_asset = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
 metadata/asset_id = "art.validation.environment.vegetation.vegetation_bamboo_cluster_a_validation_01_structured"
 metadata/generator_role = "tree"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
 
 [node name="vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_bamboo_cluster_a_validation_01_structured_04" unique_id=2089039577 instance=ExtResource("8_3cioe")]
 metadata/preserve_external_instance = true
@@ -486,10 +486,10 @@ metadata/validation_structure = "structured_tree_lod0"
 metadata/runtime_asset_class = "tree_modular"
 metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
 metadata/asset_load_status = "external_structured_packed_scene"
-metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_game_ready_asset = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
 metadata/asset_id = "art.validation.environment.vegetation.vegetation_willow_tree_a_validation_01_structured"
 metadata/generator_role = "tree"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
 
 [node name="vegetation_willow_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_willow_tree_a_validation_01_structured_05" unique_id=1424805242 instance=ExtResource("6_i47vl")]
 metadata/preserve_external_instance = true
@@ -508,10 +508,10 @@ metadata/validation_structure = "structured_tree_lod0"
 metadata/runtime_asset_class = "tree_modular"
 metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
 metadata/asset_load_status = "external_structured_packed_scene"
-metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_game_ready_asset = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
 metadata/asset_id = "art.validation.environment.vegetation.vegetation_withered_tree_a_validation_01_structured"
 metadata/generator_role = "tree"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
 
 [node name="vegetation_withered_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_withered_tree_a_validation_01_structured_06" unique_id=900092833 instance=ExtResource("5_4ebdo")]
 metadata/preserve_external_instance = true
@@ -530,10 +530,10 @@ metadata/validation_structure = "structured_tree_lod0"
 metadata/runtime_asset_class = "tree_modular"
 metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
 metadata/asset_load_status = "external_structured_packed_scene"
-metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_game_ready_asset = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb"
 metadata/asset_id = "art.validation.environment.vegetation.vegetation_broadleaf_tree_a_validation_01_structured"
 metadata/generator_role = "tree"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb"
 
 [node name="vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_broadleaf_tree_a_validation_01_structured_07" unique_id=1673433185 instance=ExtResource("7_8kmvj")]
 metadata/preserve_external_instance = true
@@ -552,10 +552,10 @@ metadata/validation_structure = "structured_tree_lod0"
 metadata/runtime_asset_class = "tree_modular"
 metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
 metadata/asset_load_status = "external_structured_packed_scene"
-metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_game_ready_asset = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
 metadata/asset_id = "art.validation.environment.vegetation.vegetation_bamboo_cluster_a_validation_01_structured"
 metadata/generator_role = "tree"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
 
 [node name="vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_bamboo_cluster_a_validation_01_structured_08" unique_id=2106283191 instance=ExtResource("8_3cioe")]
 metadata/preserve_external_instance = true
@@ -574,10 +574,10 @@ metadata/validation_structure = "structured_tree_lod0"
 metadata/runtime_asset_class = "tree_modular"
 metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
 metadata/asset_load_status = "external_structured_packed_scene"
-metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_game_ready_asset = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
 metadata/asset_id = "art.validation.environment.vegetation.vegetation_willow_tree_a_validation_01_structured"
 metadata/generator_role = "tree"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
 
 [node name="vegetation_willow_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_willow_tree_a_validation_01_structured_09" unique_id=1437123332 instance=ExtResource("6_i47vl")]
 metadata/preserve_external_instance = true
@@ -596,10 +596,10 @@ metadata/validation_structure = "structured_tree_lod0"
 metadata/runtime_asset_class = "tree_modular"
 metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
 metadata/asset_load_status = "external_structured_packed_scene"
-metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_game_ready_asset = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
 metadata/asset_id = "art.validation.environment.vegetation.vegetation_bamboo_cluster_a_validation_01_structured"
 metadata/generator_role = "tree"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
 
 [node name="vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_bamboo_cluster_a_validation_01_structured_10" unique_id=1646026214 instance=ExtResource("8_3cioe")]
 metadata/preserve_external_instance = true
@@ -618,10 +618,10 @@ metadata/validation_structure = "structured_tree_lod0"
 metadata/runtime_asset_class = "tree_modular"
 metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
 metadata/asset_load_status = "external_structured_packed_scene"
-metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_game_ready_asset = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
 metadata/asset_id = "art.validation.environment.vegetation.vegetation_willow_tree_a_validation_01_structured"
 metadata/generator_role = "tree"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
 
 [node name="vegetation_willow_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_willow_tree_a_validation_01_structured_11" unique_id=1920644298 instance=ExtResource("6_i47vl")]
 metadata/preserve_external_instance = true
@@ -640,10 +640,10 @@ metadata/validation_structure = "structured_tree_lod0"
 metadata/runtime_asset_class = "tree_modular"
 metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
 metadata/asset_load_status = "external_structured_packed_scene"
-metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_game_ready_asset = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
 metadata/asset_id = "art.validation.environment.vegetation.vegetation_withered_tree_a_validation_01_structured"
 metadata/generator_role = "tree"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_withered_tree_a_validation_01_structured_game_ready_lod0.glb"
 
 [node name="vegetation_withered_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_withered_tree_a_validation_01_structured_12" unique_id=1158533440 instance=ExtResource("5_4ebdo")]
 metadata/preserve_external_instance = true
@@ -662,10 +662,10 @@ metadata/validation_structure = "structured_tree_lod0"
 metadata/runtime_asset_class = "tree_modular"
 metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
 metadata/asset_load_status = "external_structured_packed_scene"
-metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_game_ready_asset = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb"
 metadata/asset_id = "art.validation.environment.vegetation.vegetation_broadleaf_tree_a_validation_01_structured"
 metadata/generator_role = "tree"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0.glb"
 
 [node name="vegetation_broadleaf_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_broadleaf_tree_a_validation_01_structured_13" unique_id=324662526 instance=ExtResource("7_8kmvj")]
 metadata/preserve_external_instance = true
@@ -684,10 +684,10 @@ metadata/validation_structure = "structured_tree_lod0"
 metadata/runtime_asset_class = "tree_modular"
 metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
 metadata/asset_load_status = "external_structured_packed_scene"
-metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_game_ready_asset = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
 metadata/asset_id = "art.validation.environment.vegetation.vegetation_bamboo_cluster_a_validation_01_structured"
 metadata/generator_role = "tree"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0.glb"
 
 [node name="vegetation_bamboo_cluster_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_bamboo_cluster_a_validation_01_structured_14" unique_id=683209572 instance=ExtResource("8_3cioe")]
 metadata/preserve_external_instance = true
@@ -706,10 +706,10 @@ metadata/validation_structure = "structured_tree_lod0"
 metadata/runtime_asset_class = "tree_modular"
 metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
 metadata/asset_load_status = "external_structured_packed_scene"
-metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_game_ready_asset = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
 metadata/asset_id = "art.validation.environment.vegetation.vegetation_willow_tree_a_validation_01_structured"
 metadata/generator_role = "tree"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/vegetation_willow_tree_a_validation_01_structured_game_ready_lod0.glb"
 
 [node name="vegetation_willow_tree_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/vegetation_willow_tree_a_validation_01_structured_15" unique_id=27458835 instance=ExtResource("6_i47vl")]
 metadata/preserve_external_instance = true
@@ -727,7 +727,7 @@ metadata/representation = "validation_external_glb_instance"
 metadata/asset_load_status = "external_packed_scene"
 metadata/asset_id = "art.validation.environment.prop.prop_market_stall_a_validation_01"
 metadata/generator_role = "prop"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/prop_market_stall_a_validation_01_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/prop_market_stall_a_validation_01_game_ready_lod0.glb"
 
 [node name="prop_market_stall_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/prop_market_stall_a_validation_01_00" unique_id=265975143 instance=ExtResource("9_55vnt")]
 metadata/preserve_external_instance = true
@@ -745,7 +745,7 @@ metadata/representation = "validation_external_glb_instance"
 metadata/asset_load_status = "external_packed_scene"
 metadata/asset_id = "art.validation.environment.prop.prop_well_a_validation_01"
 metadata/generator_role = "prop"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/prop_well_a_validation_01_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/prop_well_a_validation_01_game_ready_lod0.glb"
 
 [node name="prop_well_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/prop_well_a_validation_01_02" unique_id=1651150585 instance=ExtResource("10_682dl")]
 metadata/preserve_external_instance = true
@@ -763,7 +763,7 @@ metadata/representation = "validation_external_glb_instance"
 metadata/asset_load_status = "external_packed_scene"
 metadata/asset_id = "art.validation.environment.prop.prop_clay_jar_a_validation_01"
 metadata/generator_role = "prop"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/prop_clay_jar_a_validation_01_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/prop_clay_jar_a_validation_01_game_ready_lod0.glb"
 
 [node name="prop_clay_jar_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/prop_clay_jar_a_validation_01_04" unique_id=1611736868 instance=ExtResource("11_43vpg")]
 metadata/preserve_external_instance = true
@@ -781,7 +781,7 @@ metadata/representation = "validation_external_glb_instance"
 metadata/asset_load_status = "external_packed_scene"
 metadata/asset_id = "art.validation.environment.prop.prop_bamboo_fence_segment_a_validation_01"
 metadata/generator_role = "prop"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/prop_bamboo_fence_segment_a_validation_01_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/prop_bamboo_fence_segment_a_validation_01_game_ready_lod0.glb"
 
 [node name="prop_bamboo_fence_segment_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/prop_bamboo_fence_segment_a_validation_01_06" unique_id=582146738 instance=ExtResource("12_kna36")]
 metadata/preserve_external_instance = true
@@ -800,10 +800,10 @@ metadata/validation_structure = "structured_water_lod0"
 metadata/runtime_asset_class = "water_modular"
 metadata/lod_policy = "lod0_runtime_validation;lod1_mid;lod2_far"
 metadata/asset_load_status = "external_structured_packed_scene"
-metadata/source_game_ready_asset = "res://assets/source/environment/validation/task_076/game_ready_glb/water_stream_segment_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_game_ready_asset = "res://tmp/test_assets/task_076/game_ready_glb/water_stream_segment_a_validation_01_structured_game_ready_lod0.glb"
 metadata/asset_id = "art.validation.environment.water.stream_segment_a"
 metadata/generator_role = "water"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/water_stream_segment_a_validation_01_structured_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/water_stream_segment_a_validation_01_structured_game_ready_lod0.glb"
 
 [node name="water_stream_segment_a_validation_01_structured_game_ready_lod0" type="Node3D" parent="GeneratedObjects/water_stream_segment_a_validation_01_structured_game_ready_lod0_31" unique_id=1863935504 instance=ExtResource("13_v66qc")]
 metadata/preserve_external_instance = true
@@ -823,7 +823,7 @@ metadata/representation = "validation_external_glb_instance"
 metadata/asset_load_status = "external_packed_scene"
 metadata/asset_id = "art.validation.environment.bridge.stone_arch_a"
 metadata/generator_role = "bridge"
-metadata/source_asset_path = "res://assets/source/environment/validation/task_076/game_ready_glb/bridge_stone_arch_a_validation_01_game_ready_lod0.glb"
+metadata/source_asset_path = "res://tmp/test_assets/task_076/game_ready_glb/bridge_stone_arch_a_validation_01_game_ready_lod0.glb"
 
 [node name="bridge_stone_arch_a_validation_01_game_ready_lod0" type="Node3D" parent="GeneratedObjects/bridge_stone_arch_a_validation_01_game_ready_lod0_32" unique_id=664392435 instance=ExtResource("14_5hkci")]
 metadata/preserve_external_instance = true

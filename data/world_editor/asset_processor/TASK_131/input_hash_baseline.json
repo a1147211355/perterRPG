@@ -30,7 +30,7 @@
         "f2371b6c4f53e62754d3e6d172a9fedef9b9641f63274095c5140fed1904a0b6",
         "5ebdd3f6d0bf34871753a697fe50b71a15ec3bf2cbe1a6712c6eab5ea0a1c14d"
       ],
-      "path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/action_index.json",
+      "path": "res://Assets_Game\character\fixed_outfit_player_a_source/action_index.json",
       "sha256": "5ebdd3f6d0bf34871753a697fe50b71a15ec3bf2cbe1a6712c6eab5ea0a1c14d"
     },
     "t110_action_validation": {
@@ -47,7 +47,7 @@
     "t110_lod0_glb": {
       "byte_hash_gated": true,
       "description": "TASK_110 处理 LOD0 GLB（严格字节门禁）",
-      "path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
+      "path": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
       "sha256": "07d6a1db6cc9bbcd989f3a5d3a71877b79144d1b36aaffb428e8eb597c45c6e3"
     }
   },

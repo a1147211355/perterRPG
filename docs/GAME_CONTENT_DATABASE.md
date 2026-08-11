@@ -138,36 +138,39 @@
 | `art.validation.chapter01.yellow_scarf_common_enemy` | `planned` | [美术指南](ART_GUIDE.md)；内容 ID `enemy.chapter01.yellow_scarf.common_a` [黄巾步卒](characters/enemy.chapter01.yellow_scarf.common_a.md) |
 | `art.validation.chapter01.monster.locust_swarm_a` | `planned` | 内容 ID `monster.chapter01.locust_swarm` [枯蝗实体](monsters/monster.chapter01.locust_swarm.md) |
 | `art.validation.chapter01.monster.corrupted_wildlife_a` | `planned` | 内容 ID `monster.chapter01.corrupted_wildlife_a` [腐化野兽](monsters/monster.chapter01.corrupted_wildlife_a.md) |
+| `art.validation.chapter01.sanhe_npc.merchant_a` | `planned` | 内容 ID `npc.chapter01.sanhe_market.merchant_a` [商贩](characters/npc.chapter01.sanhe_market.merchant_a.md) |
+| `art.validation.chapter01.sanhe_npc.guard_a` | `planned` | 内容 ID `npc.chapter01.sanhe_market.guard_a` [守卫](characters/npc.chapter01.sanhe_market.guard_a.md) |
+| `art.validation.chapter01.sanhe_npc.refugee_a` | `planned` | 内容 ID `npc.chapter01.sanhe_market.refugee_a` [难民病患](characters/npc.chapter01.sanhe_market.refugee_a.md) |
 | `art.validation.chapter01.withered_locust_arena` | `deprecated` | [枯蝗祭坛战斗区](maps/map.chapter01.withered_locust_altar_arena.md)，旧资源已由 TASK_074 清理 |
-| `art.validation.environment.map.chapter01.sanhe_market.overview_01` | `validation` | [三河集](maps/map.chapter01.sanhe_market.md)，`assets/source/environment/validation/task_075/` |
-| `art.validation.environment.map.chapter01.withered_locust_waste.overview_01` | `validation` | [枯蝗荒原](maps/map.chapter01.withered_locust_waste.md)，`assets/source/environment/validation/task_075/` |
-| `art.validation.environment.map.chapter01.withered_locust_altar_arena.overview_01` | `validation` | [枯蝗祭坛战斗区](maps/map.chapter01.withered_locust_altar_arena.md)，`assets/source/environment/validation/task_075/` |
-| `art.validation.environment.kit.terrain_01` | `validation` | `assets/source/environment/validation/task_075/resource_catalog.json` |
-| `art.validation.environment.kit.village_props_01` | `validation` | `assets/source/environment/validation/task_075/resource_catalog.json` |
-| `art.validation.character.player_avatar.reference_01` | `validation` | [玩家角色资源包](../assets/source/characters/character.player_avatar/README.md) |
-| `art.validation.environment.chapter01.world_overview_01` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.building.residence_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.building.tea_house_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.building.grain_warehouse_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.building.waystation_guesthouse_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.vegetation.broadleaf_tree_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.vegetation.willow_tree_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.vegetation.bamboo_cluster_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.vegetation.withered_tree_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.water.stream_segment_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.water.stream_bend_bank_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.water.waterfall_edge_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.bridge.wood_small_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.bridge.stone_arch_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.prop.lantern_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.prop.well_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.prop.market_stall_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.prop.grain_basket_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.prop.clay_jar_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.prop.handcart_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.prop.bamboo_fence_segment_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.prop.dock_mooring_post_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
-| `art.validation.environment.prop.talisman_brazier_a` | `validation` | `assets/source/environment/validation/task_076/resource_catalog.json` |
+| `art.validation.environment.map.chapter01.sanhe_market.overview_01` | `validation` | [三河集](maps/map.chapter01.sanhe_market.md)，`tmp/test_assets/task_075/` |
+| `art.validation.environment.map.chapter01.withered_locust_waste.overview_01` | `validation` | [枯蝗荒原](maps/map.chapter01.withered_locust_waste.md)，`tmp/test_assets/task_075/` |
+| `art.validation.environment.map.chapter01.withered_locust_altar_arena.overview_01` | `validation` | [枯蝗祭坛战斗区](maps/map.chapter01.withered_locust_altar_arena.md)，`tmp/test_assets/task_075/` |
+| `art.validation.environment.kit.terrain_01` | `validation` | `tmp/test_assets/task_075/resource_catalog.json` |
+| `art.validation.environment.kit.village_props_01` | `validation` | `tmp/test_assets/task_075/resource_catalog.json` |
+| `art.validation.character.player_avatar.reference_01` | `validation` | [玩家角色资源包](../tmp/test_assets/character.player_avatar/README.md) |
+| `art.validation.environment.chapter01.world_overview_01` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.building.residence_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.building.tea_house_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.building.grain_warehouse_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.building.waystation_guesthouse_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.vegetation.broadleaf_tree_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.vegetation.willow_tree_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.vegetation.bamboo_cluster_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.vegetation.withered_tree_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.water.stream_segment_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.water.stream_bend_bank_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.water.waterfall_edge_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.bridge.wood_small_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.bridge.stone_arch_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.prop.lantern_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.prop.well_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.prop.market_stall_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.prop.grain_basket_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.prop.clay_jar_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.prop.handcart_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.prop.bamboo_fence_segment_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.prop.dock_mooring_post_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
+| `art.validation.environment.prop.talisman_brazier_a` | `validation` | `tmp/test_assets/task_076/resource_catalog.json` |
 
 ### 5.7 第一章六专精战斗 validation 数据
 
@@ -207,10 +210,10 @@
 | 旧调试技能 | `data/skills/*.tres` | `debug`，由战斗切片使用 |
 | 当前 3D 世界场景 | 暂无，等待 TASK_074 新美术资源与场景任务 | `planned`，不代表旧场景仍存在 |
 | 枯蝗祭坛战斗表现 | 暂无，保留战斗数据与规则接口 | `planned`，等待新环境资源 |
-| 环境参考图与资源交接包 | `assets/source/environment/validation/task_075/` | `validation`，只用于 3D 建模和验证场景输入 |
-| 玩家角色图片与模型动作交接 | `assets/source/characters/character.player_avatar/`、`assets/3d/characters/<content_id>/` | `validation`，模型和动作待用户提供并通过导入检查 |
+| 环境参考图与资源交接包 | `tmp/test_assets/task_075/` | `validation`，只用于 3D 建模和验证场景输入 |
+| 玩家角色图片与模型动作交接 | `tmp/test_assets/character.player_avatar/`、`tmp/test_assets/3d/characters/<content_id>/` | `validation`，模型和动作待用户提供并通过导入检查 |
 | 六专精战斗逻辑 | `encounter.chapter01.validation.specializations_5v3` 与 `scripts/battle/` | `validation`，3D 表现层已清空，等待新场景注入 |
-| 骨骼与动作源 | `assets/animation_sources/` | `legacy`/`validation`，仅用于新模型绑定参考，不作为运行时角色模型 |
+| 骨骼与动作源 | `tmp/test_assets/animation_sources/` | `legacy`/`validation`，仅用于新模型绑定参考，不作为运行时角色模型 |
 | 内容文档 | `docs/` 对应单体 Markdown | 设计和背景来源 |
 
 运行时数据不能反向成为未登记设定的来源；如果代码或场景出现新的正式内容 ID，必须先补充文档和数据库登记。

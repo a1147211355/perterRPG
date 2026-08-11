@@ -159,7 +159,7 @@
 			"ok": true,
 			"output_path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game.glb",
 			"report_path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_backend_lod0.json",
-			"source_path": "res://assets/source/environment/validation/task_076/source_glb/building_tea_house_a_validation_01.glb",
+			"source_path": "res://tmp/test_assets/task_076/source_glb/building_tea_house_a_validation_01.glb",
 			"status": "completed",
 			"warnings": []
 		},
@@ -321,7 +321,7 @@
 			"ok": true,
 			"output_path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod1.glb",
 			"report_path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_backend_lod1.json",
-			"source_path": "res://assets/source/environment/validation/task_076/source_glb/building_tea_house_a_validation_01.glb",
+			"source_path": "res://tmp/test_assets/task_076/source_glb/building_tea_house_a_validation_01.glb",
 			"status": "completed",
 			"warnings": []
 		},
@@ -483,7 +483,7 @@
 			"ok": true,
 			"output_path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod2.glb",
 			"report_path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_backend_lod2.json",
-			"source_path": "res://assets/source/environment/validation/task_076/source_glb/building_tea_house_a_validation_01.glb",
+			"source_path": "res://tmp/test_assets/task_076/source_glb/building_tea_house_a_validation_01.glb",
 			"status": "completed",
 			"warnings": []
 		}
@@ -516,7 +516,7 @@
 		"lod2": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod2.glb"
 	},
 	"report_path": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01/optimization_report.json",
-	"source_path": "res://assets/source/environment/validation/task_076/source_glb/building_tea_house_a_validation_01.glb",
+	"source_path": "res://tmp/test_assets/task_076/source_glb/building_tea_house_a_validation_01.glb",
 	"status": "review_required",
 	"texture_semantic_summary": {},
 	"textures": [],

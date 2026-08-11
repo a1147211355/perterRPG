@@ -63,7 +63,7 @@
   - `data/world_editor/asset_processor/visual/TASK_108/xuange_shield_a/shield_mounted_exploration_45deg.png`（左手挂载-探索视角）
   - `data/world_editor/asset_processor/visual/TASK_108/xuange_shield_a/shield_mounted_battle_45deg.png`（左手挂载-战斗视角）
   - 同目录 `visual_acceptance_report.json`（status=`waiting_user_acceptance`）
-- 数值：`Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/` 新 `optimization_report.json`、`asset_metadata.json`（runtime_bounds [0.65, 0.85, 0.16]，`contract_dimensions_applied=true`）、`*_backend_lod{0,1,2}.json`（QEM 模式）
+- 数值：`Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/` 新 `optimization_report.json`、`asset_metadata.json`（runtime_bounds [0.65, 0.85, 0.16]，`contract_dimensions_applied=true`）、`*_backend_lod{0,1,2}.json`（QEM 模式）
 - 门禁：`data/world_editor/asset_processor/last_post_generation_gate.json`（status=passed）
 
 ### 修改文件

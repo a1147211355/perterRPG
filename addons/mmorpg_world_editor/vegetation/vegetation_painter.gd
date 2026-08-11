@@ -166,7 +166,7 @@ func _vector3_from_value(value, fallback: Vector3) -> Vector3:
 	return fallback
 
 func _asset_key_from_path(asset_path: String) -> String:
-	for root_path in ["res://Assets", "res://assets/3d"]:
+	for root_path in ["res://Assets", "res://Assets_RAW/Source_GLB"]:
 		var prefix: String = str(root_path) + "/"
 		if asset_path.begins_with(prefix):
 			return asset_path.trim_prefix(prefix).get_basename()

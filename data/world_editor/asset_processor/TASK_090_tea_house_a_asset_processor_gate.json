@@ -9,7 +9,7 @@
 		"report_path": "res://data/world_editor/asset_processor/TASK_090_tea_house_a_asset_processor_gate.json",
 		"required": true,
 		"schema": "asset_processor_post_glb_gate_v1",
-		"source_root": "res://assets/source/environment/validation/task_076/source_glb",
+		"source_root": "res://tmp/test_assets/task_076/source_glb",
 		"status": "passed"
 	},
 	"processed": [
@@ -113,7 +113,7 @@
 					"ok": true,
 					"output_path": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game.glb",
 					"report_path": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_backend_lod0.json",
-					"source_path": "res://assets/source/environment/validation/task_076/source_glb/building_tea_house_a_validation_01.glb",
+					"source_path": "res://tmp/test_assets/task_076/source_glb/building_tea_house_a_validation_01.glb",
 					"status": "completed",
 					"stdout": "{\"tool\": \"scripts/tools/asset_processor_backend.py\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\assets\\\\source\\\\environment\\\\validation\\\\task_076\\\\source_glb\\\\building_tea_house_a_validation_01.glb\", \"output\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\Assets_Game\\\\_task090_task089_tea_house_a\\\\building_tea_house_a_validation_01\\\\building_tea_house_a_validation_01_game.glb\", \"target_triangles\": 50000, \"max_texture_size\": 4096, \"texture_quality\": 0.95, \"preserve_geometry\": true, \"status\": \"completed\", \"errors\": [], \"warnings\": [], \"record\": {\"input\": \"building_tea_house_a_validation_01.glb\", \"output\": \"building_tea_house_a_validation_01_game.glb\", \"category\": \"building\", \"source_bytes\": 76313264, \"output_bytes\": 66833332, \"source_sha256\": \"5d8aa2d4667d14b2129ffbc8d342e56b743d05fdb692bc2eaa3f8db980c6044f\", \"output_sha256\": \"856f324925de4d062015d96236793762e14eb301c33382bff434fd702686ad69\", \"source_triangles\": 999522, \"output_triangles\": 999522, \"source_vertices\": 633770, \"output_vertices\": 633770, \"target_triangles\": 50000, \"cluster_cell_size\": 0.0, \"geometry_mode\": \"preserved_source_geometry\", \"status\": \"pending_godot_validation\", \"texture_records\": [{\"image_index\": 0, \"name\": \"texture_pbr_20250901_normal\", \"role\": \"normal\", \"source_size\": [4096, 4096], \"output_size\": [4096, 4096], \"source_bytes\": 12238530, \"output_bytes\": 11078715, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 1, \"name\": \"texture_pbr_20250901\", \"role\": \"base_color\", \"source_size\": [4096, 4096], \"output_size\": [4096, 4096], \"source_bytes\": 21888453, \"output_bytes\": 16969428, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 2, \"name\": \"texture_pbr_20250901_metallic-texture_pbr_20250901_roughness\", \"role\": \"roughness\", \"source_size\": [4096, 4096], \"output_size\": [4096, 4096], \"source_bytes\": 9909389, \"output_bytes\": 6508088, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}], \"texture_warnings\": []}, \"source_sha256\": \"5d8aa2d4667d14b2129ffbc8d342e56b743d05fdb692bc2eaa3f8db980c6044f\", \"output_sha256\": \"856f324925de4d062015d96236793762e14eb301c33382bff434fd702686ad69\"}\r\n",
 					"warnings": []
@@ -215,7 +215,7 @@
 					"ok": true,
 					"output_path": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod1.glb",
 					"report_path": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_backend_lod1.json",
-					"source_path": "res://assets/source/environment/validation/task_076/source_glb/building_tea_house_a_validation_01.glb",
+					"source_path": "res://tmp/test_assets/task_076/source_glb/building_tea_house_a_validation_01.glb",
 					"status": "completed",
 					"stdout": "{\"tool\": \"scripts/tools/asset_processor_backend.py\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\assets\\\\source\\\\environment\\\\validation\\\\task_076\\\\source_glb\\\\building_tea_house_a_validation_01.glb\", \"output\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\Assets_Game\\\\_task090_task089_tea_house_a\\\\building_tea_house_a_validation_01\\\\building_tea_house_a_validation_01_lod1.glb\", \"target_triangles\": 25000, \"max_texture_size\": 4096, \"texture_quality\": 0.95, \"preserve_geometry\": true, \"status\": \"completed\", \"errors\": [], \"warnings\": [], \"record\": {\"input\": \"building_tea_house_a_validation_01.glb\", \"output\": \"building_tea_house_a_validation_01_lod1.glb\", \"category\": \"building\", \"source_bytes\": 76313264, \"output_bytes\": 66833332, \"source_sha256\": \"5d8aa2d4667d14b2129ffbc8d342e56b743d05fdb692bc2eaa3f8db980c6044f\", \"output_sha256\": \"856f324925de4d062015d96236793762e14eb301c33382bff434fd702686ad69\", \"source_triangles\": 999522, \"output_triangles\": 999522, \"source_vertices\": 633770, \"output_vertices\": 633770, \"target_triangles\": 25000, \"cluster_cell_size\": 0.0, \"geometry_mode\": \"preserved_source_geometry\", \"status\": \"pending_godot_validation\", \"texture_records\": [{\"image_index\": 0, \"name\": \"texture_pbr_20250901_normal\", \"role\": \"normal\", \"source_size\": [4096, 4096], \"output_size\": [4096, 4096], \"source_bytes\": 12238530, \"output_bytes\": 11078715, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 1, \"name\": \"texture_pbr_20250901\", \"role\": \"base_color\", \"source_size\": [4096, 4096], \"output_size\": [4096, 4096], \"source_bytes\": 21888453, \"output_bytes\": 16969428, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 2, \"name\": \"texture_pbr_20250901_metallic-texture_pbr_20250901_roughness\", \"role\": \"roughness\", \"source_size\": [4096, 4096], \"output_size\": [4096, 4096], \"source_bytes\": 9909389, \"output_bytes\": 6508088, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}], \"texture_warnings\": []}, \"source_sha256\": \"5d8aa2d4667d14b2129ffbc8d342e56b743d05fdb692bc2eaa3f8db980c6044f\", \"output_sha256\": \"856f324925de4d062015d96236793762e14eb301c33382bff434fd702686ad69\"}\r\n",
 					"warnings": []
@@ -317,7 +317,7 @@
 					"ok": true,
 					"output_path": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod2.glb",
 					"report_path": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_backend_lod2.json",
-					"source_path": "res://assets/source/environment/validation/task_076/source_glb/building_tea_house_a_validation_01.glb",
+					"source_path": "res://tmp/test_assets/task_076/source_glb/building_tea_house_a_validation_01.glb",
 					"status": "completed",
 					"stdout": "{\"tool\": \"scripts/tools/asset_processor_backend.py\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\assets\\\\source\\\\environment\\\\validation\\\\task_076\\\\source_glb\\\\building_tea_house_a_validation_01.glb\", \"output\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\Assets_Game\\\\_task090_task089_tea_house_a\\\\building_tea_house_a_validation_01\\\\building_tea_house_a_validation_01_lod2.glb\", \"target_triangles\": 10000, \"max_texture_size\": 4096, \"texture_quality\": 0.95, \"preserve_geometry\": true, \"status\": \"completed\", \"errors\": [], \"warnings\": [], \"record\": {\"input\": \"building_tea_house_a_validation_01.glb\", \"output\": \"building_tea_house_a_validation_01_lod2.glb\", \"category\": \"building\", \"source_bytes\": 76313264, \"output_bytes\": 66833332, \"source_sha256\": \"5d8aa2d4667d14b2129ffbc8d342e56b743d05fdb692bc2eaa3f8db980c6044f\", \"output_sha256\": \"856f324925de4d062015d96236793762e14eb301c33382bff434fd702686ad69\", \"source_triangles\": 999522, \"output_triangles\": 999522, \"source_vertices\": 633770, \"output_vertices\": 633770, \"target_triangles\": 10000, \"cluster_cell_size\": 0.0, \"geometry_mode\": \"preserved_source_geometry\", \"status\": \"pending_godot_validation\", \"texture_records\": [{\"image_index\": 0, \"name\": \"texture_pbr_20250901_normal\", \"role\": \"normal\", \"source_size\": [4096, 4096], \"output_size\": [4096, 4096], \"source_bytes\": 12238530, \"output_bytes\": 11078715, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 1, \"name\": \"texture_pbr_20250901\", \"role\": \"base_color\", \"source_size\": [4096, 4096], \"output_size\": [4096, 4096], \"source_bytes\": 21888453, \"output_bytes\": 16969428, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 2, \"name\": \"texture_pbr_20250901_metallic-texture_pbr_20250901_roughness\", \"role\": \"roughness\", \"source_size\": [4096, 4096], \"output_size\": [4096, 4096], \"source_bytes\": 9909389, \"output_bytes\": 6508088, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}], \"texture_warnings\": []}, \"source_sha256\": \"5d8aa2d4667d14b2129ffbc8d342e56b743d05fdb692bc2eaa3f8db980c6044f\", \"output_sha256\": \"856f324925de4d062015d96236793762e14eb301c33382bff434fd702686ad69\"}\r\n",
 					"warnings": []
@@ -341,7 +341,7 @@
 				"lod2": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod2.glb"
 			},
 			"report_path": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/optimization_report.json",
-			"source_path": "res://assets/source/environment/validation/task_076/source_glb/building_tea_house_a_validation_01.glb",
+			"source_path": "res://tmp/test_assets/task_076/source_glb/building_tea_house_a_validation_01.glb",
 			"status": "completed",
 			"textures": [],
 			"warnings": [
@@ -354,7 +354,7 @@
 			]
 		}
 	],
-	"root": "res://assets/source/environment/validation/task_076/source_glb",
+	"root": "res://tmp/test_assets/task_076/source_glb",
 	"summary": {
 		"asset_count": 1,
 		"blocked": 0,

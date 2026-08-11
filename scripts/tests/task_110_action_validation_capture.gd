@@ -17,10 +17,10 @@ extends SceneTree
 ## Execution lane: DeepSeek under explicit user authorization (2026-08-05).
 ## Visual qualification of the screenshots is deferred to the user / gpt-5.6-luna.
 
-const LOD0_PATH := "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb"
-const INDEX_PATH := "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/action_index.json"
-const TASK131_LIBRARY_PATH := "res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres"
-const TASK131_MANIFEST_PATH := "res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_action_manifest.json"
+const LOD0_PATH := "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb"
+const INDEX_PATH := "res://Assets_Game\character\fixed_outfit_player_a_source/action_index.json"
+const TASK131_LIBRARY_PATH := "res://Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres"
+const TASK131_MANIFEST_PATH := "res://Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_action_manifest.json"
 const VISUAL_ROOT := "res://data/world_editor/asset_processor/visual/TASK_110"
 const OUTPUT_SIZE := Vector2i(1280, 720)
 const CAMERA_FOV_DEG := 35.0

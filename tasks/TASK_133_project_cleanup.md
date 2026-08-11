@@ -37,14 +37,14 @@ visual_required：`false`
 | `Assets_Game/_task084_task076/` | 388M | TASK_084 批量处理归档 | 移出项目至恢复备份 or 删除（用户确认） |
 | `Assets_Game/_task090_task089_tea_house_a/` | 291M | 茶馆 A 返工历史输出 | 移出项目至恢复备份 or 删除（用户确认） |
 | `Assets_Game/_task090_task089/` | 2.5M | 茶馆 B 历史输出 | 移出项目至恢复备份 or 删除（用户确认） |
-| `assets/source/environment/validation/task_090/`（茶馆 B blend/glb/纹理） | 待测 | 曾判定失败、另行处置项 | 移出项目至恢复备份 or 删除（用户确认） |
+| `tmp/test_assets/task_090/`（茶馆 B blend/glb/纹理） | 待测 | 曾判定失败、另行处置项 | 移出项目至恢复备份 or 删除（用户确认） |
 | `assets/source/environment/validation/` 其余（task_076 图片+game_ready_glb+reports、task_094） | ~400M | 历史 validation 源（图片保留，游戏 GLB 被场景引用） | 暂不动 |
 
 ### 三、禁止触碰
 
 - 正式输出 `Assets_Game/TASK_###/`（TASK_094/106/107/108/110/131 等已验收资产）
 - `Assets_RAW/Source_Images|Source_GLB|legacy/`、`Assets_PROCESSING/`、`data/asset_pipeline/`（TASK_132 新布局）
-- `docs/`、`tasks/`、`scripts/`、`addons/`、`scenes/`、`workflow/`（SPAR3D 配置）、`assets/animation_sources/`（38 个动作源）、`third_party/`（许可证存档）
+- `docs/`、`tasks/`、`scripts/`、`addons/`、`scenes/`、`workflow/`（SPAR3D 配置）、`tmp/test_assets/animation_sources/`（38 个动作源）、`third_party/`（许可证存档）
 - `WorldData/`（运行数据）、`project.godot`、`PROJECT_STATUS.md`、`AGENTS.md`、`AI_GAME_STUDIO_MANAGER.md`（仅控制面板登记由 main_write 更新）
 
 ## 【允许修改】
@@ -108,7 +108,7 @@ visual_required：false
   - `godot_task084.log`、`archive/.gdignore`（唯一 git 跟踪项，`git rm` 执行，可从 git 恢复）
 - **回归验证**：Godot 4.7.1 headless `pipeline_smoke` — `models=11 lods=3 collision=true failures=0`，退出码 0。注意：smoke 测试自带 `output_root=Assets_Game/_processor_validation`，已再生该目录（8.9M，可再生成，如需瘦身可再次删除）。
 - **git 状态**：本次仅 `D  archive/.gdignore`（清单内项）；工作树其余 `D` 项为本会话前既有状态，与本任务无关。
-- **剩余待确认**：`assets/source/environment/validation/task_090/`（2.2M source_glb，文档列为待确认项，默认保留）；`backup/` 1.1G 待用户确认无回归后物理删除。
+- **剩余待确认**：`tmp/test_assets/task_090/`（2.2M source_glb，文档列为待确认项，默认保留）；`backup/` 1.1G 待用户确认无回归后物理删除。
 - **未触碰**：`Assets_Game/TASK_###/` 正式输出、`Assets_RAW/Source_*`、`Assets_PROCESSING/`、`data/asset_pipeline/`、`docs/tasks/scripts/addons/scenes/workflow/third_party/WorldData/` 及权威文档。
 
 ### 释放空间统计
@@ -127,11 +127,11 @@ visual_required：false
 - **清理确认**：`backup/` 已不存在（1.1G 物理删除）；`tmp/`、待确认项、`godot_task084.log`、`archive/.gdignore` 均已按清单处置。
 - **正式资产无损**：`Assets_Game/TASK_110/`、`TASK_131/` 抽查存在；`Assets_RAW/Source_GLB/` 11 个、`data/asset_pipeline/contracts/TASK_105~110` 新布局完好。
 - **体积效果**：项目约 4GB → 2.2GB（约 1.78G 退出工作树）。
-- **剩余项**：`assets/source/environment/validation/task_090/`（2.2M）按默认保留，后续如需另行处置。
+- **剩余项**：`tmp/test_assets/task_090/`（2.2M）按默认保留，后续如需另行处置。
 - 审核结论：**`pass`**，TASK_133 标记 `completed`。
 
 ## 完成记录
 
 - 2026-08-05：用户确认清理结果（`可以`）→ `backup/`（1.1G）物理删除；`.gitignore` 的 `backup/` 条目移除；`PROJECT_STATUS.md` 控制面板标记 `TASK_133` 为 `completed`，`main_write` 已释放。
 - 存证报告保留：`tasks/TASK_133_cleanup_manifest.txt`（677 文件 SHA-256 + 大小 + 路径，可追溯）。
-- 剩余项：`assets/source/environment/validation/task_090/`（2.2M source_glb）按默认保留，未删除；如后续需要可另行处置。
+- 剩余项：`tmp/test_assets/task_090/`（2.2M source_glb）按默认保留，未删除；如后续需要可另行处置。

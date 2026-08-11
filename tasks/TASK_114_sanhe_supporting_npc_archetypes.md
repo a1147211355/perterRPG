@@ -33,3 +33,9 @@
 - 本任务正文中的 `Assets_RAW/TASK_###/` 混合目录路径是迁移前历史记录，保留用于追溯，机器不得继续依赖旧路径。
 - TASK_132 已执行统一源资产目录迁移（SHA-256 前后一致）：源图片 → `Assets_RAW/Source_Images/`，未修改源 GLB → `Assets_RAW/Source_GLB/`（canonical 同 basename `TASK_###_<content_slug>.<ext>`），PBR 材质贴图 → `Assets_PROCESSING/Textures/`，可变加工副本 → `Assets_PROCESSING/GLB/TASK_###/<content_slug>/`，合同 → `data/asset_pipeline/contracts/TASK_###/`，HANDOFF/README → `data/asset_pipeline/handoffs/TASK_###/`。
 - 新源资产一律按上述统一目录投放，禁止再创建混合 `Assets_RAW/TASK_###/` 目录；完整 old→new 映射见 `data/asset_pipeline/manifests/task132_source_asset_migration_manifest.json`。
+
+## 前置文档与视觉准备登记（2026-08-06）
+
+- 3 个支援 NPC 单体文档已创建并登记（`docs/characters/npc.chapter01.sanhe_market.{merchant_a,guard_a,refugee_a}.md`，内容 ID + 资源 ID 已入 CONTENT_INDEX / GAME_CONTENT_DATABASE）。
+- T-Pose 参考图已生成归档（`Assets_RAW/Source_Images/TASK_114_{merchant_a,guard_a,refugee_a}_tpose_reference.png`，WOW 风格化写实、掌心朝下、角色贴合、vision 核验通过）。
+- 用户按参考图生成 GLB 投放 `Assets_RAW/Source_GLB/`（`TASK_114_{merchant,guard,refugee}_a.glb`，动作 idle/walk/talk/gesture/hit/down）。

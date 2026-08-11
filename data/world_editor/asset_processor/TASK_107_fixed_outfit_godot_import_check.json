@@ -5,8 +5,8 @@
   "status": "completed",
   "godot_version": "4.7.1",
   "rendering_driver": "opengl3",
-  "imported_scene": "res://Assets_Game/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.tscn",
-  "lod0_glb": "res://Assets_Game/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
+  "imported_scene": "res://Assets_Game\character\art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.tscn",
+  "lod0_glb": "res://Assets_Game\character\art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
   "skeleton_count": 1,
   "animation_count": 21,
   "action_resolution": {
@@ -23,7 +23,7 @@
     "status": "verified",
     "mode": "character_capsule_single_runtime_collision",
     "shape": "CapsuleShape3D",
-    "wrapper": "res://Assets_Game/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.tscn"
+    "wrapper": "res://Assets_Game\character\art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.tscn"
   },
   "visual_evidence": [
     "res://data/world_editor/asset_processor/visual/TASK_107/fixed_outfit_player_a/lod0_exploration_45deg.png",

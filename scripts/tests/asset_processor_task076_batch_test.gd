@@ -1,9 +1,9 @@
 extends SceneTree
 
 const PIPELINE_SCRIPT := preload("res://addons/mmorpg_world_editor/asset_processor/asset_processor_pipeline.gd")
-const SOURCE_ROOT := "res://assets/source/environment/validation/task_076/source_glb"
+const SOURCE_ROOT := "res://tmp/test_assets/task_076/source_glb"
 const OUTPUT_ROOT := "res://Assets_Game/_task084_task076"
-const REPORT_PATH := "res://assets/source/environment/validation/task_076/reports/conversion/TASK_084_asset_processor_batch.json"
+const REPORT_PATH := "res://tmp/test_assets/task_076/reports/conversion/TASK_084_asset_processor_batch.json"
 
 func _init() -> void:
 	var pipeline: RefCounted = PIPELINE_SCRIPT.new()

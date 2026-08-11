@@ -86,7 +86,7 @@
     "脚底接地和靴口边界是否清楚？"
   ],
   "asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
-  "expected_output_dir": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/boots/",
+  "expected_output_dir": "res://Assets_Game\character\art.validation.chapter01.shared_armor_set_a/boots/",
   "source_read_only": true,
   "variants_allowed": false,
   "model_generation_by_codex": false,

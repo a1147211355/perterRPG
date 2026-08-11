@@ -72,7 +72,10 @@ def read_glb(path: pathlib.Path) -> SourceGlb:
         size, chunk_type = struct.unpack_from("<II", raw, cursor)
         cursor += 8
         chunk = raw[cursor : cursor + size]
+        # GLB chunks are padded to 4-byte boundaries; skip the padding so the
+        # next chunk header is read at the correct offset.
         cursor += size
+        cursor = (cursor + 3) & ~3
         if chunk_type == JSON_CHUNK:
             document = json.loads(chunk.rstrip(b" \t\r\n\x00").decode("utf-8"))
         elif chunk_type == BIN_CHUNK:

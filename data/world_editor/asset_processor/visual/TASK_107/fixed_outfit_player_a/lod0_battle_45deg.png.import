@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cirsgr0jek5q8"
-path="res://.godot/imported/lod0_battle_45deg.png-a090711306043070257c0a08a5f1e07a.ctex"
+path="res://.godot/imported/lod0_battle_45deg.png-14289a5f78b6f88ce8a54db5ff03869a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tmp/task107_godot_runner/data/world_editor/asset_processor/visual/TASK_107/fixed_outfit_player_a/lod0_battle_45deg.png"
-dest_files=["res://.godot/imported/lod0_battle_45deg.png-a090711306043070257c0a08a5f1e07a.ctex"]
+source_file="res://data/world_editor/asset_processor/visual/TASK_107/fixed_outfit_player_a/lod0_battle_45deg.png"
+dest_files=["res://.godot/imported/lod0_battle_45deg.png-14289a5f78b6f88ce8a54db5ff03869a.ctex"]
 
 [params]
 

@@ -40,6 +40,24 @@
 - 战斗敌方画面左侧、玩家画面右侧，双方分散并使用纵深错位；不把视觉纵深当作前后排规则。
 - 统一世界单位和资源锚点由技术美术与场景任务维护，具体场景按地图/副本文档登记。
 
+### 三之三、玩家移动 Metrics（2026-08-06 新增，对照 level-design）
+
+地图几何尺寸必须以玩家移动能力为基准推导（先测角色再定几何），禁止凭观感摆放台阶/沟壑/桥面：
+
+| Metric | 值（首轮锁定） | 来源 |
+|---|---|---|
+| 行走速度 | 4.8 m/s | `player_controller.gd` `move_speed` |
+| 跑步速度 | 8.0 m/s | `player_controller.gd` `run_speed` |
+| 跳跃初速 | 7.0 m/s（峰值高约 1.4m） | `player_controller.gd` `jump_velocity` |
+| 点地移动到达距离 | 0.45 m | `player_controller.gd` `click_move_arrival_distance` |
+| 安全沟壑宽 | ≤ 跳跃距离 × 0.7 | level-design 原则（舒适可过） |
+| 硬性沟壑宽 | ≤ 跳跃距离 × 0.95 | 仅用于可选奖励路径 |
+| 台阶/路缘高 | ≤ 0.5 × 跳跃峰值高 | 普通可行走面不需跳跃 |
+| 桥面坡度 | 参照 TASK_017 桥面坡道（实际可走） | 已验证 |
+
+- 上述值变更必须同步更新本文档与生成器参数，禁止只改代码。
+- 地图/关卡几何（三河集、枯蝗荒原、祭坛）在 blockout 阶段按此表推导尺寸；生成器产生的道路宽、建筑间距、桥面坡度不得超出玩家可达范围。
+
 ### 三之一、光照与渲染基线（2026-08-06 新增，对照 Godot 3D 标准）
 
 场景必须建立统一光照基线，避免各场景渲染不一致（黑场景/过曝/阴影错乱）导致美术资产观感漂移：
@@ -130,7 +148,7 @@
 
 - 每次生成后用视觉 skill 核验：T-Pose 双臂水平/掌心朝下、比例真实、画风达标、无文字、无特效、服装/脸差异化。
 - 不达标即重生成（多轮迭代是常态：本批 10 人经历 3-6 轮/人）；vision 额度（qwen3.8-max token-plan）耗尽时（429）由用户人工确认或等窗口重置。
-- 参考图统一存 `Assets_RAW/Source_Images/`（canonical 命名 `TASK_###_<slug>_tpose_reference.png`），旧版清理（删除前哈希存证）。
+- 参考图统一存 `Assets_RAW/Source_Images/<category>/`（canonical 命名 `TASK_###_<slug>_tpose_reference.png`，`<category>` 为 `character`/`env`），定稿不再迭代后移入 `<category>_done/`；旧版清理（删除前哈希存证）。
 
 ## 五、地图与副本表现
 

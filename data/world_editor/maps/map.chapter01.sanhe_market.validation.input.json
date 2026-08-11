@@ -4,7 +4,7 @@
   "status": "validation",
   "chapter": "chapter01.withered_locust_year",
   "scene_mode": "layered_runtime_validation",
-  "asset_root": "res://assets/source/environment/validation/task_076/game_ready_glb/",
+  "asset_root": "res://tmp/test_assets/task_076/game_ready_glb/",
   "generator": {
     "map_type": "Chinese Village",
     "map_size_m": 160.0,

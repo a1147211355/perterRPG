@@ -3,8 +3,8 @@ extends SceneTree
 ## TASK_108 shield evidence capture only. It does not register a runtime
 ## weapon, modify either source GLB, or start another task.
 
-const SHIELD_LOD0_PATH := "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/TASK_108_xuange_shield_a_game.glb"
-const PLAYER_WRAPPER_PATH := "res://Assets_Game/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.tscn"
+const SHIELD_LOD0_PATH := "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/TASK_108_xuange_shield_a_game.glb"
+const PLAYER_WRAPPER_PATH := "res://Assets_Game\character\art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.tscn"
 const OUTPUT_ROOT := "res://data/world_editor/asset_processor/visual/TASK_108/xuange_shield_a"
 const OUTPUT_SIZE := Vector2i(1280, 720)
 const CAMERA_FOV_DEG := 35.0

@@ -1,0 +1,74 @@
+{
+  "contract_schema": "mmorpg_asset_request_environment_v1",
+  "contract_version": 1,
+  "contract_status": "in_progress",
+  "task_id": "TASK_ENV",
+  "asset_id": "art.validation.environment.plaza_vezg",
+  "display_name": "plaza_vezg",
+  "semantic_category": "environment/terrain_cliff",
+  "material_class": "natural_stone",
+  "non_metal": true,
+  "metallic_policy": "forced_zero",
+  "roughness_range": [
+    0.65,
+    0.9
+  ],
+  "specular_range": [
+    0.25,
+    0.5
+  ],
+  "processing_profile": "terrain_cliff",
+  "source_glb_path": "res://Assets_RAW/Source_GLB/env/plaza_vezg.glb",
+  "source_glb_filename": "plaza_vezg.glb",
+  "reference_image_path": "res://Assets_RAW/Source_Images/env/plaza_gbzx.png",
+  "source_dimensions_m": [
+    0.850138992071152,
+    0.131928995251656,
+    0.850097000598907
+  ],
+  "target_dimensions_m": [
+    1.7,
+    0.264,
+    1.7
+  ],
+  "collision_profile": "mesh",
+  "lod_triangles": {
+    "lod0": 50000,
+    "lod1": 25000,
+    "lod2": 10000
+  },
+  "lod_simplification_method": "blender_decimate_collapse_qem",
+  "texture_budget": {
+    "max_size": 2048,
+    "format": "PNG_or_WebP_compatible_PBR",
+    "maps": [
+      "base_color",
+      "normal",
+      "metallic_roughness"
+    ]
+  },
+  "texture_semantics": [
+    "base_color",
+    "normal",
+    "metallic_roughness"
+  ],
+  "acceptance_camera_profile": {
+    "projection": "perspective",
+    "horizontal_heading_degrees": 45,
+    "downward_pitch_degrees": 35,
+    "fov_degrees": 35
+  },
+  "acceptance_questions": [
+    "实际尺寸/比例符合 target_dimensions_m 并在参考图与模型之间一致",
+    "接地正确（ground_offset_m 贴地，无悬浮/穿模）",
+    "LOD0/LOD1/LOD2 三角面预算符合合同且远中近景视觉可接受",
+    "材质贴图语义正确（非金属强制零金属度，粗糙度/高光范围合法）",
+    "碰撞形状符合 profile 且不影响可行走面",
+    "固定 45° 斜俯视镜头下完整入画、无破面/黑点/漂浮碎片"
+  ],
+  "asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
+  "expected_output_dir": "res://Assets_Game/env/art.validation.environment.plaza_vezg/",
+  "source_read_only": true,
+  "variants_allowed": false,
+  "model_generation_by_codex": false
+}

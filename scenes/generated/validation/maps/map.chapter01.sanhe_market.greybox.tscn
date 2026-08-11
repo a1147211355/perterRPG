@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="ground"]
+size = Vector3(160.0, 1, 160.0)
+
+[sub_resource type="BoxMesh" id="zone_0"]
+size = Vector3(28, 4, 28)
+
+[sub_resource type="BoxMesh" id="zone_1"]
+size = Vector3(28, 4, 28)
+
+[sub_resource type="BoxMesh" id="zone_2"]
+size = Vector3(28, 4, 28)
+
+[sub_resource type="BoxMesh" id="zone_3"]
+size = Vector3(28, 4, 28)
+
+[sub_resource type="BoxMesh" id="zone_4"]
+size = Vector3(28, 4, 28)
+
+[sub_resource type="BoxMesh" id="zone_5"]
+size = Vector3(28, 4, 28)
+
+[node name="SanheMarketGreybox" type="Node3D"]
+metadata/greybox_source_design = "sanhe_market_level_design_v1"
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.0, -0.5, 80.0)
+mesh = SubResource("ground")
+
+[node name="Zone_spawn_safe" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.7, 2, 26.7)
+mesh = SubResource("zone_0")
+groups = ["spawn_safe"]
+
+[node name="Zone_market_square" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.0, 2, 26.7)
+mesh = SubResource("zone_1")
+groups = ["market_square"]
+
+[node name="Zone_granary_quarter" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.3, 2, 26.7)
+mesh = SubResource("zone_2")
+groups = ["granary_quarter"]
+
+[node name="Zone_dock_ferry" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.7, 2, 80.0)
+mesh = SubResource("zone_3")
+groups = ["dock_ferry"]
+
+[node name="Zone_inn_quarter" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.0, 2, 80.0)
+mesh = SubResource("zone_4")
+groups = ["inn_quarter"]
+
+[node name="Zone_envoys_quarter" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.3, 2, 80.0)
+mesh = SubResource("zone_5")
+groups = ["envoys_quarter"]
+
+[node name="Landmark_landmark_medical_tent" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.0, 4, 26.7)
+groups = ["landmark.medical_tent"]
+
+[node name="Landmark_landmark_market_stalls" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.0, 4, 26.7)
+groups = ["landmark.market_stalls"]
+
+[node name="Landmark_landmark_granary" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.3, 4, 26.7)
+groups = ["landmark.granary"]
+
+[node name="Landmark_landmark_ferry_dock" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.7, 4, 80.0)
+groups = ["landmark.ferry_dock"]
+
+[node name="Landmark_landmark_inn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.0, 4, 80.0)
+groups = ["landmark.inn"]
+
+[node name="Landmark_landmark_envoy_cao" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.3, 4, 80.0)
+groups = ["landmark.envoy_cao"]
+
+[node name="Landmark_landmark_envoy_liu" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.3, 4, 80.0)
+groups = ["landmark.envoy_liu"]
+
+[node name="Landmark_landmark_envoy_sun" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.3, 4, 80.0)
+groups = ["landmark.envoy_sun"]
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.0, 0, 20.0)
+
+[node name="Exit_exit_he_luo" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.3, 1, 26.7)
+groups = ["exit.he_luo"]
+
+[node name="Exit_exit_ba_shu" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.0, 1, 80.0)
+groups = ["exit.ba_shu"]
+
+[node name="Exit_exit_wu_hui" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.7, 1, 80.0)
+groups = ["exit.wu_hui"]
+
+[node name="ExplorationCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98.0, 42, 62.0)
+rotation_degrees = Vector3(-37, 45, 0)
+fov = 35.0
+current = true

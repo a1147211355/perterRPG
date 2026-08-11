@@ -8,7 +8,7 @@ const RAW_ROOT := "res://Assets_RAW"
 const GAME_ROOT := "res://Assets_Game"
 const REPORT_ROOT := "res://data/world_editor/asset_processor"
 const SCAN_DATABASE_PATH := REPORT_ROOT + "/asset_scan_database.json"
-const PIPELINE_VERSION := "1.4.0"
+const PIPELINE_VERSION := "1.6.0"
 
 const MODEL_EXTENSIONS := ["glb", "gltf", "fbx"]
 const TEXTURE_EXTENSIONS := ["png", "jpg", "jpeg", "tga", "webp"]

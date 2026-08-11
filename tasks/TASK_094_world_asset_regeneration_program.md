@@ -160,7 +160,7 @@
 - 新增 `data/world_editor/asset_generation_plan.json`
 - `docs/DEVELOPMENT_PLAN.md` 中仅增加本计划入口和顺序
 - `PROJECT_STATUS.md` 顶部控制面板和本任务记录
-- `assets/source/environment/validation/task_094/`
+- `tmp/test_assets/task_094/`
 - 本任务单个悬崖母版的独立 `Assets_Game`、报告、验证场景和截图目录
 - 复用现有 Asset Processor 所需的最小配置；发现公共处理器缺陷时先报告，不得顺带重构
 
@@ -179,7 +179,7 @@
 2. 记录分支、工作区状态和既有修改；在控制面板登记 TASK_094 为唯一 `in_progress` 任务和自己的写入身份。
 3. 审计现有 22 个环境验证资产、Catalog ID、WorldData 引用和 Generator 分类。只读，不清理。
 4. 创建 `docs/WORLD_ASSET_REGENERATION_PLAN.md` 和 `data/world_editor/asset_generation_plan.json`；至少包含稳定 ID、类型、系统/模型边界、源面数目标、LOD 预算、尺寸、Zone、变体数量、依赖、状态和旧资产替代关系。
-5. 验证首张参考图：`res://assets/source/environment/validation/task_094/references/terrain_cliff_straight_a_validation_01.png`。不得修改其主体设计；若不满足单体建模规则，停止并报告。
+5. 验证首张参考图：`res://tmp/test_assets/task_094/references/terrain_cliff_straight_a_validation_01.png`。不得修改其主体设计；若不满足单体建模规则，停止并报告。
 6. 创建用户投放目录和简明 README。用户模型建议文件名：`terrain_cliff_straight_a_validation_01.glb`。
 7. 若用户尚未放入 GLB：任务交付到“等待用户提供模型”，不得伪造模型或自动开始下一批。
 8. 若 GLB 已存在：扫描真实面数/三角形/材质/贴图；执行 Asset Processor；生成 LOD、碰撞、metadata、门禁报告和独立 Godot 验证场景。
@@ -241,7 +241,7 @@
 ## 【2026-08-03 合同返工记录】
 
 - 用户指出首轮悬崖视觉验收失败：源/旧 GameReady GLB 保留越界 `KHR_materials_specular.specularColorFactor=[2,2,2]`，未声明 `metallicFactor=0`，MR 通道报告不完整，并错误使用 `prop` Profile 导致 LOD0 约 6,300 triangles；本记录不再把首轮结果视为通过。
-- 已建立生成前 per-asset 合同：`assets/source/environment/validation/task_094/contracts/terrain_cliff_straight_a/asset_request.json`。合同是 `asset_generation_plan.json` 对应条目的执行副本，稳定 `asset_id` 为 `art.validation.environment.terrain.cliff_straight_a`，登记 `environment/terrain/cliff`、`natural_stone`、`forced_zero`、`terrain_cliff`、`5万`、`50k/20k/8k`、`8m × 4m × 2.5m`、左右可拼接/顶部连接地形/底面闭合和固定斜俯视镜头。
+- 已建立生成前 per-asset 合同：`tmp/test_assets/task_094/contracts/terrain_cliff_straight_a/asset_request.json`。合同是 `asset_generation_plan.json` 对应条目的执行副本，稳定 `asset_id` 为 `art.validation.environment.terrain.cliff_straight_a`，登记 `environment/terrain/cliff`、`natural_stone`、`forced_zero`、`terrain_cliff`、`5万`、`50k/20k/8k`、`8m × 4m × 2.5m`、左右可拼接/顶部连接地形/底面闭合和固定斜俯视镜头。
 - Asset Processor 现在要求读取合同；缺失合同、asset_id/源路径/计划条目不匹配、材质语义冲突或 Profile 未注册时直接 `blocked`。自动分类只保留为 `category_suggestion`，不能覆盖合同。
 - 非金属材质门禁已修复：输出 glTF 强制 `metallicFactor=0`、`roughnessFactor=1`，将 `KHR_materials_specular` 限制为 `specularFactor=0.35`、`specularColorFactor=[0.5,0.5,0.5]`；MR 绑定按 glTF texture/source 识别并报告 `G=Roughness`、`B=Metallic`，非金属资产将 G 限制到 0.65～0.9、B 归零，原异常保留为 `review_required`。
 - `terrain_cliff` LOD 使用合同目标，当前实际为源 50,000 → LOD0 50,000（保留源几何）/ LOD1 19,999 / LOD2 8,000 triangles；不再用 `prop` 的 6,300 级压缩。源 GLB 仍只读且 SHA-256 未变，Game Asset 输出独立重生成。

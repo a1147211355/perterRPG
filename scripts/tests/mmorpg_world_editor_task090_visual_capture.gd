@@ -7,7 +7,7 @@ extends SceneTree
 ## existing TASK_089 entry scene and its actual LOD switcher.
 
 const ENTRY_SCENE_PATH := "res://scenes/generated/validation/runtime/task_089_single_chunk_runtime.tscn"
-const SOURCE_GLB_PATH := "res://assets/source/environment/validation/task_076/source_glb/building_tea_house_a_validation_01.glb"
+const SOURCE_GLB_PATH := "res://tmp/test_assets/task_076/source_glb/building_tea_house_a_validation_01.glb"
 const LOD0_GLB_PATH := "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game.glb"
 const LOD1_GLB_PATH := "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod1.glb"
 const LOD2_GLB_PATH := "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_lod2.glb"

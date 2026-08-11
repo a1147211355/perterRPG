@@ -5,9 +5,9 @@ extends SceneTree
 
 const OUTPUT_ROOT := "res://data/world_editor/asset_processor/TASK_107/cloth_top_binding"
 const LOD_PATHS := [
-	"res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_validation/cloth_top_bound_source_game.glb",
-	"res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_validation/cloth_top_bound_source_lod1.glb",
-	"res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_validation/cloth_top_bound_source_lod2.glb",
+	"res://Assets_Game\character\art.validation.chapter01.shared_armor_set_a/cloth_top/binding_validation/cloth_top_bound_source_game.glb",
+	"res://Assets_Game\character\art.validation.chapter01.shared_armor_set_a/cloth_top/binding_validation/cloth_top_bound_source_lod1.glb",
+	"res://Assets_Game\character\art.validation.chapter01.shared_armor_set_a/cloth_top/binding_validation/cloth_top_bound_source_lod2.glb",
 ]
 
 var failed := false

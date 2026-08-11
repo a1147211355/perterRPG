@@ -144,7 +144,7 @@ AI 团队负责：
 ## 3.4 程序开发工程师 Godot Developer
 
 
-默认模型路由：不需要视觉判断的程序、数据、架构、后台工具和自动测试任务交给 `DeepSeek`；**3D 模型生成（2026-08-05 最终确认：用户直接文生3D，但姿态约束弱须以 T-Pose 参考图辅助）由开发 AI 交付 3D 生成提示词 + `imagegen` 生成的建模友好 T-Pose 参考图（存 `Assets_RAW/Source_Images/`），用户按"参考图 + 提示词"生成 GLB 放入 `Assets_RAW/Source_GLB/`**；仍需图片作为最终产物的视觉生成类（概念图、UI 视觉、VFX 贴图等非建模输入用途）拆出视觉 TASK 交给 `gpt-5.6-luna / max`；视觉判读类（截图判读、视觉QA、接地/构图/挂点判断、视觉证据审查）可由 `DeepSeek` 通过视觉 skill（识图端点 qwen3.8-max）执行。OpenCode、Qoder等名称只表示执行界面，不替代模型登记。
+默认模型路由：不需要视觉判断的程序、数据、架构、后台工具和自动测试任务交给 `DeepSeek`；**3D 模型生成（2026-08-05 最终确认：用户直接文生3D，但姿态约束弱须以 T-Pose 参考图辅助）由开发 AI 交付 3D 生成提示词 + `imagegen` 生成的建模友好 T-Pose 参考图（存 `Assets_RAW/Source_Images/<category>/`，定稿后移入 `<category>_done/`），用户按"参考图 + 提示词"生成 GLB 放入 `Assets_RAW/Source_GLB/<category>/`**；仍需图片作为最终产物的视觉生成类（概念图、UI 视觉、VFX 贴图等非建模输入用途）拆出视觉 TASK 交给 `gpt-5.6-luna / max`；视觉判读类（截图判读、视觉QA、接地/构图/挂点判断、视觉证据审查）可由 `DeepSeek` 通过视觉 skill（识图端点 qwen3.8-max）执行。OpenCode、Qoder等名称只表示执行界面，不替代模型登记。
 
 
 负责：
@@ -432,7 +432,7 @@ Codex 是项目日常执行层的最终质量门禁。未经 Codex 验收，开�
 
 交图时必须同时写明稳定 `asset_id`、合同路径、Hunyuan 面数档、`GLB + PBR` 输出、文件名和源目录，并提醒用户旋转检查背面、脚底、手脚、破洞、黑点、漂浮碎片和异常融合。用户只负责根据参考图生成/选择模型、旋转检查和把未编辑的源 GLB 放入指定目录，不编辑 GLB、骨骼、动作、LOD、碰撞、JSON 或 Godot 节点；AI 负责只读预检、Asset Processor、Godot 导入、规格报告和固定斜俯视证据。
 
-当前 TASK_107 的正式交图记录为：参考图 `Assets_RAW/Source_Images/TASK_107_fixed_outfit_player_a.png`；合同 `data/asset_pipeline/contracts/TASK_107/art.validation.chapter01.fixed_outfit_player_a/asset_request.json`；用户文件 `TASK_107_fixed_outfit_player_a.glb`；源目录 `Assets_RAW/Source_GLB/`；Hunyuan `5万`、`GLB + PBR`。未完成图像交接前，不得把任务推进到“等待用户放入 GLB”之外的状态；未完成处理器、Godot 和视觉门禁前，不得登记为正式运行时资源。
+当前 TASK_107 的正式交图记录为：参考图 `Assets_RAW\Source_Images\character\fixed_outfit_player_a_bm38.png`；合同 `data/asset_pipeline/contracts/TASK_107/art.validation.chapter01.fixed_outfit_player_a/asset_request.json`；用户文件 `TASK_107_fixed_outfit_player_a.glb`；源目录 `Assets_RAW/Source_GLB/character/`；Hunyuan `5万`、`GLB + PBR`。未完成图像交接前，不得把任务推进到“等待用户放入 GLB”之外的状态；未完成处理器、Godot 和视觉门禁前，不得登记为正式运行时资源。
 
 当一个任务包含多件独立武器或道具且用户要求集中投放时，允许使用任务级统一 `source_glb/` 目录；每个 GLB 必须以稳定 `asset_id` 对应的唯一文件名区分，合同分别登记源文件名和参考图路径。不得为了形式上的分件目录要求用户重复创建文件夹，也不得因此合并不同资产的合同或处理范围。
 
@@ -463,7 +463,7 @@ Codex 是项目日常执行层的最终质量门禁。未经 Codex 验收，开�
 
 为便于用户直接找到图片和原始模型，源资产改为按文件类型集中管理：
 
-- `Assets_RAW/Source_Images/` 只保存源图片；`Assets_RAW/Source_GLB/` 只保存未修改的源 `.glb`。
+- `Assets_RAW/Source_Images/<category>/` 只保存源图片（按类别分 `character`/`env`，定稿后移入 `<category>_done/`）；`Assets_RAW/Source_GLB/<category>/` 只保存未修改的源 `.glb`（按类别分 `character`/`ENV`）。
 - canonical 图片和 GLB 使用相同 basename：`TASK_<三位序号>_<content_slug>`。文件夹负责表达类型，文件名负责表达任务与内容。
 - 同一资产确需多图时可以增加 `_front`、`_back`、`_material` 或 `_legacy_v1`，但合同必须明确哪一张是正式 Image-to-3D 输入。
 - 合同、交接说明、manifest、检查报告、Godot `.import`、LOD和处理结果不得混入两个源目录；metadata统一放到 `data/asset_pipeline/`。
@@ -475,7 +475,7 @@ Codex 是项目日常执行层的最终质量门禁。未经 Codex 验收，开�
 
 ```text
 生成 GLB
-→ 图片放入 Assets_RAW/Source_Images，GLB放入 Assets_RAW/Source_GLB（同basename、源文件只读）
+→ 图片放入 Assets_RAW/Source_Images/<category>，GLB放入 Assets_RAW/Source_GLB/<category>（同basename、源文件只读）
 → 执行 scripts/tools/asset_processor_batch_runner.gd
 → 输出 Assets_Game 或 task_id/game_ready_glb
 → 检查 metadata/report、LOD、碰撞、贴图和规格统计
@@ -532,7 +532,7 @@ Codex 是项目日常执行层的最终质量门禁。未经 Codex 验收，开�
 
 ### 开发 AI 视觉路由
 
-- 3D 模型生成通道（2026-08-05 最终确认）：**用户直接文生3D，但文生3D 对姿态约束弱，须以 T-Pose 参考图辅助**。开发 AI 交付：① 可执行 3D 生成提示词（≤150 字，单主体名词精确禁组合词，含稳定 `asset_id`、模型规格/姿态/风格、面数档如 `5万`、输出 `GLB + PBR`、文件名 `TASK_###_<content_slug>.glb`、投放目录 `Assets_RAW/Source_GLB/`）；② 用 `imagegen` skill 生成建模友好 T-Pose 参考图（标准 T-Pose、简洁无特效、无突兀饰牌、纯色背景）存入 `Assets_RAW/Source_Images/TASK_###_<slug>_tpose_reference.png`。用户按"参考图 + 提示词"生成 GLB 放入 `Assets_RAW/Source_GLB/`，输出须核对 T-Pose，不符重新生成。
+- 3D 模型生成通道（2026-08-05 最终确认）：**用户直接文生3D，但文生3D 对姿态约束弱，须以 T-Pose 参考图辅助**。开发 AI 交付：① 可执行 3D 生成提示词（≤150 字，单主体名词精确禁组合词，含稳定 `asset_id`、模型规格/姿态/风格、面数档如 `5万`、输出 `GLB + PBR`、文件名 `TASK_###_<content_slug>.glb`、投放目录 `Assets_RAW/Source_GLB/<category>/`）；② 用 `imagegen` skill 生成建模友好 T-Pose 参考图（标准 T-Pose、简洁无特效、无突兀饰牌、纯色背景）存入 `Assets_RAW/Source_Images/<category>/TASK_###_<slug>_tpose_reference.png`（`<category>` 为 `character`/`env`）。用户按"参考图 + 提示词"生成 GLB 放入 `Assets_RAW/Source_GLB/<category>/`，输出须核对 T-Pose，不符重新生成。参考图定稿不再迭代后移入 `Assets_RAW/Source_Images/<category>_done/`。
 - 图片生成能力（2026-08-05 已接入并实测通过）：`imagegen` skill 调用千问 AI 平台 token-plan 多模态生成端点（模型 `wan2.7-image-pro`，sk-sp key 与 vision 共用）。概念图、UI 视觉、VFX 贴图、海报等图片产物任务，开发 AI 可直接调用 `imagegen` skill 生成；复杂视觉生成或提示词规划仍可指定 `gpt-5.6-luna / max`。
 - 视觉判读类任务（截图判读、视觉QA、接地/构图/动作轮廓/挂点判断、场景镜头检查、视觉证据审查等只需“看图判断”的工作），DeepSeek 已接入视觉 skill（识图端点 qwen3.8-max），可由 DeepSeek 执行；任务登记须注明判读方式与使用的 skill，截图等证据仍按项目规范提交。
 - 非视觉任务统一指定给 `DeepSeek`：包括纯代码、数据、架构、文档、后台工具、无界面测试、日志/性能数据分析，以及无需看图即可完整验收的工作。

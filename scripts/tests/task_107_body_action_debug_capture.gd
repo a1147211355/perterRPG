@@ -1,6 +1,6 @@
 extends SceneTree
 
-const BODY_PATH := "res://Assets_Game/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source/human_body_base_source_game.glb"
+const BODY_PATH := "res://Assets_Game\character\art.validation.chapter01.human_body_base/human_body_base_source/human_body_base_source_game.glb"
 const MODEL_SCALE := Vector3(0.667849, 1.480772, 1.657873)
 const OUTPUT_ROOT := "res://data/world_editor/asset_processor/visual/TASK_107/body_action_debug"
 const OUTPUT_SIZE := Vector2i(960, 540)

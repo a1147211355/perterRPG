@@ -50,6 +50,8 @@ static func load_and_validate(contract_path: String, source_path: String = "", p
 		return _validate_equipment_weapon_contract(contract_path, source_path, contract, result)
 	if str(contract.get("contract_schema", "")).begins_with("mmorpg_asset_request_equipment_cloth_v1"):
 		return _validate_equipment_cloth_contract(contract_path, source_path, contract, result)
+	if str(contract.get("contract_schema", "")).begins_with("mmorpg_asset_request_environment_v1"):
+		return _validate_environment_contract(contract_path, source_path, contract, result)
 	for field_name in REQUIRED_FIELDS:
 		if not contract.has(field_name):
 			result["errors"].append(_issue("ASSET_REQUEST_REQUIRED_FIELD_MISSING", contract_path, "missing contract field: %s" % field_name))
@@ -782,6 +784,76 @@ static func _source_skin_joints(source_glb_path: String) -> Array[String]:
 			if joint_index >= 0 and joint_index < nodes.size() and nodes[joint_index] is Dictionary:
 				joints.append(str(nodes[joint_index].get("name", "")))
 	return joints
+
+static func _validate_environment_contract(contract_path: String, source_path: String, contract: Dictionary, result: Dictionary) -> Dictionary:
+	## TASK_ENV environment assets (terrain/vegetation/structure/prop) follow the
+	## ASSET_DIRECTORY_STANDARD layout: source GLB in Assets_RAW/Source_GLB/env/,
+	## processor output in Assets_Game/env/<asset_id>/. The legacy TASK_094
+	## generation plan is not consulted for these assets.
+	var required_fields := [
+		"task_id", "asset_id", "display_name", "semantic_category", "material_class",
+		"non_metal", "metallic_policy", "roughness_range", "specular_range",
+		"processing_profile", "source_glb_path", "source_glb_filename",
+		"reference_image_path", "source_dimensions_m", "target_dimensions_m",
+		"collision_profile", "lod_triangles", "lod_simplification_method",
+		"texture_budget", "texture_semantics", "acceptance_camera_profile",
+		"acceptance_questions", "asset_processor", "expected_output_dir",
+		"source_read_only", "variants_allowed", "model_generation_by_codex",
+	]
+	for field_name in required_fields:
+		if not contract.has(field_name):
+			result["errors"].append(_issue("ENVIRONMENT_REQUIRED_FIELD_MISSING", contract_path, "missing environment contract field: %s" % field_name))
+	var task_id := str(contract.get("task_id", "")).strip_edges()
+	var asset_id := str(contract.get("asset_id", "")).strip_edges()
+	var profile_name := str(contract.get("processing_profile", "")).strip_edges().to_lower()
+	var contract_source := _normalize_path(str(contract.get("source_glb_path", "")))
+	var source_filename := str(contract.get("source_glb_filename", "")).strip_edges()
+	if not task_id.begins_with("TASK_ENV"):
+		result["errors"].append(_issue("ENVIRONMENT_TASK_INVALID", contract_path, "environment contract task_id must begin with TASK_ENV"))
+	if asset_id.is_empty() or asset_id.contains("/") or asset_id.contains("\\"):
+		result["errors"].append(_issue("ENVIRONMENT_ASSET_ID_INVALID", contract_path, "environment asset_id must be a single-segment stable id"))
+	if not contract_source.contains("/source_glb/env/") or contract_source.get_file() == "":
+		result["errors"].append(_issue("ENVIRONMENT_SOURCE_DIR_INVALID", contract_path, "environment source GLB must live under Assets_RAW/Source_GLB/env/"))
+	if source_filename.is_empty() or source_filename.to_lower() != contract_source.get_file():
+		result["errors"].append(_issue("ENVIRONMENT_SOURCE_FILENAME_INVALID", contract_path, "source_glb_filename must match source_glb_path"))
+	if not source_path.is_empty() and contract_source != _normalize_path(source_path):
+		result["errors"].append(_issue("ENVIRONMENT_SOURCE_PATH_MISMATCH", contract_path, "contract source_glb_path does not match imported GLB"))
+	if not contract_source.is_empty() and not FileAccess.file_exists(ProjectSettings.globalize_path(contract_source)):
+		result["errors"].append(_issue("ENVIRONMENT_SOURCE_MISSING", contract_source, "environment source_glb_path does not exist"))
+	var reference_path := _normalize_path(str(contract.get("reference_image_path", "")))
+	if not reference_path.is_empty() and not FileAccess.file_exists(ProjectSettings.globalize_path(reference_path)):
+		result["errors"].append(_issue("ENVIRONMENT_REFERENCE_MISSING", reference_path, "environment reference_image_path does not exist"))
+	if not CONFIG_SCRIPT.has_exact_profile(profile_name) or profile_name not in ["terrain_cliff", "building", "tree", "prop"]:
+		result["errors"].append(_issue("ENVIRONMENT_PROFILE_INVALID", contract_path, "environment contract must use a registered terrain_cliff/building/tree/prop profile"))
+	var lod_values: Dictionary = contract.get("lod_triangles", {}) if contract.get("lod_triangles", {}) is Dictionary else {}
+	var lod0 := int(lod_values.get("lod0", 0))
+	var lod1 := int(lod_values.get("lod1", 0))
+	var lod2 := int(lod_values.get("lod2", 0))
+	var profile_max := int(CONFIG_SCRIPT.profile_for(profile_name).get("max_triangles", 0)) if CONFIG_SCRIPT.has_exact_profile(profile_name) else 0
+	if lod0 <= lod1 or lod1 <= lod2 or lod2 <= 0 or lod0 > profile_max:
+		result["errors"].append(_issue("ENVIRONMENT_LOD_POLICY_INVALID", contract_path, "environment LOD must be ordered and stay within the registered profile budget"))
+	var expected_output := _normalize_path(str(contract.get("expected_output_dir", "")))
+	if not expected_output.begins_with("res://assets_game/env/") or expected_output == "res://assets_game/env/":
+		result["errors"].append(_issue("ENVIRONMENT_OUTPUT_DIR_INVALID", contract_path, "expected_output_dir must be Assets_Game/env/<asset_id>/"))
+	if not bool(contract.get("source_read_only", false)) or bool(contract.get("variants_allowed", true)) or bool(contract.get("model_generation_by_codex", true)):
+		result["errors"].append(_issue("ENVIRONMENT_SOURCE_POLICY_INVALID", contract_path, "environment source must remain read-only, no variants, no Codex model generation"))
+	var acceptance_questions: Array = contract.get("acceptance_questions", []) if contract.get("acceptance_questions", []) is Array else []
+	if acceptance_questions.is_empty() or str(contract.get("asset_processor", "")).strip_edges() != "res://scripts/tools/asset_processor_batch_runner.gd":
+		result["errors"].append(_issue("ENVIRONMENT_GATE_FIELDS_INVALID", contract_path, "environment acceptance questions and Asset Processor runner are required"))
+	if not result["errors"].is_empty():
+		return result
+	result["ok"] = true
+	result["status"] = "valid"
+	result["asset_id"] = asset_id
+	result["processing_profile"] = profile_name
+	result["material_policy"] = {
+		"material_class": str(contract.get("material_class", "natural_stone")),
+		"non_metal": true,
+		"metallic_policy": "forced_zero",
+		"roughness_range": contract.get("roughness_range", [0.65, 0.9]),
+		"specular_range": contract.get("specular_range", [0.25, 0.5]),
+	}
+	return result
 
 static func _normalize_path(path: String) -> String:
 	return path.replace("\\", "/").strip_edges().trim_suffix("/").to_lower()

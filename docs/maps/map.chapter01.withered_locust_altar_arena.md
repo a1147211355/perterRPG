@@ -44,7 +44,7 @@
 
 - 空间参考图：`art.validation.environment.map.chapter01.withered_locust_altar_arena.overview_01`。
 - 参考图只用于祭坛战斗空间、石柱、火盆、符箓节点和固定镜头可读性验证，不代表正式副本场景完成。
-- 归档入口：[`assets/source/environment/validation/task_075/`](../../assets/source/environment/validation/task_075/)。
+- 归档入口：[`tmp/test_assets/task_075/`](../../tmp/test_assets/task_075/)。
 
 ## 来源文档
 

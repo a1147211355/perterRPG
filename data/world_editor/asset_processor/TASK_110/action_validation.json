@@ -186,8 +186,8 @@
 			"run"
 		]
 	},
-	"index_path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/action_index.json",
-	"lod0_path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
+	"index_path": "res://Assets_Game\character\fixed_outfit_player_a_source/action_index.json",
+	"lod0_path": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
 	"mount_following": {
 		"hand.l": {
 			"max_world_move_m": 0.686,
@@ -237,8 +237,8 @@
 			0.014868788421154
 		],
 		"rotation_and_child_bone_tracks": "preserved_bit_for_bit",
-		"runtime_library": "res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres",
-		"runtime_library_manifest": "res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_action_manifest.json",
+		"runtime_library": "res://Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres",
+		"runtime_library_manifest": "res://Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_action_manifest.json",
 		"source_glb_unchanged": true,
 		"source_root_bone": "root.x"
 	},
@@ -297,8 +297,8 @@
 		"worst_normalized_sample": "",
 		"worst_sample": "skill@55%"
 	},
-	"runtime_library": "res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres",
-	"runtime_library_manifest": "res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_action_manifest.json",
+	"runtime_library": "res://Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres",
+	"runtime_library_manifest": "res://Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_action_manifest.json",
 	"schema": "task_110_action_validation_v1",
 	"screenshots": [
 		"res://data/world_editor/asset_processor/visual/TASK_110/exploration_idle_45deg.png",

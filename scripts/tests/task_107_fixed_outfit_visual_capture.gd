@@ -4,7 +4,7 @@ extends SceneTree
 ## This is a validation/evidence script only: it does not register a runtime
 ## character, edit the source GLB, or start any later task.
 
-const LOD0_PATH := "res://Assets_Game/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb"
+const LOD0_PATH := "res://Assets_Game\character\art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb"
 const OUTPUT_ROOT := "res://data/world_editor/asset_processor/visual/TASK_107/fixed_outfit_player_a"
 const OUTPUT_SIZE := Vector2i(1280, 720)
 const CAMERA_FOV_DEG := 35.0

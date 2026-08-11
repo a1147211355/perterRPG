@@ -2,7 +2,7 @@
 extends VBoxContainer
 
 const GENERATOR_VERSION := "0.1.0"
-const DEFAULT_ASSET_ROOT := "res://assets/3d"
+const DEFAULT_ASSET_ROOT := "res://Assets_RAW/Source_GLB"
 const DEFAULT_DRAFT_PATH := "res://scenes/generated/validation/scene_generator_draft.tscn"
 const DEFAULT_FINAL_PATH := "res://scenes/generated/final/scene_generator_final.tscn"
 const DEFAULT_TARGET_SCENE := "res://scenes/3d/expanded_starting_village.tscn"
@@ -114,7 +114,7 @@ func _build_ui() -> void:
 
 func _build_assets_tab(parent: VBoxContainer) -> void:
 	var hint := Label.new()
-	hint.text = "扫描 assets/3d 下的 GLB；类别和尺寸可在清单基础上校正。"
+	hint.text = "扫描 Assets_RAW/Source_GLB 下的 GLB；类别和尺寸可在清单基础上校正。"
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	parent.add_child(hint)
 
@@ -699,17 +699,19 @@ func _calculate_bounds(root: Node) -> AABB:
 	var mesh_nodes: Array[Node] = []
 	if root is MeshInstance3D:
 		mesh_nodes.append(root)
-	mesh_nodes.append_array(root.find_children("*", "MeshInstance3D", true, false))
 	else:
-		mesh_nodes = root.find_children("*", "MeshInstance3D", true, false)
+		mesh_nodes.assign(root.find_children("*", "MeshInstance3D", true, false))
 	for node in mesh_nodes:
 		var mesh_instance := node as MeshInstance3D
 		if mesh_instance == null or mesh_instance.mesh == null:
 			continue
 		var local_bounds := mesh_instance.mesh.get_aabb()
-		var transform := root.get_global_transform().affine_inverse() * mesh_instance.global_transform
+		var root3d := root as Node3D
+		if root3d == null:
+			continue
+		var transform: Transform3D = root3d.get_global_transform().affine_inverse() * mesh_instance.global_transform
 		for corner in _aabb_corners(local_bounds):
-			var point := transform * corner
+			var point: Vector3 = transform * corner
 			if not has_bounds:
 				result = AABB(point, Vector3.ZERO)
 				has_bounds = true

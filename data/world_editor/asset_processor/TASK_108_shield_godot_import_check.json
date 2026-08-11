@@ -6,20 +6,20 @@
   "godot_version": "4.7.1",
   "rendering_driver": "opengl3",
   "source_glb": "res://Assets_RAW/TASK_108/source_glb/xuange_shield_a_source.glb",
-  "game_asset_dir": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/",
+  "game_asset_dir": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/",
   "imported_outputs": [
     {
-      "glb": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_game.glb",
+      "glb": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_game.glb",
       "packed_scene": "res://.godot/imported/xuange_shield_a_source_game.glb-5bc6f1df12bb930f34e53628e1a339ef.scn",
       "status": "resolved_and_loaded_by_windowed_capture"
     },
     {
-      "glb": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod1.glb",
+      "glb": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod1.glb",
       "packed_scene": "res://.godot/imported/xuange_shield_a_source_lod1.glb-e58f8d94b04b5bfaea43240bf1933086.scn",
       "status": "resolved"
     },
     {
-      "glb": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod2.glb",
+      "glb": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/xuange_shield_a_source_lod2.glb",
       "packed_scene": "res://.godot/imported/xuange_shield_a_source_lod2.glb-6e04f06afb901001d1f20a082a3a7f7d.scn",
       "status": "resolved"
     }

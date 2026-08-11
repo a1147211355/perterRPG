@@ -23,7 +23,7 @@
 - 参考图：`res://Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/references/shared_armor_set_a_outfit_concept_reference.png`
 - 新源目录：`res://Assets_RAW/TASK_107/art.validation.chapter01.fixed_outfit_player_a/`
 - 用户源文件：`fixed_outfit_player_a_source.glb`
-- Game Asset 输出：`res://Assets_Game/TASK_107/art.validation.chapter01.fixed_outfit_player_a/`
+- Game Asset 输出：`res://Assets_Game\character\art.validation.chapter01.fixed_outfit_player_a/`
 
 旧参考图现在正式改作完整固定服装人物的 Image-to-3D 输入。路径中的历史名称不改变其新合同语义；不得再次把它解释为需要拆分的护甲。
 

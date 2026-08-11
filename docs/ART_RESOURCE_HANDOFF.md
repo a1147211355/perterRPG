@@ -13,14 +13,17 @@
 TASK_132迁移完成后，所有新资产使用以下唯一入口：
 
 ```text
-Assets_RAW/Source_Images/TASK_###_<content_slug>.<image_ext>
-Assets_RAW/Source_GLB/TASK_###_<content_slug>.glb
+Assets_RAW/Source_Images/<category>/TASK_###_<content_slug>.<image_ext>
+Assets_RAW/Source_Images/<category>_done/TASK_###_<content_slug>.<image_ext>
+Assets_RAW/Source_GLB/<category>/TASK_###_<content_slug>.glb
 Assets_PROCESSING/GLB/TASK_###/<content_slug>/
-Assets_Game/TASK_###/<asset_id>/
+Assets_Game/<category>/<asset_id>/（规范见 ASSET_DIRECTORY_STANDARD.md）
 data/asset_pipeline/contracts/TASK_###/
 data/asset_pipeline/handoffs/TASK_###/
 data/asset_pipeline/manifests/
 ```
+
+`Source_Images/` 与 `Source_GLB/` 按资产类别分子目录（`character`/`prop`/`env`，小写）；命名 `<role>_<id>`，规范见 ASSET_DIRECTORY_STANDARD.md。
 
 图片和GLB的canonical basename必须一致，例如 `TASK_109_talisman_book_a.png` / `TASK_109_talisman_book_a.glb`。两个 `Assets_RAW` 源目录只保存源媒体文件；合同、交接、`.import`、报告、LOD和加工副本都不得放入。任何会修改模型的步骤必须先复制到 `Assets_PROCESSING`，源GLB保持哈希不变；GameReady结果继续进入 `Assets_Game`。
 
@@ -87,11 +90,11 @@ data/world_editor/
 
 当前首批归档目录为：
 
-- assets/source/environment/validation/task_075/
-- assets/source/environment/validation/task_076/：第一章大地图总览与单图单资产环境参考图，详见 TASK_076 catalog。
-- assets/source/characters/character.player_avatar/
+- tmp/test_assets/task_075/
+- tmp/test_assets/task_076/：第一章大地图总览与单图单资产环境参考图，详见 TASK_076 catalog。
+- tmp/test_assets/character.player_avatar/
 
-`assets/3d/` 是用户完成 3D 转换后供 Godot 导入的运行时资源目录；TASK_074 清理完成后，不能继续引用被清理的旧资源路径。
+`tmp/test_assets/3d/` 是用户完成 3D 转换后供 Godot 导入的运行时资源目录；TASK_074 清理完成后，不能继续引用被清理的旧资源路径。
 
 ## 三、资源生命周期
 
@@ -103,7 +106,7 @@ data/world_editor/
 → 扫描源面数、三角形、贴图、骨骼、动作、UV 和拓扑
 → 创建不可覆盖的 GameReady 转换副本
 → 按资源类别降面、贴图处理并生成 LOD
-→ 放入 assets/3d/<category>/<content_id>/
+→ 放入 tmp/test_assets/3d/<category>/<content_id>/
 → Asset Import Pipeline 扫描和分析
 → 角色动作绑定/环境资产分类
 → 生成独立 validation 场景
@@ -152,7 +155,7 @@ TASK_075 以前生成的多物体地形板和道具板保留为历史风格参�
 
 ### 4.3.1 Hunyuan3D / Image-to-3D 交接规则
 
-> **2026-08-05 用户修订（最终版）：3D 生成 = 直接文生3D + T-Pose 参考图辅助。** 用户直接文生3D（无图生3D 参考图环节），但文生3D 对姿态约束弱（实测生成模型常非 T-Pose），须以 T-Pose 参考图辅助。开发 AI 交付：① 可执行 3D 生成提示词（≤150 字，单主体名词精确禁组合词如"刀盾"，含稳定 `asset_id`、模型规格/姿态/风格、面数档、输出 `GLB + PBR`、文件名 `TASK_###_<content_slug>.glb`、投放目录 `Assets_RAW/Source_GLB/`）；② 用 `imagegen` skill 生成建模友好 T-Pose 参考图（标准 T-Pose、简洁无特效、无突兀饰牌、纯色背景）存入 `Assets_RAW/Source_Images/TASK_###_<slug>_tpose_reference.png`。用户按"参考图 + 提示词"生成 GLB 放入 `Assets_RAW/Source_GLB/`，输出须核对 T-Pose，不符重新生成。以下段落为图生3D 时代的历史规则，保留用于追溯已验收任务（如 TASK_107）；新任务以本节修订为准。
+> **2026-08-05 用户修订（最终版）：3D 生成 = 直接文生3D + T-Pose 参考图辅助。** 用户直接文生3D（无图生3D 参考图环节），但文生3D 对姿态约束弱（实测生成模型常非 T-Pose），须以 T-Pose 参考图辅助。开发 AI 交付：① 可执行 3D 生成提示词（≤150 字，单主体名词精确禁组合词如"刀盾"，含稳定 `asset_id`、模型规格/姿态/风格、面数档、输出 `GLB + PBR`、文件名 `TASK_###_<content_slug>.glb`、投放目录 `Assets_RAW/Source_GLB/<category>/`）；② 用 `imagegen` skill 生成建模友好 T-Pose 参考图（标准 T-Pose、简洁无特效、无突兀饰牌、纯色背景）存入 `Assets_RAW/Source_Images/<category>/TASK_###_<slug>_tpose_reference.png`（`<category>` 为 `character`/`env`，定稿后移入 `<category>_done/`）。用户按"参考图 + 提示词"生成 GLB 放入 `Assets_RAW/Source_GLB/<category>/`，输出须核对 T-Pose，不符重新生成。以下段落为图生3D 时代的历史规则，保留用于追溯已验收任务（如 TASK_107）；新任务以本节修订为准。
 
 当参考图用于在线 Image-to-3D 时，AI 必须在出图前选择生产路线：
 
@@ -171,11 +174,13 @@ TASK_075 以前生成的多物体地形板和道具板保留为历史风格参�
 TASK_132迁移完成后，用户统一把文件放入：
 
 ```text
-Assets_RAW/Source_Images/TASK_###_<content_slug>.png
-Assets_RAW/Source_Images/TASK_###_<content_slug>_settings.png
-Assets_RAW/Source_GLB/TASK_###_<content_slug>.glb
+Assets_RAW/Source_Images/<category>/TASK_###_<content_slug>.png
+Assets_RAW/Source_Images/<category>/TASK_###_<content_slug>_settings.png
+Assets_RAW/Source_GLB/<category>/TASK_###_<content_slug>.glb
 data/asset_pipeline/contracts/TASK_###/<asset_id>/asset_request.json
 ```
+
+`<category>` 按资产类别取 `character` 或 `env`（GLB 侧环境类别目录名为 `ENV`）。图片定稿后移入 `Assets_RAW/Source_Images/<category>_done/`。
 
 设置截图推荐保存但不强制。用户不负责手工降面、LOD、碰撞、JSON、贴图重绑或 Godot 节点；AI/开发工具负责扫描并生成后续报告。参考图、设置图和GLB通过相同basename配对，并由manifest中的稳定asset_id确认。
 
@@ -194,7 +199,7 @@ assets/source/environment/validation/<task_id>/
 
 source_1m_glb 只保存用户提供的约 1M 面高质量源 GLB；实际面数必须以扫描报告为准。当前工作区的 22 个用户源 GLB 实际位于 source_glb，因此按实际路径登记，不强制搬移。后续优化得到的 <asset_slug>_game_ready.glb、<asset_slug>_lod1.glb 和 <asset_slug>_lod2.glb 放入 game_ready_glb，同目录保存但不得覆盖源文件。
 
-同目录 game_ready_glb 是 validation 交付副本，不等于正式运行时资源。通过 Godot 导入、目标 Camera Profile、接地、碰撞、遮挡和性能检查，并得到用户确认后，才可以复制或登记到 assets/3d/environment/。
+同目录 game_ready_glb 是 validation 交付副本，不等于正式运行时资源。通过 Godot 导入、目标 Camera Profile、接地、碰撞、遮挡和性能检查，并得到用户确认后，才可以复制或登记到 tmp/test_assets/3d/environment/。
 
 ### 4.5 树木与流水专项边界（TASK_078）
 
@@ -216,7 +221,7 @@ source_1m_glb 只保存用户提供的约 1M 面高质量源 GLB；实际面数�
 - 碰撞统一登记于 `asset_metadata.json` 的 collision 字段（类型、形状数、面数）；缺失或超预算标 `review_required`。
 - 地形/植被散布用 MultiMesh + 单树干碰撞代理，不逐实例建碰撞（性能约束）。
 
-TASK_082 已按此边界生成 21 个结构化 validation 输出：4 种树木变体和 3 种流水变体各提供 LOD0/LOD1/LOD2。树木输出包含树干/主枝与叶簇模块；流水输出包含河床、岸缘、水面和泡沫模块，弯道与瀑布分别保留专用变体。输出位于 `assets/source/environment/validation/task_076/game_ready_glb/`，转换统计见 `reports/conversion/TASK_082_tree_water_structured_conversion.json`，在 Godot 目标探索 Camera Profile 前端验收完成前保持 `review_required`。
+TASK_082 已按此边界生成 21 个结构化 validation 输出：4 种树木变体和 3 种流水变体各提供 LOD0/LOD1/LOD2。树木输出包含树干/主枝与叶簇模块；流水输出包含河床、岸缘、水面和泡沫模块，弯道与瀑布分别保留专用变体。输出位于 `tmp/test_assets/task_076/game_ready_glb/`，转换统计见 `reports/conversion/TASK_082_tree_water_structured_conversion.json`，在 Godot 目标探索 Camera Profile 前端验收完成前保持 `review_required`。
 
 ### 4.2 环境 manifest 最低字段
 
@@ -225,8 +230,8 @@ TASK_082 已按此边界生成 21 个结构化 validation 输出：4 种树木�
   "format_version": 1,
   "asset_id": "art.validation.environment.kit.terrain_01",
   "status": "validation",
-  "source_image": "res://assets/source/environment/validation/task_075/environment_modular_terrain_kit_validation_01.png",
-  "runtime_root": "res://assets/3d/environment/<content_id>/",
+  "source_image": "res://tmp/test_assets/task_075/environment_modular_terrain_kit_validation_01.png",
+  "runtime_root": "res://tmp/test_assets/3d/environment/<content_id>/",
   "expected_parts": ["terrain", "edge", "water", "structure", "prop"],
   "camera": "fixed_45_degree_oblique",
   "scene_output": "res://scenes/generated/validation/catalogs/<catalog_id>.tscn"
@@ -245,7 +250,7 @@ TASK_082 已按此边界生成 21 个结构化 validation 输出：4 种树木�
 
 - 稳定 ID：`character.player_avatar`
 - 权威描述：[docs/characters/character.player_avatar.md](characters/character.player_avatar.md)
-- 资源包：[assets/source/characters/character.player_avatar/](../assets/source/characters/character.player_avatar/)
+- 资源包：[tmp/test_assets/character.player_avatar/](../tmp/test_assets/character.player_avatar/)
 - 当前状态：`validation`
 
 ### 5.2 模型与动作目录
@@ -253,7 +258,7 @@ TASK_082 已按此边界生成 21 个结构化 validation 输出：4 种树木�
 用户准备好模型后，优先放入：
 
 ```text
-assets/3d/characters/character.player_avatar/
+tmp/test_assets/3d/characters/character.player_avatar/
 ├─ character_player_avatar.glb
 ├─ animations/
 │  ├─ idle.glb 或包含 idle 的动作资源
@@ -267,7 +272,7 @@ assets/3d/characters/character.player_avatar/
 └─ asset_manifest.json
 ```
 
-高模源若需要进入项目归档，优先放在 `assets/source/characters/<content_id>/models/high/` 或 `assets/source/high_poly/<asset_id>/`；经过批量优化后，只有 GameReady GLB、LOD、manifest、mesh report 和 export index 进入 `assets/3d/` 运行时资源目录。
+高模源若需要进入项目归档，优先放在 `assets/source/characters/<content_id>/models/high/` 或 `assets/source/high_poly/<asset_id>/`；经过批量优化后，只有 GameReady GLB、LOD、manifest、mesh report 和 export index 进入 `tmp/test_assets/3d/` 运行时资源目录。
 
 推荐使用 GLB/glTF 作为 Godot 运行时交接格式。FBX、Blend 和其他源工程可以保留在资源包的 `models/`/`animations/`，但不应未经转换直接被运行时自动实例化。
 
@@ -275,9 +280,9 @@ assets/3d/characters/character.player_avatar/
 
 第一版玩家、重要角色和普通 NPC 均使用 `outfit_strategy=merged_fixed_outfit` 的完整穿衣人物。用户只提供完整、空手、标准 T-Pose 的人物 GLB；不提供裸体模型，不拆服装，也不处理身体显隐或服装权重。武器/法器保持独立挂点资产，非武器装备只改变数据和数值，不改变人物网格。
 
-Image-to-3D 交接顺序固定为“AI 先交单体建模图，用户再生成模型”。AI 必须提供并登记正面、完整无遮挡、标准 T-Pose、空手、简洁背景的参考图，同时写明 `asset_id`、Hunyuan 面数档、`GLB + PBR`、文件名和源目录。用户只负责生成/选择模型、旋转检查并放入源目录；不得编辑 GLB、骨骼、动作、LOD、碰撞、JSON 或 Godot 节点。当前 TASK_107 的参考图为 `Assets_RAW/Source_Images/TASK_107_fixed_outfit_player_a.png`，合同为 `data/asset_pipeline/contracts/TASK_107/art.validation.chapter01.fixed_outfit_player_a/asset_request.json`，用户文件为 `TASK_107_fixed_outfit_player_a.glb`，放入 `Assets_RAW/Source_GLB/`，使用 Hunyuan `5万`。
+Image-to-3D 交接顺序固定为“AI 先交单体建模图，用户再生成模型”。AI 必须提供并登记正面、完整无遮挡、标准 T-Pose、空手、简洁背景的参考图，同时写明 `asset_id`、Hunyuan 面数档、`GLB + PBR`、文件名和源目录。用户只负责生成/选择模型、旋转检查并放入源目录；不得编辑 GLB、骨骼、动作、LOD、碰撞、JSON 或 Godot 节点。当前 TASK_107 的参考图为 `Assets_RAW\Source_Images\character\fixed_outfit_player_a_bm38.png`，合同为 `data/asset_pipeline/contracts/TASK_107/art.validation.chapter01.fixed_outfit_player_a/asset_request.json`，用户文件为 `TASK_107_fixed_outfit_player_a.glb`，放入 `Assets_RAW/Source_GLB/character/`，使用 Hunyuan `5万`。
 
-若同一任务包含多件独立武器/道具，用户把所有源GLB放在统一 `Assets_RAW/Source_GLB/`；合同仍按稳定ID一件一份，并通过 `TASK_###_<content_slug>` 唯一basename追踪。AI不得要求用户为每个部件创建GLB文件夹，也不得把多件资产合并为一份合同或一次处理。
+若同一任务包含多件独立武器/道具，用户把所有源GLB放在统一 `Assets_RAW/Source_GLB/<category>/`；合同仍按稳定ID一件一份，并通过 `TASK_###_<content_slug>` 唯一basename追踪。AI不得要求用户为每个部件创建GLB文件夹，也不得把多件资产合并为一份合同或一次处理。
 
 第一版运行时结构：
 
@@ -414,7 +419,7 @@ CharacterValidationRoot
 
 ## 4.6 Asset Processor 原始资产与 Game Asset 分层
 
-AI生成的源图片进入 `res://Assets_RAW/Source_Images/`，用户或工具交付的未修改GLB进入 `res://Assets_RAW/Source_GLB/`。Asset Processor需要可变处理时先复制到 `res://Assets_PROCESSING/GLB/TASK_###/<content_slug>/`，再输出到 `res://Assets_Game/TASK_###/<asset_id>/`。Raw目录只读；Game Asset目录保存优化模型、LOD、碰撞、`asset_metadata.json`和`optimization_report.json`。
+AI生成的源图片进入 `res://Assets_RAW/Source_Images/<category>/`（定稿后移入 `<category>_done/`），用户或工具交付的未修改GLB进入 `res://Assets_RAW/Source_GLB/<category>/`。Asset Processor需要可变处理时先复制到 `res://Assets_PROCESSING/GLB/TASK_###/<content_slug>/`，再输出到 `res://Assets_Game/<category>/<asset_id>/（规范见 ASSET_DIRECTORY_STANDARD.md）`。Raw目录只读；Game Asset目录保存优化模型、LOD、碰撞、`asset_metadata.json`和`optimization_report.json`。
 
 资产交付至少要能回答：源文件多大、源/目标三角形和顶点多少、材质/贴图多少、最大贴图尺寸、模型尺寸和缩放建议、LOD 是否生成、碰撞是否生成，以及源文件是否保持不变。输出默认是 `validation`，经过 Godot 导入和固定 45 度镜头验收后才可登记为正式运行时资源。
 
@@ -424,15 +429,15 @@ AI生成的源图片进入 `res://Assets_RAW/Source_Images/`，用户或工具�
 
 ```text
 生成/导出 GLB
-→ 图片保存到 res://Assets_RAW/Source_Images/，GLB保存到 res://Assets_RAW/Source_GLB/
+→ 图片保存到 res://Assets_RAW/Source_Images/<category>/，GLB保存到 res://Assets_RAW/Source_GLB/<category>/
 → 执行 res://scripts/tools/asset_processor_batch_runner.gd
 → 如需可变加工先复制到 res://Assets_PROCESSING/GLB/TASK_###/<content_slug>/
-→ 输出到 res://Assets_Game/TASK_###/<asset_id>/
+→ 输出到 res://Assets_Game/<category>/<asset_id>/（规范见 ASSET_DIRECTORY_STANDARD.md）
 → 保存门禁报告、asset_metadata.json 和 optimization_report.json
 → Godot 导入、比例/接地/碰撞/遮挡/性能验证
 ```
 
-后处理命令和报告路径必须写入对应 `tasks/TASK_*.md`。报告不完整、源文件被修改、LOD/碰撞/贴图处理失败或后端不支持时，资产/门禁状态保持 `validation`、`review_required` 或 `blocked`，任务则按 `PROJECT_EXECUTION_STANDARD.md` 保持 `in_progress`、进入 `waiting_user_acceptance` 或明确暂停；不得把未经 Asset Processor 处理的源 GLB 直接复制到 `assets/3d/` 或正式场景。
+后处理命令和报告路径必须写入对应 `tasks/TASK_*.md`。报告不完整、源文件被修改、LOD/碰撞/贴图处理失败或后端不支持时，资产/门禁状态保持 `validation`、`review_required` 或 `blocked`，任务则按 `PROJECT_EXECUTION_STANDARD.md` 保持 `in_progress`、进入 `waiting_user_acceptance` 或明确暂停；不得把未经 Asset Processor 处理的源 GLB 直接复制到 `tmp/test_assets/3d/` 或正式场景。
 
 ### 4.6.2 贴图格式、压缩与 Godot 导入规则
 
@@ -477,3 +482,11 @@ Asset Processor 的 `asset_metadata.json` 或 `optimization_report.json` 至少�
 - 导入设置：Base Color/ORM 启用 `VRAM Compressed` + mipmap；Normal 用法线专用压缩；禁用 `Fix Alpha Border` 以外的自动修正除非验证需要。
 
 贴图门禁至少检查：Base Color 色彩和手绘细节、Normal 凹凸方向、Roughness 高光范围、Metallic 非金属区域是否为零、透明边缘以及固定斜俯视远近景 mipmap 稳定性。贴图文件变小不能单独作为验收通过证据。
+
+**环境资产模块化与低细节规则（2026-08-06 用户实测补充）**：环境资产参考图必须**模块化、低细节建模友好**，否则文生3D 无法转出可用模型：
+
+- **道路/河岸/地面**：用**单块土块模块**（规整方形边界、可无缝拼接），禁止整片道路/河岸/地面图（整片无法转 3D 且不模块化）。水面不建模块（Shader 运行时生成），河岸/河床只做地形结构块。
+- **树/草/灌木**：**低面数但结构清晰**——树冠由多个**独立叶簇块**组成（每块单独球状/椭圆叶簇，块间有明显间隔可见分枝，由主枝分叉支撑；叶簇块大小不一、高低错落更自然），禁止逐片树叶，**也禁止一整团无结构**；草/灌木为几簇独立简单块面；枯树为分叉枝干+少量枯叶簇。
+- **土地块不得抽象**：单块土块表面必须有可辨识的简单纹理特征（车辙浅痕/土色层次/草皮边缘/石板缝/夯土层痕），低多边形可建模但不可空旷无物。
+- 参考图提示词模板：`3D游戏模块化地形块/植被参考图：单块/单株，规整边界可拼接（地形），表面可辨识简单纹理，树冠为独立叶簇块（非整团非逐片叶），低多边形可建模，写实PBR材质，浅灰纯色背景，均匀平光，单块居中，无文字`。
+- 转 3D 后树叶仍用透明十字片+贴图或叶簇低模；地面/道路由模块块拼接生成（对照 TASK_095 Terrain 与 TASK_099 道路）。

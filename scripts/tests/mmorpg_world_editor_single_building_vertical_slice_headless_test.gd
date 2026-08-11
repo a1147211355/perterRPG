@@ -1,3 +1,4 @@
+# PAUSED（2026-08-06）：本测试 fixture 为茶馆资产（_task090_task089_tea_house_a），已被 TASK_133 清理删除；TASK_086 垂直切片回归待茶馆或等效单建筑资产重建后恢复。当前不运行不删除，保留恢复路径。
 extends SceneTree
 
 ## TASK_086 vertical-slice regression test.

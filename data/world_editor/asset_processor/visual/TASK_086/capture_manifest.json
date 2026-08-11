@@ -74,13 +74,13 @@
 	"source_glb_material_inspection": [
 		{
 			"albedo_color": "(1.0, 1.0, 1.0, 1.0)",
-			"albedo_texture": "res://assets/source/environment/validation/task_076/legacy_retired/task084_source_texture_exports/building_tea_house_a_validation_01_texture_pbr_20250901.png",
+			"albedo_texture": "res://tmp/test_assets/task_076/legacy_retired/task084_source_texture_exports/building_tea_house_a_validation_01_texture_pbr_20250901.png",
 			"albedo_texture_present": true,
 			"material_class": "StandardMaterial3D",
 			"node": "",
-			"normal_texture": "res://assets/source/environment/validation/task_076/legacy_retired/task084_source_texture_exports/building_tea_house_a_validation_01_texture_pbr_20250901_normal.png",
+			"normal_texture": "res://tmp/test_assets/task_076/legacy_retired/task084_source_texture_exports/building_tea_house_a_validation_01_texture_pbr_20250901_normal.png",
 			"normal_texture_present": true,
-			"roughness_texture": "res://assets/source/environment/validation/task_076/legacy_retired/task084_source_texture_exports/building_tea_house_a_validation_01_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+			"roughness_texture": "res://tmp/test_assets/task_076/legacy_retired/task084_source_texture_exports/building_tea_house_a_validation_01_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
 			"roughness_texture_present": true,
 			"surface": 0
 		}

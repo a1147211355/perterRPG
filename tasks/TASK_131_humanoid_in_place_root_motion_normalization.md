@@ -66,7 +66,7 @@ visual_required：false
 
 只读输入：
 - Assets_RAW/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source.glb
-- Assets_Game/TASK_110/fixed_outfit_player_a_source/action_index.json
+- Assets_Game\character\fixed_outfit_player_a_source/action_index.json
 - data/world_editor/asset_processor/TASK_110/action_validation.json
 
 禁止：
@@ -151,7 +151,7 @@ visual_required：`false`
 #### 问题证据
 
 - 复跑 `scripts/tests/task_131_derived_library_contract_test.gd` 后，合同测试未通过：`read-only input hash mismatch for t110_action_index`。
-- 当前 `Assets_Game/TASK_110/fixed_outfit_player_a_source/action_index.json` SHA-256 为 `f2371b6c4f53e62754d3e6d172a9fedef9b9641f63274095c5140fed1904a0b6`；登记基线为 `775218ef12c65bd03acda602aff6da3a69474181bdc799994058137c7`。
+- 当前 `Assets_Game\character\fixed_outfit_player_a_source/action_index.json` SHA-256 为 `f2371b6c4f53e62754d3e6d172a9fedef9b9641f63274095c5140fed1904a0b6`；登记基线为 `775218ef12c65bd03acda602aff6da3a69474181bdc799994058137c7`。
 - TASK_107 源 GLB 与 TASK_110 LOD0 哈希仍匹配，动作时长/派生库逻辑校验仍通过；因此本轮问题集中在不可变输入索引被后续写入改变，不能被视为无关日志。
 
 #### 必改项
@@ -186,12 +186,12 @@ visual_required：`false`
    - 新增 `scripts/tools/task_131_probe_root_tracks.gd`（只读探测，保留）
    - 新增 `scripts/tools/task_131_derive_in_place_library.gd`（派生脚本）
    - 新增 `scripts/tests/task_131_derived_library_contract_test.gd`（永久合同测试）
-   - 新增 `Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres`（运行时派生 AnimationLibrary）
-   - 新增 `Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_action_manifest.json`（动作映射/策略/清单）
+   - 新增 `Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres`（运行时派生 AnimationLibrary）
+   - 新增 `Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_action_manifest.json`（动作映射/策略/清单）
    - 新增 `data/world_editor/asset_processor/TASK_131/`（probe/derive/contract 报告与输入哈希基线）
 2. 派生资产、清单和门禁报告路径：
-   - 派生库：`res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres`
-   - 清单：`res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_action_manifest.json`
+   - 派生库：`res://Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres`
+   - 清单：`res://Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_action_manifest.json`
    - 门禁报告：`res://data/world_editor/asset_processor/TASK_131/contract_test_report.json`
 3. 实际运行命令与退出结果：见上方「测试记录」；三次 Godot headless 运行均退出码 0。
 4. 七动作逐项根位移与动作间最大基准差：
@@ -228,7 +228,7 @@ visual_required：`false`
 ### 未通过项与实际证据
 
 1. `P1` 交付报告声称的不可变输入哈希与当前磁盘不一致。
-   - 当前 `Assets_Game/TASK_110/fixed_outfit_player_a_source/action_index.json` SHA-256为 `f2371b6c4f53e62754d3e6d172a9fedef9b9641f63274095c5140fed1904a0b6`。
+   - 当前 `Assets_Game\character\fixed_outfit_player_a_source/action_index.json` SHA-256为 `f2371b6c4f53e62754d3e6d172a9fedef9b9641f63274095c5140fed1904a0b6`。
    - TASK131基线仍登记 `775218ef12c65b549585bd03acda602aff6da3a69474181bdc799994058137c7`。
    - 开发AI回应写“action_index 775218ef…一致”，与当前文件及测试报告不符。
 2. `P1` Codex实际复跑永久合同测试后，`contract_test_report.json`仍为 `passed=false`，`failures`含 `read-only input hash mismatch for t110_action_index`，且 `baseline_matched=false`。不能用七动作数值通过替代完整合同失败。
@@ -255,7 +255,7 @@ visual_required：false
 
 允许修改：
 - scripts/tests/task_131_derived_library_contract_test.gd
-- Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_action_manifest.json
+- Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_action_manifest.json
 - data/world_editor/asset_processor/TASK_131/input_hash_baseline.json
 - data/world_editor/asset_processor/TASK_131/contract_test_report.json
 - 必要时TASK131派生脚本与derive_report（仅同步manifest schema）
@@ -299,7 +299,7 @@ visual_required：false
    - 新增 `scripts/tools/task_131_refresh_baseline.gd`：基线刷新工具（只读输入，仅写 TASK_131 基线记录）。
    - 更新 `scripts/tools/task_131_derive_in_place_library.gd`：manifest 同步 canonical 摘要字段（仅 schema 同步，派生结果未变）。
    - 更新 `scripts/tests/task_131_derived_library_contract_test.gd`：action_index 改用 canonical 语义摘要门禁；TASK_107 源与 TASK_110 LOD0 保留严格字节门禁；时长比对改从 canonical 子集提取。
-   - 更新 `Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_action_manifest.json`、`data/world_editor/asset_processor/TASK_131/input_hash_baseline.json`、`contract_test_report.json`。
+   - 更新 `Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_action_manifest.json`、`data/world_editor/asset_processor/TASK_131/input_hash_baseline.json`、`contract_test_report.json`。
    - 未修改 TASK_107/TASK_110 任何文件；未使用/合并/删除 TASK_110 并行原地化库 `action_base_in_place_animation_library.tres`。
 2. canonical 子集定义与摘要：
    - 子集字段：`schema`、`task_id`、`skeleton_id`、`source_glb`、七个 canonical 动作名（固定顺序 idle,walk,run,attack,skill,hit,down）、`resolution.<action>.resolved_animation`、`animations[].duration_seconds`（七个 resolved 动画）。
@@ -342,7 +342,7 @@ visual_required：`false`
 ### 结论与交接
 
 - TASK_131 非视觉数据门禁全部通过，任务标记 `completed`，`main_write` 通道释放。
-- 后续合入顺序按原登记执行：TASK_110 恢复为下一个 `main_write` 任务，指定 `gpt-5.6-luna / max`，必须加载本任务派生库 `res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres`，重捕有地面参照、最终 down 贴地姿态和挂点跟随的视觉证据；TASK_110 并行原地化库在恢复审核中处置，禁止直接沿用。
+- 后续合入顺序按原登记执行：TASK_110 恢复为下一个 `main_write` 任务，指定 `gpt-5.6-luna / max`，必须加载本任务派生库 `res://Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres`，重捕有地面参照、最终 down 贴地姿态和挂点跟随的视觉证据；TASK_110 并行原地化库在恢复审核中处置，禁止直接沿用。
 - TASK_132 继续等待正式写入；其只读准备工作可与 TASK_110 并行，正式写入必须等 TASK_110 释放 `main_write`。
 - 本任务通过不代表视觉验收通过；接地、动作轮廓与固定斜俯视画面结论仍归 TASK_110 与用户确认。
 

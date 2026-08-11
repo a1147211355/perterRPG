@@ -4,7 +4,7 @@ extends SceneTree
 ## This is an isolated validation view only. It does not register equipment,
 ## edit the source GLB, bind a skeleton, or start another component/task.
 
-const LOD0_PATH := "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/cloth_top_source_game.glb"
+const LOD0_PATH := "res://Assets_Game\character\art.validation.chapter01.shared_armor_set_a/cloth_top/cloth_top_source_game.glb"
 const OUTPUT_ROOT := "res://data/world_editor/asset_processor/visual/TASK_107/cloth_top"
 const OUTPUT_SIZE := Vector2i(1280, 720)
 const CAMERA_FOV_DEG := 35.0

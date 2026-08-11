@@ -171,7 +171,7 @@
 				{
 					"base_color_texture": {
 						"bound": true,
-						"path": "res://assets/source/environment/validation/task_076/legacy_retired/task084_source_texture_exports/building_tea_house_a_validation_01_texture_pbr_20250901.png",
+						"path": "res://tmp/test_assets/task_076/legacy_retired/task084_source_texture_exports/building_tea_house_a_validation_01_texture_pbr_20250901.png",
 						"size": [
 							4096,
 							4096
@@ -181,7 +181,7 @@
 					"normal_scale": 1.0,
 					"normal_texture": {
 						"bound": true,
-						"path": "res://assets/source/environment/validation/task_076/legacy_retired/task084_source_texture_exports/building_tea_house_a_validation_01_texture_pbr_20250901_normal.png",
+						"path": "res://tmp/test_assets/task_076/legacy_retired/task084_source_texture_exports/building_tea_house_a_validation_01_texture_pbr_20250901_normal.png",
 						"size": [
 							4096,
 							4096
@@ -190,7 +190,7 @@
 					"roughness": 1.0,
 					"roughness_texture": {
 						"bound": true,
-						"path": "res://assets/source/environment/validation/task_076/legacy_retired/task084_source_texture_exports/building_tea_house_a_validation_01_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
+						"path": "res://tmp/test_assets/task_076/legacy_retired/task084_source_texture_exports/building_tea_house_a_validation_01_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png",
 						"size": [
 							4096,
 							4096

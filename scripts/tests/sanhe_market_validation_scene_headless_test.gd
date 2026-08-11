@@ -4,7 +4,7 @@ extends SceneTree
 
 const SCENE_PATH := "res://scenes/generated/validation/maps/map.chapter01.sanhe_market.tscn"
 const LAYOUT_PATH := "res://data/world_editor/maps/map.chapter01.sanhe_market.validation.generated.json"
-const REPORT_PATH := "res://assets/source/environment/validation/task_076/reports/godot_import/TASK_081_scene_runtime_test.txt"
+const REPORT_PATH := "res://tmp/test_assets/task_076/reports/godot_import/TASK_081_scene_runtime_test.txt"
 
 func _init() -> void:
 	_write_report("START")

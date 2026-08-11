@@ -66,7 +66,7 @@
   "dimension_gate": "Asset Processor contract scale applied: raw bounds [0.673805, 1.148050, 0.211114]m are mapped to runtime bounds [0.45, 1.70, 0.35]m; fixed-scene visual confirmation accepted by the user's explicit instruction to continue TASK_107",
   "processor_backend_gate": "rig-safe document-preserving character backend completed; source geometry is retained at 50,000 triangles for LOD0/LOD1/LOD2 and topology reduction remains review_required",
   "asset_processor_report": "res://data/world_editor/asset_processor/task_106_human_body_gate.json",
-  "processed_output_dir": "res://Assets_Game/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source/",
+  "processed_output_dir": "res://Assets_Game\character\art.validation.chapter01.human_body_base/human_body_base_source/",
   "processed_lod_triangles": {"lod0": 50000, "lod1": 50000, "lod2": 50000},
   "processed_lod_targets": {"lod0": 35000, "lod1": 18000, "lod2": 7000},
   "processed_texture_max": 2048,

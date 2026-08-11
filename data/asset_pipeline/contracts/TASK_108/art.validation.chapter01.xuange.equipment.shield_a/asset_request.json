@@ -103,7 +103,7 @@
     "固定斜俯视镜头下盾牌是否清晰，挂到左手时不漂浮、不穿手、不遮住角色核心轮廓？"
   ],
   "asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
-  "expected_output_dir": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/",
+  "expected_output_dir": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/",
   "source_read_only": true,
   "variants_allowed": false,
   "model_generation_by_codex": false,

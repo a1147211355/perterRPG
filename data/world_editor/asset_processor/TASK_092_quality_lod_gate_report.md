@@ -8,7 +8,7 @@
 
 ## 只读基线
 
-- 源 GLB：`res://assets/source/environment/validation/task_076/source_glb/building_tea_house_a_validation_01.glb`
+- 源 GLB：`res://tmp/test_assets/task_076/source_glb/building_tea_house_a_validation_01.glb`
 - SHA-256：`5d8aa2d4667d14b2129ffbc8d342e56b743d05fdb692bc2eaa3f8db980c6044f`
 - 源体积：`76,313,264` bytes
 - 源几何：`999,522` triangles

@@ -54,7 +54,7 @@
 			720
 		]
 	},
-	"lod0_path": "res://Assets_Game/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source/human_body_base_source_game.glb",
+	"lod0_path": "res://Assets_Game\character\art.validation.chapter01.human_body_base/human_body_base_source/human_body_base_source_game.glb",
 	"lod_topology_status": "review_required_preserved_skinned_source_geometry",
   "manual_visual_acceptance_required": false,
 	"mount_points_status": "cancelled_for_task_106",

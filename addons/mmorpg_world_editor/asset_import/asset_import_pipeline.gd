@@ -9,7 +9,9 @@ const CLASSIFIER_SCRIPT := preload("res://addons/mmorpg_world_editor/asset_impor
 const DATABASE_SCRIPT := preload("res://addons/mmorpg_world_editor/asset_import/asset_database.gd")
 
 const PRIMARY_ASSET_ROOT := "res://Assets"
-const PROJECT_ASSET_ROOT := "res://assets/3d"
+# ASSET_DIRECTORY_STANDARD v1.0：源 GLB 位于 Assets_RAW/Source_GLB/<category>/（.gdignore 保护，
+# 不作为编辑器可加载资源）；编辑器资产导入/分析使用正式 GameReady 输出 Assets_Game/。
+const PROJECT_ASSET_ROOT := "res://Assets_Game"
 const DATABASE_PATH := "res://data/world_editor/legacy_asset_database.json"
 const SUPPORTED_EXTENSIONS := ["glb", "gltf", "tscn"]
 
@@ -63,6 +65,9 @@ func scan(root_path: String = "", options: Dictionary = {}) -> Dictionary:
 		if not bool(analyzed.get("ok", false)):
 			result["warnings"].append_array(analyzed.get("errors", []))
 		var record: Dictionary = analyzed["record"]
+		# 同目录存在 processor 的 asset_metadata.json（Assets_Game 扫描路径）→ 合并放置字段，
+		# 打通生成器高度/尺寸数据（processor 自动 ground_offset/runtime_bounds/status）
+		_merge_processor_metadata(record)
 		var asset_id := str(record.get("asset_id", ""))
 		if seen_ids.has(asset_id):
 			result["errors"].append(_issue("ASSET_ID_DUPLICATE", path, "扫描结果中 asset_id 重复：%s。" % asset_id))
@@ -233,6 +238,35 @@ func _build_record(path: String, manifest: Dictionary) -> Dictionary:
 				messages.append(str(error.get("message", "导入分析失败")))
 		record["error"] = "; ".join(messages)
 	return {"ok": bool(analysis_result.get("ok", false)), "record": record, "errors": analysis_result.get("errors", [])}
+
+## 合并 processor 输出（Assets_Game/.../asset_metadata.json）的放置字段到扫描记录。
+## 必须在 _normalize_world_editor_block 之前调用：ground_offset_m 写入
+## world_editor.placement 会被 _normalize 保留；runtime_bounds_m/status 供
+## 生成器门禁与 footprint 使用。
+func _merge_processor_metadata(record: Dictionary) -> void:
+	var metadata_path := str(record.get("path", "")).get_base_dir().path_join("asset_metadata.json")
+	if metadata_path == "" or not FileAccess.file_exists(metadata_path):
+		return
+	var file := FileAccess.open(metadata_path, FileAccess.READ)
+	if file == null:
+		return
+	var parsed = JSON.parse_string(file.get_as_text())
+	file.close()
+	if not parsed is Dictionary:
+		return
+	var metadata: Dictionary = parsed
+	if metadata.has("ground_offset_m"):
+		var world_value = record.get("world_editor", {})
+		var world: Dictionary = world_value if world_value is Dictionary else {}
+		var placement_value = world.get("placement", {})
+		var placement: Dictionary = placement_value if placement_value is Dictionary else {}
+		placement["ground_offset_m"] = float(metadata.get("ground_offset_m", 0.0))
+		world["placement"] = placement
+		record["world_editor"] = world
+	if metadata.has("runtime_bounds_m"):
+		record["runtime_bounds_m"] = metadata.get("runtime_bounds_m", [1.0, 1.0, 1.0])
+	if metadata.has("status"):
+		record["status"] = str(metadata.get("status", "unregistered"))
 
 func _normalize_world_editor_block(record: Dictionary) -> void:
 	var type_value := str(record.get("type", "decoration")).to_lower()

@@ -408,8 +408,8 @@
 					"errors": [],
 					"level": "lod0",
 					"ok": true,
-					"output_path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
-					"report_path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_backend_lod0.json",
+					"output_path": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
+					"report_path": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_backend_lod0.json",
 					"source_path": "res://Assets_RAW/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source.glb",
 					"status": "completed",
 					"warnings": [
@@ -622,8 +622,8 @@
 					"errors": [],
 					"level": "lod1",
 					"ok": true,
-					"output_path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_lod1.glb",
-					"report_path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_backend_lod1.json",
+					"output_path": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_lod1.glb",
+					"report_path": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_backend_lod1.json",
 					"source_path": "res://Assets_RAW/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source.glb",
 					"status": "completed",
 					"warnings": [
@@ -836,8 +836,8 @@
 					"errors": [],
 					"level": "lod2",
 					"ok": true,
-					"output_path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_lod2.glb",
-					"report_path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_backend_lod2.json",
+					"output_path": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_lod2.glb",
+					"report_path": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_backend_lod2.json",
 					"source_path": "res://Assets_RAW/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source.glb",
 					"status": "completed",
 					"warnings": [
@@ -868,9 +868,9 @@
 				"faces_used": 0,
 				"fallback": "bounds",
 				"mode": "capsule",
-				"shape_path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_collision.tres",
+				"shape_path": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_collision.tres",
 				"shape_type": "CapsuleShape3D",
-				"wrapper_scene": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.tscn"
+				"wrapper_scene": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.tscn"
 			},
 			"contract_asset_id": "art.validation.chapter01.humanoid_action_base",
 			"contract_path": "res://Assets_RAW/TASK_110/contracts/art.validation.chapter01.humanoid_action_base/asset_request.json",
@@ -1067,15 +1067,15 @@
 				"warnings": []
 			},
 			"errors": [],
-			"metadata_path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/asset_metadata.json",
+			"metadata_path": "res://Assets_Game\character\fixed_outfit_player_a_source/asset_metadata.json",
 			"ok": true,
-			"output_directory": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source",
+			"output_directory": "res://Assets_Game\character\fixed_outfit_player_a_source",
 			"output_paths": {
-				"lod0": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
-				"lod1": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_lod1.glb",
-				"lod2": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_lod2.glb"
+				"lod0": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
+				"lod1": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_lod1.glb",
+				"lod2": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_lod2.glb"
 			},
-			"report_path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/optimization_report.json",
+			"report_path": "res://Assets_Game\character\fixed_outfit_player_a_source/optimization_report.json",
 			"source_path": "res://Assets_RAW/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source.glb",
 			"status": "review_required",
 			"texture_semantic_summary": {},
@@ -1092,7 +1092,7 @@
 				{
 					"code": "LOD_OUTPUT_ABOVE_CONTRACT_BUDGET",
 					"message": "lod0 output 49976 triangles remains above contract target 35000; topology reduction is a separate approved gate",
-					"path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
+					"path": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
 					"severity": "review"
 				},
 				{
@@ -1106,7 +1106,7 @@
 				{
 					"code": "LOD_OUTPUT_ABOVE_CONTRACT_BUDGET",
 					"message": "lod1 output 49976 triangles remains above contract target 18000; topology reduction is a separate approved gate",
-					"path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_lod1.glb",
+					"path": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_lod1.glb",
 					"severity": "review"
 				},
 				{
@@ -1120,13 +1120,13 @@
 				{
 					"code": "LOD_OUTPUT_ABOVE_CONTRACT_BUDGET",
 					"message": "lod2 output 49976 triangles remains above contract target 7000; topology reduction is a separate approved gate",
-					"path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_lod2.glb",
+					"path": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_lod2.glb",
 					"severity": "review"
 				},
 				{
 					"code": "COLLISION_BOUNDS_FALLBACK",
 					"message": "LOD0 尚未完成 Godot 导入，已使用资产尺寸生成碰撞兜底；可在导入完成后重新生成精确碰撞。",
-					"path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
+					"path": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
 					"severity": "warning"
 				}
 			]
@@ -1159,7 +1159,7 @@
 		{
 			"code": "LOD_OUTPUT_ABOVE_CONTRACT_BUDGET",
 			"message": "lod0 output 49976 triangles remains above contract target 35000; topology reduction is a separate approved gate",
-			"path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
+			"path": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
 			"severity": "review"
 		},
 		{
@@ -1173,7 +1173,7 @@
 		{
 			"code": "LOD_OUTPUT_ABOVE_CONTRACT_BUDGET",
 			"message": "lod1 output 49976 triangles remains above contract target 18000; topology reduction is a separate approved gate",
-			"path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_lod1.glb",
+			"path": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_lod1.glb",
 			"severity": "review"
 		},
 		{
@@ -1187,13 +1187,13 @@
 		{
 			"code": "LOD_OUTPUT_ABOVE_CONTRACT_BUDGET",
 			"message": "lod2 output 49976 triangles remains above contract target 7000; topology reduction is a separate approved gate",
-			"path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_lod2.glb",
+			"path": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_lod2.glb",
 			"severity": "review"
 		},
 		{
 			"code": "COLLISION_BOUNDS_FALLBACK",
 			"message": "LOD0 尚未完成 Godot 导入，已使用资产尺寸生成碰撞兜底；可在导入完成后重新生成精确碰撞。",
-			"path": "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
+			"path": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
 			"severity": "warning"
 		}
 	]

@@ -81,7 +81,7 @@ visual_required：`true`
 
 ## 资产处理（一次处理，两登记共享同一份输出）
 
-- `asset_processor_batch_runner.gd` 单次门禁输出 `Assets_Game/TASK_110/fixed_outfit_player_a_source/`（3 档 GLB + 碰撞 + `optimization_report.json` + `action_index.json`），1 次后端调用，状态 `review_required`（蒙皮保留几何，如实记录）。
+- `asset_processor_batch_runner.gd` 单次门禁输出 `Assets_Game\character\fixed_outfit_player_a_source/`（3 档 GLB + 碰撞 + `optimization_report.json` + `action_index.json`），1 次后端调用，状态 `review_required`（蒙皮保留几何，如实记录）。
 - 输出与 TASK_107 正式资产字节级一致（TASK_130 验证的同一处理路径）。
 
 ## 动作/骨骼索引（`action_index.json`）
@@ -251,7 +251,7 @@ Codex已审核TASK_131通过，PROJECT_STATUS明确把main_write从TASK_131交�
 执行通道说明：本轮恢复由 DeepSeek 在用户显式授权下代执行；截图判读使用项目视觉 skill（通义千问 qwen3.8-max，符合 2026-08-05 视觉判读路由修订"任务登记须注明使用视觉 skill 判读"）。视觉合格性最终结论仍由用户与 gpt-5.6-luna / Codex 复核。
 
 1. 接入派生 AnimationLibrary（保留 canonical 动作映射）：
-   - `scripts/tests/task_110_action_validation_capture.gd` 改为加载 `res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres`（库名 `TASK131`，播放名 `TASK131/TASK131_<action>`）；删除脚本内自建并导出归一化片段的第二套实现及其对 `action_base_in_place_animation_library.tres` 的引用。
+   - `scripts/tests/task_110_action_validation_capture.gd` 改为加载 `res://Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres`（库名 `TASK131`，播放名 `TASK131/TASK131_<action>`）；删除脚本内自建并导出归一化片段的第二套实现及其对 `action_base_in_place_animation_library.tres` 的引用。
    - 并行原地化库 `action_base_in_place_animation_library.tres`（TASK_110 暂停期生成）已移入 `fixed_outfit_player_a_source/legacy_retired/`（2026-08-05 处置，未直接沿用）；`action_index.json` 的 `root_motion_normalization.runtime_library` 已改指向 TASK_131 派生库并登记处置说明。TASK_131 canonical 摘要门禁在索引变化后复跑仍通过（`canonical_digest=true`，无关 metadata 不产生假失败）。
 2. 重跑动作验证：`action_validation.json` `failures=[]`；派生片段 `max_normalized_root_displacement_m=0.0000`（阈值 0.05m）；动作间派生根基准差 `max_inter_action_root_offset_m=0.0000m`；raw 源根运动 `0.2168m` 仅作上下文记录（walk 0.076/run 0.127/hit 0.195/attack 0.214/skill 0.217）。
 3. 地面参照：验证场景加入 8×8m 深青地面（y=0）+ 定向光阴影 + 双脚接触圆盘标记；共享模型根地板偏移 `model_offset_y_m=-0.1224`（策略 `shared_model_root_floor_offset`，登记于报告 `grounding`）；角色完整入画、构图居中。
@@ -259,7 +259,7 @@ Codex已审核TASK_131通过，PROJECT_STATUS明确把main_write从TASK_131交�
 5. down 终态数值与判读：`min_bone_world_y_m=0.662`、foot.l 0.76m、foot.r 0.71m；视觉 skill 复核确认角色悬浮（阴影与身体明显分离）。**TASK_131 统一根基准策略未保留 down 的下降位移，终态离地约 0.66m**；该现象如实登记于 `down_final_pose_grounding` 与本文档，是否需要派生策略修订由用户 / gpt-5.6-luna / Codex 视觉复核决策，TASK_110 内不重写归一化算法。
 6. 挂点复验（派生片段）：hand.l 0.686m、hand.r 0.970m、spine_02.x 0.151m 全部 `follows`；挂点标记图红（hand.l）/绿（hand.r）可见且位于手部骨骼，蓝（spine_02.x 背部）被躯干遮挡不可见（数值跟随证据有效）。
 7. LOD：三档保留源几何（约 49,976 面），未降面，继续如实 `review_required`，未扩大重拓扑。
-8. 修改文件：`scripts/tests/task_110_action_validation_capture.gd`（接入派生库+地面+相机收紧+标记放大）、`Assets_Game/TASK_110/fixed_outfit_player_a_source/action_index.json`（运行时库引用与并行库处置说明）、`Assets_Game/TASK_110/fixed_outfit_player_a_source/legacy_retired/`（并行库归档）、`data/world_editor/asset_processor/TASK_110/action_validation.json`（重写）、`data/world_editor/asset_processor/visual/TASK_110/`（8 张截图重捕）、本 TASK 文档记录区。未修改 TASK_107 源、未放宽 0.05m 门限、未启动 TASK_111。
+8. 修改文件：`scripts/tests/task_110_action_validation_capture.gd`（接入派生库+地面+相机收紧+标记放大）、`Assets_Game\character\fixed_outfit_player_a_source/action_index.json`（运行时库引用与并行库处置说明）、`Assets_Game\character\fixed_outfit_player_a_source/legacy_retired/`（并行库归档）、`data/world_editor/asset_processor/TASK_110/action_validation.json`（重写）、`data/world_editor/asset_processor/visual/TASK_110/`（8 张截图重捕）、本 TASK 文档记录区。未修改 TASK_107 源、未放宽 0.05m 门限、未启动 TASK_111。
 9. 实际命令与退出：`E:/godot/Godot_v4.7.1-stable_win64.exe --path . --script res://scripts/tests/task_110_action_validation_capture.gd`（真实渲染器，非 --headless；--headless 下 dummy renderer 的 get_image() 为空）→ `TASK_110_VALIDATION status=passed failures=0 actions=7 derived_root_drift=0.000 derived_inter_offset=0.000`，退出码 0；8 张截图 1280×720 非空。视觉判读：8/8 通过（完整入画、接地或姿态可读、构图居中），其中 battle_attack 首轮判读"空白过大"经相机收紧（`(-2.2,2.95,2.2)→(-1.8,2.5,1.8)`）后复判通过。
 10. 剩余风险：down 终态悬浮约 0.66m（第 5 点，需用户/Codex 决策）；mount 背部标记视觉遮挡（数值证据有效）；执行通道为 DeepSeek，视觉验收结论待用户与 gpt-5.6-luna / Codex 确认；不自行标记 completed。
 

@@ -6,7 +6,7 @@ extends RefCounted
 ## This module only decides placements and emits serializable object records.
 ## The Dock turns those records into ordinary Node3D/PackedScene instances.
 
-const GENERATOR_VERSION := "0.6.0"
+const GENERATOR_VERSION := "0.7.0"
 const DEFAULT_SEED := 20260730
 const MAP_TYPES := ["Chinese Village", "Forest", "Mountain", "City"]
 const ASSET_REGISTRY_SCRIPT := preload("res://addons/mmorpg_world_editor/asset_metadata/asset_metadata_registry.gd")
@@ -16,10 +16,20 @@ const VALIDATOR_SCRIPT := preload("res://addons/mmorpg_world_editor/validation/w
 func generate(parameters: Dictionary, asset_records: Array) -> Dictionary:
 	if bool(parameters.get("vertical_slice", false)):
 		return generate_single_building(parameters, asset_records)
+	# 设计 JSON 驱动模式：parameters.design（内联 Dictionary）或 design_path（res:// 路径）
+	var design_value = parameters.get("design")
+	var design: Dictionary = design_value if design_value is Dictionary else {}
+	var design_path := str(parameters.get("design_path", "")).strip_edges()
+	if not design.is_empty() or design_path != "":
+		var design_script: GDScript = load("res://addons/mmorpg_world_editor/generator/design_mode_generator.gd")
+		return design_script.new().generate_design_mode(design, design_path, asset_records, parameters)
 	var map_type: String = _normalize_map_type(str(parameters.get("map_type", "Chinese Village")))
 	var map_size_m: float = maxf(float(parameters.get("map_size_m", 256.0)), 16.0)
 	var building_count: int = clampi(int(parameters.get("building_count", 20)), 0, 2000)
 	var tree_density: float = clampf(float(parameters.get("tree_density", 0.5)), 0.0, 1.0)
+	var rock_density: float = clampf(float(parameters.get("rock_density", 0.15)), 0.0, 1.0)
+	var effect_density: float = clampf(float(parameters.get("effect_density", 0.1)), 0.0, 1.0)
+	var allow_validation_preview := bool(parameters.get("allow_validation_preview", false))
 	var seed_value: int = int(parameters.get("seed", DEFAULT_SEED))
 	if seed_value == 0:
 		seed_value = DEFAULT_SEED
@@ -31,23 +41,38 @@ func generate(parameters: Dictionary, asset_records: Array) -> Dictionary:
 	for index in range(roads.size()):
 		road_objects.append(_road_object(roads[index], index))
 
-	var asset_registry_result: Dictionary = ASSET_REGISTRY_SCRIPT.new().build_registry(asset_records, {"require_stable_id": false})
-	if not bool(asset_registry_result.get("ok", false)):
-		return {"ok": false, "errors": asset_registry_result.get("errors", []), "warnings": asset_registry_result.get("warnings", [])}
-	var normalized_assets: Array = asset_registry_result.get("records", [])
-	var building_assets: Array = _filter_assets(normalized_assets, "Buildings")
-	if building_assets.is_empty():
-		building_assets = _filter_assets(normalized_assets, "Props")
-	var tree_assets: Array = _filter_assets(normalized_assets, "Trees")
-	var prop_assets: Array = _filter_assets(normalized_assets, "Props")
-	var npc_assets: Array = _filter_assets(normalized_assets, "NPC")
 	var warnings: Array[String] = []
+	var asset_registry_result: Dictionary = ASSET_REGISTRY_SCRIPT.new().build_registry(asset_records, {"require_stable_id": false})
+	var normalized_assets: Array = asset_registry_result.get("records", [])
+	# 部分记录损坏时跳过坏记录并警告（容错），全部损坏才失败
+	if not bool(asset_registry_result.get("ok", false)):
+		var registry_errors: Array = asset_registry_result.get("errors", []) if asset_registry_result.get("errors", []) is Array else []
+		if normalized_assets.is_empty():
+			return {"ok": false, "errors": registry_errors, "warnings": asset_registry_result.get("warnings", [])}
+		warnings.append("%d 个资产记录无效已跳过（如尺寸缺失），使用 %d 个有效资产。" % [registry_errors.size(), normalized_assets.size()])
+	# 验收门禁：默认只用 status == "confirmed" 的资产；allow_validation_preview 时放行未验收资产
+	var usable_result: Dictionary = _usable_assets(normalized_assets, allow_validation_preview)
+	var usable_assets: Array = usable_result.get("confirmed", [])
+	var excluded_count := int(usable_result.get("excluded_count", 0))
+	if excluded_count > 0 and not allow_validation_preview:
+		warnings.append("%d 个资产未验收（status != confirmed），已排除；可用 allow_validation_preview 强制预览。" % excluded_count)
+	var building_assets: Array = _filter_assets(usable_assets, "Buildings")
+	# 2026-08-06: 建筑资产缺失时显式失败，禁止回退用 Props 充当建筑（语义错误：道具不是建筑）
 	if building_assets.is_empty():
-		warnings.append("未找到 Buildings 或 Props 资产，未生成建筑。")
+		return {"ok": false, "errors": [{"code": "NO_BUILDING_ASSETS", "message": "未找到 Buildings 资产，拒绝生成（禁止用 Props 回退充当建筑）。"}], "warnings": warnings}
+	var tree_assets: Array = _filter_assets(usable_assets, "Trees")
+	var prop_assets: Array = _filter_assets(usable_assets, "Props")
+	var npc_assets: Array = _filter_assets(usable_assets, "NPC")
+	var rock_assets: Array = _filter_assets(usable_assets, "Rocks")
+	var effect_assets: Array = _filter_assets(usable_assets, "Effects")
 	if tree_assets.is_empty() and tree_density > 0.0:
 		warnings.append("未找到 Trees 资产，未生成树木。")
 	if npc_assets.is_empty():
 		warnings.append("未找到 NPC 资产，未生成 NPC 出生点。")
+	if rock_assets.is_empty() and rock_density > 0.0:
+		warnings.append("未找到 Rocks 资产，未生成岩石。")
+	if effect_assets.is_empty() and effect_density > 0.0:
+		warnings.append("未找到 Effects 资产，未生成特效。")
 
 	var building_result: Dictionary = _place_buildings(
 		building_assets,
@@ -68,6 +93,10 @@ func generate(parameters: Dictionary, asset_records: Array) -> Dictionary:
 
 	var prop_objects: Array = _place_props(prop_assets, building_placements, map_size_m, rng)
 	var npc_objects: Array = _place_npcs(npc_assets, building_placements, map_size_m, rng)
+	var rock_target: int = max(0, int(round((map_size_m * map_size_m) / 1024.0 * rock_density)))
+	var rock_result: Dictionary = _place_rocks(rock_assets, rock_target, roads, building_placements, map_size_m, rng)
+	var rock_objects: Array = rock_result.get("objects", [])
+	var effect_objects: Array = _place_effects(effect_assets, building_placements, map_size_m, rng, effect_density)
 
 	var objects: Array[Dictionary] = []
 	objects.append_array(road_objects)
@@ -75,6 +104,8 @@ func generate(parameters: Dictionary, asset_records: Array) -> Dictionary:
 	objects.append_array(tree_objects)
 	objects.append_array(prop_objects)
 	objects.append_array(npc_objects)
+	objects.append_array(rock_objects)
+	objects.append_array(effect_objects)
 	return {
 		"ok": true,
 		"generator_version": GENERATOR_VERSION,
@@ -87,7 +118,9 @@ func generate(parameters: Dictionary, asset_records: Array) -> Dictionary:
 			"buildings": building_objects.size(),
 			"trees": tree_objects.size(),
 			"props": prop_objects.size(),
-			"npcs": npc_objects.size()
+			"npcs": npc_objects.size(),
+			"rocks": rock_objects.size(),
+			"effects": effect_objects.size()
 		},
 		"warnings": warnings
 	}
@@ -304,9 +337,10 @@ func _place_buildings(assets: Array, count: int, roads: Array[Dictionary], map_s
 	var half_size := map_size_m * 0.5
 	for index in range(count):
 		var asset: Dictionary = _pick_asset(assets, index)
-		var asset_scale := Vector3.ONE * rng.randf_range(0.9, 1.1)
+		var asset_scale := Vector3.ONE * rng.randf_range(0.9, 1.1) * _standard_scale_of(asset)
 		var placed := false
 		var chosen_position := Vector2.ZERO
+		var chosen_y := 0.0
 		var chosen_rotation := 0.0
 		for _attempt in range(48):
 			var road_index: int = rng.randi_range(0, roads.size() - 1)
@@ -327,6 +361,7 @@ func _place_buildings(assets: Array, count: int, roads: Array[Dictionary], map_s
 			if not bool(placement_result.get("ok", false)):
 				continue
 			chosen_position = candidate
+			chosen_y = _snapped_y(placement_result)
 			chosen_rotation = chosen_rotation_candidate
 			placed = true
 			break
@@ -334,7 +369,7 @@ func _place_buildings(assets: Array, count: int, roads: Array[Dictionary], map_s
 			continue
 		var object_record := _asset_object(
 			asset,
-			Vector3(chosen_position.x, 0.0, chosen_position.y),
+			Vector3(chosen_position.x, chosen_y, chosen_position.y),
 			Vector3(0.0, chosen_rotation, 0.0),
 			asset_scale,
 			"building",
@@ -356,18 +391,19 @@ func _place_trees(assets: Array, target_count: int, roads: Array[Dictionary], bu
 		if objects.size() >= target_count:
 			break
 		var asset: Dictionary = _pick_asset(assets, attempt)
-		var asset_scale := Vector3.ONE * rng.randf_range(0.8, 1.25)
+		var asset_scale := Vector3.ONE * rng.randf_range(0.8, 1.25) * _standard_scale_of(asset)
 		var footprint := _asset_footprint(asset, asset_scale)
 		var margin := _asset_map_margin(asset, asset_scale)
 		var candidate := Vector2(rng.randf_range(-half_size + margin, half_size - margin), rng.randf_range(-half_size + margin, half_size - margin))
 		if _distance_to_roads(candidate, roads) < footprint.y * 0.5 + _asset_clearance(asset) + 1.0:
 			continue
 		var rotation := Vector3(0.0, rng.randf_range(0.0, 360.0), 0.0)
-		if not bool(_validate_asset_candidate(asset, Vector3(candidate.x, 0.0, candidate.y), rotation, asset_scale, occupied).get("ok", false)):
+		var placement_result := _validate_asset_candidate(asset, Vector3(candidate.x, 0.0, candidate.y), rotation, asset_scale, occupied)
+		if not bool(placement_result.get("ok", false)):
 			continue
 		var object_record := _asset_object(
 			asset,
-			Vector3(candidate.x, 0.0, candidate.y),
+			Vector3(candidate.x, _snapped_y(placement_result), candidate.y),
 			rotation,
 			asset_scale,
 			"tree",
@@ -387,18 +423,21 @@ func _place_props(assets: Array, building_placements: Array, map_size_m: float, 
 		var building: Dictionary = building_placements[index] if building_placements[index] is Dictionary else {}
 		var building_position := _vector2_from_occupancy(building)
 		var asset: Dictionary = _pick_asset(assets, index)
-		var asset_scale := Vector3.ONE * rng.randf_range(0.85, 1.15)
+		var asset_scale := Vector3.ONE * rng.randf_range(0.85, 1.15) * _standard_scale_of(asset)
 		var building_footprint := _occupancy_footprint(building)
 		var prop_footprint := _asset_footprint(asset, asset_scale)
-		var offset_range := Vector2(building_footprint.x * 0.5 + prop_footprint.x * 0.5 + _asset_clearance(asset) + 0.5, building_footprint.y * 0.5 + prop_footprint.y * 0.5 + _asset_clearance(asset) + 0.5)
+		# 偏移必须同时清开锚点占地的 clearance（建筑可能因间距规则膨胀过）
+		var anchor_clearance := _occupancy_clearance(building)
+		var offset_range := Vector2(building_footprint.x * 0.5 + prop_footprint.x * 0.5 + _asset_clearance(asset) + anchor_clearance + 0.5, building_footprint.y * 0.5 + prop_footprint.y * 0.5 + _asset_clearance(asset) + anchor_clearance + 0.5)
 		var candidate := building_position + Vector2(rng.randf_range(-offset_range.x, offset_range.x), rng.randf_range(-offset_range.y, offset_range.y))
 		var half_size := map_size_m * 0.5
 		if not _inside_map(candidate, half_size, _asset_map_margin(asset, asset_scale)):
 			continue
 		var rotation := Vector3(0.0, rng.randf_range(0.0, 360.0), 0.0)
-		if not bool(_validate_asset_candidate(asset, Vector3(candidate.x, 0.0, candidate.y), rotation, asset_scale, [building]).get("ok", false)):
+		var placement_result := _validate_asset_candidate(asset, Vector3(candidate.x, 0.0, candidate.y), rotation, asset_scale, [building])
+		if not bool(placement_result.get("ok", false)):
 			continue
-		objects.append(_asset_object(asset, Vector3(candidate.x, 0.0, candidate.y), rotation, asset_scale, "prop", index))
+		objects.append(_asset_object(asset, Vector3(candidate.x, _snapped_y(placement_result), candidate.y), rotation, asset_scale, "prop", index))
 	return objects
 
 func _place_npcs(assets: Array, building_placements: Array, map_size_m: float, rng: RandomNumberGenerator) -> Array[Dictionary]:
@@ -410,18 +449,92 @@ func _place_npcs(assets: Array, building_placements: Array, map_size_m: float, r
 		var building: Dictionary = building_placements[index] if building_placements[index] is Dictionary else {}
 		var building_position := _vector2_from_occupancy(building)
 		var asset: Dictionary = _pick_asset(assets, index)
-		var asset_scale := Vector3.ONE
+		var asset_scale := Vector3.ONE * _standard_scale_of(asset)
 		var building_footprint := _occupancy_footprint(building)
 		var npc_footprint := _asset_footprint(asset, asset_scale)
-		var offset_range := Vector2(building_footprint.x * 0.5 + npc_footprint.x * 0.5 + _asset_clearance(asset) + 0.75, building_footprint.y * 0.5 + npc_footprint.y * 0.5 + _asset_clearance(asset) + 0.75)
+		# 偏移必须同时清开锚点占地的 clearance（建筑可能因间距规则膨胀过）
+		var anchor_clearance := _occupancy_clearance(building)
+		var offset_range := Vector2(building_footprint.x * 0.5 + npc_footprint.x * 0.5 + _asset_clearance(asset) + anchor_clearance + 0.75, building_footprint.y * 0.5 + npc_footprint.y * 0.5 + _asset_clearance(asset) + anchor_clearance + 0.75)
 		var candidate := building_position + Vector2(rng.randf_range(-offset_range.x, offset_range.x), rng.randf_range(-offset_range.y, offset_range.y))
 		if not _inside_map(candidate, half_size, _asset_map_margin(asset, asset_scale)):
 			continue
 		var rotation := Vector3(0.0, rng.randf_range(0.0, 360.0), 0.0)
-		if not bool(_validate_asset_candidate(asset, Vector3(candidate.x, 0.0, candidate.y), rotation, asset_scale, [building]).get("ok", false)):
+		var placement_result := _validate_asset_candidate(asset, Vector3(candidate.x, 0.0, candidate.y), rotation, asset_scale, [building])
+		if not bool(placement_result.get("ok", false)):
 			continue
-		objects.append(_asset_object(asset, Vector3(candidate.x, 0.0, candidate.y), rotation, asset_scale, "npc_spawn", index))
+		objects.append(_asset_object(asset, Vector3(candidate.x, _snapped_y(placement_result), candidate.y), rotation, asset_scale, "npc_spawn", index))
 	return objects
+
+func _place_rocks(assets: Array, target_count: int, roads: Array[Dictionary], building_placements: Array, map_size_m: float, rng: RandomNumberGenerator) -> Dictionary:
+	var objects: Array[Dictionary] = []
+	if assets.is_empty() or target_count <= 0:
+		return {"objects": objects}
+	var half_size := map_size_m * 0.5
+	var max_attempts: int = max(64, target_count * 10)
+	var occupied: Array = building_placements.duplicate(true)
+	for attempt in range(max_attempts):
+		if objects.size() >= target_count:
+			break
+		var asset: Dictionary = _pick_asset(assets, attempt)
+		var asset_scale := Vector3.ONE * rng.randf_range(0.8, 1.4) * _standard_scale_of(asset)
+		var footprint := _asset_footprint(asset, asset_scale)
+		var margin := _asset_map_margin(asset, asset_scale)
+		var candidate := Vector2(rng.randf_range(-half_size + margin, half_size - margin), rng.randf_range(-half_size + margin, half_size - margin))
+		# 岩石比树木更远离道路
+		if _distance_to_roads(candidate, roads) < footprint.y * 0.5 + _asset_clearance(asset) + 2.5:
+			continue
+		var rotation := Vector3(0.0, rng.randf_range(0.0, 360.0), 0.0)
+		var placement_result := _validate_asset_candidate(asset, Vector3(candidate.x, 0.0, candidate.y), rotation, asset_scale, occupied)
+		if not bool(placement_result.get("ok", false)):
+			continue
+		var object_record := _asset_object(
+			asset,
+			Vector3(candidate.x, _snapped_y(placement_result), candidate.y),
+			rotation,
+			asset_scale,
+			"rock",
+			objects.size()
+		)
+		objects.append(object_record)
+		occupied.append(_occupancy_record(object_record, asset))
+	return {"objects": objects}
+
+func _place_effects(assets: Array, building_placements: Array, map_size_m: float, rng: RandomNumberGenerator, density: float = 0.1) -> Array[Dictionary]:
+	var objects: Array[Dictionary] = []
+	if assets.is_empty() or density <= 0.0:
+		return objects
+	var half_size := map_size_m * 0.5
+	for index in range(building_placements.size()):
+		if rng.randf() >= density:
+			continue
+		var building: Dictionary = building_placements[index] if building_placements[index] is Dictionary else {}
+		var building_position := _vector2_from_occupancy(building)
+		var asset: Dictionary = _pick_asset(assets, index)
+		var asset_scale := Vector3.ONE * _standard_scale_of(asset)
+		var building_footprint := _occupancy_footprint(building)
+		var effect_footprint := _asset_footprint(asset, asset_scale)
+		# 偏移必须同时清开锚点占地的 clearance（建筑可能因间距规则膨胀过）；特效仍贴近建筑（比道具更近）
+		var anchor_clearance := _occupancy_clearance(building)
+		var offset_range := Vector2(building_footprint.x * 0.5 + effect_footprint.x * 0.5 + _asset_clearance(asset) + anchor_clearance + 0.35, building_footprint.y * 0.5 + effect_footprint.y * 0.5 + _asset_clearance(asset) + anchor_clearance + 0.35)
+		var candidate := building_position + Vector2(rng.randf_range(-offset_range.x, offset_range.x), rng.randf_range(-offset_range.y, offset_range.y))
+		if not _inside_map(candidate, half_size, _asset_map_margin(asset, asset_scale)):
+			continue
+		var rotation := Vector3(0.0, rng.randf_range(0.0, 360.0), 0.0)
+		var placement_result := _validate_asset_candidate(asset, Vector3(candidate.x, 0.0, candidate.y), rotation, asset_scale, [building])
+		if not bool(placement_result.get("ok", false)):
+			continue
+		objects.append(_asset_object(asset, Vector3(candidate.x, _snapped_y(placement_result), candidate.y), rotation, asset_scale, "effect", index))
+	return objects
+
+## 从放置校验结果中读取 ground-snap 后的 y（= surface_height + ground_offset_m），
+## 防止资产登记的 ground_offset_m 被丢弃导致对象陷地/悬空。
+func _snapped_y(placement_result: Dictionary, fallback: float = 0.0) -> float:
+	var transform_value = placement_result.get("transform", {})
+	if transform_value is Dictionary:
+		var position_value = transform_value.get("position", [])
+		if position_value is Array and position_value.size() >= 3 and is_finite(float(position_value[1])):
+			return float(position_value[1])
+	return fallback
 
 func _asset_object(asset: Dictionary, position: Vector3, rotation: Vector3, scale: Vector3, role: String, index: int) -> Dictionary:
 	var asset_path: String = str(asset.get("path", ""))
@@ -446,6 +559,23 @@ func _asset_object(asset: Dictionary, position: Vector3, rotation: Vector3, scal
 		"generator_version": GENERATOR_VERSION
 	}
 
+## 资产验收门禁：status == "confirmed" 才可用于生成；allow_non_confirmed 时全部放行
+## （预览场景）。返回可用资产与排除数量。
+func _usable_assets(records: Array, allow_non_confirmed: bool) -> Dictionary:
+	if allow_non_confirmed:
+		return {"confirmed": records.duplicate(true), "excluded_count": 0}
+	var usable: Array = []
+	var excluded := 0
+	for value in records:
+		if not value is Dictionary:
+			continue
+		var record: Dictionary = value
+		if str(record.get("status", "")).to_lower() == "confirmed":
+			usable.append(record)
+		else:
+			excluded += 1
+	return {"confirmed": usable, "excluded_count": excluded}
+
 func _filter_assets(records: Array, category: String) -> Array:
 	var output: Array = []
 	for value in records:
@@ -466,25 +596,44 @@ func _pick_asset(assets: Array, index: int) -> Dictionary:
 		return selected
 	return {}
 
-func _normalize_category(record: Dictionary) -> String:
+static func _normalize_category(record: Dictionary) -> String:
 	var category: String = str(record.get("category", "")).to_lower()
 	var path: String = str(record.get("path", "")).to_lower()
-	if category in ["character", "npc", "player", "enemy"] or path.contains("npc") or path.contains("character") or path.contains("enemy"):
+	# 显式 category 优先于路径推断（避免路径关键词抢先命中错误类别）
+	if category in ["character", "npc", "player", "enemy"]:
 		return "NPC"
-	if category in ["building", "house", "structure"] or path.contains("building") or path.contains("house") or path.contains("shrine"):
+	if category in ["building", "house", "structure", "buildings", "houses"]:
 		return "Buildings"
-	if category in ["prop", "props", "fence", "lantern", "well"] or path.contains("fence") or path.contains("stall") or path.contains("lantern") or path.contains("well"):
+	if category in ["prop", "props"]:
 		return "Props"
-	if category in ["nature", "tree"] or path.contains("tree") or path.contains("bamboo") or path.contains("reed"):
+	if category in ["nature", "tree", "trees", "vegetation"]:
 		return "Trees"
-	if category in ["rock", "stone"] or path.contains("rock") or path.contains("stone") or path.contains("boulder"):
+	if category in ["rock", "stone", "rocks", "stones"]:
 		return "Rocks"
-	if category in ["effect", "vfx"] or path.contains("effect") or path.contains("particle"):
+	if category in ["effect", "vfx", "effects"]:
+		return "Effects"
+	# category 缺失/未知 → registry 的 editor_category（粗粒度推断，Rocks/Effects 会落到
+	# Props，所以仅作 category 之后的兜底）
+	var editor_category := str(record.get("editor_category", ""))
+	if editor_category in ["Buildings", "Trees", "Rocks", "Props", "NPC", "Effects"]:
+		return editor_category
+	# 仍未知 → 按路径推断
+	if path.contains("npc") or path.contains("character") or path.contains("enemy"):
+		return "NPC"
+	if path.contains("building") or path.contains("house") or path.contains("shrine"):
+		return "Buildings"
+	if path.contains("fence") or path.contains("stall") or path.contains("lantern") or path.contains("well"):
+		return "Props"
+	if path.contains("tree") or path.contains("bamboo") or path.contains("reed"):
+		return "Trees"
+	if path.contains("rock") or path.contains("stone") or path.contains("boulder"):
+		return "Rocks"
+	if path.contains("effect") or path.contains("particle"):
 		return "Effects"
 	return "Props"
 
 func _asset_key_from_path(asset_path: String) -> String:
-	for root_path in ["res://Assets_Game", "res://Assets", "res://assets/3d"]:
+	for root_path in ["res://Assets_Game", "res://Assets", "res://Assets_RAW/Source_GLB"]:
 		var prefix: String = str(root_path) + "/"
 		if asset_path.begins_with(prefix):
 			return asset_path.trim_prefix(prefix).get_basename()
@@ -509,7 +658,7 @@ func _distance_to_roads(point: Vector2, roads: Array[Dictionary]) -> float:
 		closest = minf(closest, _distance_to_road(point, road))
 	return closest
 
-func _validate_asset_candidate(asset: Dictionary, position: Vector3, rotation: Vector3, scale: Vector3, occupied: Array) -> Dictionary:
+func _validate_asset_candidate(asset: Dictionary, position: Vector3, rotation: Vector3, scale: Vector3, occupied: Array, zone_tags: Array = []) -> Dictionary:
 	var solver = PLACEMENT_SOLVER_SCRIPT.new()
 	var candidate := {
 		"position": _vector3_array(position),
@@ -519,7 +668,9 @@ func _validate_asset_candidate(asset: Dictionary, position: Vector3, rotation: V
 	var snapped: Dictionary = solver.snap_to_ground(asset, candidate, 0.0)
 	if not bool(snapped.get("ok", false)):
 		return snapped
-	var zone_tags: Array = asset.get("suitable_zones", []) if asset.get("suitable_zones", []) is Array else []
+	# zone_tags 非空时由调用方显式指定（设计模式按分区 id 分配），为空维持资产自带 suitable_zones 语义
+	if zone_tags.is_empty():
+		zone_tags = asset.get("suitable_zones", []) if asset.get("suitable_zones", []) is Array else []
 	if zone_tags.is_empty():
 		zone_tags = ["village_center"]
 	return solver.validate_candidate(asset, snapped.get("transform", candidate), {
@@ -553,6 +704,45 @@ func _asset_footprint(asset: Dictionary, scale: Vector3 = Vector3.ONE) -> Vector
 func _asset_clearance(asset: Dictionary) -> float:
 	return maxf(float(asset.get("clearance_m", 0.0)), 0.0)
 
+## 资产标准缩放（源米 → 真实米）。三层回退：
+## 1) 记录显式 standard_scale（processor/task139 标定表）
+## 2) 分析建议 scale_suggestion.recommended_scale（processor 产物）
+## 3) 类别语义推断：按类别目标高度 / 源高度（import 的 1m validation 资产）
+func _standard_scale_of(asset: Dictionary) -> float:
+	if asset.has("standard_scale"):
+		var explicit := float(asset.get("standard_scale", 1.0))
+		if explicit > 0.0:
+			return explicit
+	var analysis_value = asset.get("analysis", {})
+	if analysis_value is Dictionary:
+		var suggestion_value = (analysis_value as Dictionary).get("scale_suggestion", {})
+		if suggestion_value is Dictionary and not (suggestion_value as Dictionary).is_empty():
+			var recommended := float((suggestion_value as Dictionary).get("recommended_scale", 0.0))
+			if recommended > 0.0:
+				return recommended
+	var target_height := _category_target_height(_normalize_category(asset))
+	if target_height <= 0.0:
+		return 1.0
+	var bounds = asset.get("runtime_bounds_m", asset.get("bounds_m", asset.get("dimensions_m", [])))
+	var source_height := 0.0
+	if bounds is Array and (bounds as Array).size() >= 3:
+		source_height = float(bounds[1])
+	if source_height <= 0.0001:
+		return 1.0
+	return target_height / source_height
+
+func _category_target_height(category: String) -> float:
+	match category:
+		"Buildings":
+			return 5.0
+		"Trees":
+			return 8.0
+		"NPC":
+			return 1.8
+		"Props":
+			return 2.0
+	return 0.0
+
 func _asset_map_margin(asset: Dictionary, scale: Vector3) -> float:
 	var footprint := _asset_footprint(asset, scale)
 	return maxf(1.0, maxf(footprint.x, footprint.y) * 0.5 + _asset_clearance(asset))
@@ -566,6 +756,9 @@ func _occupancy_footprint(occupancy: Dictionary) -> Vector2:
 	if dimensions is Array and dimensions.size() >= 3:
 		return Vector2(absf(float(dimensions[0]) * scale.x), absf(float(dimensions[2]) * scale.z))
 	return Vector2.ONE
+
+func _occupancy_clearance(occupancy: Dictionary) -> float:
+	return maxf(float(occupancy.get("clearance_m", 0.0)), 0.0)
 
 func _vector2_from_occupancy(occupancy: Dictionary) -> Vector2:
 	var position := _vector3_from_value(occupancy.get("position", [0.0, 0.0, 0.0]), Vector3.ZERO)
@@ -620,7 +813,7 @@ func _chunk_key_for_position(position_value, chunk_size_m: float) -> String:
 	var half_size := chunk_size_m * 0.5
 	return "Chunk_%d_%d" % [floori((position.x + half_size) / chunk_size_m), floori((position.z + half_size) / chunk_size_m)]
 
-func _slice_world(map_id: String, map_size_m: float, chunk_size_m: float, objects: Array, seed_value: int, required_chunk_key: String) -> Dictionary:
+func _slice_world(map_id: String, map_size_m: float, chunk_size_m: float, objects: Array, seed_value: int, required_chunk_key: String, source_design_id: String = "TASK_086") -> Dictionary:
 	var buckets: Dictionary = {}
 	for value in objects:
 		if not value is Dictionary:
@@ -676,7 +869,7 @@ func _slice_world(map_id: String, map_size_m: float, chunk_size_m: float, object
 		"chunks": chunks,
 		"objects": [],
 		"gameplay": {"points": [], "regions": [], "navigation": [], "links": []},
-		"generation": {"rule_set_id": "", "seed": seed_value, "source_design_id": "TASK_086", "generator_version": GENERATOR_VERSION}
+		"generation": {"rule_set_id": "", "seed": seed_value, "source_design_id": source_design_id, "generator_version": GENERATOR_VERSION}
 	}
 
 func _issue(code: String, path: String, message: String, severity: String = "error") -> Dictionary:

@@ -1,0 +1,1559 @@
+{
+ "schema": "asset_provenance_v1",
+ "generated_at": "2026-08-07",
+ "records": [
+  {
+   "short_id": "bm38",
+   "role": "fixed_outfit_player_a",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_107_fixed_outfit_player_a.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\fixed_outfit_player_a_bm38.png",
+   "new_name": "fixed_outfit_player_a_bm38.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "nrbm",
+   "role": "shared_armor_set_a_boots",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_107_shared_armor_set_a_boots.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\shared_armor_set_a_boots_nrbm.png",
+   "new_name": "shared_armor_set_a_boots_nrbm.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "q5sk",
+   "role": "shared_armor_set_a_brace",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_107_shared_armor_set_a_bracers.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\shared_armor_set_a_brace_q5sk.png",
+   "new_name": "shared_armor_set_a_brace_q5sk.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "sn9c",
+   "role": "shared_armor_set_a_cape_",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_107_shared_armor_set_a_cape_or_sash.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\shared_armor_set_a_cape__sn9c.png",
+   "new_name": "shared_armor_set_a_cape__sn9c.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "7c9w",
+   "role": "shared_armor_set_a_cloth",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_107_shared_armor_set_a_cloth_top.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\shared_armor_set_a_cloth_7c9w.png",
+   "new_name": "shared_armor_set_a_cloth_7c9w.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "87bu",
+   "role": "shared_armor_set_a_shoul",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_107_shared_armor_set_a_shoulder_left.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\shared_armor_set_a_shoul_87bu.png",
+   "new_name": "shared_armor_set_a_shoul_87bu.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "hyyu",
+   "role": "shared_armor_set_a_shoul",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_107_shared_armor_set_a_shoulder_right.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\shared_armor_set_a_shoul_hyyu.png",
+   "new_name": "shared_armor_set_a_shoul_hyyu.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "w7ec",
+   "role": "shared_armor_set_a_trous",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_107_shared_armor_set_a_trousers.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\shared_armor_set_a_trous_w7ec.png",
+   "new_name": "shared_armor_set_a_trous_w7ec.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "8x96",
+   "role": "shared_armor_set_a_waist",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_107_shared_armor_set_a_waist_belt.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\shared_armor_set_a_waist_8x96.png",
+   "new_name": "shared_armor_set_a_waist_8x96.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "2tq8",
+   "role": "xuange_shield_a",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_108_xuange_shield_a.png",
+   "new_path": "Assets_RAW\\Source_Images\\prop\\xuange_shield_a_2tq8.png",
+   "new_name": "xuange_shield_a_2tq8.png",
+   "task_source": "TASK_108",
+   "category": "prop",
+   "description": "参考图"
+  },
+  {
+   "short_id": "tb6q",
+   "role": "talisman_book_a",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_109_talisman_book_a.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\talisman_book_a_tb6q.png",
+   "new_name": "talisman_book_a_tb6q.png",
+   "task_source": "TASK_109",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "8vu3",
+   "role": "ciyou_a",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_111_ciyou_a_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\ciyou_a_8vu3.png",
+   "new_name": "ciyou_a_8vu3.png",
+   "task_source": "TASK_111",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "uu47",
+   "role": "pojun_a",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_111_pojun_a_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\pojun_a_uu47.png",
+   "new_name": "pojun_a_uu47.png",
+   "task_source": "TASK_111",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "aqdz",
+   "role": "wulei_a",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_111_wulei_a_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\wulei_a_aqdz.png",
+   "new_name": "wulei_a_aqdz.png",
+   "task_source": "TASK_111",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "d8u6",
+   "role": "xuanzhao_a",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_111_xuanzhao_a_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\xuanzhao_a_d8u6.png",
+   "new_name": "xuanzhao_a_d8u6.png",
+   "task_source": "TASK_111",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "fq2f",
+   "role": "zhenjie_a",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_111_zhenjie_a_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\zhenjie_a_fq2f.png",
+   "new_name": "zhenjie_a_fq2f.png",
+   "task_source": "TASK_111",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "mrdv",
+   "role": "zhenyue_a",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_111_zhenyue_a_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\zhenyue_a_mrdv.png",
+   "new_name": "zhenyue_a_mrdv.png",
+   "task_source": "TASK_111",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "gc37",
+   "role": "cao_cao",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_113_cao_cao_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\cao_cao_gc37.png",
+   "new_name": "cao_cao_gc37.png",
+   "task_source": "TASK_113",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "ge9h",
+   "role": "liu_bei",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_113_liu_bei_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\liu_bei_ge9h.png",
+   "new_name": "liu_bei_ge9h.png",
+   "task_source": "TASK_113",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "fmaz",
+   "role": "sun_jian",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_113_sun_jian_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\sun_jian_fmaz.png",
+   "new_name": "sun_jian_fmaz.png",
+   "task_source": "TASK_113",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "fcaz",
+   "role": "guard_a",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_114_guard_a_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\guard_a_fcaz.png",
+   "new_name": "guard_a_fcaz.png",
+   "task_source": "TASK_114",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "q4yu",
+   "role": "merchant_a",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_114_merchant_a_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\merchant_a_q4yu.png",
+   "new_name": "merchant_a_q4yu.png",
+   "task_source": "TASK_114",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "a52c",
+   "role": "refugee_a",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_114_refugee_a_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\refugee_a_a52c.png",
+   "new_name": "refugee_a_a52c.png",
+   "task_source": "TASK_114",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "njuh",
+   "role": "yellow_scarf_common_a",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_115_yellow_scarf_common_a_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\yellow_scarf_common_a_njuh.png",
+   "new_name": "yellow_scarf_common_a_njuh.png",
+   "task_source": "TASK_115",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "65zq",
+   "role": "yellow_scarf_grain_guard",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_116_yellow_scarf_grain_guard_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\yellow_scarf_grain_guard_65zq.png",
+   "new_name": "yellow_scarf_grain_guard_65zq.png",
+   "task_source": "TASK_116",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "q3j5",
+   "role": "yellow_scarf_priest",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_116_yellow_scarf_priest_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\yellow_scarf_priest_q3j5.png",
+   "new_name": "yellow_scarf_priest_q3j5.png",
+   "task_source": "TASK_116",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "ekw5",
+   "role": "yellow_scarf_scout",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_116_yellow_scarf_scout_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\yellow_scarf_scout_ekw5.png",
+   "new_name": "yellow_scarf_scout_ekw5.png",
+   "task_source": "TASK_116",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "sr3n",
+   "role": "gao_ning",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_117_gao_ning_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\gao_ning_sr3n.png",
+   "new_name": "gao_ning_sr3n.png",
+   "task_source": "TASK_117",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "vj6e",
+   "role": "bai_he",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_118_bai_he_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\bai_he_vj6e.png",
+   "new_name": "bai_he_vj6e.png",
+   "task_source": "TASK_118",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "ggcb",
+   "role": "liang_si",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_119_liang_si_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\liang_si_ggcb.png",
+   "new_name": "liang_si_ggcb.png",
+   "task_source": "TASK_119",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "hz8e",
+   "role": "locust_swarm",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_121_locust_swarm_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\locust_swarm_hz8e.png",
+   "new_name": "locust_swarm_hz8e.png",
+   "task_source": "TASK_121",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "r8j5",
+   "role": "corrupted_wildlife",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_122_corrupted_wildlife_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\corrupted_wildlife_r8j5.png",
+   "new_name": "corrupted_wildlife_r8j5.png",
+   "task_source": "TASK_122",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "dcgj",
+   "role": "xuanzhou_race",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_123_xuanzhou_race_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\xuanzhou_race_dcgj.png",
+   "new_name": "xuanzhou_race_dcgj.png",
+   "task_source": "TASK_123",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "vs2t",
+   "role": "yushi_race",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_124_yushi_race_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\yushi_race_vs2t.png",
+   "new_name": "yushi_race_vs2t.png",
+   "task_source": "TASK_124",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "8t4z",
+   "role": "canglin_race",
+   "old_path": "Assets_RAW/Source_Images/character_done/TASK_125_canglin_race_tpose_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\character\\canglin_race_8t4z.png",
+   "new_name": "canglin_race_8t4z.png",
+   "task_source": "TASK_125",
+   "category": "character",
+   "description": "参考图"
+  },
+  {
+   "short_id": "z3zt",
+   "role": "bench",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_bench_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\bench_z3zt.png",
+   "new_name": "bench_z3zt.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "5wfq",
+   "role": "bone_pile",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_bone_pile_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\bone_pile_5wfq.png",
+   "new_name": "bone_pile_5wfq.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "2e58",
+   "role": "brazier_a",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_brazier_a_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\brazier_a_2e58.png",
+   "new_name": "brazier_a_2e58.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "e9r3",
+   "role": "broken_altar",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_broken_altar_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\broken_altar_e9r3.png",
+   "new_name": "broken_altar_e9r3.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "g5e9",
+   "role": "clothes_line",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_clothes_line_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\clothes_line_g5e9.png",
+   "new_name": "clothes_line_g5e9.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "rb9h",
+   "role": "envoy_cao",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_envoy_cao_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\envoy_cao_rb9h.png",
+   "new_name": "envoy_cao_rb9h.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "3tv6",
+   "role": "envoy_liu",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_envoy_liu_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\envoy_liu_3tv6.png",
+   "new_name": "envoy_liu_3tv6.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "5br2",
+   "role": "envoy_sun",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_envoy_sun_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\envoy_sun_5br2.png",
+   "new_name": "envoy_sun_5br2.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "mreh",
+   "role": "firewood",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_firewood_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\firewood_mreh.png",
+   "new_name": "firewood_mreh.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "t7vg",
+   "role": "front_medical_tent",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_front_medical_tent_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\front_medical_tent_t7vg.png",
+   "new_name": "front_medical_tent_t7vg.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "8ktu",
+   "role": "grain_basket_a",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_grain_basket_a_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\grain_basket_a_8ktu.png",
+   "new_name": "grain_basket_a_8ktu.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "sw7c",
+   "role": "grain_warehouse_a",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_grain_warehouse_a_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\grain_warehouse_a_sw7c.png",
+   "new_name": "grain_warehouse_a_sw7c.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "da47",
+   "role": "guesthouse_a",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_guesthouse_a_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\guesthouse_a_da47.png",
+   "new_name": "guesthouse_a_da47.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "ttsr",
+   "role": "locust_nest_a",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_locust_nest_a_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\locust_nest_a_ttsr.png",
+   "new_name": "locust_nest_a_ttsr.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "a5v7",
+   "role": "medical_tent",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_medical_tent_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\medical_tent_a5v7.png",
+   "new_name": "medical_tent_a5v7.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "2j2u",
+   "role": "millstone",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_millstone_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\millstone_2j2u.png",
+   "new_name": "millstone_2j2u.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "uugz",
+   "role": "mooring_post_a",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_mooring_post_a_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\mooring_post_a_uugz.png",
+   "new_name": "mooring_post_a_uugz.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "8wh7",
+   "role": "palisade",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_palisade_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\palisade_8wh7.png",
+   "new_name": "palisade_8wh7.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "27sn",
+   "role": "residence_a",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_residence_a_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\residence_a_27sn.png",
+   "new_name": "residence_a_27sn.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "7hqb",
+   "role": "sack_pile",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_sack_pile_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\sack_pile_7hqb.png",
+   "new_name": "sack_pile_7hqb.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "gr3w",
+   "role": "shelf",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_shelf_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\shelf_gr3w.png",
+   "new_name": "shelf_gr3w.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "qew9",
+   "role": "sick_village_house",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_sick_village_house_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\sick_village_house_qew9.png",
+   "new_name": "sick_village_house_qew9.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "5mkf",
+   "role": "signboard",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_signboard_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\signboard_5mkf.png",
+   "new_name": "signboard_5mkf.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "677r",
+   "role": "stone_bridge_a",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_stone_bridge_a_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\stone_bridge_a_677r.png",
+   "new_name": "stone_bridge_a_677r.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "v9fn",
+   "role": "tea_house_a",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_tea_house_a_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\tea_house_a_v9fn.png",
+   "new_name": "tea_house_a_v9fn.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "pe45",
+   "role": "wood_bridge_a",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_wood_bridge_a_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\wood_bridge_a_pe45.png",
+   "new_name": "wood_bridge_a_pe45.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "bdr2",
+   "role": "wooden_crate",
+   "old_path": "Assets_RAW/Source_Images/env/TASK_ENV_wooden_crate_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\wooden_crate_bdr2.png",
+   "new_name": "wooden_crate_bdr2.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "zp72",
+   "role": "bamboo",
+   "old_path": "Assets_RAW/Source_Images/env_done/TASK_ENV_bamboo_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\bamboo_zp72.png",
+   "new_name": "bamboo_zp72.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "8ad9",
+   "role": "bed",
+   "old_path": "Assets_RAW/Source_Images/env_done/TASK_ENV_bed_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\bed_8ad9.png",
+   "new_name": "bed_8ad9.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "m55k",
+   "role": "broadleaf_tree_natural",
+   "old_path": "Assets_RAW/Source_Images/env_done/TASK_ENV_broadleaf_tree_natural_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\broadleaf_tree_natural_m55k.png",
+   "new_name": "broadleaf_tree_natural_m55k.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "cwpy",
+   "role": "cracked_ground",
+   "old_path": "Assets_RAW/Source_Images/env_done/TASK_ENV_cracked_ground_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\cracked_ground_cwpy.png",
+   "new_name": "cracked_ground_cwpy.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "9rpy",
+   "role": "ferry_dock",
+   "old_path": "Assets_RAW/Source_Images/env_done/TASK_ENV_ferry_dock_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\ferry_dock_9rpy.png",
+   "new_name": "ferry_dock_9rpy.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "qc8y",
+   "role": "mud",
+   "old_path": "Assets_RAW/Source_Images/env_done/TASK_ENV_mud_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\mud_qc8y.png",
+   "new_name": "mud_qc8y.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "gbzx",
+   "role": "plaza",
+   "old_path": "Assets_RAW/Source_Images/env_done/TASK_ENV_plaza_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\plaza_gbzx.png",
+   "new_name": "plaza_gbzx.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "dsju",
+   "role": "shrub",
+   "old_path": "Assets_RAW/Source_Images/env_done/TASK_ENV_shrub_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\shrub_dsju.png",
+   "new_name": "shrub_dsju.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "64pf",
+   "role": "stone_paving",
+   "old_path": "Assets_RAW/Source_Images/env_done/TASK_ENV_stone_paving_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\stone_paving_64pf.png",
+   "new_name": "stone_paving_64pf.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "e9g9",
+   "role": "wall",
+   "old_path": "Assets_RAW/Source_Images/env_done/TASK_ENV_wall_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\wall_e9g9.png",
+   "new_name": "wall_e9g9.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "w8ha",
+   "role": "waste_field",
+   "old_path": "Assets_RAW/Source_Images/env_done/TASK_ENV_waste_field_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\waste_field_w8ha.png",
+   "new_name": "waste_field_w8ha.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "yqdp",
+   "role": "waste_grass_low",
+   "old_path": "Assets_RAW/Source_Images/env_done/TASK_ENV_waste_grass_low_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\waste_grass_low_yqdp.png",
+   "new_name": "waste_grass_low_yqdp.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "6qx9",
+   "role": "waste_rock_a",
+   "old_path": "Assets_RAW/Source_Images/env_done/TASK_ENV_waste_rock_a_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\waste_rock_a_6qx9.png",
+   "new_name": "waste_rock_a_6qx9.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "rqwb",
+   "role": "water_vat",
+   "old_path": "Assets_RAW/Source_Images/env_done/TASK_ENV_water_vat_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\water_vat_rqwb.png",
+   "new_name": "water_vat_rqwb.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "bydf",
+   "role": "willow_tree",
+   "old_path": "Assets_RAW/Source_Images/env_done/TASK_ENV_willow_tree_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\willow_tree_bydf.png",
+   "new_name": "willow_tree_bydf.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "ptcy",
+   "role": "withered_tree",
+   "old_path": "Assets_RAW/Source_Images/env_done/TASK_ENV_withered_tree_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\withered_tree_ptcy.png",
+   "new_name": "withered_tree_ptcy.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "8t3u",
+   "role": "withered_waste",
+   "old_path": "Assets_RAW/Source_Images/env_done/TASK_ENV_withered_waste_reference.png",
+   "new_path": "Assets_RAW\\Source_Images\\env\\withered_waste_8t3u.png",
+   "new_name": "withered_waste_8t3u.png",
+   "task_source": "",
+   "category": "env",
+   "description": "参考图"
+  },
+  {
+   "short_id": "kast",
+   "role": "human_body_base",
+   "old_path": "Assets_RAW/Source_GLB/character/TASK_106_human_body_base.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\character\\human_body_base_kast.glb",
+   "new_name": "human_body_base_kast.glb",
+   "task_source": "TASK_106",
+   "category": "character",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "utfq",
+   "role": "fixed_outfit_player_a",
+   "old_path": "Assets_RAW/Source_GLB/character/TASK_107_fixed_outfit_player_a.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\character\\fixed_outfit_player_a_utfq.glb",
+   "new_name": "fixed_outfit_player_a_utfq.glb",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "r8wh",
+   "role": "shared_armor_set_a_boots",
+   "old_path": "Assets_RAW/Source_GLB/character/TASK_107_shared_armor_set_a_boots.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\character\\shared_armor_set_a_boots_r8wh.glb",
+   "new_name": "shared_armor_set_a_boots_r8wh.glb",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "rpzq",
+   "role": "shared_armor_set_a_brace",
+   "old_path": "Assets_RAW/Source_GLB/character/TASK_107_shared_armor_set_a_bracers.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\character\\shared_armor_set_a_brace_rpzq.glb",
+   "new_name": "shared_armor_set_a_brace_rpzq.glb",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "cffc",
+   "role": "shared_armor_set_a_cape_",
+   "old_path": "Assets_RAW/Source_GLB/character/TASK_107_shared_armor_set_a_cape_or_sash.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\character\\shared_armor_set_a_cape__cffc.glb",
+   "new_name": "shared_armor_set_a_cape__cffc.glb",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "7fdn",
+   "role": "shared_armor_set_a_cloth",
+   "old_path": "Assets_RAW/Source_GLB/character/TASK_107_shared_armor_set_a_cloth_top.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\character\\shared_armor_set_a_cloth_7fdn.glb",
+   "new_name": "shared_armor_set_a_cloth_7fdn.glb",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "gmnq",
+   "role": "shared_armor_set_a_shoul",
+   "old_path": "Assets_RAW/Source_GLB/character/TASK_107_shared_armor_set_a_shoulder_left.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\character\\shared_armor_set_a_shoul_gmnq.glb",
+   "new_name": "shared_armor_set_a_shoul_gmnq.glb",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "ykrj",
+   "role": "shared_armor_set_a_shoul",
+   "old_path": "Assets_RAW/Source_GLB/character/TASK_107_shared_armor_set_a_shoulder_right.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\character\\shared_armor_set_a_shoul_ykrj.glb",
+   "new_name": "shared_armor_set_a_shoul_ykrj.glb",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "8gd8",
+   "role": "shared_armor_set_a_trous",
+   "old_path": "Assets_RAW/Source_GLB/character/TASK_107_shared_armor_set_a_trousers.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\character\\shared_armor_set_a_trous_8gd8.glb",
+   "new_name": "shared_armor_set_a_trous_8gd8.glb",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "a46r",
+   "role": "shared_armor_set_a_waist",
+   "old_path": "Assets_RAW/Source_GLB/character/TASK_107_shared_armor_set_a_waist_belt.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\character\\shared_armor_set_a_waist_a46r.glb",
+   "new_name": "shared_armor_set_a_waist_a46r.glb",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "nsbq",
+   "role": "xuange_shield_a",
+   "old_path": "Assets_RAW/Source_GLB/character/TASK_108_xuange_shield_a.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\prop\\xuange_shield_a_nsbq.glb",
+   "new_name": "xuange_shield_a_nsbq.glb",
+   "task_source": "TASK_108",
+   "category": "prop",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "8jdk",
+   "role": "bamboo",
+   "old_path": "Assets_RAW/Source_GLB/ENV/TASK_ENV_bamboo_reference.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\env\\bamboo_8jdk.glb",
+   "new_name": "bamboo_8jdk.glb",
+   "task_source": "",
+   "category": "env",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "39yf",
+   "role": "bed",
+   "old_path": "Assets_RAW/Source_GLB/ENV/TASK_ENV_bed_reference.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\env\\bed_39yf.glb",
+   "new_name": "bed_39yf.glb",
+   "task_source": "",
+   "category": "env",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "mj9x",
+   "role": "broadleaf_tree_natural",
+   "old_path": "Assets_RAW/Source_GLB/ENV/TASK_ENV_broadleaf_tree_natural_reference.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\env\\broadleaf_tree_natural_mj9x.glb",
+   "new_name": "broadleaf_tree_natural_mj9x.glb",
+   "task_source": "",
+   "category": "env",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "fwwu",
+   "role": "cracked_ground",
+   "old_path": "Assets_RAW/Source_GLB/ENV/TASK_ENV_cracked_ground_reference.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\env\\cracked_ground_fwwu.glb",
+   "new_name": "cracked_ground_fwwu.glb",
+   "task_source": "",
+   "category": "env",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "htej",
+   "role": "ferry_dock",
+   "old_path": "Assets_RAW/Source_GLB/ENV/TASK_ENV_ferry_dock_reference.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\env\\ferry_dock_htej.glb",
+   "new_name": "ferry_dock_htej.glb",
+   "task_source": "",
+   "category": "env",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "qgta",
+   "role": "mud",
+   "old_path": "Assets_RAW/Source_GLB/ENV/TASK_ENV_mud_reference.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\env\\mud_qgta.glb",
+   "new_name": "mud_qgta.glb",
+   "task_source": "",
+   "category": "env",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "vezg",
+   "role": "plaza",
+   "old_path": "Assets_RAW/Source_GLB/ENV/TASK_ENV_plaza_reference.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\env\\plaza_vezg.glb",
+   "new_name": "plaza_vezg.glb",
+   "task_source": "",
+   "category": "env",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "feru",
+   "role": "shrub",
+   "old_path": "Assets_RAW/Source_GLB/ENV/TASK_ENV_shrub_reference.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\env\\shrub_feru.glb",
+   "new_name": "shrub_feru.glb",
+   "task_source": "",
+   "category": "env",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "y87q",
+   "role": "stone_paving",
+   "old_path": "Assets_RAW/Source_GLB/ENV/TASK_ENV_stone_paving_reference.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\env\\stone_paving_y87q.glb",
+   "new_name": "stone_paving_y87q.glb",
+   "task_source": "",
+   "category": "env",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "shum",
+   "role": "wall",
+   "old_path": "Assets_RAW/Source_GLB/ENV/TASK_ENV_wall_reference.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\env\\wall_shum.glb",
+   "new_name": "wall_shum.glb",
+   "task_source": "",
+   "category": "env",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "b4nh",
+   "role": "waste_field",
+   "old_path": "Assets_RAW/Source_GLB/ENV/TASK_ENV_waste_field_reference.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\env\\waste_field_b4nh.glb",
+   "new_name": "waste_field_b4nh.glb",
+   "task_source": "",
+   "category": "env",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "nvk6",
+   "role": "waste_grass_low",
+   "old_path": "Assets_RAW/Source_GLB/ENV/TASK_ENV_waste_grass_low_reference.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\env\\waste_grass_low_nvk6.glb",
+   "new_name": "waste_grass_low_nvk6.glb",
+   "task_source": "",
+   "category": "env",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "t8bq",
+   "role": "waste_rock_a",
+   "old_path": "Assets_RAW/Source_GLB/ENV/TASK_ENV_waste_rock_a_reference.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\env\\waste_rock_a_t8bq.glb",
+   "new_name": "waste_rock_a_t8bq.glb",
+   "task_source": "",
+   "category": "env",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "tuf8",
+   "role": "water_vat",
+   "old_path": "Assets_RAW/Source_GLB/ENV/TASK_ENV_water_vat_reference.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\env\\water_vat_tuf8.glb",
+   "new_name": "water_vat_tuf8.glb",
+   "task_source": "",
+   "category": "env",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "3y88",
+   "role": "willow_tree",
+   "old_path": "Assets_RAW/Source_GLB/ENV/TASK_ENV_willow_tree_reference.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\env\\willow_tree_3y88.glb",
+   "new_name": "willow_tree_3y88.glb",
+   "task_source": "",
+   "category": "env",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "bjva",
+   "role": "withered_tree",
+   "old_path": "Assets_RAW/Source_GLB/ENV/TASK_ENV_withered_tree_reference.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\env\\withered_tree_bjva.glb",
+   "new_name": "withered_tree_bjva.glb",
+   "task_source": "",
+   "category": "env",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "mzh4",
+   "role": "withered_waste",
+   "old_path": "Assets_RAW/Source_GLB/ENV/TASK_ENV_withered_waste_reference.glb",
+   "new_path": "Assets_RAW\\Source_GLB\\env\\withered_waste_mzh4.glb",
+   "new_name": "withered_waste_mzh4.glb",
+   "task_source": "",
+   "category": "env",
+   "description": "源 GLB"
+  },
+  {
+   "short_id": "mqg6",
+   "role": "human_body_base_material",
+   "old_path": "Assets_PROCESSING/Textures/TASK_106_human_body_base_material_base_color.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\human_body_base_material_mqg6.png",
+   "new_name": "human_body_base_material_mqg6.png",
+   "task_source": "TASK_106",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "t7pf",
+   "role": "human_body_base_material",
+   "old_path": "Assets_PROCESSING/Textures/TASK_106_human_body_base_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\human_body_base_material_t7pf.png",
+   "new_name": "human_body_base_material_t7pf.png",
+   "task_source": "TASK_106",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "yuyt",
+   "role": "human_body_base_material",
+   "old_path": "Assets_PROCESSING/Textures/TASK_106_human_body_base_material_normal.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\human_body_base_material_yuyt.png",
+   "new_name": "human_body_base_material_yuyt.png",
+   "task_source": "TASK_106",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "9xn9",
+   "role": "fixed_outfit_player_a_ma",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_fixed_outfit_player_a_material_base_color.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\fixed_outfit_player_a_ma_9xn9.png",
+   "new_name": "fixed_outfit_player_a_ma_9xn9.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "pyzh",
+   "role": "fixed_outfit_player_a_ma",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_fixed_outfit_player_a_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\fixed_outfit_player_a_ma_pyzh.png",
+   "new_name": "fixed_outfit_player_a_ma_pyzh.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "u2yj",
+   "role": "fixed_outfit_player_a_ma",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_fixed_outfit_player_a_material_normal.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\fixed_outfit_player_a_ma_u2yj.png",
+   "new_name": "fixed_outfit_player_a_ma_u2yj.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "ps6c",
+   "role": "shared_armor_set_a_boots",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_boots_material_base_color.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_boots_ps6c.png",
+   "new_name": "shared_armor_set_a_boots_ps6c.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "4nyg",
+   "role": "shared_armor_set_a_boots",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_boots_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_boots_4nyg.png",
+   "new_name": "shared_armor_set_a_boots_4nyg.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "cndq",
+   "role": "shared_armor_set_a_boots",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_boots_material_normal.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_boots_cndq.png",
+   "new_name": "shared_armor_set_a_boots_cndq.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "puwe",
+   "role": "shared_armor_set_a_brace",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_bracers_material_base_color.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_brace_puwe.png",
+   "new_name": "shared_armor_set_a_brace_puwe.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "dwkf",
+   "role": "shared_armor_set_a_brace",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_bracers_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_brace_dwkf.png",
+   "new_name": "shared_armor_set_a_brace_dwkf.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "ypzp",
+   "role": "shared_armor_set_a_brace",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_bracers_material_normal.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_brace_ypzp.png",
+   "new_name": "shared_armor_set_a_brace_ypzp.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "edbh",
+   "role": "shared_armor_set_a_cape_",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_cape_or_sash_material_base_color.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_cape__edbh.png",
+   "new_name": "shared_armor_set_a_cape__edbh.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "qqun",
+   "role": "shared_armor_set_a_cape_",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_cape_or_sash_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_cape__qqun.png",
+   "new_name": "shared_armor_set_a_cape__qqun.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "pd4b",
+   "role": "shared_armor_set_a_cape_",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_cape_or_sash_material_normal.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_cape__pd4b.png",
+   "new_name": "shared_armor_set_a_cape__pd4b.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "tcyg",
+   "role": "shared_armor_set_a_cloth",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_cloth_top_material_base_color.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_cloth_tcyg.png",
+   "new_name": "shared_armor_set_a_cloth_tcyg.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "kqva",
+   "role": "shared_armor_set_a_cloth",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_cloth_top_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_cloth_kqva.png",
+   "new_name": "shared_armor_set_a_cloth_kqva.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "uekc",
+   "role": "shared_armor_set_a_cloth",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_cloth_top_material_normal.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_cloth_uekc.png",
+   "new_name": "shared_armor_set_a_cloth_uekc.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "2a62",
+   "role": "shared_armor_set_a_shoul",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_shoulder_left_material_base_color.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_shoul_2a62.png",
+   "new_name": "shared_armor_set_a_shoul_2a62.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "tmug",
+   "role": "shared_armor_set_a_shoul",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_shoulder_left_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_shoul_tmug.png",
+   "new_name": "shared_armor_set_a_shoul_tmug.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "w2kd",
+   "role": "shared_armor_set_a_shoul",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_shoulder_left_material_normal.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_shoul_w2kd.png",
+   "new_name": "shared_armor_set_a_shoul_w2kd.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "wuq8",
+   "role": "shared_armor_set_a_shoul",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_shoulder_right_material_base_color.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_shoul_wuq8.png",
+   "new_name": "shared_armor_set_a_shoul_wuq8.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "kdkf",
+   "role": "shared_armor_set_a_shoul",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_shoulder_right_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_shoul_kdkf.png",
+   "new_name": "shared_armor_set_a_shoul_kdkf.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "dc4w",
+   "role": "shared_armor_set_a_shoul",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_shoulder_right_material_normal.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_shoul_dc4w.png",
+   "new_name": "shared_armor_set_a_shoul_dc4w.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "xrj4",
+   "role": "shared_armor_set_a_trous",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_trousers_material_base_color.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_trous_xrj4.png",
+   "new_name": "shared_armor_set_a_trous_xrj4.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "hbtc",
+   "role": "shared_armor_set_a_trous",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_trousers_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_trous_hbtc.png",
+   "new_name": "shared_armor_set_a_trous_hbtc.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "yzqy",
+   "role": "shared_armor_set_a_trous",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_trousers_material_normal.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_trous_yzqy.png",
+   "new_name": "shared_armor_set_a_trous_yzqy.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "9494",
+   "role": "shared_armor_set_a_waist",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_waist_belt_material_base_color.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_waist_9494.png",
+   "new_name": "shared_armor_set_a_waist_9494.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "rv8t",
+   "role": "shared_armor_set_a_waist",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_waist_belt_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_waist_rv8t.png",
+   "new_name": "shared_armor_set_a_waist_rv8t.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "2wcu",
+   "role": "shared_armor_set_a_waist",
+   "old_path": "Assets_PROCESSING/Textures/TASK_107_shared_armor_set_a_waist_belt_material_normal.png",
+   "new_path": "Assets_PROCESSING\\Textures\\character\\shared_armor_set_a_waist_2wcu.png",
+   "new_name": "shared_armor_set_a_waist_2wcu.png",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "fka8",
+   "role": "xuange_shield_a_material",
+   "old_path": "Assets_PROCESSING/Textures/TASK_108_xuange_shield_a_material_base_color.png",
+   "new_path": "Assets_PROCESSING\\Textures\\prop\\xuange_shield_a_material_fka8.png",
+   "new_name": "xuange_shield_a_material_fka8.png",
+   "task_source": "TASK_108",
+   "category": "prop",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "uwbg",
+   "role": "xuange_shield_a_material",
+   "old_path": "Assets_PROCESSING/Textures/TASK_108_xuange_shield_a_material_metallic_roughness.png",
+   "new_path": "Assets_PROCESSING\\Textures\\prop\\xuange_shield_a_material_uwbg.png",
+   "new_name": "xuange_shield_a_material_uwbg.png",
+   "task_source": "TASK_108",
+   "category": "prop",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "5pgm",
+   "role": "xuange_shield_a_material",
+   "old_path": "Assets_PROCESSING/Textures/TASK_108_xuange_shield_a_material_normal.png",
+   "new_path": "Assets_PROCESSING\\Textures\\prop\\xuange_shield_a_material_5pgm.png",
+   "new_name": "xuange_shield_a_material_5pgm.png",
+   "task_source": "TASK_108",
+   "category": "prop",
+   "description": "PBR 贴图"
+  },
+  {
+   "short_id": "qa8c",
+   "role": "xuange_shield_a",
+   "old_path": "Assets_PROCESSING/GLB/TASK_108/xuange_shield_a/TASK_108_xuange_shield_a.glb",
+   "new_path": "Assets_PROCESSING\\GLB\\prop\\xuange_shield_a_qa8c.glb",
+   "new_name": "xuange_shield_a_qa8c.glb",
+   "task_source": "TASK_108",
+   "category": "prop",
+   "description": "处理 GLB"
+  },
+  {
+   "short_id": "vjn5",
+   "role": "terrain_cliff_straight_a_validation_01",
+   "old_path": "Assets_Game/TASK_094/terrain_cliff_straight_a_validation_01",
+   "new_path": "Assets_Game\\env\\terrain_cliff_straight_a_validation_01",
+   "new_name": "terrain_cliff_straight_a_validation_01",
+   "task_source": "TASK_094",
+   "category": "env",
+   "description": "Game 资产（processor 输出）",
+   "move_mode": "directory"
+  },
+  {
+   "short_id": "aqs4",
+   "role": "art.validation.chapter01.human_body_base",
+   "old_path": "Assets_Game/TASK_106/art.validation.chapter01.human_body_base",
+   "new_path": "Assets_Game\\character\\art.validation.chapter01.human_body_base",
+   "new_name": "art.validation.chapter01.human_body_base",
+   "task_source": "TASK_106",
+   "category": "character",
+   "description": "Game 资产（processor 输出）",
+   "move_mode": "directory"
+  },
+  {
+   "short_id": "jqtv",
+   "role": "art.validation.chapter01.fixed_outfit_player_a",
+   "old_path": "Assets_Game/TASK_107/art.validation.chapter01.fixed_outfit_player_a",
+   "new_path": "Assets_Game\\character\\art.validation.chapter01.fixed_outfit_player_a",
+   "new_name": "art.validation.chapter01.fixed_outfit_player_a",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "Game 资产（processor 输出）",
+   "move_mode": "directory"
+  },
+  {
+   "short_id": "6qwg",
+   "role": "art.validation.chapter01.shared_armor_set_a",
+   "old_path": "Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a",
+   "new_path": "Assets_Game\\character\\art.validation.chapter01.shared_armor_set_a",
+   "new_name": "art.validation.chapter01.shared_armor_set_a",
+   "task_source": "TASK_107",
+   "category": "character",
+   "description": "Game 资产（processor 输出）",
+   "move_mode": "directory"
+  },
+  {
+   "short_id": "y4cr",
+   "role": "art.validation.chapter01.xuange.equipment.shield_a",
+   "old_path": "Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a",
+   "new_path": "Assets_Game\\prop\\art.validation.chapter01.xuange.equipment.shield_a",
+   "new_name": "art.validation.chapter01.xuange.equipment.shield_a",
+   "task_source": "TASK_108",
+   "category": "prop",
+   "description": "Game 资产（processor 输出）",
+   "move_mode": "directory"
+  },
+  {
+   "short_id": "mu95",
+   "role": "fixed_outfit_player_a_source",
+   "old_path": "Assets_Game/TASK_110/fixed_outfit_player_a_source",
+   "new_path": "Assets_Game\\character\\fixed_outfit_player_a_source",
+   "new_name": "fixed_outfit_player_a_source",
+   "task_source": "TASK_110",
+   "category": "character",
+   "description": "Game 资产（processor 输出）",
+   "move_mode": "directory"
+  },
+  {
+   "short_id": "598q",
+   "role": "art.validation.chapter01.action.ciyou_a",
+   "old_path": "Assets_Game/TASK_111/art.validation.chapter01.action.ciyou_a",
+   "new_path": "Assets_Game\\character\\art.validation.chapter01.action.ciyou_a",
+   "new_name": "art.validation.chapter01.action.ciyou_a",
+   "task_source": "TASK_111",
+   "category": "character",
+   "description": "Game 资产（processor 输出）",
+   "move_mode": "directory"
+  },
+  {
+   "short_id": "q8s7",
+   "role": "art.validation.chapter01.action.pojun_a",
+   "old_path": "Assets_Game/TASK_111/art.validation.chapter01.action.pojun_a",
+   "new_path": "Assets_Game\\character\\art.validation.chapter01.action.pojun_a",
+   "new_name": "art.validation.chapter01.action.pojun_a",
+   "task_source": "TASK_111",
+   "category": "character",
+   "description": "Game 资产（processor 输出）",
+   "move_mode": "directory"
+  },
+  {
+   "short_id": "fbzg",
+   "role": "art.validation.chapter01.action.wulei_a",
+   "old_path": "Assets_Game/TASK_111/art.validation.chapter01.action.wulei_a",
+   "new_path": "Assets_Game\\character\\art.validation.chapter01.action.wulei_a",
+   "new_name": "art.validation.chapter01.action.wulei_a",
+   "task_source": "TASK_111",
+   "category": "character",
+   "description": "Game 资产（processor 输出）",
+   "move_mode": "directory"
+  },
+  {
+   "short_id": "8fj8",
+   "role": "art.validation.chapter01.action.xuanzhao_a",
+   "old_path": "Assets_Game/TASK_111/art.validation.chapter01.action.xuanzhao_a",
+   "new_path": "Assets_Game\\character\\art.validation.chapter01.action.xuanzhao_a",
+   "new_name": "art.validation.chapter01.action.xuanzhao_a",
+   "task_source": "TASK_111",
+   "category": "character",
+   "description": "Game 资产（processor 输出）",
+   "move_mode": "directory"
+  },
+  {
+   "short_id": "e59g",
+   "role": "art.validation.chapter01.action.zhenjie_a",
+   "old_path": "Assets_Game/TASK_111/art.validation.chapter01.action.zhenjie_a",
+   "new_path": "Assets_Game\\character\\art.validation.chapter01.action.zhenjie_a",
+   "new_name": "art.validation.chapter01.action.zhenjie_a",
+   "task_source": "TASK_111",
+   "category": "character",
+   "description": "Game 资产（processor 输出）",
+   "move_mode": "directory"
+  },
+  {
+   "short_id": "u5g2",
+   "role": "art.validation.chapter01.action.zhenyue_a",
+   "old_path": "Assets_Game/TASK_111/art.validation.chapter01.action.zhenyue_a",
+   "new_path": "Assets_Game\\character\\art.validation.chapter01.action.zhenyue_a",
+   "new_name": "art.validation.chapter01.action.zhenyue_a",
+   "task_source": "TASK_111",
+   "category": "character",
+   "description": "Game 资产（processor 输出）",
+   "move_mode": "directory"
+  },
+  {
+   "short_id": "gys5",
+   "role": "art.validation.chapter01.humanoid_action_base",
+   "old_path": "Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base",
+   "new_path": "Assets_Game\\character\\art.validation.chapter01.humanoid_action_base",
+   "new_name": "art.validation.chapter01.humanoid_action_base",
+   "task_source": "TASK_131",
+   "category": "character",
+   "description": "Game 资产（processor 输出）",
+   "move_mode": "directory"
+  }
+ ]
+}

@@ -17,6 +17,82 @@
 - 回归：战斗 4 项 + 专精数据 + world_editor pipeline/generator/asset_import 全部通过。
 - 遗留：`mmorpg_world_editor_dock.gd` 巨型脚本 → **TASK_134** `completed`（2026-08-06）：抽出 10 个纯工具函数至 `mmorpg_world_editor_dock_utils.gd`（54 处调用改薄转发），dock 加 6 个分区注释；剩余 UI 耦合函数经评估保持单体（物理拆分收益/风险不划算）；回归全部通过、编辑器加载 0 错误。
 
+## 开发方向/资源/世界编辑器审阅修复（2026-08-06，对照 procedural-gen + level-design）
+
+- 审阅结论：生成器确定性（seeded RNG/可复现快照/连通验证/AI 白名单）✅ 符合标准；发现问题已修复：
+  - `world_generator.gd`：建筑资产缺失时**显式失败**（`NO_BUILDING_ASSETS`），禁止静默用 Props 回退充当建筑（语义错误）
+  - `ART_GUIDE.md` 新增「三之三、玩家移动 Metrics」：速度/跳跃/几何推导规则锁定表
+  - `MAP_ASSET_PIPELINE.md` 新增「第一章剧情地标资产」：医棚/使者驻点/渡口/粮仓/祭坛构筑，`landmark=true` 标记
+  - 连带：1 个测试标记 PAUSED（单建筑 fixture 茶馆被 TASK_133 清理）
+- 遗留设计工作流（非文档可替代）：**TASK_135**（三河集正式关卡设计，`completed`，2026-08-06 交付 `map.chapter01.sanhe_market.design.json`，复核 pass）；**TASK_136**（三河集灰盒场景重建，`completed`，2026-08-06 交付 `map.chapter01.sanhe_market.greybox.tscn`——6 分区/8 地标/3 出口/出生/相机，未装饰，复核 pass）
+- **TASK_137**（环境资产参考图包，`in_progress`，2026-08-06）：19 张参考图已生成归档 `Assets_RAW/Source_Images/env/`（建筑 4/植被 4/水体 3/桥梁 2/道具 9/灾年 3），衔接 TASK_095-104 环境路线；待用户转 3D 投放后 Asset Processor 处理
+- 验证：world_editor 5 个插件测试全部通过。
+
+## 世界生成器完善（2026-08-06，generator v0.6.0 → v0.7.0）
+
+- **设计 JSON 驱动生成**：`world_generator.gd` 新增分发（`parameters.design` 内联字典或 `design_path`）→ 新文件 `generator/design_mode_generator.gd`（子类化复用全部 helper）消费 TASK_135 三河集设计（`map.chapter01.sanhe_market.design.json`）：分区布局（左下角→中心原点平移，position_m 缺失回退 3x2 网格）、critical_path.golden 连路网（road_graph 7 节点/6 边）、地标按 `asset_key_hints` 匹配资产（未命中生成橙色占位 + 警告，**零资产也出完整地图结构**，区别于通用模式建筑缺失显式失败）、建筑按 zone intensity 加权分配（沿路取样限定在道路∩分区矩形交集段内，min_gap 膨胀 clearance）、spawn/exit/zone 标记、`_slice_world` 打包 + validator 校验（散布类资产 registry 副本 allow_overlap 放宽）
+- **Rocks/Effects 放置**：通用模式新增 `_place_rocks/_place_effects` + `rock_density`(0.15)/`effect_density`(0.1) 参数与 counts；修复 `_normalize_category` 显式 category 优先于路径推断（复数类别 `rocks/effects/trees/vegetation` 补全，修掉 Effects 资产被 lantern 路径关键词误判为 Props）；修复 `_place_props/_place_npcs/_place_effects` 偏移未计入锚点建筑膨胀 clearance 导致全部被拒的缺陷
+- Dock：生成器分区新增「设计JSON」路径输入 + 「按设计生成」按钮；`_create_procedural_preview_wrapper` 扩展 zone/landmark/spawn/exit primitive 类型（半透明分区块/橙色地标/绿出生/蓝出口）
+- 设计 JSON 增补：6 zone `position_m`（与 TASK_136 灰盒一致的 3x2 网格）、8 landmark `asset_key_hints`
+- 测试：新增 `mmorpg_world_editor_design_mode_headless_test.gd`（四场景：真 JSON+合成资产 / 零资产容错 / 设计变体回退与引用校验 / 通用模式 rocks-effects），全绿；既有 generator/validation/pipeline 回归通过；vertical_slice 测试保持 PAUSED（茶馆 fixture 待重建）
+- **ground snap 修复**：通用/设计模式 6 个放置函数此前丢弃 `snap_to_ground` 结果、y 写死 0.0（资产登记的 `ground_offset_m` 失效，有底座偏移的资产会陷地/悬空）；新增 `_snapped_y` helper，全部放置（建筑/树/岩石/道具/NPC/特效/设计模式地标）改用 snap 后的 y；测试新增场景 E + 场景 A ground offset 断言（建筑 0.35/0.4、树 0.25、岩石 0.4、道具 0.15、NPC 0.0 贴地），全绿
+
+## 资产处理器自动 ground_offset（2026-08-07，processor v1.4.0 → v1.5.0）
+
+- **ground_offset_m 自动推导**：从 GLB 几何 AABB 最低点计算贴地偏移，写入 asset_metadata.json，人工登记值仍优先（authored_fields 覆盖 + `ground_offset_source` 标签：auto_bounds_min / authored / default，重入处理不误标）
+- 链路：`audit_asset_folder.py` 检查器补输出 `bounds_min_m/bounds_max_m`（此前只输出尺寸丢弃最低点）→ `asset_external_inspector.gd` 填真实 bounds（min 不再写死 0，size=max-min 语义保持）→ `asset_processor_pipeline.gd` `_auto_ground_offset`（放置轴：默认 Y-up 取 min[1]；`source_z_up_to_godot_y_up_node_rotation` 取 min[2]，与 runtime_bounds 交换同契约值；无效/退化 bounds 回退 0）
+- 语义锁定：offset 为源米、**不随 standard_scale/contract_scale 缩放**（全库实例化不应用缩放）；`task_110` 已有 `-min_foot_y` 先例
+- 测试：新增 `asset_processor_ground_offset_test.gd`（纯逻辑十用例：Y-up/Z-up 轴选择/人工覆盖/bounds 缺失非法/退化哨兵/重入稳定/合法零偏移/不随缩放），全绿；真实 GLB 端到端验证（人体模型 y_min≈0 → offset≈0）；design_mode/generator/smoke 回归通过
+- 注意：`asset_processor_headless_test.gd` 为既有失败（task_076 `source_glb` 目录已被 TASK_133 清空，期望 22 模型得 0），与本次改动无关，待 fixture 恢复
+
+## 资产初次处理体积正确化：世界空间 bounds（2026-08-07，processor v1.5.0 → v1.6.0）
+
+- **根因**：外部 Python 检查器只聚合 POSITION accessor 局部空间 min/max，**未计 GLB node transform**。实测石拱桥单节点带 X 轴旋转（Z-up→Y-up），accessor 尺寸与 Godot 渲染尺寸不符；node scale（厘米建模）/translation 同样被忽略 → `dimensions_m`/`bounds.min` 失真 → 生成器 footprint/占地/ground_offset 错误
+- **修复**：`audit_asset_folder.py` 新增 node 树遍历（scenes 根去重 + DFS 累积 `M=parent·local`，matrix 列主或 TRS 组合，四元数→3x3 旋转），对每个 mesh 节点的 POSITION accessor 8 角点做变换聚合 → **bounds_min_m/bounds_max_m 统一为世界空间**，与内置分析器（scene_analyzer）语义一致
+- **实测纠正**：桥旋转 +90°（y'=-z），源 z∈[-0.361,-0.0003] → 世界 y∈[0.0003,0.361]，最低点 ≈0；上轮 Z-up 公式 `-min[2]`=0.36 **符号相反是错的**，世界空间公式 `-min[1]`≈0 正确
+- **pipeline 简化**：删 AXIS 常量与 runtime_bounds y/z 交换块（世界尺寸已含旋转）；`_auto_ground_offset` 统一 `-bounds.min[1]`（世界 Y 即放置轴）；`axis_conversion` 仍透传 metadata 供审计
+- **验证**：纯逻辑测试重构（世界空间语义 + 负 offset 用例 + 版本 1.6.0）全绿；真实石拱桥 E2E——3 个 LOD ground_offset ≈ 0（旧逻辑 0.36 错误值对比）、runtime_bounds==世界尺寸；人体模型（无变换）结果与旧逻辑一致无回归；smoke/design_mode/generator/asset_import 回归全过
+- 注意：旧 scan 数据（局部空间 bounds）需重扫才生效；无契约资产的 `scale_suggestion` 放大（桥 1m→15m 报告值）为既有行为，正式资产走 contract target_dimensions_m 约束
+
+## 生成器健壮性四项修复（2026-08-07）
+
+1. **资产 status 门禁**：通用/设计模式默认只消费 `status == "confirmed"` 资产（`_usable_assets`），未验收资产排除并警告；`allow_validation_preview` 参数放行预览（与 vertical_slice 命名对齐）；设计模式地标 hints 匹配同样走门禁
+2. **禁用无契约缩放**：processor 1.6.0 起 `scale_suggestion` 不再自动应用到 runtime_bounds（无契约资产尺寸保持源米），字段保留输出供审计；合同 `target_dimensions_m` 锁定仍生效——生成器 footprint 不再被类别高度建议放大
+3. **类别规范化统一**：`world_generator._normalize_category` 改 static（category-first + 复数 + editor_category 兜底 + 路径推断），`dock_utils.normalize_category` 复用同一实现——修复 dock 原版 editor_category 优先导致 Rocks/Effects 资产分类丢失（registry 的 editor_category 仅粗粒度四类）的缺陷
+4. **PAUSED 标记**：`asset_processor_headless_test.gd` 加 PAUSED 头注释（task_076 source_glb fixture 已被 TASK_133 清空，保留恢复路径）
+- 测试：design_mode 新增场景 F（门禁过滤 + allow_validation_preview 放行）；合成资产统一加 `status: confirmed`；全量回归（ground_offset/smoke/generator/import/validation/metadata/design_mode）全绿；dock_utils 分类输出验证通过
+
+## 生成链路打通（2026-08-07）
+
+- **门禁连锁修复**：status 门禁引入后，dock 两个生成入口（规则/设计）默认资产库全为未验收 → 直接失败；改为传 `allow_validation_preview: true`（编辑器生成是预览/摆位流程），状态消息标注"预览模式，含未验收资产"
+- **import 合并 processor metadata**：`asset_import_pipeline.scan` 构建记录时若同目录存在 `asset_metadata.json`（Assets_Game 扫描路径）→ 合并 `ground_offset_m`（写入 world_editor.placement，_normalize 保留）、`runtime_bounds_m`、`status`——dock 生成路径拿到 processor 的自动放置数据；旧 processor（1.4.0 前）产物无 ground_offset 字段回退 0，新版重跑后自动生效
+- 验证：Assets_Game/TASK_094 扫描合并成功（status=review_required、runtime_bounds=[8,4,2.5] 从 metadata 来）；全量回归全绿
+
+## 初始场景生成（2026-08-07，TASK_139 工具）
+
+- **交付物**：`scenes/generated/initial/map.chapter01.sanhe_market.generated.tscn`（2247 节点）+ `map.chapter01.sanhe_market.world.json`（242 对象）
+- **工具**：`scripts/tools/task139_initial_scene_builder.gd`——用世界生成器设计模式 + `Assets_Game/env/` 正式 GameReady 资产生成三河集初始场景（2026-08-07 已从 task_076 旧 19 验证资产切换为 17 个新正式资产）
+- **尺寸标定**：builder 自动读取每个资产的 `asset_metadata.json`（源尺寸 dimensions_m × runtime_scale_xyz 放大倍率，生成器 footprint = 源尺寸 × standard_scale）；修复双倍缩放（误用真实米 runtime_bounds 再乘 scale 导致树 footprint 49m 全被拒）
+- **产出**：5 道路 / 6 分区 / 8 地标（1 真：渡口 ferry_dock_htej 已从占位升级；7 占位：医棚·市集棚·粮仓·客舍·使者×3 等对应 GLB）/ 36 建筑 / 179 树 / 5 道具 / 1 出生 / 3 出口；headless 加载验证通过
+- **修复**：headless 下 `PackedScene.pack` 只保存 owner 链节点——需显式递归设置 owner（task139 已处理，task136 灰盒如重跑需同样修复）
+- 资产状态：17 个新 env GLB 已走 contract + processor 正式管线（`data/asset_pipeline/contracts/TASK_ENV/`，schema `mmorpg_asset_request_environment_v1`）输出 `Assets_Game/env/art.validation.environment.*/`（LOD/碰撞/tscn/metadata），Godot 导入 0 错误；碰撞 headless 下 bounds fallback（review_required），编辑器导入完成后重跑可精确化
+- 剩余 7 个地标占位待对应 GLB（TASK_ENV 参考图转 3D 后自动升级）
+
+## Dock 中面板 Tab 化（2026-08-07）
+
+- **问题**：低分辨率屏幕下 Dock 中面板（WorldViewport）垂直堆叠大量功能且无法滚动——旧 `_organize_viewport_workflow_tabs` 用固定索引分组，生成器新增「设计JSON」行后索引偏移导致分组错乱（地形塞进 Chunk tab、规则集塞进植被 tab、部分控件留在原位垂直堆）
+- **修复**：语义化分组——`_begin_section(tabs, name)` + `_current_section` 成员，`_build_viewport_panel` 改为 7 个 tab（场景编辑 / 地图保存 / 生成器 / 地形 / 规则集 / Chunk / 植被），每个 tab 包 ScrollContainer 垂直滚动；删除旧固定索引重组函数；对象列表恢复可见
+- **验证**：编译 0 错误；编辑器冒烟 0 错误；结构验证 7 tab 内容分布正确；design_mode/generator 回归通过
+
+## 生成链路修复（2026-08-07 续）
+
+- **生成器资产标准缩放**：`_standard_scale_of` 三层回退（记录 `standard_scale` → 分析 `scale_suggestion` → **类别语义推断**：建筑目标 5m / 树 8m / 道具 2m / NPC 1.8m），6 个放置函数 + 地标统一应用——1m validation 资产放大到真实比例（建筑 0.49m → 10.2×）
+- **注册容错**：registry 部分记录无效（尺寸缺失）时跳过坏记录 + 警告，不再整体失败（headless/编辑器均生效）
+- **GLB uri 残留清理**：早期恢复流程残留的 sidecar uri 引用（`..._base_color.png` 外部引用）导致 Godot 加载失败、建筑显示占位立方体——embed 脚本升级：删除所有无 bufferView 的 uri image + textures 重映射；清理孤儿 sidecar png/.import/旧缓存
+- **image name 清理**：GLB 内嵌 image 的嵌套 name（多次处理累积）导致 Godot 导入时 sidecar 提取名字冲突报错——全部置空（Godot 按索引命名提取，孤儿但无害）
+- **dock 诊断增强**：生成消息显示「实例化 X，跳过 Y」+ 实例化失败输出具体路径警告
+- 验证：编辑器导入连续两次 0 错误；design_mode/generator 回归通过
+
 ## 游戏开发 Skill 调用规则（2026-08-06 登记）
 
 - 已安装游戏开发 skills（Godot 引擎 12 项、玩法/系统 14 项、图像/视觉 3 项），开发 AI 任务开始前按类型查 `AGENTS.md`「游戏开发 Skill 调用规则」表，命中则先加载对应 skill 再动手；同类 skill 不重复加载。
@@ -27,7 +103,7 @@
 
 ## 开发 AI 视觉路由规则（2026-08-05 用户确认；2026-08-05 修订：DeepSeek 接入视觉 skill；2026-08-05 再修订：3D 生成 = 提示词 + T-Pose 参考图辅助）
 
-- 3D 模型生成通道（2026-08-05 最终确认）：**用户直接文生3D（无图生3D 参考图环节），但文生3D 对姿态约束弱（实测生成模型常非 T-Pose），须以 T-Pose 参考图辅助**。开发 AI 交付：① 可执行 3D 生成提示词（≤150 字，单主体名词精确禁组合词，含稳定 `asset_id`、模型规格/姿态/风格、面数档如 `5万`、输出 `GLB + PBR`、文件名 `TASK_###_<content_slug>.glb`、投放目录 `Assets_RAW/Source_GLB/`）；② 用 `imagegen` skill 生成建模友好 T-Pose 参考图（标准 T-Pose、简洁无特效、无突兀饰牌、纯色背景）存入 `Assets_RAW/Source_Images/TASK_###_<slug>_tpose_reference.png`。用户按"参考图 + 提示词"生成 GLB 并放入 `Assets_RAW/Source_GLB/`，输出须核对 T-Pose，不符重新生成。
+- 3D 模型生成通道（2026-08-05 最终确认）：**用户直接文生3D（无图生3D 参考图环节），但文生3D 对姿态约束弱（实测生成模型常非 T-Pose），须以 T-Pose 参考图辅助**。开发 AI 交付：① 可执行 3D 生成提示词（≤150 字，单主体名词精确禁组合词，含稳定 `asset_id`、模型规格/姿态/风格、面数档如 `5万`、输出 `GLB + PBR`、文件名 `TASK_###_<content_slug>.glb`、投放目录 `Assets_RAW/Source_GLB/<category>/`）；② 用 `imagegen` skill 生成建模友好 T-Pose 参考图（标准 T-Pose、简洁无特效、无突兀饰牌、纯色背景）存入 `Assets_RAW/Source_Images/<category>/TASK_###_<slug>_tpose_reference.png`（`<category>` 为 `character`/`env`，定稿后移入 `<category>_done/`）。用户按"参考图 + 提示词"生成 GLB 并放入 `Assets_RAW/Source_GLB/<category>/`，输出须核对 T-Pose，不符重新生成。
 - 图片生成能力（2026-08-05 已接入并实测通过）：`imagegen` skill 调用千问 AI 平台 token-plan 多模态生成端点（模型 `wan2.7-image-pro`，sk-sp key 与 vision 共用）。概念图、UI 视觉、VFX 贴图、海报等图片产物任务，开发 AI 可直接调用 `imagegen` skill 生成（实测出图 1.19MB、vision 复核内容正确）；仍可指定 `gpt-5.6-luna / max` 负责复杂视觉生成或提示词规划。
 - 视觉判读类任务（截图判读、视觉QA、接地/构图/动作轮廓/挂点判断、场景镜头检查、视觉证据审查等只需“看图判断”的任务），DeepSeek 已接入视觉 skill（识图端点，通义千问 qwen3.8-max），可由 DeepSeek 执行；任务登记须注明使用视觉 skill 判读，视觉证据仍按项目证据规范提交。
 - 纯代码、数据、架构、文档、后台工具、无界面测试、日志与性能数据分析等不依赖视觉判断的任务，统一指定给 `DeepSeek`，使用用户当前配置的 DeepSeek 开发模型。
@@ -55,17 +131,17 @@
 
 ### TASK_110 已恢复（2026-08-05 用户授权）
 
-- `main_write` 已交回 TASK_110：唯一写入者为指定开发 AI `gpt-5.6-luna / max`（visual_required=`true`）；加载 `Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres` 派生库，重捕有地面参照、down 贴地姿态与挂点跟随的固定斜俯视证据；处置 TASK_110 暂停期自行生成的并行原地化库 `action_base_in_place_animation_library.tres`（禁止直接沿用，由 TASK_110 恢复审核处置）。
+- `main_write` 已交回 TASK_110：唯一写入者为指定开发 AI `gpt-5.6-luna / max`（visual_required=`true`）；加载 `Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres` 派生库，重捕有地面参照、down 贴地姿态与挂点跟随的固定斜俯视证据；处置 TASK_110 暂停期自行生成的并行原地化库 `action_base_in_place_animation_library.tres`（禁止直接沿用，由 TASK_110 恢复审核处置）。
 - TASK_110 执行边界与恢复指令以 `tasks/TASK_110_humanoid_skeleton_action_base.md`“审核第 2 轮”为准：不修改 TASK_107 只读源、不放宽 0.05m 门限、不重新实现第二套归一化算法、不自行标记 completed、不启动 TASK_111。
 - TASK_131 已完成（Codex 第 3 轮审核 `pass`）：独立哈希核验三个只读输入、独立复跑永久合同测试（`passed failures=0`、七动作根漂移与切换差均 `0.0000m`）、交付物存在性与防作弊核查全部通过。完整证据见 `tasks/TASK_131_humanoid_in_place_root_motion_normalization.md` “Codex 审核反馈第 3 轮”。
-- 派生库 `Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres` 与永久合同测试进入公共合同保护。TASK_110 暂停期自行生成的并行原地化库禁止直接沿用，由 TASK_110 恢复审核处置。
+- 派生库 `Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres` 与永久合同测试进入公共合同保护。TASK_110 暂停期自行生成的并行原地化库禁止直接沿用，由 TASK_110 恢复审核处置。
 
 ### Controlled parallel lanes
 
 | Execution lane | Current task | Actor and permission | Allowed scope | State |
 |---|---|---|---|---|
 | `main_write` | `TASK_112`武器挂点+动作重定向门禁（下一主写入任务） | 指定 `DeepSeek`（sole public writer，待启动授权）+ `gpt-5.6-luna / max`（视觉验收） | 武器挂点（hand.l/Back/Waist）验证与动作重定向门禁；接收 TASK_108 偏移公式与 TASK_111 六专精动作库 | `planned`（TASK_111 已完成并释放写锁；前置 TASK_108/109/110/111 全满足，待用户授权启动） |
-| `asset_production` | unassigned | no active writer | 新源图片/GLB 按 TASK_132 新规则投放：`Assets_RAW/Source_Images/`、`Assets_RAW/Source_GLB/`（canonical 同 basename `TASK_###_<content_slug>.<ext>`） | `idle`（目录迁移已完成，可恢复接收） |
+| `asset_production` | unassigned | no active writer | 新源图片/GLB 按 TASK_132 新规则投放：`Assets_RAW/Source_Images/<category>/`（定稿移入 `<category>_done/`）、`Assets_RAW/Source_GLB/<category>/`（canonical 同 basename `TASK_###_<content_slug>.<ext>`） | `idle`（目录迁移已完成，可恢复接收） |
 | `review_preparation` | `TASK_132`阶段 A | 指定 `DeepSeek`（已完成） | 阶段 A 只读交付已并入 TASK_132 执行；dry-run 映射、8 项冲突、用户决策（① legacy 归档、⑦ PBR→Assets_PROCESSING、⑧ TASK_131 路径更新、`_material_*` 命名）全部执行 | `completed`（并入 TASK_132，2026-08-05 复核 `pass`） |
 
 - `TASK_111` 状态 `completed`（2026-08-05 用户视觉验收通过，8 项视觉问题接受为已知问题；`main_write` 已释放）：6 份合同 `planned→in_progress`；Asset Processor 批处理完成（输出 `Assets_Game/TASK_111/<asset_id>/`，LOD 预算 35000/18000/7000，蒙皮保留如实记录）；动作索引 50/50 canonical resolved、ciyou heal 无源动画列 `pending_review`；Godot 验证 50/50 playable、根位移全 `0.0000m`（≤0.05m 门限）；48 张截图经 vision 判读 16/24 通过、8 项问题全部由用户接受（idle 姿态异常 5/6、wulei/xuanzhao down 穿模、ciyou heal 缺失、32 个多余 raw Mixamo 动画）。完整交付见 `data/world_editor/asset_processor/TASK_111/delivery_report.json` 与 `tasks/TASK_111_specialization_action_library.md`。**TASK_112 前置满足（不自动启动）。**
@@ -88,7 +164,7 @@ Public shared-file lock: `PROJECT_STATUS.md`, `project.godot`, shared code/scene
 
 - `TASK_108` status is now `waiting_user_acceptance`. The shield source `xuange_shield_a_source.glb` has been received, processed and Godot-imported; there is no "waiting for user upload" step anymore. The outdated upload-waiting wording from earlier handoff blocks is superseded.
 - Current visual acceptance is NOT passed. User findings on the shield master `art.validation.chapter01.xuange.equipment.shield_a`: the shield is too large, it floats, and the grip orientation is wrong; additionally LOD0 has only 12,442 triangles, below the 20,000 contract target (its LOD budgets must be reviewed/re-processed).
-- Gate evidence: `data/world_editor/asset_processor/TASK_108_shield_gate.json`, `TASK_108_shield_godot_import_check.json`, `TASK_108_shield_source_preflight.json`; outputs under `Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/`; contract at `Assets_RAW/TASK_108/contracts/art.validation.chapter01.xuange.equipment.shield_a/asset_request.json`.
+- Gate evidence: `data/world_editor/asset_processor/TASK_108_shield_gate.json`, `TASK_108_shield_godot_import_check.json`, `TASK_108_shield_source_preflight.json`; outputs under `Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/`; contract at `Assets_RAW/TASK_108/contracts/art.validation.chapter01.xuange.equipment.shield_a/asset_request.json`.
 - Remedy path: resume TASK_108 through the control panel with a registered remediation task (scale/grounding/grip + LOD re-budget) after the user confirms the exact acceptance criteria; no weapon variants, `spear_a`, `sword_a`, `dao_a` or TASK_109～TASK_129 work may start while TASK_108 is unresolved.
 - `TASK_095`～`TASK_104` retain their environment-resource meaning and are unchanged. This is a historical TASK_108 block；当前唯一 `in_progress` main_write task is TASK_131，TASK_110 is paused.
 
@@ -183,7 +259,7 @@ This handoff block is authoritative for TASK_106; earlier historical notes below
 - `TASK_105`：语义回归测试、既有 Asset Processor headless 扫描、Godot 4.7.1 编辑器导入检查和既有 pipeline smoke 已通过；报告位于 `data/world_editor/asset_processor/task_105_texture_semantics_regression_report.json`，并已获用户验收，状态为 `completed`。
 - `TASK_106`：用户已替换源 GLB；交接记录位于 `data/world_editor/asset_processor/task_106_human_body_master_handoff.json`，预检记录位于 `data/world_editor/asset_processor/task_106_human_body_master_inspection.json`。源模型已达到 50,000 三角面、68 根骨骼和动作别名门禁；挂点已从 TASK_106 取消。角色 Profile、rig-safe Asset Processor、Godot 导入和固定斜俯视证据均已完成，用户已明确授权继续 TASK_107，状态为 `completed`。
 - `TASK_107`：用户已确认固定斜俯视证据，状态已更新为 `completed`；证据报告仍如实记录 49,976 三角面、1 个蒙皮、21 个动作条目、空手/无内嵌武器、唯一角色胶囊碰撞和 LOD `review_required`。
-- `TASK_108`：盾牌源 GLB 已接收、处理并导入，源文件现位于 `Assets_RAW/Source_GLB/TASK_108_xuange_shield_a.glb`（TASK_132 迁移后路径）；视觉验收未通过（过大、漂浮、握持方向错误、LOD0 12,442 面低于 20,000 目标），补救需经控制面板登记任务。只处理这一件盾牌母版，其他武器和后续任务保持暂停。
+- `TASK_108`：盾牌源 GLB 已接收、处理并导入，源文件现位于 `Assets_RAW\Source_GLB\prop\xuange_shield_a_nsbq.glb`（TASK_132 迁移后路径，2026-08-07 随类别子目录调整更新）；视觉验收未通过（过大、漂浮、握持方向错误、LOD0 12,442 面低于 20,000 目标），补救需经控制面板登记任务。只处理这一件盾牌母版，其他武器和后续任务保持暂停。
 - 历史 `TASK_081`～`TASK_085` 的部分视觉 validation 不作为新的并行开发任务；优先由 `TASK_086` 的单建筑闭环统一验证。
 
 ### 当前阻塞与风险
@@ -265,12 +341,12 @@ This handoff block is authoritative for TASK_106; earlier historical notes below
 
 ## 2026-08-02 TASK_084 TASK_076 GameReady 目录整理完成
 
-已用 Asset Processor 重新批处理 `assets/source/environment/validation/task_076/source_glb/` 的 22 个源 GLB，生成普通资产的 LOD0/LOD1/LOD2、纹理 WebP、碰撞和元数据，并替换旧的普通 GameReady 导出。
+已用 Asset Processor 重新批处理 `tmp/test_assets/task_076/source_glb/` 的 22 个源 GLB，生成普通资产的 LOD0/LOD1/LOD2、纹理 WebP、碰撞和元数据，并替换旧的普通 GameReady 导出。
 
 - `source_glb/` 保留 22 个源 GLB；Godot 必需的 `.glb.import` 导入索引保留。
 - `game_ready_glb/` 现在保留 66 个新 Asset Processor LOD GLB 和 21 个树木/流水结构化验证 GLB，共 87 个 GLB；旧普通导出、重复纹理和旧单资产测试输出已清理。
 - 普通 LOD0 合计约 21.2 MB，最大纹理为 Building 2048、Tree/Prop/Water 1024，格式为 WebP；前后统计见 `TASK_084_final_game_ready_audit.json`。
-- 源 GLB 哈希未变化；重复的内嵌纹理导出已移入 `assets/source/environment/validation/task_076/legacy_retired/task084_source_texture_exports/`，保留恢复路径。
+- 源 GLB 哈希未变化；重复的内嵌纹理导出已移入 `tmp/test_assets/task_076/legacy_retired/task084_source_texture_exports/`，保留恢复路径。
 - Godot 4.7.1 headless 资产扫描和三河集市验证场景回归通过；相关资产保持 `validation`，历史任务尚未完成当时要求的前台视觉验收。恢复该任务前必须先按当前任务状态规范重新登记，不得与 `TASK_086` 并行写入。
 
 相关任务：`tasks/TASK_084_task076_asset_processor_rebuild.md`。
@@ -282,7 +358,7 @@ This handoff block is authoritative for TASK_106; earlier historical notes below
 - 输入 `res://Assets_RAW/`，输出 `res://Assets_Game/`；原始文件只读，不覆盖现有 `assets/source/` 或 `game_ready_glb/`。
 - 已验证 TASK_076 的 22 个 source GLB：约 2,887 万三角面、最大贴图 4096×4096；扫描结果写入 `data/world_editor/asset_processor/asset_scan_database.json`。
 - 已验证单资产闭环：76.1 MB/1,000,000 triangles → LOD0 1.89 MB/34,868 triangles，贴图 4096 PNG → 2048 WebP，并生成 LOD1/LOD2、碰撞和 `asset_metadata.json`。
-- 现有 `game_ready_glb/` 已生成只读审计：`assets/source/environment/validation/task_076/reports/conversion/TASK_083_existing_game_ready_asset_audit.json`；确认旧输出体积偏大的主要原因是嵌入 4096 PNG。
+- 现有 `game_ready_glb/` 已生成只读审计：`tmp/test_assets/task_076/reports/conversion/TASK_083_existing_game_ready_asset_audit.json`；确认旧输出体积偏大的主要原因是嵌入 4096 PNG。
 - 仍为 `validation`：骨骼/动画、多网格和 GLTF/FBX 写出需要专用后端；Atlas 在 UV 重写适配器完成前只生成阻断计划。
 
 相关任务：`tasks/TASK_083_asset_processor_pipeline.md`。
@@ -328,7 +404,7 @@ TASK_081 已完成后台接入：30 个外部 GameReady 实例、29 个静态验
 
 已扫描 22 个 source_glb：4 个建筑、4 个植被、3 个水体模块、2 座桥梁和 9 个场景道具。所有源文件均为单网格/单 primitive 的烘焙视觉模型；实际三角形和顶点数已登记。TASK_082 已生成 4 类树木与 3 类流水的结构化 LOD0/1/2 validation 输出，全部保持 `review_required`，等待固定 45° 镜头专项质量检查后再进入正式游戏版转换。
 
-本轮没有修改用户源 GLB；已生成 22 个同目录 `game_ready_glb/*_game_ready_lod0.glb`。建筑/桥梁/普通道具已完成后台外部实例接入，仍待 Godot 前台材质、比例、接地和碰撞验收；树木/流水为专项几何降面预览，不自动登记到 `assets/3d/`。
+本轮没有修改用户源 GLB；已生成 22 个同目录 `game_ready_glb/*_game_ready_lod0.glb`。建筑/桥梁/普通道具已完成后台外部实例接入，仍待 Godot 前台材质、比例、接地和碰撞验收；树木/流水为专项几何降面预览，不自动登记到 `tmp/test_assets/3d/`。
 
 ## 2026-08-02 TASK_076 第一章大地图与单图单资产环境参考图已完成
 
@@ -337,7 +413,7 @@ TASK_081 已完成后台接入：30 个外部 GameReady 实例、29 个静态验
 - 生成并归档 1 张第一章大地图总览，作为河洛、巴蜀、吴伐水系、枯蝗荒原与祭坛区域的 foundation/reference。
 - 生成并归档 4 张建筑、4 张树木/植被、3 张河流/水体模块、2 张桥梁和 9 张场景道具，共 23 张 validation 图片。
 - B/C/D/E/F 每张图片只包含一个独立建模主体；不使用多物体拼板、道具合集、九宫格或混合资源图。
-- 归档目录：assets/source/environment/validation/task_076/；提示词、稳定 ID、文件大小与 SHA-256 见 PROMPTS.md 和 resource_catalog.json。
+- 归档目录：tmp/test_assets/task_076/；提示词、稳定 ID、文件大小与 SHA-256 见 PROMPTS.md 和 resource_catalog.json。
 - 本轮只生成建模参考图，没有把 PNG 当作运行时地图，也没有修改或恢复 TASK_074 正在清理的旧资源。
 
 当前限制：
@@ -358,7 +434,7 @@ TASK_081 已完成后台接入：30 个外部 GameReady 实例、29 个静态验
 当前限制和风险：
 
 - 自动降面不能保证 AI 生成网格的拓扑、权重、动作脚底和武器跟手质量；异常资源必须转 Blender 人工修正并保持 `validation`。
-- 高模源文件若放在项目内，必须与 `assets/3d/` 运行时目录分离，避免 Godot 和最终导出误加载高模资源。
+- 高模源文件若放在项目内，必须与 `tmp/test_assets/3d/` 运行时目录分离，避免 Godot 和最终导出误加载高模资源。
 
 ## 2026-08-02 已清理废弃的旧单图转 3D 工作流
 
@@ -373,29 +449,29 @@ TASK_081 已完成后台接入：30 个外部 GameReady 实例、29 个静态验
 
 - 新增 `tasks/TASK_075_environment_reference_auto_scene_pipeline.md`，登记环境参考图、角色模型/动作自动发现、验证场景生成、测试和 OpenCode 交接边界。
 - 新增 `docs/ART_RESOURCE_HANDOFF.md`，规定参考图、角色描述、模型、动作、manifest、Asset Import Pipeline 和 `scenes/generated/validation/` 的目录合同。
-- 归档 5 张当前活动环境参考图到 `assets/source/environment/validation/task_075/`：三河集、枯蝗荒原、枯蝗祭坛战斗区、模块化地形板、村镇道具板；青溪村旧验证图已由 TASK_079 退役并移入 `legacy_retired/`。
-- 新增 `assets/source/characters/character.player_avatar/` 角色资源包，包含角色资源摘要、1 张中性空手 validation 参考图和 `character_manifest.json`；权威设定仍以 `docs/characters/character.player_avatar.md` 为准。
+- 归档 5 张当前活动环境参考图到 `tmp/test_assets/task_075/`：三河集、枯蝗荒原、枯蝗祭坛战斗区、模块化地形板、村镇道具板；青溪村旧验证图已由 TASK_079 退役并移入 `legacy_retired/`。
+- 新增 `tmp/test_assets/character.player_avatar/` 角色资源包，包含角色资源摘要、1 张中性空手 validation 参考图和 `character_manifest.json`；权威设定仍以 `docs/characters/character.player_avatar.md` 为准。
 - 已在 `GAME_CONTENT_DATABASE.md` 和相关地图/角色单体文档中登记资源 ID、状态和归档路径；所有新图片均为 `validation`，不作为正式运行时资源。
 
 当前限制和冲突记录：
 
 - `tasks/TASK_074_visual_resource_reset.md` 仍标记为进行中，但当前 `PROJECT_STATUS.md` 的历史段落已记录过清理结果；本轮没有删除或恢复任何旧资源，避免覆盖用户正在进行的清理操作。
-- 当前文件系统扫描仍能看到部分旧 `assets/3d/`、旧场景和旧导入文件，它们不被 TASK_075 作为输入；待 TASK_074 最终验收后再运行新管线。
+- 当前文件系统扫描仍能看到部分旧 `tmp/test_assets/3d/`、旧场景和旧导入文件，它们不被 TASK_075 作为输入；待 TASK_074 最终验收后再运行新管线。
 - Godot 自动绑定器、验证场景生成器和 headless 测试尚未实现；等待用户提供至少一个可导入角色模型和动作后执行。
 
 下一步：
 
 1. 完成 TASK_074 的清理验收。
-2. 用户将转换后的模型和动作放入 `assets/3d/characters/<content_id>/`。
+2. 用户将转换后的模型和动作放入 `tmp/test_assets/3d/characters/<content_id>/`。
 3. 执行 TASK_075 的 OpenCode 代码切片，先实现角色扫描/动作绑定，再接入环境 catalog 验证场景生成。
 
 ## 2026-08-02 TASK_074 旧 2D/3D 美术与场景基线重置
 
 用户已确认当前 3D 场景和人物资源过时，要求保留 Godot 逻辑代码并从头制作 3D 美术资源。本轮已将旧活动资源移出项目至项目目录外的恢复备份：
 
-- 清理旧 `assets/3d/`、`assets/generated/`、`assets/manifests/`、`concept_art/`、运行时 `scenes/`、`data/world_editor/`、`.godot/` 和 `midscene_run/`。
+- 清理旧 `tmp/test_assets/3d/`、`assets/generated/`、`assets/manifests/`、`concept_art/`、运行时 `scenes/`、`data/world_editor/`、`.godot/` 和 `midscene_run/`。
 - 移除旧项目图标、根目录旧图片、旧主场景引用和旧肖像默认路径。
-- 从清理备份恢复 38 个骨骼/动作源到 `assets/animation_sources/`，包括旧玩家 `idle`/`walk`、Mixamo 动作片段和通用 AnimationLibrary；这些资源不作为当前运行时模型。
+- 从清理备份恢复 38 个骨骼/动作源到 `tmp/test_assets/animation_sources/`，包括旧玩家 `idle`/`walk`、Mixamo 动作片段和通用 AnimationLibrary；这些资源不作为当前运行时模型。
 - 保留 `scripts/`、`addons/`、战斗/角色/技能/遭遇/道具数据、文档、工作流和 `third_party/` 外部候选工程。
 - `TASK_069` 的战斗规则与六专精数据保留；旧 3D 表现层和 3D headless 场景测试暂停，等待新的表现层接入；骨骼动作源可用于后续新模型绑定。
 
@@ -504,7 +580,7 @@ TASK_081 已完成后台接入：30 个外部 GameReady 实例、29 个静态验
 2026-08-02 美术 validation 首轮（已由 TASK_074 重置）：
 
 - 旧 `CN_Battle_Altar_WitheredLocust_Validation.tscn`、旧场景和旧资源登记已移出活动项目，不再作为当前美术基线。
-- 旧资源不恢复；从备份独立恢复 38 个骨骼/动作源到 `assets/animation_sources/`，仅供新模型绑定参考。
+- 旧资源不恢复；从备份独立恢复 38 个骨骼/动作源到 `tmp/test_assets/animation_sources/`，仅供新模型绑定参考。
 
 第二章及后续资料片没有进入当前开发计划。现有 Godot 逻辑、战斗数据和 3D 表现脚本保留为技术基线；旧 5 对 3 运行时场景仅保留在项目外恢复备份中，不能把旧四职业和旧确定性规则误当作第一章正式实现。
 
@@ -528,7 +604,7 @@ TASK_081 已完成后台接入：30 个外部 GameReady 实例、29 个静态验
 
 2026-08-01 `TASK_056_mixamo_ranged_shield_charge_actions.md` 已完成：在 TASK_054 基础上从已登录 Mixamo 下载男性 Peasant Man 与女性 Peasant Girl 各 6 个 action-only 动作，新增 `shoot`、`shield_attack`、`shield_defend`、`charge_attack`、`charge_cast`、`heavy_attack`；来源分别为 `Shooting Arrow`、`Sword And Shield Attack (High Attack)`、`Sword And Shield Block Idle`、`Standing Aim Overdraw`、`Standing 2H Magic Attack 03`、`Heavy Weapon Swing`。所有新增文件为 FBX Binary、Without Skin、30 FPS，扩展库 `mixamo_action_library_expanded.blend` 在 Blender 5.2.0 LTS 中重载校验通过，男女各 16 个动作、共 32 个唯一 Action 数据块，Mixamo Rig 1.2.2 控制绑定约束/驱动校验通过。该资源仍为 validation，未接入当前项目 19 骨骼角色，也未覆盖 TASK_054、Godot 场景或现有角色文件；后续需用户确认盾牌挂点、武器穿插、根骨位移、动作过渡和重定向质量后，才进入 Godot 接入或 final 资源生产。
 
-2026-08-01 `TASK_054_mixamo_male_female_action_library.md` 已完成：Blender 5.2.0 LTS 已安装并启用 Mixamo Rig 1.2.2；在独立 `assets/3d/characters/external/mixamo_validation/TASK_054/` 建立男性 Peasant Man 与女性 Peasant Girl 两套 action-only 动作库，各含 `idle`、`walk`、`run`、`attack`、`defend`、`cast`、`hit`、`death`、`escape`、`jump`，下载格式为 FBX Binary、Without Skin、30 FPS。`mixamo_action_library.blend` 已保存两套 Mixamo 标准骨架和控制绑定，重载校验通过，共 20 个唯一 Action 数据块；`walk`/`run`/`jump` 使用原地策略。该资源仍为 validation，未接入当前项目 19 骨骼角色，也未覆盖现有 Godot 场景或角色文件；后续需用户确认动作姿态、脚底、比例和当前角色重定向质量后，才进入 Godot 接入或 final 资源生产。
+2026-08-01 `TASK_054_mixamo_male_female_action_library.md` 已完成：Blender 5.2.0 LTS 已安装并启用 Mixamo Rig 1.2.2；在独立 `tmp/test_assets/3d/characters/external/mixamo_validation/TASK_054/` 建立男性 Peasant Man 与女性 Peasant Girl 两套 action-only 动作库，各含 `idle`、`walk`、`run`、`attack`、`defend`、`cast`、`hit`、`death`、`escape`、`jump`，下载格式为 FBX Binary、Without Skin、30 FPS。`mixamo_action_library.blend` 已保存两套 Mixamo 标准骨架和控制绑定，重载校验通过，共 20 个唯一 Action 数据块；`walk`/`run`/`jump` 使用原地策略。该资源仍为 validation，未接入当前项目 19 骨骼角色，也未覆盖现有 Godot 场景或角色文件；后续需用户确认动作姿态、脚底、比例和当前角色重定向质量后，才进入 Godot 接入或 final 资源生产。
 
 
 
@@ -583,11 +659,11 @@ TASK_081 已完成后台接入：30 个外部 GameReady 实例、29 个静态验
 
 2026-07-30 已完成 `TASK_035_world_editor_pipeline_integration.md` 第一轮：新增 Pipeline Facade 串联 Terrain、资产注册、Prefab、Gameplay、外部规则/AI、WorldData v2、Validator 和 WorldStreamManager；Dock 已接入 Terrain 数据原型的高度/材质中心笔刷、seed 地貌生成、中心河流特征、预览网格、本地 Rule Set/AI JSON 校验预览和新验证器入口；WorldDataStore 新增显式 v2 JSON 写入。端到端无界面测试、编辑器脚本检查和编辑器无界面加载通过；Dock Prefab/Gameplay 专用编辑面板、Terrain 材质 Shader、碰撞/导航生成、运行时水面、异步运行时加载、正式运行时场景接入和前台地图 QA 仍未完成。
 
-2026-07-30 已完成 `TASK_036_asset_import_pipeline.md` 第一轮：新增 Asset Import Pipeline，严格优先扫描 `res://Assets/`，兼容当前项目的 `res://assets/3d/`，递归识别 `.glb`、`.gltf`、`.tscn`；自动分析 Mesh、三角面、Bounds、Pivot、材质/贴图、骨骼、动画、LOD 和碰撞信息，并生成 `data/world_editor/asset_metadata/` 单资产 Metadata 与 `data/world_editor/asset_database.json` 统一索引。Dock 已接入扫描与分析、缩略图、AI 分类建议、Metadata 字段编辑和人工确认；确认后的字段在源文件未变化时不会被重复分析覆盖。`AssetAIClassifier` 当前使用可替换适配器和本地确定性回退，已生成结构化 AI 输入，但尚未接入外部视觉模型。Asset Import 无界面测试、编辑器无界面扫描/加载、Asset Metadata 与 World Editor Pipeline 回归通过；当前资产数据库包含 20 条扫描记录，均处于待确认状态，前台缩略图质量和外部 AI 服务仍待后续确认。
+2026-07-30 已完成 `TASK_036_asset_import_pipeline.md` 第一轮：新增 Asset Import Pipeline，严格优先扫描 `res://Assets/`，兼容当前项目的 `res://tmp/test_assets/3d/`，递归识别 `.glb`、`.gltf`、`.tscn`；自动分析 Mesh、三角面、Bounds、Pivot、材质/贴图、骨骼、动画、LOD 和碰撞信息，并生成 `data/world_editor/asset_metadata/` 单资产 Metadata 与 `data/world_editor/asset_database.json` 统一索引。Dock 已接入扫描与分析、缩略图、AI 分类建议、Metadata 字段编辑和人工确认；确认后的字段在源文件未变化时不会被重复分析覆盖。`AssetAIClassifier` 当前使用可替换适配器和本地确定性回退，已生成结构化 AI 输入，但尚未接入外部视觉模型。Asset Import 无界面测试、编辑器无界面扫描/加载、Asset Metadata 与 World Editor Pipeline 回归通过；当前资产数据库包含 20 条扫描记录，均处于待确认状态，前台缩略图质量和外部 AI 服务仍待后续确认。
 
 2026-07-30 已创建并完成 `TASK_025_godot_scene_generation_plugin.md` 第一阶段：建立 `addons/mmorpg_world_editor/` Godot 4 `EditorPlugin` 框架、内置工具菜单入口、可停靠编辑器面板、资源分类占位树、原生 `SubViewport` 3D 预览和 Node3D 选择属性占位面板。当前只完成 UI 框架，资源扫描、拖拽实例化、摆放工具、JSON 保存、程序化生成、Chunk 和植被刷子均保持待开发；旧实验性 `addons/scene_generator/` 保留但已不再作为启用入口。Godot 4.7.1 无界面插件加载检查通过，待用户前台确认 Dock 布局。
 
-2026-07-30 已完成 `TASK_025` 第二阶段：MMORPG World Editor 现在优先扫描 `res://Assets/`，并兼容当前项目的 `res://assets/3d/`；支持 `.glb`、`.gltf`、`.tscn` PackedScene 资源读取、manifest 元数据、Buildings/Trees/Rocks/Props/NPC/Effects 分类、3D 缩略图、点击预览和拖入插件预览视口实例化。实例对象保留 PackedScene 引用并记录 asset metadata，不复制 Mesh。第三阶段的主编辑器视口摆放工具、快捷键、吸附、复制、删除和撤销尚未实现；本阶段无界面编辑器检查和现有回归测试通过，待用户前台验证资源库与拖拽观感。
+2026-07-30 已完成 `TASK_025` 第二阶段：MMORPG World Editor 现在优先扫描 `res://Assets/`，并兼容当前项目的 `res://tmp/test_assets/3d/`；支持 `.glb`、`.gltf`、`.tscn` PackedScene 资源读取、manifest 元数据、Buildings/Trees/Rocks/Props/NPC/Effects 分类、3D 缩略图、点击预览和拖入插件预览视口实例化。实例对象保留 PackedScene 引用并记录 asset metadata，不复制 Mesh。第三阶段的主编辑器视口摆放工具、快捷键、吸附、复制、删除和撤销尚未实现；本阶段无界面编辑器检查和现有回归测试通过，待用户前台验证资源库与拖拽观感。
 
 2026-07-30 已完成 `TASK_025` 第三阶段：MMORPG World Editor 插件预览场景现在支持对象列表选择、3D 预览对象点击选择、W/E/R 移动/旋转/缩放工具、鼠标拖动变换、Position/Rotation/Scale 数值编辑、0.5m/1m/5m 网格吸附、Ctrl+D 复制、Delete 删除和 Godot EditorUndoRedoManager 撤销。当前操作范围仍是插件预览场景，不直接修改正式游戏场景；第四阶段将负责 Godot 场景与 JSON 双重保存和重建。Godot 4.7.1 无界面编辑器检查、项目启动和现有回归测试通过，待用户前台确认操作手感。
 2026-07-30 已完成 `TASK_025` 第四阶段：MMORPG World Editor 现在可将当前预览对象同时保存为独立 Godot 场景和 `WorldData/<map_name>.json`，并可从 JSON 重建 PackedScene 实例、变换和对象 metadata；保存场景保留原始 PackedScene `ExtResource` 引用，不自动覆盖正式主场景。已加入保存路径输入、JSON 重建和打开保存场景入口；新增保存回归测试。Godot 4.7.1 保存测试与编辑器加载烟雾检查通过，待用户前台确认保存/重建流程。
@@ -718,7 +794,7 @@ TASK_081 已完成后台接入：30 个外部 GameReady 实例、29 个静态验
 - `scripts/3d/expanded_starting_village.gd`
 - `scenes/3d/player.tscn`
 - `scripts/3d/player_controller.gd`
-- `assets/3d/characters/player/player_character_asset_manifest.json`
+- `tmp/test_assets/3d/characters/player/player_character_asset_manifest.json`
 - `scenes/3d/starting_village.tscn`（小型基线）
 
 ### 1.1 人物系统与任务
@@ -743,16 +819,16 @@ TASK_081 已完成后台接入：30 个外部 GameReady 实例、29 个静态验
 
 - `scenes/3d/expanded_starting_village.tscn`
 - `scripts/3d/expanded_starting_village.gd`
-- `assets/3d/village/expanded_village_asset_manifest.json`
-- `assets/3d/village/CN_Village_Extended_Asset_Library.blend`
-- `assets/3d/village/CN_Village_Extended_Layout_Preview_A.png`
-- `assets/3d/village/starting_village_asset_manifest.json`（原有资产）
-- `assets/3d/village/CN_Village_Starter_Asset_Library.blend`（原有资产库）
+- `tmp/test_assets/3d/village/expanded_village_asset_manifest.json`
+- `tmp/test_assets/3d/village/CN_Village_Extended_Asset_Library.blend`
+- `tmp/test_assets/3d/village/CN_Village_Extended_Layout_Preview_A.png`
+- `tmp/test_assets/3d/village/starting_village_asset_manifest.json`（原有资产）
+- `tmp/test_assets/3d/village/CN_Village_Starter_Asset_Library.blend`（原有资产库）
 - `scripts/3d/blender_build_extended_village.py`
-- `assets/3d/village/terrain/`
-- `assets/3d/village/structures/`
-- `assets/3d/village/props/`
-- `assets/3d/village/nature/`
+- `tmp/test_assets/3d/village/terrain/`
+- `tmp/test_assets/3d/village/structures/`
+- `tmp/test_assets/3d/village/props/`
+- `tmp/test_assets/3d/village/nature/`
 
 ### 3. 战斗原型
 
@@ -1000,3 +1076,24 @@ TASK_081 已完成后台接入：30 个外部 GameReady 实例、29 个静态验
 | 数值设计 | 初始测试基线已确认 | 已记录属性、公式、职业定位、调试指标、首轮角色/敌人测试数值和核心技能参数，运行后继续校准 |
 | 开发计划 | 暂缓更新 | 等设计讨论完成后再调整 |
 | 项目状态 | 本次已更新 | 以本文件为当前状态基准 |
+
+## TASK_138 资产目录规范化重组（2026-08-07 completed）
+
+- **新规范**：`docs/ASSET_DIRECTORY_STANDARD.md` v1.0——图片/GLB/贴图/Game 资产按 `character`/`prop`/`env` 三类分目录，命名 `<role>_<短id>`（4 位小写字母数字，排除 0/o/1/l/i），提示词与生成信息统一 `data/asset_pipeline/prompts/<category>/`，溯源登记 `provenance.json`；AGENTS.md 目录条款同步更新
+- **迁移**：154 条溯源（character 85/prop 7/env 62）——80 参考图 + 29 源 GLB + 33 PBR 贴图 + 13 Game asset_id 目录全部迁移重命名；引用同步（addons/tests/tools/contracts 路径重写）
+- **清理**：tmp/ 5.2G 一次性产物、legacy、_processor_validation、旧 blender 工具（归档 tmp/test_assets/scripts_3d/）；task_075/076/090/094 等测试资源移 `tmp/test_assets/`
+- **归档**：tasks/TASK_001~093 → `tasks/archive/`（70 个）
+- **工具**：`scripts/tools/generate_provenance.py`、`migrate_assets_by_provenance.py`、`rewrite_asset_paths.py`
+- **验证**：编译 0 错误；design_mode/generator/asset_import/ground_offset 测试全绿；代码无旧路径残留
+- **遗留**：用户新 GLB（Source_GLB/env 17 个）headless 无法加载（运行时限制），真实编辑器导入待用户验证
+
+## TASK_139 世界编辑器完善（2026-08-07 completed，本次会话登记）
+
+- **生成器 v0.7.0**：设计 JSON 驱动生成（三河集 TASK_135 消费：分区/地标/golden 路网/intensity 建筑/出生/出口，零资产容错）；Rocks/Effects 放置；ground snap 修复；资产验收门禁（confirmed-only + allow_validation_preview）；标准缩放（`_standard_scale_of` 三层回退，1m 资产放大到真实比例）；注册容错；类别规范化统一
+- **处理器 v1.4.0→1.6.0**：自动 ground_offset_m（世界 Y 最低点贴地 + source 标签）；世界空间 bounds（Python node 树遍历 + 角点变换，两分析路径统一）；read_glb chunk padding 修复；JSON 写回 4 对齐；禁用无契约缩放
+- **导入链路**：asset_import 合并 processor metadata（ground_offset/runtime_bounds/status）
+- **Dock**：中面板 7 tab 化（低分辨率可用）+ 诊断增强（实例化 X/跳过 Y）
+- **初始场景**：`scripts/tools/task139_initial_scene_builder.gd`（尺寸标定 + 生成 + tscn/world json）；`scenes/generated/initial/map.chapter01.sanhe_market.world.json`
+- **资产事故恢复**：task_076 game_ready 51 GLB 损坏→从导入缓存恢复几何 + legacy PNG 回填贴图；embed 脚本（内嵌 + uri 清理）
+- **验证**：编辑器导入 0 错误；design_mode/generator/asset_import/ground_offset 测试全绿；三河集 23 建筑/200 树比例正确
+- **遗留**：TASK_ENV 48 参考图待转 3D 走正式管线；用户新 GLB 真实编辑器导入待验证；TASK_086 垂直切片测试 PAUSED

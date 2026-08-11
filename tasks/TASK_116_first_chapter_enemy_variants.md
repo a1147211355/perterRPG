@@ -33,3 +33,10 @@
 - 本任务正文中的 `Assets_RAW/TASK_###/` 混合目录路径是迁移前历史记录，保留用于追溯，机器不得继续依赖旧路径。
 - TASK_132 已执行统一源资产目录迁移（SHA-256 前后一致）：源图片 → `Assets_RAW/Source_Images/`，未修改源 GLB → `Assets_RAW/Source_GLB/`（canonical 同 basename `TASK_###_<content_slug>.<ext>`），PBR 材质贴图 → `Assets_PROCESSING/Textures/`，可变加工副本 → `Assets_PROCESSING/GLB/TASK_###/<content_slug>/`，合同 → `data/asset_pipeline/contracts/TASK_###/`，HANDOFF/README → `data/asset_pipeline/handoffs/TASK_###/`。
 - 新源资产一律按上述统一目录投放，禁止再创建混合 `Assets_RAW/TASK_###/` 目录；完整 old→new 映射见 `data/asset_pipeline/manifests/task132_source_asset_migration_manifest.json`。
+
+## 变体参考图预制备选（2026-08-06，母版验收后可启动）
+
+- 3 张变体 T-Pose 参考图已生成归档（`Assets_RAW/Source_Images/TASK_116_yellow_scarf_{scout,grain_guard,priest}_tpose_reference.png`）：
+  - 侦察（轻装敏捷）/ 护粮（重装壮实）/ 祭司（玄黑法袍）
+- 前置：`TASK_115` 黄巾母版验收通过后，按变体规则正式登记（体型/服装/独立武器/动作包装差异）
+- 当前为备选准备，不视为已启动；未登记变体内容 ID

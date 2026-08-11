@@ -7,7 +7,7 @@ extends RefCounted
 ## preview/runtime-friendly snapshot rebuilt from the same object records.
 
 const FORMAT_VERSION := 1
-const ASSET_ROOTS := ["res://Assets_Game", "res://Assets", "res://assets/3d"]
+const ASSET_ROOTS := ["res://Assets_Game", "res://Assets", "res://Assets_RAW/Source_GLB"]
 const SUPPORTED_ASSET_EXTENSIONS := ["glb", "gltf", "tscn"]
 const WORLD_DATA_COMPATIBILITY_SCRIPT := preload("res://addons/mmorpg_world_editor/data/world_data_compatibility.gd")
 const WORLD_DATA_SCHEMA_SCRIPT := preload("res://addons/mmorpg_world_editor/data/world_data_schema.gd")

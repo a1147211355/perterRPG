@@ -5,20 +5,20 @@
 	"asset_id": "art.validation.chapter01.shared_armor_set_a.cloth_top",
 	"status": "completed_headless_scene_import",
 	"source_glb": "res://Assets_RAW/TASK_107/art.validation.chapter01.shared_armor_set_a/source_glb/cloth_top_source.glb",
-	"game_asset_dir": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/",
+	"game_asset_dir": "res://Assets_Game\character\art.validation.chapter01.shared_armor_set_a/cloth_top/",
 	"imported_outputs": [
 		{
-			"glb": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/cloth_top_source_game.glb",
+			"glb": "res://Assets_Game\character\art.validation.chapter01.shared_armor_set_a/cloth_top/cloth_top_source_game.glb",
 			"packed_scene": "res://.godot/imported/cloth_top_source_game.glb-991386ce9d424c6416487e72a46d4fb9.scn",
 			"status": "resolved"
 		},
 		{
-			"glb": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/cloth_top_source_lod1.glb",
+			"glb": "res://Assets_Game\character\art.validation.chapter01.shared_armor_set_a/cloth_top/cloth_top_source_lod1.glb",
 			"packed_scene": "res://.godot/imported/cloth_top_source_lod1.glb-9b6bd797d3a5c2dd833104657e6ae964.scn",
 			"status": "resolved"
 		},
 		{
-			"glb": "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/cloth_top_source_lod2.glb",
+			"glb": "res://Assets_Game\character\art.validation.chapter01.shared_armor_set_a/cloth_top/cloth_top_source_lod2.glb",
 			"packed_scene": "res://.godot/imported/cloth_top_source_lod2.glb-496e78857dbb751931e86793cf64ec78.scn",
 			"status": "resolved"
 		}

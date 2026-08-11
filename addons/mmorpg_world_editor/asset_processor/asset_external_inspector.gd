@@ -38,6 +38,13 @@ func inspect_glb(path: String) -> Dictionary:
 
 func _convert_analysis(raw: Dictionary) -> Dictionary:
 	var dimensions: Array = raw.get("dimensions_m", [0.0, 0.0, 0.0])
+	var bounds_min := _bounds_array(raw.get("bounds_min_m", []), [0.0, 0.0, 0.0])
+	var bounds_max := _bounds_array(raw.get("bounds_max_m", []), dimensions)
+	var bounds_size := [
+		float(bounds_max[0]) - float(bounds_min[0]),
+		float(bounds_max[1]) - float(bounds_min[1]),
+		float(bounds_max[2]) - float(bounds_min[2]),
+	]
 	var texture_details: Array = []
 	var images: Array = raw.get("images", []) if raw.get("images", []) is Array else []
 	for image in images:
@@ -66,9 +73,12 @@ func _convert_analysis(raw: Dictionary) -> Dictionary:
 		"vertex_count": int(raw.get("vertices", 0)),
 		"triangle_count": int(raw.get("triangles", 0)),
 		"face_count": int(raw.get("faces", raw.get("triangles", 0))),
-		"bounds": {"min": [0.0, 0.0, 0.0], "max": dimensions, "size": dimensions},
+		# bounds 为世界空间（外部检查器对 POSITION accessor 的 8 角点做节点累积
+		# 变换聚合，node 旋转/缩放/平移已计入），与 Godot 渲染尺寸一致。
+		# 蒙皮形变资产已被 EXTERNAL_INSPECTOR_SKINNED_ASSET 阻断。
+		"bounds": {"min": bounds_min, "max": bounds_max, "size": bounds_size},
 		"pivot": [0.0, 0.0, 0.0],
-		"pivot_offset_m": [0.0, 0.0, 0.0],
+		"pivot_offset_m": [-float(bounds_min[0]), -float(bounds_min[1]), -float(bounds_min[2])],
 		"materials": materials,
 		"material_count": material_count,
 		"textures": texture_details,
@@ -85,6 +95,19 @@ func _convert_analysis(raw: Dictionary) -> Dictionary:
 		"lod": {"detected": bool(raw.get("lod_detected", false)), "levels": [], "visibility_ranges_m": []},
 		"external_inspector": true,
 	}
+
+static func _bounds_array(value: Variant, fallback: Array) -> Array:
+	if value is Array and (value as Array).size() >= 3:
+		var output: Array = []
+		var valid := true
+		for component in value as Array:
+			if not is_finite(float(component)):
+				valid = false
+				break
+			output.append(float(component))
+		if valid:
+			return output
+	return fallback.duplicate()
 
 func _issue(code: String, path: String, message: String, severity: String = "error") -> Dictionary:
 	return {"code": code, "path": path, "message": message, "severity": severity}

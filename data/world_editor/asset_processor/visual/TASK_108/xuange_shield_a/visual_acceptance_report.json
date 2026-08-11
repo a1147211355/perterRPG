@@ -29,7 +29,7 @@
 		"Final weapon retargeting and action follow remain TASK_112 scope.",
 		"TASK_108 remediation 2026-08-05: backend QEM alias fix landed; LOD0/1/2 = 20000/10000/4000 (contract targets met, gate passed)."
 	],
-	"player_mount_preview_path": "res://Assets_Game/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.tscn",
+	"player_mount_preview_path": "res://Assets_Game\character\art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.tscn",
 	"screenshots": [
 		"res://data/world_editor/asset_processor/visual/TASK_108/xuange_shield_a/shield_isolated_45deg.png",
 		"res://data/world_editor/asset_processor/visual/TASK_108/xuange_shield_a/shield_mounted_exploration_45deg.png",
@@ -40,7 +40,7 @@
 		0.629999995231628,
 		0.118000000715256
 	],
-	"shield_lod0_path": "res://Assets_Game/TASK_108/art.validation.chapter01.xuange.equipment.shield_a/TASK_108_xuange_shield_a_game.glb",
+	"shield_lod0_path": "res://Assets_Game\prop\art.validation.chapter01.xuange.equipment.shield_a/TASK_108_xuange_shield_a_game.glb",
 	"skinning_required": false,
 	"status": "waiting_user_acceptance",
 	"task_id": "TASK_108"

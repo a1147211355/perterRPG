@@ -15,10 +15,10 @@ extends SceneTree
 ## Read-only inputs are never written. Outputs are written only under
 ## Assets_Game/TASK_131/ and data/world_editor/asset_processor/TASK_131/.
 
-const LOD0_PATH := "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb"
-const INDEX_PATH := "res://Assets_Game/TASK_110/fixed_outfit_player_a_source/action_index.json"
+const LOD0_PATH := "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb"
+const INDEX_PATH := "res://Assets_Game\character\fixed_outfit_player_a_source/action_index.json"
 const SOURCE_GLB_PATH := "res://Assets_RAW/Source_GLB/TASK_107_fixed_outfit_player_a.glb"  # migrated by TASK_132; hash-identical to TASK_107 source
-const OUTPUT_DIR := "res://Assets_Game/TASK_131/art.validation.chapter01.humanoid_action_base/"
+const OUTPUT_DIR := "res://Assets_Game\character\art.validation.chapter01.humanoid_action_base/"
 const LIBRARY_PATH := OUTPUT_DIR + "task131_derived_actions.tres"
 const MANIFEST_PATH := OUTPUT_DIR + "task131_action_manifest.json"
 const DERIVE_REPORT_PATH := "res://data/world_editor/asset_processor/TASK_131/derive_report.json"

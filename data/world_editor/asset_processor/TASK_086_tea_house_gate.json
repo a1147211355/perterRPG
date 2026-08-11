@@ -2,7 +2,7 @@
 	"task_id": "TASK_086",
 	"asset_id": "art.validation.environment.building.tea_house_a",
 	"status": "review_required",
-	"source_glb": "res://assets/source/environment/validation/task_076/source_glb/building_tea_house_a_validation_01.glb",
+	"source_glb": "res://tmp/test_assets/task_076/source_glb/building_tea_house_a_validation_01.glb",
 	"game_asset_directory": "res://Assets_Game/_task084_task076/building_tea_house_a_validation_01",
 	"processor": {
 		"runner": "res://scripts/tools/asset_processor_batch_runner.gd",

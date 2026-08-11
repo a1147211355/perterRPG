@@ -181,7 +181,7 @@
     "固定斜俯视镜头下根节点稳定、脚不滑地、轮廓可读？"
   ],
   "asset_processor": "res://scripts/tools/asset_processor_batch_runner.gd",
-  "expected_output_dir": "res://Assets_Game/TASK_110/",
+  "expected_output_dir": "res://Assets_Game/character/",
   "source_read_only": true,
   "variants_allowed": false,
   "model_generation_by_codex": false,

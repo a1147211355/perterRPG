@@ -20,7 +20,7 @@
 | 稳定 ID | 内容 ID | 资产清单 | 源目录 |
 |---|---|---|---|
 | `art.validation.chapter01.human_body_base` | `character.player_avatar` | 空手身体、头发/脸部基础、脚底基准 | `res://Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/` |
-| `art.validation.chapter01.human_body_base.reference_01` | `character.player_avatar` | 一图一资产参考图与设置截图 | `res://assets/source/characters/character.player_avatar/references/` |
+| `art.validation.chapter01.human_body_base.reference_01` | `character.player_avatar` | 一图一资产参考图与设置截图 | `res://tmp/test_assets/character.player_avatar/references/` |
 
 ### `asset_request` 合同
 
@@ -37,7 +37,7 @@
 
 ## 【Asset Processor、Godot 与 OpenCode 指令】
 
-用户 GLB 只放入 `res://Assets_RAW/TASK_106/...`，执行 `res://scripts/tools/asset_processor_batch_runner.gd` 输出到 `res://Assets_Game/TASK_106/...`，生成 LOD、碰撞、骨骼/动作报告、metadata 和优化报告；不得直接复制到 `assets/3d/`。OpenCode 只接入一个母版，不制作变体，不改角色规则。对 TASK_107 而言，`art.validation.chapter01.human_body_base` 只读用于服装贴合/试穿和固定斜俯视证据，`export_body_mesh=false`，任何装备源 GLB 都不得包含人体、头部、手脚、脸部或皮肤网格。
+用户 GLB 只放入 `res://Assets_RAW/TASK_106/...`，执行 `res://scripts/tools/asset_processor_batch_runner.gd` 输出到 `res://Assets_Game/TASK_106/...`，生成 LOD、碰撞、骨骼/动作报告、metadata 和优化报告；不得直接复制到 `tmp/test_assets/3d/`。OpenCode 只接入一个母版，不制作变体，不改角色规则。对 TASK_107 而言，`art.validation.chapter01.human_body_base` 只读用于服装贴合/试穿和固定斜俯视证据，`export_body_mesh=false`，任何装备源 GLB 都不得包含人体、头部、手脚、脸部或皮肤网格。
 
 ## 【固定斜俯视证据与用户验收】
 

@@ -43,7 +43,7 @@
 
 - 空间参考图：`art.validation.environment.map.chapter01.withered_locust_waste.overview_01`。
 - 参考图只用于枯田、灌渠、难民营地、哨站和祭坛山口的 3D 资源拆分，不改变地图 `planned` 状态。
-- 归档入口：[`assets/source/environment/validation/task_075/`](../../assets/source/environment/validation/task_075/)。
+- 归档入口：[`tmp/test_assets/task_075/`](../../tmp/test_assets/task_075/)。
 
 ## 来源文档
 

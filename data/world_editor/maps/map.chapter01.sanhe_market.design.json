@@ -1,0 +1,84 @@
+{
+  "schema": "sanhe_market_level_design_v1",
+  "map_id": "map.chapter01.sanhe_market",
+  "design_status": "planned",
+  "designer": "TASK_135 (DeepSeek)",
+  "designed_at": "2026-08-06",
+  "design_reference": {
+    "metrics_source": "ART_GUIDE 三之三 玩家移动 Metrics",
+    "landmark_table": "MAP_ASSET_PIPELINE 第一章剧情地标资产",
+    "map_doc": "docs/maps/map.chapter01.sanhe_market.md"
+  },
+  "player_metrics_m": {
+    "walk_speed": 4.8,
+    "run_speed": 8.0,
+    "jump_velocity": 7.0,
+    "jump_peak_height": 1.4,
+    "click_arrival": 0.45,
+    "safe_gap_factor": 0.7,
+    "hard_gap_factor": 0.95,
+    "step_max_height": 0.7
+  },
+  "map_size_m": 160.0,
+  "zones": [
+    {"zone_id": "spawn_safe", "display": "出生安全区", "purpose": "教学/出生/安全", "intensity": 0.1, "landmarks": [], "position_m": [26.67, 0, 26.67]},
+    {"zone_id": "market_square", "display": "集市广场", "purpose": "信息收集/任务入口", "intensity": 0.3, "landmarks": ["landmark.medical_tent", "landmark.market_stalls"], "position_m": [80.0, 0, 26.67]},
+    {"zone_id": "granary_quarter", "display": "粮仓区", "purpose": "粮道线索任务", "intensity": 0.5, "landmarks": ["landmark.granary"], "position_m": [133.33, 0, 26.67]},
+    {"zone_id": "dock_ferry", "display": "渡口区", "purpose": "吴会水路入口", "intensity": 0.4, "landmarks": ["landmark.ferry_dock"], "position_m": [26.67, 0, 80.0]},
+    {"zone_id": "inn_quarter", "display": "客舍区", "purpose": "休息/恢复", "intensity": 0.2, "landmarks": ["landmark.inn"], "position_m": [80.0, 0, 80.0]},
+    {"zone_id": "envoys_quarter", "display": "使者驻点区", "purpose": "三方使者交接/阵营选择", "intensity": 0.4, "landmarks": ["landmark.envoy_cao", "landmark.envoy_liu", "landmark.envoy_sun"], "position_m": [133.33, 0, 80.0]}
+  ],
+  "roads_m": {"main_road_width": 6.0, "side_road_width": 4.0, "lane_clearance": 0.5},
+  "critical_path": {
+    "golden": ["spawn_safe", "market_square", "granary_quarter", "dock_ferry", "inn_quarter", "envoys_quarter"],
+    "optional": ["market_square_side", "granary_back_alley"],
+    "gates": [
+      {"gate": "granary_unlock", "key": "market_rumor", "location": "market_square", "unlocks": "granary_quarter", "order_ok": true},
+      {"gate": "ferry_unlock", "key": "granary_document", "location": "granary_quarter", "unlocks": "dock_ferry", "order_ok": true},
+      {"gate": "envoy_unlock", "key": "inn_conversation", "location": "inn_quarter", "unlocks": "envoys_quarter", "order_ok": true}
+    ],
+    "no_softlock": true
+  },
+  "landmarks": [
+    {"landmark_id": "landmark.medical_tent", "asset_required": "医棚", "location_zone": "market_square", "critical": true, "asset_key_hints": ["tent", "医棚"]},
+    {"landmark_id": "landmark.market_stalls", "asset_required": "市集棚", "location_zone": "market_square", "critical": true, "asset_key_hints": ["stall", "市集棚", "market"]},
+    {"landmark_id": "landmark.granary", "asset_required": "粮仓", "location_zone": "granary_quarter", "critical": true, "asset_key_hints": ["granary", "粮仓", "warehouse"]},
+    {"landmark_id": "landmark.ferry_dock", "asset_required": "渡口/码头", "location_zone": "dock_ferry", "critical": true, "asset_key_hints": ["dock", "ferry", "码头"]},
+    {"landmark_id": "landmark.inn", "asset_required": "客舍", "location_zone": "inn_quarter", "critical": true, "asset_key_hints": ["inn", "客舍", "guesthouse"]},
+    {"landmark_id": "landmark.envoy_cao", "asset_required": "使者驻点（曹操）", "location_zone": "envoys_quarter", "critical": true, "asset_key_hints": ["envoy", "使者"]},
+    {"landmark_id": "landmark.envoy_liu", "asset_required": "使者驻点（刘备）", "location_zone": "envoys_quarter", "critical": true, "asset_key_hints": ["envoy", "使者"]},
+    {"landmark_id": "landmark.envoy_sun", "asset_required": "使者驻点（孙坚）", "location_zone": "envoys_quarter", "critical": true, "asset_key_hints": ["envoy", "使者"]}
+  ],
+  "spawn_exits": {
+    "spawn": {"position_m": [20.0, 0.0, 20.0], "zone": "spawn_safe"},
+    "exits": [
+      {"exit_id": "exit.he_luo", "to": "河洛疫线", "zone": "granary_quarter"},
+      {"exit_id": "exit.ba_shu", "to": "巴蜀北门", "zone": "inn_quarter"},
+      {"exit_id": "exit.wu_hui", "to": "吴会水网", "zone": "dock_ferry"}
+    ],
+    "battle_entry": {"zone": "spawn_safe", "npc": "npc.qingxi.battle_trial_master"}
+  },
+  "geometry_rules": {
+    "step_max_m": 0.7,
+    "gap_safe_m": 3.0,
+    "gap_hard_m": 4.1,
+    "building_min_gap_m": 3.0,
+    "road_clearance_m": 0.5,
+    "derivation_note": "所有尺寸由玩家 metrics 推导：台阶≤0.5×跳跃峰值(1.4m)；安全沟壑=跳跃距离×0.7；建筑间距≥道路净空+碰撞半径"
+  },
+  "pacing_beats": [
+    {"beat": 1, "zone": "spawn_safe", "type": "teach", "intensity": 0.1, "content": "出生/移动教学/战斗入口介绍"},
+    {"beat": 2, "zone": "market_square", "type": "quest_info", "intensity": 0.3, "content": "医棚疫病任务起点、集市信息收集"},
+    {"beat": 3, "zone": "granary_quarter", "type": "quest_tension", "intensity": 0.5, "content": "粮道线索调查（轻压力）"},
+    {"beat": 4, "zone": "dock_ferry", "type": "explore", "intensity": 0.4, "content": "渡口探索/吴会路线"},
+    {"beat": 5, "zone": "inn_quarter", "type": "rest", "intensity": 0.2, "content": "客舍休息/恢复/关键对话"},
+    {"beat": 6, "zone": "envoys_quarter", "type": "choice_climax", "intensity": 0.6, "content": "三方使者交接/阵营选择（决策压力）"}
+  ],
+  "pacing_check": "sawtooth_ok: 0.1→0.3→0.5→0.4→0.2→0.6（紧张与休息交替，无平线）",
+  "validation_gates": [
+    "critical_path_reachable_from_spawn",
+    "all_landmarks_present",
+    "geometry_within_metrics",
+    "pacing_sawtooth"
+  ]
+}

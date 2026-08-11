@@ -112,7 +112,7 @@
 
 每个参考图/GLB 资产必须先创建 `asset_request.json`，并作为 `asset_generation_plan.json` 对应条目的执行副本保存。合同产生 Prompt、Hunyuan 档位、文件名/投放目录、处理器 Profile、LOD、材质、碰撞、尺寸和验收镜头；导入时只使用稳定 `asset_id` 配对。缺合同、ID/源路径不匹配、语义冲突或 Profile 未注册时处理器直接 `blocked/review_required`，自动分类只记录建议。
 
-当前悬崖合同：`assets/source/environment/validation/task_094/contracts/terrain_cliff_straight_a/asset_request.json`。它锁定 `environment/terrain/cliff`、`natural_stone`、`forced_zero`、`terrain_cliff`、`5万`、`50k/20k/8k`、`8m × 4m × 2.5m`、左右拼接/顶部地形连接/底面闭合、`G=Roughness/B=Metallic`，以及 `blender_decimate_collapse_qem`。
+当前悬崖合同：`tmp/test_assets/task_094/contracts/terrain_cliff_straight_a/asset_request.json`。它锁定 `environment/terrain/cliff`、`natural_stone`、`forced_zero`、`terrain_cliff`、`5万`、`50k/20k/8k`、`8m × 4m × 2.5m`、左右拼接/顶部地形连接/底面闭合、`G=Roughness/B=Metallic`，以及 `blender_decimate_collapse_qem`。
 
 ## 七、旧资产替代与恢复
 
@@ -144,13 +144,13 @@
 
 ## 九、悬崖直段母版投放与门禁
 
-参考图：[terrain_cliff_straight_a_validation_01.png](../assets/source/environment/validation/task_094/references/terrain_cliff_straight_a_validation_01.png)
+参考图：[terrain_cliff_straight_a_validation_01.png](../tmp/test_assets/task_094/references/terrain_cliff_straight_a_validation_01.png)
 
 参考图符合一图一资产、完整无遮挡、背景简洁、正面/顶部/侧面和接地边界可判断的门禁。单图仍不能证明实际背面、底面闭合和左右端无缝，这些必须在 GLB 到位后验证。
 
 用户唯一操作：使用 5万档生成 `GLB + PBR`，旋转检查后把文件放入：
 
-`res://assets/source/environment/validation/task_094/source_glb/terrain_cliff_straight_a_validation_01.glb`
+`res://tmp/test_assets/task_094/source_glb/terrain_cliff_straight_a_validation_01.glb`
 
 GLB 到位后固定执行：
 
@@ -160,6 +160,6 @@ GLB 到位后固定执行：
 
 Godot 4.7.1 已加载独立验证场景，Base Color、Normal、Roughness 三类贴图在三档 LOD 均有绑定。直接运行入口：
 
-`res://assets/source/environment/validation/task_094/validation/terrain_cliff_straight_a_validation.tscn`
+`res://tmp/test_assets/task_094/validation/terrain_cliff_straight_a_validation.tscn`
 
-关键证据位于 `res://assets/source/environment/validation/task_094/screenshots/`，其中包含 LOD0 近景、LOD1/LOD2 近景和源模型材质/修复后 LOD0 同镜头对比图。当前资产保持 `validation/review_required`，任务状态为 `waiting_user_acceptance`；不得启动 TASK_095。
+关键证据位于 `res://tmp/test_assets/task_094/screenshots/`，其中包含 LOD0 近景、LOD1/LOD2 近景和源模型材质/修复后 LOD0 同镜头对比图。当前资产保持 `validation/review_required`，任务状态为 `waiting_user_acceptance`；不得启动 TASK_095。

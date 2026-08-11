@@ -118,7 +118,7 @@ func _module_records(values, role: String) -> Array:
 		var scale: Array = _array3(spec.get("scale", [1.0, 1.0, 1.0]))
 		records.append({
 			"kind": "asset",
-			"asset_path": "res://assets/source/environment/validation/task_076/game_ready_glb/" + filename,
+			"asset_path": "res://tmp/test_assets/task_076/game_ready_glb/" + filename,
 			"asset_id": str(spec.get("asset_id", "")),
 			"asset_name": filename.trim_suffix(".glb"),
 			"category": "Props",

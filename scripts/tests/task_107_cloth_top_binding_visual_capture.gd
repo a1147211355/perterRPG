@@ -4,8 +4,8 @@ extends SceneTree
 ## The TASK_106 body appears only as a non-exported fitting reference in this
 ## scene.  No runtime registration or source GLB mutation happens here.
 
-const BODY_PATH := "res://Assets_Game/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source/human_body_base_source_game.glb"
-const CLOTH_PATH := "res://Assets_Game/TASK_107/art.validation.chapter01.shared_armor_set_a/cloth_top/binding_validation/cloth_top_bound_source_game.glb"
+const BODY_PATH := "res://Assets_Game\character\art.validation.chapter01.human_body_base/human_body_base_source/human_body_base_source_game.glb"
+const CLOTH_PATH := "res://Assets_Game\character\art.validation.chapter01.shared_armor_set_a/cloth_top/binding_validation/cloth_top_bound_source_game.glb"
 const OUTPUT_ROOT := "res://data/world_editor/asset_processor/visual/TASK_107/cloth_top_binding"
 const OUTPUT_SIZE := Vector2i(1280, 720)
 const CAMERA_FOV_DEG := 35.0

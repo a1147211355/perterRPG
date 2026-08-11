@@ -67,7 +67,7 @@
   ],
   "fixed_oblique_evidence": {
     "camera_profile": "fixed_45_degree_oblique",
-    "reused_reference": "res://assets/source/environment/validation/task_094/screenshots/terrain_cliff_straight_a_fixed_oblique_proportion.png",
+    "reused_reference": "res://tmp/test_assets/task_094/screenshots/terrain_cliff_straight_a_fixed_oblique_proportion.png",
     "task_105_new_model_capture": false,
     "user_visual_confirmation": "pending"
   },

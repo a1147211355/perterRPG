@@ -46,7 +46,7 @@
 
 - 空间参考图：`art.validation.environment.map.chapter01.sanhe_market.overview_01`。
 - 参考图只用于建模和场景结构讨论；三河集仍保持 `planned`，不得直接作为正式运行时地图。
-- 归档入口：[`assets/source/environment/validation/task_075/`](../../assets/source/environment/validation/task_075/)。
+- 归档入口：[`tmp/test_assets/task_075/`](../../tmp/test_assets/task_075/)。
 
 ## 来源文档
 
