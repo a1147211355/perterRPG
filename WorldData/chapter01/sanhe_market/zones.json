@@ -1,0 +1,14 @@
+{
+	"schema_version": 2,
+	"zones": [
+		{
+			"zone_id": "village_center",
+			"name": "Village Center",
+			"kind": "village_center",
+			"bounds_m": [-32.0, -32.0, 64.0, 64.0],
+			"allowed_kinds": ["building", "road", "prop"],
+			"forbidden_kinds": ["monster"],
+			"rules": {"surface": "terrain", "max_slope_deg": 12.0}
+		}
+	]
+}

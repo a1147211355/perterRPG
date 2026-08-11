@@ -1,0 +1,46 @@
+{
+	"schema": "mmorpg_world_bundle",
+	"schema_version": 2,
+	"format_version": 2,
+	"map_id": "sanhe_market_vertical_slice",
+	"environment": "spring",
+	"world": {
+		"size_m": [64.0, 64.0],
+		"origin": [0.0, 0.0, 0.0],
+		"chunk_size_m": 64.0,
+		"streaming": {
+			"load_radius_chunks": 0,
+			"preload_radius_chunks": 0,
+			"unload_radius_chunks": 1,
+			"lod_distances_m": [32.0, 80.0, 160.0]
+		}
+	},
+	"asset_catalog_path": "res://data/world_editor/asset_database.json",
+	"generation": {
+		"rule_set_id": "TASK_086.vertical_slice",
+		"seed": 20260802,
+		"source_design_id": "TASK_086",
+		"generator_version": "world_generator.v0.6.0"
+	},
+	"files": {
+		"zones": "zones.json",
+		"gameplay": "gameplay.json",
+		"chunks": [
+			{
+				"key": "Chunk_0_0",
+				"coordinate": [0, 0],
+				"path": "chunks/0_0.json",
+				"terrain_path": "terrain/0_0.json"
+			}
+		]
+	},
+	"edit_policy": {
+		"generated_authored_separated": true,
+		"locked_objects_protected": true,
+		"local_regeneration": true
+	},
+	"migration": {
+		"source_format_version": 2,
+		"compatibility": "res://addons/mmorpg_world_editor/data/world_data_compatibility.gd"
+	}
+}

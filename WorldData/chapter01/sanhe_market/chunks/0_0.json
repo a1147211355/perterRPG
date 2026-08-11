@@ -1,0 +1,85 @@
+{
+	"schema_version": 2,
+	"format_version": 2,
+	"chunk_key": "Chunk_0_0",
+	"coordinate": [0, 0],
+	"objects": [
+		{
+			"object_id": "sanhe_market_vertical_slice.road.main",
+			"kind": "primitive",
+			"asset_id": "generator.road",
+			"asset_name": "Road_00",
+			"category": "Props",
+			"primitive_type": "road",
+			"dimensions": [51.2, 0.08, 4.0],
+			"color": [0.25, 0.19, 0.13, 1.0],
+			"transform": {
+				"position": [0.0, 0.04, 0.0],
+				"rotation": [0.0, 0.0, 0.0],
+				"scale": [1.0, 1.0, 1.0]
+			},
+			"chunk_key": "Chunk_0_0",
+			"allow_overlap": true,
+			"road_graph": {
+				"nodes": [
+					{"id": "road.node.entry", "position": [0.0, 0.0, -25.6]},
+					{"id": "road.node.building_door", "position": [0.0, 0.0, 0.0]},
+					{"id": "road.node.exit", "position": [0.0, 0.0, 25.6]}
+				],
+				"edges": [
+					{"id": "road.edge.entry_to_door", "from": "road.node.entry", "to": "road.node.building_door"},
+					{"id": "road.edge.door_to_exit", "from": "road.node.building_door", "to": "road.node.exit"}
+				]
+			},
+			"source": "generated",
+			"locked": false
+		},
+		{
+			"object_id": "sanhe_market_vertical_slice.building.art.validation.environment.building.tea_house_a",
+			"kind": "asset",
+			"asset_id": "art.validation.environment.building.tea_house_a",
+			"asset_path": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game.tscn",
+			"runtime_scene_path": "res://Assets_Game/_task090_task089_tea_house_a/building_tea_house_a_validation_01/building_tea_house_a_validation_01_game.tscn",
+			"asset_name": "building_tea_house_a_validation_01",
+			"category": "Buildings",
+			"runtime_bounds_m": [9.26625023782253, 7.60728161036968, 5.16102308034897],
+			"footprint": [9.26625023782253, 5.16102308034897],
+			"clearance_m": 1.5,
+			"transform": {
+				"position": [0.0, 0.0, -2.58051154017449],
+				"rotation": [0.0, 0.0, 0.0],
+				"scale": [1.0, 1.0, 1.0]
+			},
+			"placement": {
+				"surface": "terrain",
+				"zone_tags": ["village_center"],
+				"ground_snapped": true,
+				"slope_deg": 0.0
+			},
+			"overrides": {
+				"connections": [
+					{"connector_id": "door.front", "target_id": "road.node.building_door", "distance_m": 0.0}
+				]
+			},
+			"chunk_key": "Chunk_0_0",
+			"source": "generated",
+			"locked": false,
+			"generator_role": "building",
+			"generator_version": "world_generator.v0.6.0",
+			"seed": 20260802,
+			"semantic_dimensions": {
+				"width_m": 9.26625023782253,
+				"depth_m": 5.16102308034897,
+				"ridge_height_m": 7.60728161036968,
+				"door_clear_height_m": 2.25,
+				"person_reference_height_m": 1.55
+			}
+		}
+	],
+	"generated_object_ids": [
+		"sanhe_market_vertical_slice.road.main",
+		"sanhe_market_vertical_slice.building.art.validation.environment.building.tea_house_a"
+	],
+	"authored_object_ids": [],
+	"locks": []
+}

@@ -1,0 +1,14 @@
+{
+	"schema_version": 2,
+	"format_version": 2,
+	"chunk_key": "Chunk_0_0",
+	"coordinate": [0, 0],
+	"terrain": {
+		"resolution": 2,
+		"sample_spacing_m": 1.0,
+		"height_m": 0.0,
+		"surface_type": "terrain",
+		"slope_deg": 0.0,
+		"material_layer_ids": ["grass"]
+	}
+}
