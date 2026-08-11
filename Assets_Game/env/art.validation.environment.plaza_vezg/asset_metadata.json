@@ -1,0 +1,377 @@
+{
+	"asset_id": "art.validation.environment.plaza_vezg",
+	"asset_request": {
+		"asset_id": "art.validation.environment.plaza_vezg",
+		"contract_hash": "1002959858",
+		"path": "res://data/asset_pipeline/contracts/TASK_ENV/art.validation.environment.plaza_vezg/asset_request.json",
+		"plan_item_id": "",
+		"plan_source": "",
+		"status": "valid"
+	},
+	"axis_conversion": "",
+	"category": "terrain_cliff",
+	"category_suggestion": "prop",
+	"collision": {
+		"bounds_m": [],
+		"enabled": true,
+		"mode": "mesh",
+		"outer_clearance_m": 0.0,
+		"physics_collision_generated": true,
+		"scene_path": "res://Assets_Game/env/art.validation.environment.plaza_vezg/plaza_vezg_game.tscn",
+		"shape_path": "res://Assets_Game/env/art.validation.environment.plaza_vezg/plaza_vezg_collision.tres"
+	},
+	"content_hash": "193f903ad201627181f6493d88b0abb7fabea19550d31c5869f61bbc3a437227",
+	"contract_dimensions_applied": true,
+	"contract_scale_xyz": [
+		1.99967301330148,
+		2.00107640853641,
+		1.99977178933971
+	],
+	"dimensions_m": [
+		0.850138992071152,
+		0.131928995251656,
+		0.850097000598907
+	],
+	"format_version": 1,
+	"ground_offset_m": 0.0000000000000000952389287513954,
+	"ground_offset_source": "auto_bounds_min",
+	"import_status": {
+		"godot": "pending",
+		"ok": false
+	},
+	"lod": {
+		"distances_m": [
+			0.0,
+			30.0,
+			80.0
+		],
+		"enabled": true,
+		"paths": {
+			"lod0": "res://Assets_Game/env/art.validation.environment.plaza_vezg/plaza_vezg_game.glb",
+			"lod1": "res://Assets_Game/env/art.validation.environment.plaza_vezg/plaza_vezg_lod1.glb",
+			"lod2": "res://Assets_Game/env/art.validation.environment.plaza_vezg/plaza_vezg_lod2.glb"
+		},
+		"ratios": {
+			"lod0": 1.0,
+			"lod1": 0.5,
+			"lod2": 0.2
+		}
+	},
+	"lod_contract": {
+		"lod0": 50000.0,
+		"lod1": 25000.0,
+		"lod2": 10000.0
+	},
+	"material_class": "natural_stone",
+	"material_count": 1,
+	"material_status": {
+		"gate": {
+			"corrections": [
+				{
+					"material_index": 0.0,
+					"metallicFactor": 0.0,
+					"roughnessFactor": 1.0,
+					"specularColorFactor": [
+						0.5,
+						0.5,
+						0.5
+					],
+					"specularFactor": 0.35
+				}
+			],
+			"materials": [
+				{
+					"corrected": {
+						"metallicFactor": 0.0,
+						"roughnessFactor": 1.0,
+						"specularColorFactor": [
+							0.5,
+							0.5,
+							0.5
+						],
+						"specularFactor": 0.35
+					},
+					"material_index": 0.0,
+					"name": "Material.001",
+					"original": {
+						"metallicFactor": null,
+						"roughnessFactor": null,
+						"specularColorFactor": [
+							2.0,
+							2.0,
+							2.0
+						],
+						"specularFactor": null
+					}
+				}
+			],
+			"policy": {
+				"metallic_policy": "forced_zero",
+				"non_metal": true,
+				"roughness_range": [
+					0.65,
+					0.9
+				],
+				"specular_range": [
+					0.25,
+					0.5
+				]
+			},
+			"status": "review_required",
+			"violations": [
+				{
+					"code": "NONMETAL_METALLIC_FACTOR_INVALID",
+					"material_index": 0.0,
+					"value": null
+				},
+				{
+					"code": "STONE_ROUGHNESS_FACTOR_INVALID",
+					"material_index": 0.0,
+					"value": null
+				},
+				{
+					"code": "SPECULAR_COLOR_OUT_OF_RANGE",
+					"material_index": 0.0,
+					"value": [
+						2.0,
+						2.0,
+						2.0
+					]
+				},
+				{
+					"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+					"image_index": 2.0,
+					"message": "B channel contains metallic values; forced_zero policy corrected it",
+					"severity": "review_required"
+				}
+			]
+		},
+		"godot_binding": "pending",
+		"ok": false,
+		"processor": "present"
+	},
+	"metallic_policy": "forced_zero",
+	"name": "plaza_vezg",
+	"output_file_size_bytes": 10908244,
+	"output_texture_bytes": 9037862,
+	"performance_cost": {
+		"collision_shape_count": 1,
+		"draw_call_estimate": 1,
+		"triangle_estimate": 50000
+	},
+	"processing_profile": "terrain_cliff",
+	"processor_target_dimensions_m": [
+		1.7,
+		0.264,
+		1.7
+	],
+	"processor_version": "1.6.0",
+	"quality": "medium",
+	"quality_reduction": 0.6,
+	"review_required": true,
+	"roughness_range": [
+		0.65,
+		0.9
+	],
+	"runtime_bounds_m": [
+		1.7,
+		0.264,
+		1.7
+	],
+	"runtime_scale_xyz": [
+		1.99967301330148,
+		2.00107640853641,
+		1.99977178933971
+	],
+	"runtime_scene_path": "res://Assets_Game/env/art.validation.environment.plaza_vezg/plaza_vezg_game.tscn",
+	"scale": 1.0,
+	"scale_suggestion": {
+		"needed": false,
+		"reason": "该类别没有固定高度目标。",
+		"recommended_scale": 1.0,
+		"target_height_m": 0.0
+	},
+	"schema": "mmorpg_game_asset_metadata",
+	"schema_version": 2,
+	"semantic_category": "environment/terrain_cliff",
+	"semantic_dimensions_m": [
+		1.7,
+		0.264,
+		1.7
+	],
+	"source_axis_order": "",
+	"source_dimensions_m": [
+		0.850138992071152,
+		0.131928995251656,
+		0.850097000598907
+	],
+	"source_file_size_bytes": 43534880,
+	"source_path": "res://Assets_RAW/Source_GLB/env/plaza_vezg.glb",
+	"source_texture_bytes": 41965620,
+	"source_triangles": 50004,
+	"source_untouched": true,
+	"specular_range": [
+		0.25,
+		0.5
+	],
+	"standard_scale": 1.0,
+	"status": "review_required",
+	"tags": [],
+	"target_dimensions_m": [
+		1.7,
+		0.264,
+		1.7
+	],
+	"texture_channel_packing": {},
+	"texture_count": 3,
+	"texture_semantics": {
+		"base_color": {
+			"color_spaces": [
+				"srgb"
+			],
+			"count": 1,
+			"formats": [
+				"image/png"
+			],
+			"lossless": true,
+			"review_required": 0
+		},
+		"metallic_roughness": {
+			"color_spaces": [
+				"linear"
+			],
+			"count": 1,
+			"formats": [
+				"image/png"
+			],
+			"lossless": true,
+			"review_required": 0
+		},
+		"normal": {
+			"color_spaces": [
+				"linear"
+			],
+			"count": 1,
+			"formats": [
+				"image/png"
+			],
+			"lossless": true,
+			"review_required": 0
+		}
+	},
+	"texture_semantics_contract": [
+		"base_color",
+		"normal",
+		"metallic_roughness"
+	],
+	"texture_size": [
+		2048,
+		2048
+	],
+	"textures": [
+		{
+			"changed": true,
+			"color_space": "linear",
+			"format_after": "image/png",
+			"format_before": "image/png",
+			"has_alpha": false,
+			"image_index": 0.0,
+			"name": "texture_pbr_20250901_normal",
+			"normal_convention": "tangent_space_open_gl",
+			"output_bytes": 3031665.0,
+			"output_size": [
+				2048.0,
+				2048.0
+			],
+			"requires_lossless": true,
+			"role": "normal",
+			"role_source": "material_binding",
+			"semantic_role": "normal",
+			"semantic_status": "resolved",
+			"source_bytes": 11219535.0,
+			"source_size": [
+				4096.0,
+				4096.0
+			]
+		},
+		{
+			"changed": true,
+			"color_space": "srgb",
+			"format_after": "image/png",
+			"format_before": "image/png",
+			"has_alpha": false,
+			"image_index": 1.0,
+			"name": "texture_pbr_20250901",
+			"normal_convention": "",
+			"output_bytes": 4356597.0,
+			"output_size": [
+				2048.0,
+				2048.0
+			],
+			"requires_lossless": false,
+			"role": "base_color",
+			"role_source": "material_binding",
+			"semantic_role": "base_color",
+			"semantic_status": "resolved",
+			"source_bytes": 17583885.0,
+			"source_size": [
+				4096.0,
+				4096.0
+			]
+		},
+		{
+			"changed": true,
+			"channel_packing": {
+				"metallic_after": {
+					"max": 0.0,
+					"mean": 0.0,
+					"min": 0.0
+				},
+				"metallic_before": {
+					"max": 123.0,
+					"mean": 0.120993163538914,
+					"min": 0.0
+				},
+				"packing": {
+					"metallic": "B",
+					"roughness": "G"
+				},
+				"roughness_after": {
+					"max": 229.0,
+					"mean": 0.786495316262339,
+					"min": 166.0
+				},
+				"roughness_before": {
+					"max": 255.0,
+					"mean": 0.784895983864279,
+					"min": 6.0
+				}
+			},
+			"color_space": "linear",
+			"format_after": "image/png",
+			"format_before": "image/png",
+			"has_alpha": false,
+			"image_index": 2.0,
+			"name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+			"normal_convention": "",
+			"output_bytes": 1649600.0,
+			"output_size": [
+				2048.0,
+				2048.0
+			],
+			"requires_lossless": true,
+			"role": "metallic_roughness",
+			"role_source": "material_binding",
+			"semantic_role": "metallic_roughness",
+			"semantic_status": "resolved",
+			"source_bytes": 13162200.0,
+			"source_size": [
+				4096.0,
+				4096.0
+			]
+		}
+	],
+	"triangle_count": 50000,
+	"type": "terrain_cliff",
+	"vertex_count": 39628
+}

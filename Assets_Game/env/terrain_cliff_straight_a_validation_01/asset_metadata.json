@@ -1,0 +1,311 @@
+{
+	"asset_id": "art.validation.environment.terrain.cliff_straight_a",
+	"asset_request": {
+		"asset_id": "art.validation.environment.terrain.cliff_straight_a",
+		"contract_hash": "3979944843",
+		"path": "res://tmp/test_assets/task_094/contracts/terrain_cliff_straight_a/asset_request.json",
+		"plan_item_id": "art.validation.environment.terrain.cliff_straight_a",
+		"plan_source": "res://data/world_editor/asset_generation_plan.json",
+		"status": "valid"
+	},
+	"category": "terrain_cliff",
+	"category_suggestion": "terrain_cliff",
+	"collision": {
+		"enabled": true,
+		"mode": "mesh",
+		"scene_path": "res://Assets_Game\env\terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_game.tscn",
+		"shape_path": "res://Assets_Game\env\terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_collision.tres"
+	},
+	"content_hash": "3ce6a33df814b5ad3ce4c88d81184ba4b3a72906f9569dd4eefdf983ee1ac108",
+	"contract_dimensions_applied": true,
+	"contract_scale_xyz": [
+		7.81104311751911,
+		8.52872969849013,
+		5.37703776435026
+	],
+	"dimensions_m": [
+		1.02419099211693,
+		0.469003021717072,
+		0.464940011501312
+	],
+	"format_version": 1,
+	"import_status": {
+		"godot": "validated",
+		"ok": true,
+		"report_path": "res://tmp/test_assets/task_094/reports/terrain_cliff_straight_a_godot_validation.json"
+	},
+	"lod": {
+		"distances_m": [
+			0.0,
+			30.0,
+			80.0
+		],
+		"enabled": true,
+		"paths": {
+			"lod0": "res://Assets_Game\env\terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_game.glb",
+			"lod1": "res://Assets_Game\env\terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_lod1.glb",
+			"lod2": "res://Assets_Game\env\terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_lod2.glb"
+		},
+		"ratios": {
+			"lod0": 1.0,
+			"lod1": 0.5,
+			"lod2": 0.2
+		}
+	},
+	"lod_contract": {
+		"lod0": 50000.0,
+		"lod1": 20000.0,
+		"lod2": 8000.0
+	},
+	"material_class": "natural_stone",
+	"material_count": 1,
+	"material_status": {
+		"gate": {
+			"corrections": [
+				{
+					"material_index": 0.0,
+					"metallicFactor": 0.0,
+					"roughnessFactor": 1.0,
+					"specularColorFactor": [
+						0.5,
+						0.5,
+						0.5
+					],
+					"specularFactor": 0.35
+				}
+			],
+			"materials": [
+				{
+					"corrected": {
+						"metallicFactor": 0.0,
+						"roughnessFactor": 1.0,
+						"specularColorFactor": [
+							0.5,
+							0.5,
+							0.5
+						],
+						"specularFactor": 0.35
+					},
+					"material_index": 0.0,
+					"name": "Material.001",
+					"original": {
+						"metallicFactor": null,
+						"roughnessFactor": null,
+						"specularColorFactor": [
+							2.0,
+							2.0,
+							2.0
+						],
+						"specularFactor": null
+					}
+				}
+			],
+			"policy": {
+				"metallic_policy": "forced_zero",
+				"non_metal": true,
+				"roughness_range": [
+					0.65,
+					0.9
+				],
+				"specular_range": [
+					0.25,
+					0.5
+				]
+			},
+			"status": "review_required",
+			"violations": [
+				{
+					"code": "NONMETAL_METALLIC_FACTOR_INVALID",
+					"material_index": 0.0,
+					"value": null
+				},
+				{
+					"code": "STONE_ROUGHNESS_FACTOR_INVALID",
+					"material_index": 0.0,
+					"value": null
+				},
+				{
+					"code": "SPECULAR_COLOR_OUT_OF_RANGE",
+					"material_index": 0.0,
+					"value": [
+						2.0,
+						2.0,
+						2.0
+					]
+				},
+				{
+					"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+					"image_index": 2.0,
+					"message": "B channel contains metallic values; forced_zero policy corrected it",
+					"severity": "review_required"
+				}
+			]
+		},
+		"godot_binding": "validated",
+		"ok": true,
+		"review_required": true,
+		"processor": "present"
+	},
+	"metallic_policy": "forced_zero",
+	"name": "terrain_cliff_straight_a_validation_01",
+	"output_file_size_bytes": 7023624,
+	"output_texture_bytes": 5473639,
+	"performance_cost": {
+		"collision_shape_count": 1,
+		"draw_call_estimate": 1,
+		"triangle_estimate": 50000
+	},
+	"processing_profile": "terrain_cliff",
+	"processor_version": "1.3.0",
+	"quality": "high",
+	"quality_reduction": 0.3,
+	"review_required": true,
+	"roughness_range": [
+		0.65,
+		0.9
+	],
+	"runtime_bounds_m": [
+		8.0,
+		4.0,
+		2.5
+	],
+	"runtime_scale_xyz": [
+		7.81104311751911,
+		8.52872969849013,
+		5.37703776435026
+	],
+	"runtime_scene_path": "res://Assets_Game\env\terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_game.tscn",
+	"scale": 1.0,
+	"scale_suggestion": {
+		"needed": false,
+		"reason": "该类别没有固定高度目标。",
+		"recommended_scale": 1.0,
+		"target_height_m": 0.0
+	},
+	"schema": "mmorpg_game_asset_metadata",
+	"schema_version": 2,
+	"semantic_category": "environment/terrain/cliff",
+	"source_dimensions_m": [
+		1.02419099211693,
+		0.469003021717072,
+		0.464940011501312
+	],
+	"source_file_size_bytes": 30830164,
+	"source_path": "res://tmp/test_assets/task_094/source_glb/terrain_cliff_straight_a_validation_01.glb",
+	"source_texture_bytes": 29580481,
+	"source_triangles": 50000,
+	"source_untouched": true,
+	"specular_range": [
+		0.25,
+		0.5
+	],
+	"standard_scale": 1.0,
+	"status": "review_required",
+	"tags": [],
+	"target_dimensions_m": [
+		8.0,
+		4.0,
+		2.5
+	],
+	"texture_channel_packing": {
+		"base_color": "RGB",
+		"metallic_roughness_texture": {
+			"metallic": "B",
+			"roughness": "G"
+		},
+		"normal": "RGB_tangent_space"
+	},
+	"texture_count": 3,
+	"texture_size": [
+		2048,
+		2048
+	],
+	"textures": [
+		{
+			"changed": true,
+			"format_after": "image/png",
+			"format_before": "image/png",
+			"has_alpha": false,
+			"image_index": 0.0,
+			"name": "texture_pbr_20250901_normal",
+			"output_bytes": 2246825.0,
+			"output_size": [
+				2048.0,
+				2048.0
+			],
+			"role": "normal",
+			"source_bytes": 8154418.0,
+			"source_size": [
+				4096.0,
+				4096.0
+			]
+		},
+		{
+			"changed": true,
+			"format_after": "image/png",
+			"format_before": "image/png",
+			"has_alpha": false,
+			"image_index": 1.0,
+			"name": "texture_pbr_20250901",
+			"output_bytes": 3147198.0,
+			"output_size": [
+				2048.0,
+				2048.0
+			],
+			"role": "base_color",
+			"source_bytes": 11944350.0,
+			"source_size": [
+				4096.0,
+				4096.0
+			]
+		},
+		{
+			"changed": true,
+			"channel_packing": {
+				"metallic_after": {
+					"max": 0.0,
+					"mean": 0.0,
+					"min": 0.0
+				},
+				"metallic_before": {
+					"max": 46.0,
+					"mean": 0.0440294639736998,
+					"min": 0.0
+				},
+				"packing": {
+					"metallic": "B",
+					"roughness": "G"
+				},
+				"roughness_after": {
+					"max": 229.0,
+					"mean": 0.892581956526812,
+					"min": 166.0
+				},
+				"roughness_before": {
+					"max": 255.0,
+					"mean": 0.964758990792667,
+					"min": 8.0
+				}
+			},
+			"format_after": "image/png",
+			"format_before": "image/png",
+			"has_alpha": false,
+			"image_index": 2.0,
+			"name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+			"output_bytes": 79616.0,
+			"output_size": [
+				2048.0,
+				2048.0
+			],
+			"role": "metallic_roughness",
+			"source_bytes": 9481713.0,
+			"source_size": [
+				4096.0,
+				4096.0
+			]
+		}
+	],
+	"triangle_count": 50000,
+	"type": "terrain_cliff",
+	"vertex_count": 29616
+}

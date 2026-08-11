@@ -1,0 +1,19 @@
+{
+  "source_sha256": "463ae2f6578d97d60c849a887dbd80896710a5b6ade505c1baec5cb467d4deb8",
+  "spec_sha256": "7b5fb3a674f4739148dc04d153d61cf8eaef508c86636670b2f3255cf3c0cfc3",
+  "created_at": "2026-08-07T14:12:14",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.mud_qgta\\mud_qgta_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.mud_qgta\\mud_qgta_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.mud_qgta\\mud_qgta_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.mud_qgta\\mud_qgta_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.mud_qgta\\mud_qgta_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.mud_qgta\\mud_qgta_backend_lod2.json"
+    }
+  ]
+}

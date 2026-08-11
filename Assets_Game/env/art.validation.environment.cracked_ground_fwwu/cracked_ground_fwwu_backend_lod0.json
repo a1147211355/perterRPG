@@ -1,0 +1,250 @@
+{
+  "tool": "scripts/tools/asset_processor_backend.py",
+  "input": "E:\\godot\\project\\peter-rpg\\Assets_RAW\\Source_GLB\\env\\cracked_ground_fwwu.glb",
+  "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.cracked_ground_fwwu\\cracked_ground_fwwu_game.glb",
+  "target_triangles": 50000,
+  "max_texture_size": 2048,
+  "texture_quality": 0.82,
+  "preserve_geometry": true,
+  "geometry_method": "blender_decimate_collapse_qem",
+  "rig_safe_character": false,
+  "material_policy": {
+    "non_metal": true,
+    "metallic_policy": "forced_zero",
+    "roughness_range": [
+      0.65,
+      0.9
+    ],
+    "specular_range": [
+      0.25,
+      0.5
+    ]
+  },
+  "record": {
+    "input": "cracked_ground_fwwu.glb",
+    "output": "cracked_ground_fwwu_game.glb",
+    "category": "cracked",
+    "source_bytes": 42984764,
+    "output_bytes": 9955914,
+    "source_sha256": "185483d1b5a304a98ffeb24bec83c2064f492d776e56cb895217fbd3da8481a4",
+    "output_sha256": "4dbdc1cc19b43e4a8f2021b2e57558a28dfdbb354d0ca9369f81e52d2d2856f4",
+    "source_triangles": 50000,
+    "output_triangles": 50000,
+    "source_vertices": 36605,
+    "output_vertices": 36605,
+    "target_triangles": 50000,
+    "cluster_cell_size": 0.0,
+    "geometry_mode": "preserved_source_geometry",
+    "material_gate": {
+      "status": "review_required",
+      "violations": [
+        {
+          "code": "NONMETAL_METALLIC_FACTOR_INVALID",
+          "material_index": 0,
+          "value": null
+        },
+        {
+          "code": "STONE_ROUGHNESS_FACTOR_INVALID",
+          "material_index": 0,
+          "value": null
+        },
+        {
+          "code": "SPECULAR_COLOR_OUT_OF_RANGE",
+          "material_index": 0,
+          "value": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+          "image_index": 2,
+          "severity": "review_required",
+          "message": "B channel contains metallic values; forced_zero policy corrected it"
+        }
+      ],
+      "corrections": [
+        {
+          "material_index": 0,
+          "metallicFactor": 0.0,
+          "roughnessFactor": 1.0,
+          "specularFactor": 0.35,
+          "specularColorFactor": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "materials": [
+        {
+          "material_index": 0,
+          "name": "Material.001",
+          "original": {
+            "metallicFactor": null,
+            "roughnessFactor": null,
+            "specularFactor": null,
+            "specularColorFactor": [
+              2.0,
+              2.0,
+              2.0
+            ]
+          },
+          "corrected": {
+            "metallicFactor": 0.0,
+            "roughnessFactor": 1.0,
+            "specularFactor": 0.35,
+            "specularColorFactor": [
+              0.5,
+              0.5,
+              0.5
+            ]
+          }
+        }
+      ],
+      "policy": {
+        "non_metal": true,
+        "metallic_policy": "forced_zero",
+        "roughness_range": [
+          0.65,
+          0.9
+        ],
+        "specular_range": [
+          0.25,
+          0.5
+        ]
+      }
+    },
+    "status": "pending_godot_validation",
+    "texture_records": [
+      {
+        "image_index": 0,
+        "name": "texture_pbr_20250901_normal",
+        "role": "normal",
+        "semantic_role": "normal",
+        "role_source": "material_binding",
+        "semantic_status": "resolved",
+        "color_space": "linear",
+        "normal_convention": "tangent_space_open_gl",
+        "requires_lossless": true,
+        "source_size": [
+          4096,
+          4096
+        ],
+        "output_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 11432430,
+        "output_bytes": 3158880,
+        "format_before": "image/png",
+        "format_after": "image/png",
+        "changed": true,
+        "has_alpha": false
+      },
+      {
+        "image_index": 1,
+        "name": "texture_pbr_20250901",
+        "role": "base_color",
+        "semantic_role": "base_color",
+        "role_source": "material_binding",
+        "semantic_status": "resolved",
+        "color_space": "srgb",
+        "normal_convention": "",
+        "requires_lossless": false,
+        "source_size": [
+          4096,
+          4096
+        ],
+        "output_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 20088510,
+        "output_bytes": 4973428,
+        "format_before": "image/png",
+        "format_after": "image/png",
+        "changed": true,
+        "has_alpha": false
+      },
+      {
+        "image_index": 2,
+        "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+        "role": "metallic_roughness",
+        "semantic_role": "metallic_roughness",
+        "role_source": "material_binding",
+        "semantic_status": "resolved",
+        "color_space": "linear",
+        "normal_convention": "",
+        "requires_lossless": true,
+        "source_size": [
+          4096,
+          4096
+        ],
+        "output_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 9990489,
+        "output_bytes": 49946,
+        "format_before": "image/png",
+        "format_after": "image/png",
+        "changed": true,
+        "has_alpha": false,
+        "channel_packing": {
+          "packing": {
+            "roughness": "G",
+            "metallic": "B"
+          },
+          "roughness_before": {
+            "min": 8,
+            "max": 255,
+            "mean": 0.9619482255449482
+          },
+          "metallic_before": {
+            "min": 0,
+            "max": 35,
+            "mean": 0.04512409322402056
+          },
+          "roughness_after": {
+            "min": 166,
+            "max": 229,
+            "mean": 0.8951417455486222
+          },
+          "metallic_after": {
+            "min": 0,
+            "max": 0,
+            "mean": 0.0
+          }
+        }
+      }
+    ],
+    "texture_warnings": [
+      {
+        "code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+        "image_index": 2,
+        "severity": "review_required",
+        "message": "B channel contains metallic values; forced_zero policy corrected it"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+      "image_index": 2,
+      "severity": "review_required",
+      "message": "B channel contains metallic values; forced_zero policy corrected it"
+    }
+  ],
+  "errors": [],
+  "status": "completed",
+  "source_sha256": "185483d1b5a304a98ffeb24bec83c2064f492d776e56cb895217fbd3da8481a4",
+  "output_sha256": "4dbdc1cc19b43e4a8f2021b2e57558a28dfdbb354d0ca9369f81e52d2d2856f4",
+  "copied_from_lod0": false,
+  "source_triangles_before": 50000,
+  "timing": {
+    "level_ms": 14944,
+    "texture_optimize_ms": 14732
+  }
+}

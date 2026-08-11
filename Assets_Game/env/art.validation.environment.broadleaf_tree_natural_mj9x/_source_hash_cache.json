@@ -1,0 +1,19 @@
+{
+  "source_sha256": "eec126da15ad155152d90ee8cc4182ebac1a614026f7f4dce9357cc41a984e60",
+  "spec_sha256": "4444ad6aca37beb3e8d357c42768a91c5a34b019de08b8c66f8815e22da8d35a",
+  "created_at": "2026-08-07T14:08:37",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.broadleaf_tree_natural_mj9x\\broadleaf_tree_natural_mj9x_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.broadleaf_tree_natural_mj9x\\broadleaf_tree_natural_mj9x_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.broadleaf_tree_natural_mj9x\\broadleaf_tree_natural_mj9x_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.broadleaf_tree_natural_mj9x\\broadleaf_tree_natural_mj9x_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.broadleaf_tree_natural_mj9x\\broadleaf_tree_natural_mj9x_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.broadleaf_tree_natural_mj9x\\broadleaf_tree_natural_mj9x_backend_lod2.json"
+    }
+  ]
+}

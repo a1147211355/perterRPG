@@ -1,0 +1,19 @@
+{
+  "source_sha256": "f052da4c83731596426227763f1b5877cd7b2c9a72f8af6478c66fba6d941723",
+  "spec_sha256": "aa5b459a5f348023c3ea51af45f6ee49f7e598fca67f5ab336fb448118301e87",
+  "created_at": "2026-08-07T14:06:42",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.shrub_feru\\shrub_feru_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.shrub_feru\\shrub_feru_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.shrub_feru\\shrub_feru_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.shrub_feru\\shrub_feru_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.shrub_feru\\shrub_feru_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.shrub_feru\\shrub_feru_backend_lod2.json"
+    }
+  ]
+}

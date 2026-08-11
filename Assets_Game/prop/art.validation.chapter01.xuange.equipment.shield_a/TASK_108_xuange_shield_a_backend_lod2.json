@@ -1,0 +1,219 @@
+{
+  "tool": "scripts/tools/asset_processor_backend.py",
+  "input": "E:\\godot\\project\\peter-rpg\\Assets_RAW\\Source_GLB\\TASK_108_xuange_shield_a.glb",
+  "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_108\\art.validation.chapter01.xuange.equipment.shield_a\\TASK_108_xuange_shield_a_lod2.glb",
+  "target_triangles": 4000,
+  "max_texture_size": 2048,
+  "texture_quality": 0.82,
+  "preserve_geometry": false,
+  "geometry_method": "topology_preserving_qem",
+  "rig_safe_character": false,
+  "material_policy": {},
+  "record": {
+    "input": "qem_4000.glb",
+    "output": "TASK_108_xuange_shield_a_lod2.glb",
+    "category": "qem",
+    "source_bytes": 39751624,
+    "output_bytes": 10797420,
+    "source_sha256": "3cbd77b5d84507af82cae0fbcc89756a453e1f1a4633ab8f8fddf0df2ef8e931",
+    "output_sha256": "102a9fd768d2a20b141ce9026e44e596433b299d9d2a59c4dfae0823c2733f73",
+    "source_triangles": 4000,
+    "output_triangles": 4000,
+    "source_vertices": 5475,
+    "output_vertices": 5475,
+    "target_triangles": 4000,
+    "cluster_cell_size": 0.0,
+    "geometry_mode": "blender_decimate_collapse_qem",
+    "material_gate": {
+      "status": "not_requested",
+      "violations": [],
+      "corrections": [],
+      "materials": []
+    },
+    "status": "pending_godot_validation",
+    "geometry_simplifier": {
+      "output": "C:\\Users\\peter\\AppData\\Local\\Temp\\asset_processor_lod_oubcffz6\\qem_4000.glb",
+      "target_triangles": 4000,
+      "status": "completed",
+      "errors": [],
+      "warnings": [],
+      "source_triangles": 50004,
+      "geometry_mode": "blender_decimate_collapse_qem",
+      "topology_preservation": {
+        "algorithm": "quadric_error_metrics_edge_collapse",
+        "modifier": "DECIMATE/COLLAPSE",
+        "protected_boundaries_requested": [
+          "NORMAL",
+          "MATERIAL",
+          "SEAM",
+          "UV"
+        ],
+        "uv_preserved": true,
+        "normals_exported": true,
+        "material_boundaries_preserved": true,
+        "protected_boundaries_applied": [
+          "MATERIAL",
+          "NORMAL",
+          "SEAM",
+          "UV"
+        ]
+      },
+      "output_triangles": 4000,
+      "target_reached": true,
+      "timing_ms": 565,
+      "tool": "scripts/tools/blender_qem_decimate.py",
+      "method": "blender_decimate_collapse_qem",
+      "input": "E:\\godot\\project\\peter-rpg\\Assets_RAW\\Source_GLB\\TASK_108_xuange_shield_a.glb"
+    },
+    "source_triangles_before_simplifier": 50004,
+    "texture_records": [
+      {
+        "image_index": 0,
+        "name": "texture_pbr_20250901_normal",
+        "role": "normal",
+        "semantic_role": "normal",
+        "role_source": "material_binding",
+        "semantic_status": "resolved",
+        "color_space": "linear",
+        "normal_convention": "tangent_space_open_gl",
+        "requires_lossless": true,
+        "source_size": [
+          4096,
+          4096
+        ],
+        "output_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 8826237,
+        "output_bytes": 2666576,
+        "format_before": "image/png",
+        "format_after": "image/png",
+        "changed": true,
+        "has_alpha": false
+      },
+      {
+        "image_index": 1,
+        "name": "texture_pbr_20250901",
+        "role": "base_color",
+        "semantic_role": "base_color",
+        "role_source": "material_binding",
+        "semantic_status": "resolved",
+        "color_space": "srgb",
+        "normal_convention": "",
+        "requires_lossless": false,
+        "source_size": [
+          4096,
+          4096
+        ],
+        "output_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 15705484,
+        "output_bytes": 4155955,
+        "format_before": "image/png",
+        "format_after": "image/png",
+        "changed": true,
+        "has_alpha": false
+      },
+      {
+        "image_index": 2,
+        "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+        "role": "metallic_roughness",
+        "semantic_role": "metallic_roughness",
+        "role_source": "material_binding",
+        "semantic_status": "resolved",
+        "color_space": "linear",
+        "normal_convention": "",
+        "requires_lossless": true,
+        "source_size": [
+          4096,
+          4096
+        ],
+        "output_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 14930974,
+        "output_bytes": 3749412,
+        "format_before": "image/png",
+        "format_after": "image/png",
+        "changed": true,
+        "has_alpha": false,
+        "channel_packing": {
+          "packing": {
+            "roughness": "G",
+            "metallic": "B"
+          },
+          "roughness_before": {
+            "min": 3,
+            "max": 255,
+            "mean": 0.38377887781928566
+          },
+          "metallic_before": {
+            "min": 0,
+            "max": 255,
+            "mean": 0.5072293608796363
+          },
+          "roughness_after": {
+            "min": 3,
+            "max": 255,
+            "mean": 0.38377887781928566
+          },
+          "metallic_after": {
+            "min": 0,
+            "max": 255,
+            "mean": 0.5072293608796363
+          }
+        }
+      }
+    ],
+    "texture_warnings": []
+  },
+  "warnings": [],
+  "errors": [],
+  "status": "completed",
+  "source_sha256": "3cbd77b5d84507af82cae0fbcc89756a453e1f1a4633ab8f8fddf0df2ef8e931",
+  "output_sha256": "102a9fd768d2a20b141ce9026e44e596433b299d9d2a59c4dfae0823c2733f73",
+  "copied_from_lod0": false,
+  "source_triangles_before": 50004,
+  "timing": {
+    "level_ms": 29785,
+    "texture_optimize_ms": 87555
+  },
+  "geometry_simplifier": {
+    "output": "C:\\Users\\peter\\AppData\\Local\\Temp\\asset_processor_lod_oubcffz6\\qem_4000.glb",
+    "target_triangles": 4000,
+    "status": "completed",
+    "errors": [],
+    "warnings": [],
+    "source_triangles": 50004,
+    "geometry_mode": "blender_decimate_collapse_qem",
+    "topology_preservation": {
+      "algorithm": "quadric_error_metrics_edge_collapse",
+      "modifier": "DECIMATE/COLLAPSE",
+      "protected_boundaries_requested": [
+        "NORMAL",
+        "MATERIAL",
+        "SEAM",
+        "UV"
+      ],
+      "uv_preserved": true,
+      "normals_exported": true,
+      "material_boundaries_preserved": true,
+      "protected_boundaries_applied": [
+        "MATERIAL",
+        "NORMAL",
+        "SEAM",
+        "UV"
+      ]
+    },
+    "output_triangles": 4000,
+    "target_reached": true,
+    "timing_ms": 565,
+    "tool": "scripts/tools/blender_qem_decimate.py",
+    "method": "blender_decimate_collapse_qem",
+    "input": "E:\\godot\\project\\peter-rpg\\Assets_RAW\\Source_GLB\\TASK_108_xuange_shield_a.glb"
+  }
+}

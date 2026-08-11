@@ -1,0 +1,19 @@
+{
+  "source_sha256": "bd6e23937e04543ab96d18d5a18c560cef489839dd46ed47f8d013f48b9d3fd2",
+  "spec_sha256": "ca847523a74885d5df4549ba6b803abe54257cb3da5c0010f5edee268591b90b",
+  "created_at": "2026-08-07T14:20:00",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.withered_tree_bjva\\withered_tree_bjva_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.withered_tree_bjva\\withered_tree_bjva_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.withered_tree_bjva\\withered_tree_bjva_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.withered_tree_bjva\\withered_tree_bjva_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.withered_tree_bjva\\withered_tree_bjva_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.withered_tree_bjva\\withered_tree_bjva_backend_lod2.json"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "source_sha256": "2200040b410fd1bbaa9e6afcd821fc0688083afd3b4cc74468e2e31231c72cfa",
+  "spec_sha256": "85e9285492a305fb42604d7bd3a1cfab773dd5c63287919e42f001e223aeda75",
+  "created_at": "2026-08-07T14:18:48",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.waste_rock_a_t8bq\\waste_rock_a_t8bq_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.waste_rock_a_t8bq\\waste_rock_a_t8bq_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.waste_rock_a_t8bq\\waste_rock_a_t8bq_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.waste_rock_a_t8bq\\waste_rock_a_t8bq_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.waste_rock_a_t8bq\\waste_rock_a_t8bq_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.waste_rock_a_t8bq\\waste_rock_a_t8bq_backend_lod2.json"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "source_sha256": "e5a5a756f1bc08c8e0d48604b774142007695bb4ce7e1433b382ab9d83c536dd",
+  "spec_sha256": "1b8e95239825006f1a35b64106d151b5a3c81374880412a2821453217252c110",
+  "created_at": "2026-08-07T14:19:36",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.willow_tree_3y88\\willow_tree_3y88_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.willow_tree_3y88\\willow_tree_3y88_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.willow_tree_3y88\\willow_tree_3y88_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.willow_tree_3y88\\willow_tree_3y88_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.willow_tree_3y88\\willow_tree_3y88_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.willow_tree_3y88\\willow_tree_3y88_backend_lod2.json"
+    }
+  ]
+}

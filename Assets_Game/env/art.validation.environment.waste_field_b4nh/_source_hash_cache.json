@@ -1,0 +1,19 @@
+{
+  "source_sha256": "d00370659e6fa11d196e97b9f154a993286e40fa2d813eb3e97cea4e6bf2b5d4",
+  "spec_sha256": "dab629c314824ee7e4317e43823faea026f4a2f8aaf48cb235b6ef750dbf1feb",
+  "created_at": "2026-08-07T14:17:40",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.waste_field_b4nh\\waste_field_b4nh_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.waste_field_b4nh\\waste_field_b4nh_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.waste_field_b4nh\\waste_field_b4nh_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.waste_field_b4nh\\waste_field_b4nh_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.waste_field_b4nh\\waste_field_b4nh_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.waste_field_b4nh\\waste_field_b4nh_backend_lod2.json"
+    }
+  ]
+}

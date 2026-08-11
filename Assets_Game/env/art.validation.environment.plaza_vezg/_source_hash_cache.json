@@ -1,0 +1,19 @@
+{
+  "source_sha256": "193f903ad201627181f6493d88b0abb7fabea19550d31c5869f61bbc3a437227",
+  "spec_sha256": "a2e44d8b586df1518ac33d5a85cb9105581ee3529f627fabaf9f4754e59ec0e4",
+  "created_at": "2026-08-07T14:14:02",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.plaza_vezg\\plaza_vezg_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.plaza_vezg\\plaza_vezg_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.plaza_vezg\\plaza_vezg_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.plaza_vezg\\plaza_vezg_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.plaza_vezg\\plaza_vezg_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.plaza_vezg\\plaza_vezg_backend_lod2.json"
+    }
+  ]
+}

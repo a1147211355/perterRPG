@@ -1,0 +1,19 @@
+{
+  "source_sha256": "a3691e2eea487f33107a28582b7f8df866edc9b2bb6ee651a6b7d70dec74aaad",
+  "spec_sha256": "d429c38e1bb0a841c2d96ec6e9e3accececbecc76e31d522fa85cbb2eea244d8",
+  "created_at": "2026-08-07T14:15:23",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.stone_paving_y87q\\stone_paving_y87q_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.stone_paving_y87q\\stone_paving_y87q_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.stone_paving_y87q\\stone_paving_y87q_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.stone_paving_y87q\\stone_paving_y87q_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.stone_paving_y87q\\stone_paving_y87q_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.stone_paving_y87q\\stone_paving_y87q_backend_lod2.json"
+    }
+  ]
+}

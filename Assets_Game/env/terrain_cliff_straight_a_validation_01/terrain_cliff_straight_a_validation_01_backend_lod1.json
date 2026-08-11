@@ -1,0 +1,298 @@
+{
+  "tool": "scripts/tools/asset_processor_backend.py",
+  "input": "E:\\godot\\project\\peter-rpg\\assets\\source\\environment\\validation\\task_094\\source_glb\\terrain_cliff_straight_a_validation_01.glb",
+  "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_094\\terrain_cliff_straight_a_validation_01\\terrain_cliff_straight_a_validation_01_lod1.glb",
+  "target_triangles": 20000,
+  "max_texture_size": 2048,
+  "texture_quality": 0.82,
+  "preserve_geometry": false,
+  "geometry_method": "blender_decimate_collapse_qem",
+  "material_policy": {
+    "non_metal": true,
+    "metallic_policy": "forced_zero",
+    "roughness_range": [
+      0.65,
+      0.9
+    ],
+    "specular_range": [
+      0.25,
+      0.5
+    ]
+  },
+  "status": "completed",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+      "image_index": 2,
+      "severity": "review_required",
+      "message": "B channel contains metallic values; forced_zero policy corrected it"
+    }
+  ],
+  "record": {
+    "input": "qem_simplified.glb",
+    "output": "terrain_cliff_straight_a_validation_01_lod1.glb",
+    "category": "qem",
+    "source_bytes": 30408596,
+    "output_bytes": 6186572,
+    "source_sha256": "3ce6a33df814b5ad3ce4c88d81184ba4b3a72906f9569dd4eefdf983ee1ac108",
+    "output_sha256": "e87c990049dc0800dbd051cc11c5686367e76098f90c2392859a2eb6d6fb87a5",
+    "source_triangles": 19999,
+    "output_triangles": 19999,
+    "source_vertices": 14708,
+    "output_vertices": 14708,
+    "target_triangles": 20000,
+    "cluster_cell_size": 0.0,
+    "geometry_mode": "blender_decimate_collapse_qem",
+    "material_gate": {
+      "status": "review_required",
+      "violations": [
+        {
+          "code": "NONMETAL_METALLIC_FACTOR_INVALID",
+          "material_index": 0,
+          "value": null
+        },
+        {
+          "code": "STONE_ROUGHNESS_FACTOR_INVALID",
+          "material_index": 0,
+          "value": null
+        },
+        {
+          "code": "SPECULAR_COLOR_OUT_OF_RANGE",
+          "material_index": 0,
+          "value": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+          "image_index": 2,
+          "severity": "review_required",
+          "message": "B channel contains metallic values; forced_zero policy corrected it"
+        }
+      ],
+      "corrections": [
+        {
+          "material_index": 0,
+          "metallicFactor": 0.0,
+          "roughnessFactor": 1.0,
+          "specularFactor": 0.35,
+          "specularColorFactor": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "materials": [
+        {
+          "material_index": 0,
+          "name": "Material.001",
+          "original": {
+            "metallicFactor": null,
+            "roughnessFactor": null,
+            "specularFactor": null,
+            "specularColorFactor": [
+              2.0,
+              2.0,
+              2.0
+            ]
+          },
+          "corrected": {
+            "metallicFactor": 0.0,
+            "roughnessFactor": 1.0,
+            "specularFactor": 0.35,
+            "specularColorFactor": [
+              0.5,
+              0.5,
+              0.5
+            ]
+          }
+        }
+      ],
+      "policy": {
+        "non_metal": true,
+        "metallic_policy": "forced_zero",
+        "roughness_range": [
+          0.65,
+          0.9
+        ],
+        "specular_range": [
+          0.25,
+          0.5
+        ]
+      }
+    },
+    "status": "pending_godot_validation",
+    "geometry_simplifier": {
+      "tool": "scripts/tools/blender_qem_decimate.py",
+      "method": "blender_decimate_collapse_qem",
+      "input": "E:\\godot\\project\\peter-rpg\\assets\\source\\environment\\validation\\task_094\\source_glb\\terrain_cliff_straight_a_validation_01.glb",
+      "output": "C:\\Users\\peter\\AppData\\Local\\Temp\\task094_qem_juyqqy8t\\qem_simplified.glb",
+      "target_triangles": 20000,
+      "status": "completed",
+      "errors": [],
+      "warnings": [],
+      "topology_preservation": {
+        "algorithm": "quadric_error_metrics_edge_collapse",
+        "modifier": "DECIMATE/COLLAPSE",
+        "protected_boundaries_requested": [
+          "NORMAL",
+          "MATERIAL",
+          "SEAM",
+          "UV"
+        ],
+        "uv_preserved": true,
+        "normals_exported": true,
+        "material_boundaries_preserved": true,
+        "protected_boundaries_applied": [
+          "MATERIAL",
+          "NORMAL",
+          "SEAM",
+          "UV"
+        ]
+      },
+      "source_triangles": 50000,
+      "output_triangles": 19999,
+      "geometry_mode": "blender_decimate_collapse_qem",
+      "target_reached": true,
+      "blender_executable": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+      "stdout_tail": "14:53:49 | INFO: Data are loaded, start creating Blender stuff\n14:53:49 | INFO: Blender create Mesh node node_0\n14:53:50 | INFO: glTF import finished in 0.26s\nINFO Draco is available, use library at C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\io_scene_gltf2\\bf_intern_draco_bridge.dll\nINFO MeshOptimizer is available, use library at C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\io_scene_gltf2\\bf_intern_meshopt_bridge.dll\n14:53:51 | INFO: Starting glTF 2.0 export\n14:53:51 | INFO: Extracting primitive: node_0\n14:53:53 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.\n14:53:53 | INFO: Primitives created: 1\n14:53:53 | INFO: Finished glTF 2.0 export in 1.6665294170379639 s\n\n{\"tool\": \"scripts/tools/blender_qem_decimate.py\", \"method\": \"blender_decimate_collapse_qem\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\assets\\\\source\\\\environment\\\\validation\\\\task_094\\\\source_glb\\\\terrain_cliff_straight_a_validation_01.glb\", \"output\": \"C:\\\\Users\\\\peter\\\\AppData\\\\Local\\\\Temp\\\\task094_qem_juyqqy8t\\\\qem_simplified.glb\", \"target_triangles\": 20000, \"status\": \"completed\", \"errors\": [], \"warnings\": [], \"topology_preservation\": {\"algorithm\": \"quadric_error_metrics_edge_collapse\", \"modifier\": \"DECIMATE/COLLAPSE\", \"protected_boundaries_requested\": [\"NORMAL\", \"MATERIAL\", \"SEAM\", \"UV\"], \"uv_preserved\": true, \"normals_exported\": true, \"material_boundaries_preserved\": true, \"protected_boundaries_applied\": [\"MATERIAL\", \"NORMAL\", \"SEAM\", \"UV\"]}, \"source_triangles\": 50000, \"output_triangles\": 19999, \"geometry_mode\": \"blender_decimate_collapse_qem\", \"target_reached\": true}\nBlender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)\n",
+      "stderr_tail": ""
+    },
+    "source_triangles_before_simplifier": 50000,
+    "texture_records": [
+      {
+        "image_index": 0,
+        "name": "texture_pbr_20250901_normal",
+        "role": "normal",
+        "source_size": [
+          4096,
+          4096
+        ],
+        "output_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 8154418,
+        "output_bytes": 2246825,
+        "format_before": "image/png",
+        "format_after": "image/png",
+        "changed": true,
+        "has_alpha": false
+      },
+      {
+        "image_index": 1,
+        "name": "texture_pbr_20250901",
+        "role": "base_color",
+        "source_size": [
+          4096,
+          4096
+        ],
+        "output_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 11944350,
+        "output_bytes": 3147198,
+        "format_before": "image/png",
+        "format_after": "image/png",
+        "changed": true,
+        "has_alpha": false
+      },
+      {
+        "image_index": 2,
+        "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+        "role": "metallic_roughness",
+        "source_size": [
+          4096,
+          4096
+        ],
+        "output_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 9481713,
+        "output_bytes": 79616,
+        "format_before": "image/png",
+        "format_after": "image/png",
+        "changed": true,
+        "has_alpha": false,
+        "channel_packing": {
+          "packing": {
+            "roughness": "G",
+            "metallic": "B"
+          },
+          "roughness_before": {
+            "min": 8,
+            "max": 255,
+            "mean": 0.9647589907926671
+          },
+          "metallic_before": {
+            "min": 0,
+            "max": 46,
+            "mean": 0.044029463973699834
+          },
+          "roughness_after": {
+            "min": 166,
+            "max": 229,
+            "mean": 0.8925819565268124
+          },
+          "metallic_after": {
+            "min": 0,
+            "max": 0,
+            "mean": 0.0
+          }
+        }
+      }
+    ],
+    "texture_warnings": [
+      {
+        "code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+        "image_index": 2,
+        "severity": "review_required",
+        "message": "B channel contains metallic values; forced_zero policy corrected it"
+      }
+    ]
+  },
+  "geometry_simplifier": {
+    "tool": "scripts/tools/blender_qem_decimate.py",
+    "method": "blender_decimate_collapse_qem",
+    "input": "E:\\godot\\project\\peter-rpg\\assets\\source\\environment\\validation\\task_094\\source_glb\\terrain_cliff_straight_a_validation_01.glb",
+    "output": "C:\\Users\\peter\\AppData\\Local\\Temp\\task094_qem_juyqqy8t\\qem_simplified.glb",
+    "target_triangles": 20000,
+    "status": "completed",
+    "errors": [],
+    "warnings": [],
+    "topology_preservation": {
+      "algorithm": "quadric_error_metrics_edge_collapse",
+      "modifier": "DECIMATE/COLLAPSE",
+      "protected_boundaries_requested": [
+        "NORMAL",
+        "MATERIAL",
+        "SEAM",
+        "UV"
+      ],
+      "uv_preserved": true,
+      "normals_exported": true,
+      "material_boundaries_preserved": true,
+      "protected_boundaries_applied": [
+        "MATERIAL",
+        "NORMAL",
+        "SEAM",
+        "UV"
+      ]
+    },
+    "source_triangles": 50000,
+    "output_triangles": 19999,
+    "geometry_mode": "blender_decimate_collapse_qem",
+    "target_reached": true,
+    "blender_executable": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+    "stdout_tail": "14:53:49 | INFO: Data are loaded, start creating Blender stuff\n14:53:49 | INFO: Blender create Mesh node node_0\n14:53:50 | INFO: glTF import finished in 0.26s\nINFO Draco is available, use library at C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\io_scene_gltf2\\bf_intern_draco_bridge.dll\nINFO MeshOptimizer is available, use library at C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\io_scene_gltf2\\bf_intern_meshopt_bridge.dll\n14:53:51 | INFO: Starting glTF 2.0 export\n14:53:51 | INFO: Extracting primitive: node_0\n14:53:53 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.\n14:53:53 | INFO: Primitives created: 1\n14:53:53 | INFO: Finished glTF 2.0 export in 1.6665294170379639 s\n\n{\"tool\": \"scripts/tools/blender_qem_decimate.py\", \"method\": \"blender_decimate_collapse_qem\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\assets\\\\source\\\\environment\\\\validation\\\\task_094\\\\source_glb\\\\terrain_cliff_straight_a_validation_01.glb\", \"output\": \"C:\\\\Users\\\\peter\\\\AppData\\\\Local\\\\Temp\\\\task094_qem_juyqqy8t\\\\qem_simplified.glb\", \"target_triangles\": 20000, \"status\": \"completed\", \"errors\": [], \"warnings\": [], \"topology_preservation\": {\"algorithm\": \"quadric_error_metrics_edge_collapse\", \"modifier\": \"DECIMATE/COLLAPSE\", \"protected_boundaries_requested\": [\"NORMAL\", \"MATERIAL\", \"SEAM\", \"UV\"], \"uv_preserved\": true, \"normals_exported\": true, \"material_boundaries_preserved\": true, \"protected_boundaries_applied\": [\"MATERIAL\", \"NORMAL\", \"SEAM\", \"UV\"]}, \"source_triangles\": 50000, \"output_triangles\": 19999, \"geometry_mode\": \"blender_decimate_collapse_qem\", \"target_reached\": true}\nBlender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)\n",
+    "stderr_tail": ""
+  },
+  "source_sha256": "3ce6a33df814b5ad3ce4c88d81184ba4b3a72906f9569dd4eefdf983ee1ac108",
+  "output_sha256": "e87c990049dc0800dbd051cc11c5686367e76098f90c2392859a2eb6d6fb87a5"
+}

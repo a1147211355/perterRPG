@@ -1,0 +1,19 @@
+{
+  "source_sha256": "891269edce1de3b6b683996958185c5c189d1d3ca62d67795533858ad1c52027",
+  "spec_sha256": "57cb720b88965ea0da59a6ce916fc11b427a0e5d258879a8bc0b112bb3345ff8",
+  "created_at": "2026-08-07T14:18:09",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.waste_grass_low_nvk6\\waste_grass_low_nvk6_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.waste_grass_low_nvk6\\waste_grass_low_nvk6_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.waste_grass_low_nvk6\\waste_grass_low_nvk6_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.waste_grass_low_nvk6\\waste_grass_low_nvk6_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.waste_grass_low_nvk6\\waste_grass_low_nvk6_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.waste_grass_low_nvk6\\waste_grass_low_nvk6_backend_lod2.json"
+    }
+  ]
+}

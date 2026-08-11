@@ -1,0 +1,19 @@
+{
+  "source_sha256": "8e935f8965a14cb34323f455e8d8b5f005eb9980ee1db41a5839b2b0f1695284",
+  "spec_sha256": "ac0a5956388983fc4a6731f19af6e695a53fb593b21109456c82b27c3b14ab1e",
+  "created_at": "2026-08-07T14:16:45",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.wall_shum\\wall_shum_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.wall_shum\\wall_shum_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.wall_shum\\wall_shum_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.wall_shum\\wall_shum_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.wall_shum\\wall_shum_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.wall_shum\\wall_shum_backend_lod2.json"
+    }
+  ]
+}

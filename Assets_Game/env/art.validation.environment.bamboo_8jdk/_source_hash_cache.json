@@ -1,0 +1,19 @@
+{
+  "source_sha256": "c24666f23634e746f750fbeafecc03ca199fd26b5f57909476e6cc9ea63641d1",
+  "spec_sha256": "f6c79092bb7ca8c4bdf761fc2451abc4ea7299f920664d4bf108a3b445b87284",
+  "created_at": "2026-08-07T14:07:44",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.bamboo_8jdk\\bamboo_8jdk_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.bamboo_8jdk\\bamboo_8jdk_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.bamboo_8jdk\\bamboo_8jdk_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.bamboo_8jdk\\bamboo_8jdk_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.bamboo_8jdk\\bamboo_8jdk_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.bamboo_8jdk\\bamboo_8jdk_backend_lod2.json"
+    }
+  ]
+}

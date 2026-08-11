@@ -1,0 +1,19 @@
+{
+  "source_sha256": "539f3e86f55f53d144c65b732929e24da9965acd5161d9370c98ece1899956e6",
+  "spec_sha256": "c68a436d0fb4ef808195186f458cc20a26ed0c4cf7a4130e1be520cb440c667e",
+  "created_at": "2026-08-07T14:19:12",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.water_vat_tuf8\\water_vat_tuf8_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.water_vat_tuf8\\water_vat_tuf8_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.water_vat_tuf8\\water_vat_tuf8_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.water_vat_tuf8\\water_vat_tuf8_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.water_vat_tuf8\\water_vat_tuf8_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.water_vat_tuf8\\water_vat_tuf8_backend_lod2.json"
+    }
+  ]
+}

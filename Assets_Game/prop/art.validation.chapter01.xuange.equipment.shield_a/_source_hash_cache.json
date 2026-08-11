@@ -1,0 +1,19 @@
+{
+  "source_sha256": "3cbd77b5d84507af82cae0fbcc89756a453e1f1a4633ab8f8fddf0df2ef8e931",
+  "spec_sha256": "496bcd55e6da5534a2b2995b55872c2210e4a90eb1ae5c96121ed233d2ffd880",
+  "created_at": "2026-08-05T16:36:39",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_108\\art.validation.chapter01.xuange.equipment.shield_a\\TASK_108_xuange_shield_a_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_108\\art.validation.chapter01.xuange.equipment.shield_a\\TASK_108_xuange_shield_a_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_108\\art.validation.chapter01.xuange.equipment.shield_a\\TASK_108_xuange_shield_a_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_108\\art.validation.chapter01.xuange.equipment.shield_a\\TASK_108_xuange_shield_a_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_108\\art.validation.chapter01.xuange.equipment.shield_a\\TASK_108_xuange_shield_a_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_108\\art.validation.chapter01.xuange.equipment.shield_a\\TASK_108_xuange_shield_a_backend_lod2.json"
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+{
+	"asset_id": "art.validation.environment.cracked_ground_fwwu",
+	"asset_request": {
+		"asset_id": "art.validation.environment.cracked_ground_fwwu",
+		"contract_hash": "2620114905",
+		"path": "res://data/asset_pipeline/contracts/TASK_ENV/art.validation.environment.cracked_ground_fwwu/asset_request.json",
+		"plan_item_id": "",
+		"plan_source": "",
+		"status": "valid"
+	},
+	"axis_conversion": "",
+	"category": "terrain_cliff",
+	"category_suggestion": "prop",
+	"collision": {
+		"bounds_m": [],
+		"enabled": true,
+		"mode": "mesh",
+		"outer_clearance_m": 0.0,
+		"physics_collision_generated": true,
+		"scene_path": "res://Assets_Game/env/art.validation.environment.cracked_ground_fwwu/cracked_ground_fwwu_game.tscn",
+		"shape_path": "res://Assets_Game/env/art.validation.environment.cracked_ground_fwwu/cracked_ground_fwwu_collision.tres"
+	},
+	"content_hash": "185483d1b5a304a98ffeb24bec83c2064f492d776e56cb895217fbd3da8481a4",
+	"contract_dimensions_applied": true,
+	"contract_scale_xyz": [
+		2.00018465639794,
+		2.00028475591148,
+		1.9996354095714
+	],
+	"dimensions_m": [
+		0.71493399143219,
+		0.716398000717163,
+		0.691125988960266
+	],
+	"format_version": 1,
+	"ground_offset_m": 0.0000000000000000770190581500533,
+	"ground_offset_source": "auto_bounds_min",
+	"import_status": {
+		"godot": "pending",
+		"ok": false
+	},
+	"lod": {
+		"distances_m": [
+			0.0,
+			30.0,
+			80.0
+		],
+		"enabled": true,
+		"paths": {
+			"lod0": "res://Assets_Game/env/art.validation.environment.cracked_ground_fwwu/cracked_ground_fwwu_game.glb",
+			"lod1": "res://Assets_Game/env/art.validation.environment.cracked_ground_fwwu/cracked_ground_fwwu_lod1.glb",
+			"lod2": "res://Assets_Game/env/art.validation.environment.cracked_ground_fwwu/cracked_ground_fwwu_lod2.glb"
+		},
+		"ratios": {
+			"lod0": 1.0,
+			"lod1": 0.5,
+			"lod2": 0.2
+		}
+	},
+	"lod_contract": {
+		"lod0": 50000.0,
+		"lod1": 25000.0,
+		"lod2": 10000.0
+	},
+	"material_class": "natural_stone",
+	"material_count": 1,
+	"material_status": {
+		"gate": {
+			"corrections": [
+				{
+					"material_index": 0.0,
+					"metallicFactor": 0.0,
+					"roughnessFactor": 1.0,
+					"specularColorFactor": [
+						0.5,
+						0.5,
+						0.5
+					],
+					"specularFactor": 0.35
+				}
+			],
+			"materials": [
+				{
+					"corrected": {
+						"metallicFactor": 0.0,
+						"roughnessFactor": 1.0,
+						"specularColorFactor": [
+							0.5,
+							0.5,
+							0.5
+						],
+						"specularFactor": 0.35
+					},
+					"material_index": 0.0,
+					"name": "Material.001",
+					"original": {
+						"metallicFactor": null,
+						"roughnessFactor": null,
+						"specularColorFactor": [
+							2.0,
+							2.0,
+							2.0
+						],
+						"specularFactor": null
+					}
+				}
+			],
+			"policy": {
+				"metallic_policy": "forced_zero",
+				"non_metal": true,
+				"roughness_range": [
+					0.65,
+					0.9
+				],
+				"specular_range": [
+					0.25,
+					0.5
+				]
+			},
+			"status": "review_required",
+			"violations": [
+				{
+					"code": "NONMETAL_METALLIC_FACTOR_INVALID",
+					"material_index": 0.0,
+					"value": null
+				},
+				{
+					"code": "STONE_ROUGHNESS_FACTOR_INVALID",
+					"material_index": 0.0,
+					"value": null
+				},
+				{
+					"code": "SPECULAR_COLOR_OUT_OF_RANGE",
+					"material_index": 0.0,
+					"value": [
+						2.0,
+						2.0,
+						2.0
+					]
+				},
+				{
+					"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+					"image_index": 2.0,
+					"message": "B channel contains metallic values; forced_zero policy corrected it",
+					"severity": "review_required"
+				}
+			]
+		},
+		"godot_binding": "pending",
+		"ok": false,
+		"processor": "present"
+	},
+	"metallic_policy": "forced_zero",
+	"name": "cracked_ground_fwwu",
+	"output_file_size_bytes": 9955914,
+	"output_texture_bytes": 8182254,
+	"performance_cost": {
+		"collision_shape_count": 1,
+		"draw_call_estimate": 1,
+		"triangle_estimate": 50000
+	},
+	"processing_profile": "terrain_cliff",
+	"processor_target_dimensions_m": [
+		1.43,
+		1.433,
+		1.382
+	],
+	"processor_version": "1.6.0",
+	"quality": "medium",
+	"quality_reduction": 0.6,
+	"review_required": true,
+	"roughness_range": [
+		0.65,
+		0.9
+	],
+	"runtime_bounds_m": [
+		1.43,
+		1.433,
+		1.382
+	],
+	"runtime_scale_xyz": [
+		2.00018465639794,
+		2.00028475591148,
+		1.9996354095714
+	],
+	"runtime_scene_path": "res://Assets_Game/env/art.validation.environment.cracked_ground_fwwu/cracked_ground_fwwu_game.tscn",
+	"scale": 1.0,
+	"scale_suggestion": {
+		"needed": false,
+		"reason": "该类别没有固定高度目标。",
+		"recommended_scale": 1.0,
+		"target_height_m": 0.0
+	},
+	"schema": "mmorpg_game_asset_metadata",
+	"schema_version": 2,
+	"semantic_category": "environment/terrain_cliff",
+	"semantic_dimensions_m": [
+		1.43,
+		1.433,
+		1.382
+	],
+	"source_axis_order": "",
+	"source_dimensions_m": [
+		0.71493399143219,
+		0.716398000717163,
+		0.691125988960266
+	],
+	"source_file_size_bytes": 42984764,
+	"source_path": "res://Assets_RAW/Source_GLB/env/cracked_ground_fwwu.glb",
+	"source_texture_bytes": 41511429,
+	"source_triangles": 50000,
+	"source_untouched": true,
+	"specular_range": [
+		0.25,
+		0.5
+	],
+	"standard_scale": 1.0,
+	"status": "review_required",
+	"tags": [],
+	"target_dimensions_m": [
+		1.43,
+		1.433,
+		1.382
+	],
+	"texture_channel_packing": {},
+	"texture_count": 3,
+	"texture_semantics": {
+		"base_color": {
+			"color_spaces": [
+				"srgb"
+			],
+			"count": 1,
+			"formats": [
+				"image/png"
+			],
+			"lossless": true,
+			"review_required": 0
+		},
+		"metallic_roughness": {
+			"color_spaces": [
+				"linear"
+			],
+			"count": 1,
+			"formats": [
+				"image/png"
+			],
+			"lossless": true,
+			"review_required": 0
+		},
+		"normal": {
+			"color_spaces": [
+				"linear"
+			],
+			"count": 1,
+			"formats": [
+				"image/png"
+			],
+			"lossless": true,
+			"review_required": 0
+		}
+	},
+	"texture_semantics_contract": [
+		"base_color",
+		"normal",
+		"metallic_roughness"
+	],
+	"texture_size": [
+		2048,
+		2048
+	],
+	"textures": [
+		{
+			"changed": true,
+			"color_space": "linear",
+			"format_after": "image/png",
+			"format_before": "image/png",
+			"has_alpha": false,
+			"image_index": 0.0,
+			"name": "texture_pbr_20250901_normal",
+			"normal_convention": "tangent_space_open_gl",
+			"output_bytes": 3158880.0,
+			"output_size": [
+				2048.0,
+				2048.0
+			],
+			"requires_lossless": true,
+			"role": "normal",
+			"role_source": "material_binding",
+			"semantic_role": "normal",
+			"semantic_status": "resolved",
+			"source_bytes": 11432430.0,
+			"source_size": [
+				4096.0,
+				4096.0
+			]
+		},
+		{
+			"changed": true,
+			"color_space": "srgb",
+			"format_after": "image/png",
+			"format_before": "image/png",
+			"has_alpha": false,
+			"image_index": 1.0,
+			"name": "texture_pbr_20250901",
+			"normal_convention": "",
+			"output_bytes": 4973428.0,
+			"output_size": [
+				2048.0,
+				2048.0
+			],
+			"requires_lossless": false,
+			"role": "base_color",
+			"role_source": "material_binding",
+			"semantic_role": "base_color",
+			"semantic_status": "resolved",
+			"source_bytes": 20088510.0,
+			"source_size": [
+				4096.0,
+				4096.0
+			]
+		},
+		{
+			"changed": true,
+			"channel_packing": {
+				"metallic_after": {
+					"max": 0.0,
+					"mean": 0.0,
+					"min": 0.0
+				},
+				"metallic_before": {
+					"max": 35.0,
+					"mean": 0.0451240932240206,
+					"min": 0.0
+				},
+				"packing": {
+					"metallic": "B",
+					"roughness": "G"
+				},
+				"roughness_after": {
+					"max": 229.0,
+					"mean": 0.895141745548622,
+					"min": 166.0
+				},
+				"roughness_before": {
+					"max": 255.0,
+					"mean": 0.961948225544948,
+					"min": 8.0
+				}
+			},
+			"color_space": "linear",
+			"format_after": "image/png",
+			"format_before": "image/png",
+			"has_alpha": false,
+			"image_index": 2.0,
+			"name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+			"normal_convention": "",
+			"output_bytes": 49946.0,
+			"output_size": [
+				2048.0,
+				2048.0
+			],
+			"requires_lossless": true,
+			"role": "metallic_roughness",
+			"role_source": "material_binding",
+			"semantic_role": "metallic_roughness",
+			"semantic_status": "resolved",
+			"source_bytes": 9990489.0,
+			"source_size": [
+				4096.0,
+				4096.0
+			]
+		}
+	],
+	"triangle_count": 50000,
+	"type": "terrain_cliff",
+	"vertex_count": 36605
+}

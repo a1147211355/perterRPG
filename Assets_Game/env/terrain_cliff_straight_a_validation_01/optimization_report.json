@@ -1,0 +1,1056 @@
+{
+	"after": {
+		"bytes": 7023624,
+		"path": "res://Assets_Game\env\terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_game.glb",
+		"triangles": 50000,
+		"vertices": 29616
+	},
+	"asset_request": {
+		"asset_id": "art.validation.environment.terrain.cliff_straight_a",
+		"contract_hash": "3979944843",
+		"path": "res://tmp/test_assets/task_094/contracts/terrain_cliff_straight_a/asset_request.json",
+		"plan_item_id": "art.validation.environment.terrain.cliff_straight_a",
+		"plan_source": "res://data/world_editor/asset_generation_plan.json",
+		"status": "valid"
+	},
+	"atlas_plan": {},
+	"backend": [
+		{
+			"backend_report": {
+				"errors": [],
+				"geometry_method": "blender_decimate_collapse_qem",
+				"input": "E:\\godot\\project\\peter-rpg\\assets\\source\\environment\\validation\\task_094\\source_glb\\terrain_cliff_straight_a_validation_01.glb",
+				"material_policy": {
+					"metallic_policy": "forced_zero",
+					"non_metal": true,
+					"roughness_range": [
+						0.65,
+						0.9
+					],
+					"specular_range": [
+						0.25,
+						0.5
+					]
+				},
+				"max_texture_size": 2048.0,
+				"output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_094\\terrain_cliff_straight_a_validation_01\\terrain_cliff_straight_a_validation_01_game.glb",
+				"output_sha256": "a66d7fbeaa64db35ede9c4de0b750bb978aead2e60c90bbc09efc52c68937908",
+				"preserve_geometry": true,
+				"record": {
+					"category": "terrain",
+					"cluster_cell_size": 0.0,
+					"geometry_mode": "preserved_source_geometry",
+					"input": "terrain_cliff_straight_a_validation_01.glb",
+					"material_gate": {
+						"corrections": [
+							{
+								"material_index": 0.0,
+								"metallicFactor": 0.0,
+								"roughnessFactor": 1.0,
+								"specularColorFactor": [
+									0.5,
+									0.5,
+									0.5
+								],
+								"specularFactor": 0.35
+							}
+						],
+						"materials": [
+							{
+								"corrected": {
+									"metallicFactor": 0.0,
+									"roughnessFactor": 1.0,
+									"specularColorFactor": [
+										0.5,
+										0.5,
+										0.5
+									],
+									"specularFactor": 0.35
+								},
+								"material_index": 0.0,
+								"name": "Material.001",
+								"original": {
+									"metallicFactor": null,
+									"roughnessFactor": null,
+									"specularColorFactor": [
+										2.0,
+										2.0,
+										2.0
+									],
+									"specularFactor": null
+								}
+							}
+						],
+						"policy": {
+							"metallic_policy": "forced_zero",
+							"non_metal": true,
+							"roughness_range": [
+								0.65,
+								0.9
+							],
+							"specular_range": [
+								0.25,
+								0.5
+							]
+						},
+						"status": "review_required",
+						"violations": [
+							{
+								"code": "NONMETAL_METALLIC_FACTOR_INVALID",
+								"material_index": 0.0,
+								"value": null
+							},
+							{
+								"code": "STONE_ROUGHNESS_FACTOR_INVALID",
+								"material_index": 0.0,
+								"value": null
+							},
+							{
+								"code": "SPECULAR_COLOR_OUT_OF_RANGE",
+								"material_index": 0.0,
+								"value": [
+									2.0,
+									2.0,
+									2.0
+								]
+							},
+							{
+								"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+								"image_index": 2.0,
+								"message": "B channel contains metallic values; forced_zero policy corrected it",
+								"severity": "review_required"
+							}
+						]
+					},
+					"output": "terrain_cliff_straight_a_validation_01_game.glb",
+					"output_bytes": 7023624.0,
+					"output_sha256": "a66d7fbeaa64db35ede9c4de0b750bb978aead2e60c90bbc09efc52c68937908",
+					"output_triangles": 50000.0,
+					"output_vertices": 29616.0,
+					"source_bytes": 30830164.0,
+					"source_sha256": "3ce6a33df814b5ad3ce4c88d81184ba4b3a72906f9569dd4eefdf983ee1ac108",
+					"source_triangles": 50000.0,
+					"source_vertices": 29616.0,
+					"status": "pending_godot_validation",
+					"target_triangles": 50000.0,
+					"texture_records": [
+						{
+							"changed": true,
+							"format_after": "image/png",
+							"format_before": "image/png",
+							"has_alpha": false,
+							"image_index": 0.0,
+							"name": "texture_pbr_20250901_normal",
+							"output_bytes": 2246825.0,
+							"output_size": [
+								2048.0,
+								2048.0
+							],
+							"role": "normal",
+							"source_bytes": 8154418.0,
+							"source_size": [
+								4096.0,
+								4096.0
+							]
+						},
+						{
+							"changed": true,
+							"format_after": "image/png",
+							"format_before": "image/png",
+							"has_alpha": false,
+							"image_index": 1.0,
+							"name": "texture_pbr_20250901",
+							"output_bytes": 3147198.0,
+							"output_size": [
+								2048.0,
+								2048.0
+							],
+							"role": "base_color",
+							"source_bytes": 11944350.0,
+							"source_size": [
+								4096.0,
+								4096.0
+							]
+						},
+						{
+							"changed": true,
+							"channel_packing": {
+								"metallic_after": {
+									"max": 0.0,
+									"mean": 0.0,
+									"min": 0.0
+								},
+								"metallic_before": {
+									"max": 46.0,
+									"mean": 0.0440294639736998,
+									"min": 0.0
+								},
+								"packing": {
+									"metallic": "B",
+									"roughness": "G"
+								},
+								"roughness_after": {
+									"max": 229.0,
+									"mean": 0.892581956526812,
+									"min": 166.0
+								},
+								"roughness_before": {
+									"max": 255.0,
+									"mean": 0.964758990792667,
+									"min": 8.0
+								}
+							},
+							"format_after": "image/png",
+							"format_before": "image/png",
+							"has_alpha": false,
+							"image_index": 2.0,
+							"name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+							"output_bytes": 79616.0,
+							"output_size": [
+								2048.0,
+								2048.0
+							],
+							"role": "metallic_roughness",
+							"source_bytes": 9481713.0,
+							"source_size": [
+								4096.0,
+								4096.0
+							]
+						}
+					],
+					"texture_warnings": [
+						{
+							"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+							"image_index": 2.0,
+							"message": "B channel contains metallic values; forced_zero policy corrected it",
+							"severity": "review_required"
+						}
+					]
+				},
+				"source_sha256": "3ce6a33df814b5ad3ce4c88d81184ba4b3a72906f9569dd4eefdf983ee1ac108",
+				"status": "completed",
+				"target_triangles": 50000.0,
+				"texture_quality": 0.82,
+				"tool": "scripts/tools/asset_processor_backend.py",
+				"warnings": [
+					{
+						"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+						"image_index": 2.0,
+						"message": "B channel contains metallic values; forced_zero policy corrected it",
+						"severity": "review_required"
+					}
+				]
+			},
+			"errors": [],
+			"exit_code": 0,
+			"ok": true,
+			"output_path": "res://Assets_Game\env\terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_game.glb",
+			"report_path": "res://Assets_Game\env\terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_backend_lod0.json",
+			"source_path": "res://tmp/test_assets/task_094/source_glb/terrain_cliff_straight_a_validation_01.glb",
+			"status": "completed",
+			"stdout": "{\"tool\": \"scripts/tools/asset_processor_backend.py\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\assets\\\\source\\\\environment\\\\validation\\\\task_094\\\\source_glb\\\\terrain_cliff_straight_a_validation_01.glb\", \"output\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\Assets_Game\\\\TASK_094\\\\terrain_cliff_straight_a_validation_01\\\\terrain_cliff_straight_a_validation_01_game.glb\", \"target_triangles\": 50000, \"max_texture_size\": 2048, \"texture_quality\": 0.82, \"preserve_geometry\": true, \"geometry_method\": \"blender_decimate_collapse_qem\", \"material_policy\": {\"non_metal\": true, \"metallic_policy\": \"forced_zero\", \"roughness_range\": [0.65, 0.9], \"specular_range\": [0.25, 0.5]}, \"status\": \"completed\", \"errors\": [], \"warnings\": [{\"code\": \"NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO\", \"image_index\": 2, \"severity\": \"review_required\", \"message\": \"B channel contains metallic values; forced_zero policy corrected it\"}], \"record\": {\"input\": \"terrain_cliff_straight_a_validation_01.glb\", \"output\": \"terrain_cliff_straight_a_validation_01_game.glb\", \"category\": \"terrain\", \"source_bytes\": 30830164, \"output_bytes\": 7023624, \"source_sha256\": \"3ce6a33df814b5ad3ce4c88d81184ba4b3a72906f9569dd4eefdf983ee1ac108\", \"output_sha256\": \"a66d7fbeaa64db35ede9c4de0b750bb978aead2e60c90bbc09efc52c68937908\", \"source_triangles\": 50000, \"output_triangles\": 50000, \"source_vertices\": 29616, \"output_vertices\": 29616, \"target_triangles\": 50000, \"cluster_cell_size\": 0.0, \"geometry_mode\": \"preserved_source_geometry\", \"material_gate\": {\"status\": \"review_required\", \"violations\": [{\"code\": \"NONMETAL_METALLIC_FACTOR_INVALID\", \"material_index\": 0, \"value\": null}, {\"code\": \"STONE_ROUGHNESS_FACTOR_INVALID\", \"material_index\": 0, \"value\": null}, {\"code\": \"SPECULAR_COLOR_OUT_OF_RANGE\", \"material_index\": 0, \"value\": [2.0, 2.0, 2.0]}, {\"code\": \"NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO\", \"image_index\": 2, \"severity\": \"review_required\", \"message\": \"B channel contains metallic values; forced_zero policy corrected it\"}], \"corrections\": [{\"material_index\": 0, \"metallicFactor\": 0.0, \"roughnessFactor\": 1.0, \"specularFactor\": 0.35, \"specularColorFactor\": [0.5, 0.5, 0.5]}], \"materials\": [{\"material_index\": 0, \"name\": \"Material.001\", \"original\": {\"metallicFactor\": null, \"roughnessFactor\": null, \"specularFactor\": null, \"specularColorFactor\": [2.0, 2.0, 2.0]}, \"corrected\": {\"metallicFactor\": 0.0, \"roughnessFactor\": 1.0, \"specularFactor\": 0.35, \"specularColorFactor\": [0.5, 0.5, 0.5]}}], \"policy\": {\"non_metal\": true, \"metallic_policy\": \"forced_zero\", \"roughness_range\": [0.65, 0.9], \"specular_range\": [0.25, 0.5]}}, \"status\": \"pending_godot_validation\", \"texture_records\": [{\"image_index\": 0, \"name\": \"texture_pbr_20250901_normal\", \"role\": \"normal\", \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 8154418, \"output_bytes\": 2246825, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 1, \"name\": \"texture_pbr_20250901\", \"role\": \"base_color\", \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 11944350, \"output_bytes\": 3147198, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 2, \"name\": \"texture_pbr_20250901_metallic-texture_pbr_20250901_roughness\", \"role\": \"metallic_roughness\", \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 9481713, \"output_bytes\": 79616, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false, \"channel_packing\": {\"packing\": {\"roughness\": \"G\", \"metallic\": \"B\"}, \"roughness_before\": {\"min\": 8, \"max\": 255, \"mean\": 0.9647589907926671}, \"metallic_before\": {\"min\": 0, \"max\": 46, \"mean\": 0.044029463973699834}, \"roughness_after\": {\"min\": 166, \"max\": 229, \"mean\": 0.8925819565268124}, \"metallic_after\": {\"min\": 0, \"max\": 0, \"mean\": 0.0}}}], \"texture_warnings\": [{\"code\": \"NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO\", \"image_index\": 2, \"severity\": \"review_required\", \"message\": \"B channel contains metallic values; forced_zero policy corrected it\"}]}, \"source_sha256\": \"3ce6a33df814b5ad3ce4c88d81184ba4b3a72906f9569dd4eefdf983ee1ac108\", \"output_sha256\": \"a66d7fbeaa64db35ede9c4de0b750bb978aead2e60c90bbc09efc52c68937908\"}\r\n",
+			"warnings": [
+				{
+					"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+					"image_index": 2.0,
+					"message": "B channel contains metallic values; forced_zero policy corrected it",
+					"severity": "review_required"
+				}
+			]
+		},
+		{
+			"backend_report": {
+				"errors": [],
+				"geometry_method": "blender_decimate_collapse_qem",
+				"geometry_simplifier": {
+					"blender_executable": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+					"errors": [],
+					"geometry_mode": "blender_decimate_collapse_qem",
+					"input": "E:\\godot\\project\\peter-rpg\\assets\\source\\environment\\validation\\task_094\\source_glb\\terrain_cliff_straight_a_validation_01.glb",
+					"method": "blender_decimate_collapse_qem",
+					"output": "C:\\Users\\peter\\AppData\\Local\\Temp\\task094_qem_juyqqy8t\\qem_simplified.glb",
+					"output_triangles": 19999.0,
+					"source_triangles": 50000.0,
+					"status": "completed",
+					"stderr_tail": "",
+					"stdout_tail": "14:53:49 | INFO: Data are loaded, start creating Blender stuff\n14:53:49 | INFO: Blender create Mesh node node_0\n14:53:50 | INFO: glTF import finished in 0.26s\nINFO Draco is available, use library at C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\io_scene_gltf2\\bf_intern_draco_bridge.dll\nINFO MeshOptimizer is available, use library at C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\io_scene_gltf2\\bf_intern_meshopt_bridge.dll\n14:53:51 | INFO: Starting glTF 2.0 export\n14:53:51 | INFO: Extracting primitive: node_0\n14:53:53 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.\n14:53:53 | INFO: Primitives created: 1\n14:53:53 | INFO: Finished glTF 2.0 export in 1.6665294170379639 s\n\n{\"tool\": \"scripts/tools/blender_qem_decimate.py\", \"method\": \"blender_decimate_collapse_qem\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\assets\\\\source\\\\environment\\\\validation\\\\task_094\\\\source_glb\\\\terrain_cliff_straight_a_validation_01.glb\", \"output\": \"C:\\\\Users\\\\peter\\\\AppData\\\\Local\\\\Temp\\\\task094_qem_juyqqy8t\\\\qem_simplified.glb\", \"target_triangles\": 20000, \"status\": \"completed\", \"errors\": [], \"warnings\": [], \"topology_preservation\": {\"algorithm\": \"quadric_error_metrics_edge_collapse\", \"modifier\": \"DECIMATE/COLLAPSE\", \"protected_boundaries_requested\": [\"NORMAL\", \"MATERIAL\", \"SEAM\", \"UV\"], \"uv_preserved\": true, \"normals_exported\": true, \"material_boundaries_preserved\": true, \"protected_boundaries_applied\": [\"MATERIAL\", \"NORMAL\", \"SEAM\", \"UV\"]}, \"source_triangles\": 50000, \"output_triangles\": 19999, \"geometry_mode\": \"blender_decimate_collapse_qem\", \"target_reached\": true}\nBlender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)\n",
+					"target_reached": true,
+					"target_triangles": 20000.0,
+					"tool": "scripts/tools/blender_qem_decimate.py",
+					"topology_preservation": {
+						"algorithm": "quadric_error_metrics_edge_collapse",
+						"material_boundaries_preserved": true,
+						"modifier": "DECIMATE/COLLAPSE",
+						"normals_exported": true,
+						"protected_boundaries_applied": [
+							"MATERIAL",
+							"NORMAL",
+							"SEAM",
+							"UV"
+						],
+						"protected_boundaries_requested": [
+							"NORMAL",
+							"MATERIAL",
+							"SEAM",
+							"UV"
+						],
+						"uv_preserved": true
+					},
+					"warnings": []
+				},
+				"input": "E:\\godot\\project\\peter-rpg\\assets\\source\\environment\\validation\\task_094\\source_glb\\terrain_cliff_straight_a_validation_01.glb",
+				"material_policy": {
+					"metallic_policy": "forced_zero",
+					"non_metal": true,
+					"roughness_range": [
+						0.65,
+						0.9
+					],
+					"specular_range": [
+						0.25,
+						0.5
+					]
+				},
+				"max_texture_size": 2048.0,
+				"output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_094\\terrain_cliff_straight_a_validation_01\\terrain_cliff_straight_a_validation_01_lod1.glb",
+				"output_sha256": "e87c990049dc0800dbd051cc11c5686367e76098f90c2392859a2eb6d6fb87a5",
+				"preserve_geometry": false,
+				"record": {
+					"category": "qem",
+					"cluster_cell_size": 0.0,
+					"geometry_mode": "blender_decimate_collapse_qem",
+					"geometry_simplifier": {
+						"blender_executable": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+						"errors": [],
+						"geometry_mode": "blender_decimate_collapse_qem",
+						"input": "E:\\godot\\project\\peter-rpg\\assets\\source\\environment\\validation\\task_094\\source_glb\\terrain_cliff_straight_a_validation_01.glb",
+						"method": "blender_decimate_collapse_qem",
+						"output": "C:\\Users\\peter\\AppData\\Local\\Temp\\task094_qem_juyqqy8t\\qem_simplified.glb",
+						"output_triangles": 19999.0,
+						"source_triangles": 50000.0,
+						"status": "completed",
+						"stderr_tail": "",
+						"stdout_tail": "14:53:49 | INFO: Data are loaded, start creating Blender stuff\n14:53:49 | INFO: Blender create Mesh node node_0\n14:53:50 | INFO: glTF import finished in 0.26s\nINFO Draco is available, use library at C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\io_scene_gltf2\\bf_intern_draco_bridge.dll\nINFO MeshOptimizer is available, use library at C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\io_scene_gltf2\\bf_intern_meshopt_bridge.dll\n14:53:51 | INFO: Starting glTF 2.0 export\n14:53:51 | INFO: Extracting primitive: node_0\n14:53:53 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.\n14:53:53 | INFO: Primitives created: 1\n14:53:53 | INFO: Finished glTF 2.0 export in 1.6665294170379639 s\n\n{\"tool\": \"scripts/tools/blender_qem_decimate.py\", \"method\": \"blender_decimate_collapse_qem\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\assets\\\\source\\\\environment\\\\validation\\\\task_094\\\\source_glb\\\\terrain_cliff_straight_a_validation_01.glb\", \"output\": \"C:\\\\Users\\\\peter\\\\AppData\\\\Local\\\\Temp\\\\task094_qem_juyqqy8t\\\\qem_simplified.glb\", \"target_triangles\": 20000, \"status\": \"completed\", \"errors\": [], \"warnings\": [], \"topology_preservation\": {\"algorithm\": \"quadric_error_metrics_edge_collapse\", \"modifier\": \"DECIMATE/COLLAPSE\", \"protected_boundaries_requested\": [\"NORMAL\", \"MATERIAL\", \"SEAM\", \"UV\"], \"uv_preserved\": true, \"normals_exported\": true, \"material_boundaries_preserved\": true, \"protected_boundaries_applied\": [\"MATERIAL\", \"NORMAL\", \"SEAM\", \"UV\"]}, \"source_triangles\": 50000, \"output_triangles\": 19999, \"geometry_mode\": \"blender_decimate_collapse_qem\", \"target_reached\": true}\nBlender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)\n",
+						"target_reached": true,
+						"target_triangles": 20000.0,
+						"tool": "scripts/tools/blender_qem_decimate.py",
+						"topology_preservation": {
+							"algorithm": "quadric_error_metrics_edge_collapse",
+							"material_boundaries_preserved": true,
+							"modifier": "DECIMATE/COLLAPSE",
+							"normals_exported": true,
+							"protected_boundaries_applied": [
+								"MATERIAL",
+								"NORMAL",
+								"SEAM",
+								"UV"
+							],
+							"protected_boundaries_requested": [
+								"NORMAL",
+								"MATERIAL",
+								"SEAM",
+								"UV"
+							],
+							"uv_preserved": true
+						},
+						"warnings": []
+					},
+					"input": "qem_simplified.glb",
+					"material_gate": {
+						"corrections": [
+							{
+								"material_index": 0.0,
+								"metallicFactor": 0.0,
+								"roughnessFactor": 1.0,
+								"specularColorFactor": [
+									0.5,
+									0.5,
+									0.5
+								],
+								"specularFactor": 0.35
+							}
+						],
+						"materials": [
+							{
+								"corrected": {
+									"metallicFactor": 0.0,
+									"roughnessFactor": 1.0,
+									"specularColorFactor": [
+										0.5,
+										0.5,
+										0.5
+									],
+									"specularFactor": 0.35
+								},
+								"material_index": 0.0,
+								"name": "Material.001",
+								"original": {
+									"metallicFactor": null,
+									"roughnessFactor": null,
+									"specularColorFactor": [
+										2.0,
+										2.0,
+										2.0
+									],
+									"specularFactor": null
+								}
+							}
+						],
+						"policy": {
+							"metallic_policy": "forced_zero",
+							"non_metal": true,
+							"roughness_range": [
+								0.65,
+								0.9
+							],
+							"specular_range": [
+								0.25,
+								0.5
+							]
+						},
+						"status": "review_required",
+						"violations": [
+							{
+								"code": "NONMETAL_METALLIC_FACTOR_INVALID",
+								"material_index": 0.0,
+								"value": null
+							},
+							{
+								"code": "STONE_ROUGHNESS_FACTOR_INVALID",
+								"material_index": 0.0,
+								"value": null
+							},
+							{
+								"code": "SPECULAR_COLOR_OUT_OF_RANGE",
+								"material_index": 0.0,
+								"value": [
+									2.0,
+									2.0,
+									2.0
+								]
+							},
+							{
+								"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+								"image_index": 2.0,
+								"message": "B channel contains metallic values; forced_zero policy corrected it",
+								"severity": "review_required"
+							}
+						]
+					},
+					"output": "terrain_cliff_straight_a_validation_01_lod1.glb",
+					"output_bytes": 6186572.0,
+					"output_sha256": "e87c990049dc0800dbd051cc11c5686367e76098f90c2392859a2eb6d6fb87a5",
+					"output_triangles": 19999.0,
+					"output_vertices": 14708.0,
+					"source_bytes": 30408596.0,
+					"source_sha256": "3ce6a33df814b5ad3ce4c88d81184ba4b3a72906f9569dd4eefdf983ee1ac108",
+					"source_triangles": 19999.0,
+					"source_triangles_before_simplifier": 50000.0,
+					"source_vertices": 14708.0,
+					"status": "pending_godot_validation",
+					"target_triangles": 20000.0,
+					"texture_records": [
+						{
+							"changed": true,
+							"format_after": "image/png",
+							"format_before": "image/png",
+							"has_alpha": false,
+							"image_index": 0.0,
+							"name": "texture_pbr_20250901_normal",
+							"output_bytes": 2246825.0,
+							"output_size": [
+								2048.0,
+								2048.0
+							],
+							"role": "normal",
+							"source_bytes": 8154418.0,
+							"source_size": [
+								4096.0,
+								4096.0
+							]
+						},
+						{
+							"changed": true,
+							"format_after": "image/png",
+							"format_before": "image/png",
+							"has_alpha": false,
+							"image_index": 1.0,
+							"name": "texture_pbr_20250901",
+							"output_bytes": 3147198.0,
+							"output_size": [
+								2048.0,
+								2048.0
+							],
+							"role": "base_color",
+							"source_bytes": 11944350.0,
+							"source_size": [
+								4096.0,
+								4096.0
+							]
+						},
+						{
+							"changed": true,
+							"channel_packing": {
+								"metallic_after": {
+									"max": 0.0,
+									"mean": 0.0,
+									"min": 0.0
+								},
+								"metallic_before": {
+									"max": 46.0,
+									"mean": 0.0440294639736998,
+									"min": 0.0
+								},
+								"packing": {
+									"metallic": "B",
+									"roughness": "G"
+								},
+								"roughness_after": {
+									"max": 229.0,
+									"mean": 0.892581956526812,
+									"min": 166.0
+								},
+								"roughness_before": {
+									"max": 255.0,
+									"mean": 0.964758990792667,
+									"min": 8.0
+								}
+							},
+							"format_after": "image/png",
+							"format_before": "image/png",
+							"has_alpha": false,
+							"image_index": 2.0,
+							"name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+							"output_bytes": 79616.0,
+							"output_size": [
+								2048.0,
+								2048.0
+							],
+							"role": "metallic_roughness",
+							"source_bytes": 9481713.0,
+							"source_size": [
+								4096.0,
+								4096.0
+							]
+						}
+					],
+					"texture_warnings": [
+						{
+							"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+							"image_index": 2.0,
+							"message": "B channel contains metallic values; forced_zero policy corrected it",
+							"severity": "review_required"
+						}
+					]
+				},
+				"source_sha256": "3ce6a33df814b5ad3ce4c88d81184ba4b3a72906f9569dd4eefdf983ee1ac108",
+				"status": "completed",
+				"target_triangles": 20000.0,
+				"texture_quality": 0.82,
+				"tool": "scripts/tools/asset_processor_backend.py",
+				"warnings": [
+					{
+						"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+						"image_index": 2.0,
+						"message": "B channel contains metallic values; forced_zero policy corrected it",
+						"severity": "review_required"
+					}
+				]
+			},
+			"errors": [],
+			"exit_code": 0,
+			"ok": true,
+			"output_path": "res://Assets_Game\env\terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_lod1.glb",
+			"report_path": "res://Assets_Game\env\terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_backend_lod1.json",
+			"source_path": "res://tmp/test_assets/task_094/source_glb/terrain_cliff_straight_a_validation_01.glb",
+			"status": "completed",
+			"stdout": "{\"tool\": \"scripts/tools/asset_processor_backend.py\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\assets\\\\source\\\\environment\\\\validation\\\\task_094\\\\source_glb\\\\terrain_cliff_straight_a_validation_01.glb\", \"output\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\Assets_Game\\\\TASK_094\\\\terrain_cliff_straight_a_validation_01\\\\terrain_cliff_straight_a_validation_01_lod1.glb\", \"target_triangles\": 20000, \"max_texture_size\": 2048, \"texture_quality\": 0.82, \"preserve_geometry\": false, \"geometry_method\": \"blender_decimate_collapse_qem\", \"material_policy\": {\"non_metal\": true, \"metallic_policy\": \"forced_zero\", \"roughness_range\": [0.65, 0.9], \"specular_range\": [0.25, 0.5]}, \"status\": \"completed\", \"errors\": [], \"warnings\": [{\"code\": \"NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO\", \"image_index\": 2, \"severity\": \"review_required\", \"message\": \"B channel contains metallic values; forced_zero policy corrected it\"}], \"record\": {\"input\": \"qem_simplified.glb\", \"output\": \"terrain_cliff_straight_a_validation_01_lod1.glb\", \"category\": \"qem\", \"source_bytes\": 30408596, \"output_bytes\": 6186572, \"source_sha256\": \"3ce6a33df814b5ad3ce4c88d81184ba4b3a72906f9569dd4eefdf983ee1ac108\", \"output_sha256\": \"e87c990049dc0800dbd051cc11c5686367e76098f90c2392859a2eb6d6fb87a5\", \"source_triangles\": 19999, \"output_triangles\": 19999, \"source_vertices\": 14708, \"output_vertices\": 14708, \"target_triangles\": 20000, \"cluster_cell_size\": 0.0, \"geometry_mode\": \"blender_decimate_collapse_qem\", \"material_gate\": {\"status\": \"review_required\", \"violations\": [{\"code\": \"NONMETAL_METALLIC_FACTOR_INVALID\", \"material_index\": 0, \"value\": null}, {\"code\": \"STONE_ROUGHNESS_FACTOR_INVALID\", \"material_index\": 0, \"value\": null}, {\"code\": \"SPECULAR_COLOR_OUT_OF_RANGE\", \"material_index\": 0, \"value\": [2.0, 2.0, 2.0]}, {\"code\": \"NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO\", \"image_index\": 2, \"severity\": \"review_required\", \"message\": \"B channel contains metallic values; forced_zero policy corrected it\"}], \"corrections\": [{\"material_index\": 0, \"metallicFactor\": 0.0, \"roughnessFactor\": 1.0, \"specularFactor\": 0.35, \"specularColorFactor\": [0.5, 0.5, 0.5]}], \"materials\": [{\"material_index\": 0, \"name\": \"Material.001\", \"original\": {\"metallicFactor\": null, \"roughnessFactor\": null, \"specularFactor\": null, \"specularColorFactor\": [2.0, 2.0, 2.0]}, \"corrected\": {\"metallicFactor\": 0.0, \"roughnessFactor\": 1.0, \"specularFactor\": 0.35, \"specularColorFactor\": [0.5, 0.5, 0.5]}}], \"policy\": {\"non_metal\": true, \"metallic_policy\": \"forced_zero\", \"roughness_range\": [0.65, 0.9], \"specular_range\": [0.25, 0.5]}}, \"status\": \"pending_godot_validation\", \"geometry_simplifier\": {\"tool\": \"scripts/tools/blender_qem_decimate.py\", \"method\": \"blender_decimate_collapse_qem\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\assets\\\\source\\\\environment\\\\validation\\\\task_094\\\\source_glb\\\\terrain_cliff_straight_a_validation_01.glb\", \"output\": \"C:\\\\Users\\\\peter\\\\AppData\\\\Local\\\\Temp\\\\task094_qem_juyqqy8t\\\\qem_simplified.glb\", \"target_triangles\": 20000, \"status\": \"completed\", \"errors\": [], \"warnings\": [], \"topology_preservation\": {\"algorithm\": \"quadric_error_metrics_edge_collapse\", \"modifier\": \"DECIMATE/COLLAPSE\", \"protected_boundaries_requested\": [\"NORMAL\", \"MATERIAL\", \"SEAM\", \"UV\"], \"uv_preserved\": true, \"normals_exported\": true, \"material_boundaries_preserved\": true, \"protected_boundaries_applied\": [\"MATERIAL\", \"NORMAL\", \"SEAM\", \"UV\"]}, \"source_triangles\": 50000, \"output_triangles\": 19999, \"geometry_mode\": \"blender_decimate_collapse_qem\", \"target_reached\": true, \"blender_executable\": \"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\blender.exe\", \"stdout_tail\": \"14:53:49 | INFO: Data are loaded, start creating Blender stuff\\n14:53:49 | INFO: Blender create Mesh node node_0\\n14:53:50 | INFO: glTF import finished in 0.26s\\nINFO Draco is available, use library at C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\io_scene_gltf2\\\\bf_intern_draco_bridge.dll\\nINFO MeshOptimizer is available, use library at C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\io_scene_gltf2\\\\bf_intern_meshopt_bridge.dll\\n14:53:51 | INFO: Starting glTF 2.0 export\\n14:53:51 | INFO: Extracting primitive: node_0\\n14:53:53 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.\\n14:53:53 | INFO: Primitives created: 1\\n14:53:53 | INFO: Finished glTF 2.0 export in 1.6665294170379639 s\\n\\n{\\\"tool\\\": \\\"scripts/tools/blender_qem_decimate.py\\\", \\\"method\\\": \\\"blender_decimate_collapse_qem\\\", \\\"input\\\": \\\"E:\\\\\\\\godot\\\\\\\\project\\\\\\\\peter-rpg\\\\\\\\assets\\\\\\\\source\\\\\\\\environment\\\\\\\\validation\\\\\\\\task_094\\\\\\\\source_glb\\\\\\\\terrain_cliff_straight_a_validation_01.glb\\\", \\\"output\\\": \\\"C:\\\\\\\\Users\\\\\\\\peter\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\task094_qem_juyqqy8t\\\\\\\\qem_simplified.glb\\\", \\\"target_triangles\\\": 20000, \\\"status\\\": \\\"completed\\\", \\\"errors\\\": [], \\\"warnings\\\": [], \\\"topology_preservation\\\": {\\\"algorithm\\\": \\\"quadric_error_metrics_edge_collapse\\\", \\\"modifier\\\": \\\"DECIMATE/COLLAPSE\\\", \\\"protected_boundaries_requested\\\": [\\\"NORMAL\\\", \\\"MATERIAL\\\", \\\"SEAM\\\", \\\"UV\\\"], \\\"uv_preserved\\\": true, \\\"normals_exported\\\": true, \\\"material_boundaries_preserved\\\": true, \\\"protected_boundaries_applied\\\": [\\\"MATERIAL\\\", \\\"NORMAL\\\", \\\"SEAM\\\", \\\"UV\\\"]}, \\\"source_triangles\\\": 50000, \\\"output_triangles\\\": 19999, \\\"geometry_mode\\\": \\\"blender_decimate_collapse_qem\\\", \\\"target_reached\\\": true}\\nBlender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)\\n\", \"stderr_tail\": \"\"}, \"source_triangles_before_simplifier\": 50000, \"texture_records\": [{\"image_index\": 0, \"name\": \"texture_pbr_20250901_normal\", \"role\": \"normal\", \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 8154418, \"output_bytes\": 2246825, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 1, \"name\": \"texture_pbr_20250901\", \"role\": \"base_color\", \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 11944350, \"output_bytes\": 3147198, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 2, \"name\": \"texture_pbr_20250901_metallic-texture_pbr_20250901_roughness\", \"role\": \"metallic_roughness\", \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 9481713, \"output_bytes\": 79616, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false, \"channel_packing\": {\"packing\": {\"roughness\": \"G\", \"metallic\": \"B\"}, \"roughness_before\": {\"min\": 8, \"max\": 255, \"mean\": 0.9647589907926671}, \"metallic_before\": {\"min\": 0, \"max\": 46, \"mean\": 0.044029463973699834}, \"roughness_after\": {\"min\": 166, \"max\": 229, \"mean\": 0.8925819565268124}, \"metallic_after\": {\"min\": 0, \"max\": 0, \"mean\": 0.0}}}], \"texture_warnings\": [{\"code\": \"NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO\", \"image_index\": 2, \"severity\": \"review_required\", \"message\": \"B channel contains metallic values; forced_zero policy corrected it\"}]}, \"geometry_simplifier\": {\"tool\": \"scripts/tools/blender_qem_decimate.py\", \"method\": \"blender_decimate_collapse_qem\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\assets\\\\source\\\\environment\\\\validation\\\\task_094\\\\source_glb\\\\terrain_cliff_straight_a_validation_01.glb\", \"output\": \"C:\\\\Users\\\\peter\\\\AppData\\\\Local\\\\Temp\\\\task094_qem_juyqqy8t\\\\qem_simplified.glb\", \"target_triangles\": 20000, \"status\": \"completed\", \"errors\": [], \"warnings\": [], \"topology_preservation\": {\"algorithm\": \"quadric_error_metrics_edge_collapse\", \"modifier\": \"DECIMATE/COLLAPSE\", \"protected_boundaries_requested\": [\"NORMAL\", \"MATERIAL\", \"SEAM\", \"UV\"], \"uv_preserved\": true, \"normals_exported\": true, \"material_boundaries_preserved\": true, \"protected_boundaries_applied\": [\"MATERIAL\", \"NORMAL\", \"SEAM\", \"UV\"]}, \"source_triangles\": 50000, \"output_triangles\": 19999, \"geometry_mode\": \"blender_decimate_collapse_qem\", \"target_reached\": true, \"blender_executable\": \"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\blender.exe\", \"stdout_tail\": \"14:53:49 | INFO: Data are loaded, start creating Blender stuff\\n14:53:49 | INFO: Blender create Mesh node node_0\\n14:53:50 | INFO: glTF import finished in 0.26s\\nINFO Draco is available, use library at C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\io_scene_gltf2\\\\bf_intern_draco_bridge.dll\\nINFO MeshOptimizer is available, use library at C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\io_scene_gltf2\\\\bf_intern_meshopt_bridge.dll\\n14:53:51 | INFO: Starting glTF 2.0 export\\n14:53:51 | INFO: Extracting primitive: node_0\\n14:53:53 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.\\n14:53:53 | INFO: Primitives created: 1\\n14:53:53 | INFO: Finished glTF 2.0 export in 1.6665294170379639 s\\n\\n{\\\"tool\\\": \\\"scripts/tools/blender_qem_decimate.py\\\", \\\"method\\\": \\\"blender_decimate_collapse_qem\\\", \\\"input\\\": \\\"E:\\\\\\\\godot\\\\\\\\project\\\\\\\\peter-rpg\\\\\\\\assets\\\\\\\\source\\\\\\\\environment\\\\\\\\validation\\\\\\\\task_094\\\\\\\\source_glb\\\\\\\\terrain_cliff_straight_a_validation_01.glb\\\", \\\"output\\\": \\\"C:\\\\\\\\Users\\\\\\\\peter\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\task094_qem_juyqqy8t\\\\\\\\qem_simplified.glb\\\", \\\"target_triangles\\\": 20000, \\\"status\\\": \\\"completed\\\", \\\"errors\\\": [], \\\"warnings\\\": [], \\\"topology_preservation\\\": {\\\"algorithm\\\": \\\"quadric_error_metrics_edge_collapse\\\", \\\"modifier\\\": \\\"DECIMATE/COLLAPSE\\\", \\\"protected_boundaries_requested\\\": [\\\"NORMAL\\\", \\\"MATERIAL\\\", \\\"SEAM\\\", \\\"UV\\\"], \\\"uv_preserved\\\": true, \\\"normals_exported\\\": true, \\\"material_boundaries_preserved\\\": true, \\\"protected_boundaries_applied\\\": [\\\"MATERIAL\\\", \\\"NORMAL\\\", \\\"SEAM\\\", \\\"UV\\\"]}, \\\"source_triangles\\\": 50000, \\\"output_triangles\\\": 19999, \\\"geometry_mode\\\": \\\"blender_decimate_collapse_qem\\\", \\\"target_reached\\\": true}\\nBlender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)\\n\", \"stderr_tail\": \"\"}, \"source_sha256\": \"3ce6a33df814b5ad3ce4c88d81184ba4b3a72906f9569dd4eefdf983ee1ac108\", \"output_sha256\": \"e87c990049dc0800dbd051cc11c5686367e76098f90c2392859a2eb6d6fb87a5\"}\r\n",
+			"warnings": [
+				{
+					"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+					"image_index": 2.0,
+					"message": "B channel contains metallic values; forced_zero policy corrected it",
+					"severity": "review_required"
+				}
+			]
+		},
+		{
+			"backend_report": {
+				"errors": [],
+				"geometry_method": "blender_decimate_collapse_qem",
+				"geometry_simplifier": {
+					"blender_executable": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+					"errors": [],
+					"geometry_mode": "blender_decimate_collapse_qem",
+					"input": "E:\\godot\\project\\peter-rpg\\assets\\source\\environment\\validation\\task_094\\source_glb\\terrain_cliff_straight_a_validation_01.glb",
+					"method": "blender_decimate_collapse_qem",
+					"output": "C:\\Users\\peter\\AppData\\Local\\Temp\\task094_qem_j2s6fioy\\qem_simplified.glb",
+					"output_triangles": 8000.0,
+					"source_triangles": 50000.0,
+					"status": "completed",
+					"stderr_tail": "",
+					"stdout_tail": "14:54:40 | INFO: Data are loaded, start creating Blender stuff\n14:54:40 | INFO: Blender create Mesh node node_0\n14:54:40 | INFO: glTF import finished in 0.25s\nINFO Draco is available, use library at C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\io_scene_gltf2\\bf_intern_draco_bridge.dll\nINFO MeshOptimizer is available, use library at C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\io_scene_gltf2\\bf_intern_meshopt_bridge.dll\n14:54:41 | INFO: Starting glTF 2.0 export\n14:54:41 | INFO: Extracting primitive: node_0\n14:54:43 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.\n14:54:43 | INFO: Primitives created: 1\n14:54:43 | INFO: Finished glTF 2.0 export in 1.3991291522979736 s\n\n{\"tool\": \"scripts/tools/blender_qem_decimate.py\", \"method\": \"blender_decimate_collapse_qem\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\assets\\\\source\\\\environment\\\\validation\\\\task_094\\\\source_glb\\\\terrain_cliff_straight_a_validation_01.glb\", \"output\": \"C:\\\\Users\\\\peter\\\\AppData\\\\Local\\\\Temp\\\\task094_qem_j2s6fioy\\\\qem_simplified.glb\", \"target_triangles\": 8000, \"status\": \"completed\", \"errors\": [], \"warnings\": [], \"topology_preservation\": {\"algorithm\": \"quadric_error_metrics_edge_collapse\", \"modifier\": \"DECIMATE/COLLAPSE\", \"protected_boundaries_requested\": [\"NORMAL\", \"MATERIAL\", \"SEAM\", \"UV\"], \"uv_preserved\": true, \"normals_exported\": true, \"material_boundaries_preserved\": true, \"protected_boundaries_applied\": [\"MATERIAL\", \"NORMAL\", \"SEAM\", \"UV\"]}, \"source_triangles\": 50000, \"output_triangles\": 8000, \"geometry_mode\": \"blender_decimate_collapse_qem\", \"target_reached\": true}\nBlender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)\n",
+					"target_reached": true,
+					"target_triangles": 8000.0,
+					"tool": "scripts/tools/blender_qem_decimate.py",
+					"topology_preservation": {
+						"algorithm": "quadric_error_metrics_edge_collapse",
+						"material_boundaries_preserved": true,
+						"modifier": "DECIMATE/COLLAPSE",
+						"normals_exported": true,
+						"protected_boundaries_applied": [
+							"MATERIAL",
+							"NORMAL",
+							"SEAM",
+							"UV"
+						],
+						"protected_boundaries_requested": [
+							"NORMAL",
+							"MATERIAL",
+							"SEAM",
+							"UV"
+						],
+						"uv_preserved": true
+					},
+					"warnings": []
+				},
+				"input": "E:\\godot\\project\\peter-rpg\\assets\\source\\environment\\validation\\task_094\\source_glb\\terrain_cliff_straight_a_validation_01.glb",
+				"material_policy": {
+					"metallic_policy": "forced_zero",
+					"non_metal": true,
+					"roughness_range": [
+						0.65,
+						0.9
+					],
+					"specular_range": [
+						0.25,
+						0.5
+					]
+				},
+				"max_texture_size": 2048.0,
+				"output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_094\\terrain_cliff_straight_a_validation_01\\terrain_cliff_straight_a_validation_01_lod2.glb",
+				"output_sha256": "73b9fd00e59434768fa356e3fd07ec6e405cec1d8dfb933438dc9bbdd3ef5141",
+				"preserve_geometry": false,
+				"record": {
+					"category": "qem",
+					"cluster_cell_size": 0.0,
+					"geometry_mode": "blender_decimate_collapse_qem",
+					"geometry_simplifier": {
+						"blender_executable": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+						"errors": [],
+						"geometry_mode": "blender_decimate_collapse_qem",
+						"input": "E:\\godot\\project\\peter-rpg\\assets\\source\\environment\\validation\\task_094\\source_glb\\terrain_cliff_straight_a_validation_01.glb",
+						"method": "blender_decimate_collapse_qem",
+						"output": "C:\\Users\\peter\\AppData\\Local\\Temp\\task094_qem_j2s6fioy\\qem_simplified.glb",
+						"output_triangles": 8000.0,
+						"source_triangles": 50000.0,
+						"status": "completed",
+						"stderr_tail": "",
+						"stdout_tail": "14:54:40 | INFO: Data are loaded, start creating Blender stuff\n14:54:40 | INFO: Blender create Mesh node node_0\n14:54:40 | INFO: glTF import finished in 0.25s\nINFO Draco is available, use library at C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\io_scene_gltf2\\bf_intern_draco_bridge.dll\nINFO MeshOptimizer is available, use library at C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\io_scene_gltf2\\bf_intern_meshopt_bridge.dll\n14:54:41 | INFO: Starting glTF 2.0 export\n14:54:41 | INFO: Extracting primitive: node_0\n14:54:43 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.\n14:54:43 | INFO: Primitives created: 1\n14:54:43 | INFO: Finished glTF 2.0 export in 1.3991291522979736 s\n\n{\"tool\": \"scripts/tools/blender_qem_decimate.py\", \"method\": \"blender_decimate_collapse_qem\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\assets\\\\source\\\\environment\\\\validation\\\\task_094\\\\source_glb\\\\terrain_cliff_straight_a_validation_01.glb\", \"output\": \"C:\\\\Users\\\\peter\\\\AppData\\\\Local\\\\Temp\\\\task094_qem_j2s6fioy\\\\qem_simplified.glb\", \"target_triangles\": 8000, \"status\": \"completed\", \"errors\": [], \"warnings\": [], \"topology_preservation\": {\"algorithm\": \"quadric_error_metrics_edge_collapse\", \"modifier\": \"DECIMATE/COLLAPSE\", \"protected_boundaries_requested\": [\"NORMAL\", \"MATERIAL\", \"SEAM\", \"UV\"], \"uv_preserved\": true, \"normals_exported\": true, \"material_boundaries_preserved\": true, \"protected_boundaries_applied\": [\"MATERIAL\", \"NORMAL\", \"SEAM\", \"UV\"]}, \"source_triangles\": 50000, \"output_triangles\": 8000, \"geometry_mode\": \"blender_decimate_collapse_qem\", \"target_reached\": true}\nBlender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)\n",
+						"target_reached": true,
+						"target_triangles": 8000.0,
+						"tool": "scripts/tools/blender_qem_decimate.py",
+						"topology_preservation": {
+							"algorithm": "quadric_error_metrics_edge_collapse",
+							"material_boundaries_preserved": true,
+							"modifier": "DECIMATE/COLLAPSE",
+							"normals_exported": true,
+							"protected_boundaries_applied": [
+								"MATERIAL",
+								"NORMAL",
+								"SEAM",
+								"UV"
+							],
+							"protected_boundaries_requested": [
+								"NORMAL",
+								"MATERIAL",
+								"SEAM",
+								"UV"
+							],
+							"uv_preserved": true
+						},
+						"warnings": []
+					},
+					"input": "qem_simplified.glb",
+					"material_gate": {
+						"corrections": [
+							{
+								"material_index": 0.0,
+								"metallicFactor": 0.0,
+								"roughnessFactor": 1.0,
+								"specularColorFactor": [
+									0.5,
+									0.5,
+									0.5
+								],
+								"specularFactor": 0.35
+							}
+						],
+						"materials": [
+							{
+								"corrected": {
+									"metallicFactor": 0.0,
+									"roughnessFactor": 1.0,
+									"specularColorFactor": [
+										0.5,
+										0.5,
+										0.5
+									],
+									"specularFactor": 0.35
+								},
+								"material_index": 0.0,
+								"name": "Material.001",
+								"original": {
+									"metallicFactor": null,
+									"roughnessFactor": null,
+									"specularColorFactor": [
+										2.0,
+										2.0,
+										2.0
+									],
+									"specularFactor": null
+								}
+							}
+						],
+						"policy": {
+							"metallic_policy": "forced_zero",
+							"non_metal": true,
+							"roughness_range": [
+								0.65,
+								0.9
+							],
+							"specular_range": [
+								0.25,
+								0.5
+							]
+						},
+						"status": "review_required",
+						"violations": [
+							{
+								"code": "NONMETAL_METALLIC_FACTOR_INVALID",
+								"material_index": 0.0,
+								"value": null
+							},
+							{
+								"code": "STONE_ROUGHNESS_FACTOR_INVALID",
+								"material_index": 0.0,
+								"value": null
+							},
+							{
+								"code": "SPECULAR_COLOR_OUT_OF_RANGE",
+								"material_index": 0.0,
+								"value": [
+									2.0,
+									2.0,
+									2.0
+								]
+							},
+							{
+								"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+								"image_index": 2.0,
+								"message": "B channel contains metallic values; forced_zero policy corrected it",
+								"severity": "review_required"
+							}
+						]
+					},
+					"output": "terrain_cliff_straight_a_validation_01_lod2.glb",
+					"output_bytes": 5816652.0,
+					"output_sha256": "73b9fd00e59434768fa356e3fd07ec6e405cec1d8dfb933438dc9bbdd3ef5141",
+					"output_triangles": 8000.0,
+					"output_vertices": 7647.0,
+					"source_bytes": 29997660.0,
+					"source_sha256": "3ce6a33df814b5ad3ce4c88d81184ba4b3a72906f9569dd4eefdf983ee1ac108",
+					"source_triangles": 8000.0,
+					"source_triangles_before_simplifier": 50000.0,
+					"source_vertices": 7647.0,
+					"status": "pending_godot_validation",
+					"target_triangles": 8000.0,
+					"texture_records": [
+						{
+							"changed": true,
+							"format_after": "image/png",
+							"format_before": "image/png",
+							"has_alpha": false,
+							"image_index": 0.0,
+							"name": "texture_pbr_20250901_normal",
+							"output_bytes": 2246825.0,
+							"output_size": [
+								2048.0,
+								2048.0
+							],
+							"role": "normal",
+							"source_bytes": 8154418.0,
+							"source_size": [
+								4096.0,
+								4096.0
+							]
+						},
+						{
+							"changed": true,
+							"format_after": "image/png",
+							"format_before": "image/png",
+							"has_alpha": false,
+							"image_index": 1.0,
+							"name": "texture_pbr_20250901",
+							"output_bytes": 3147198.0,
+							"output_size": [
+								2048.0,
+								2048.0
+							],
+							"role": "base_color",
+							"source_bytes": 11944350.0,
+							"source_size": [
+								4096.0,
+								4096.0
+							]
+						},
+						{
+							"changed": true,
+							"channel_packing": {
+								"metallic_after": {
+									"max": 0.0,
+									"mean": 0.0,
+									"min": 0.0
+								},
+								"metallic_before": {
+									"max": 46.0,
+									"mean": 0.0440294639736998,
+									"min": 0.0
+								},
+								"packing": {
+									"metallic": "B",
+									"roughness": "G"
+								},
+								"roughness_after": {
+									"max": 229.0,
+									"mean": 0.892581956526812,
+									"min": 166.0
+								},
+								"roughness_before": {
+									"max": 255.0,
+									"mean": 0.964758990792667,
+									"min": 8.0
+								}
+							},
+							"format_after": "image/png",
+							"format_before": "image/png",
+							"has_alpha": false,
+							"image_index": 2.0,
+							"name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+							"output_bytes": 79616.0,
+							"output_size": [
+								2048.0,
+								2048.0
+							],
+							"role": "metallic_roughness",
+							"source_bytes": 9481713.0,
+							"source_size": [
+								4096.0,
+								4096.0
+							]
+						}
+					],
+					"texture_warnings": [
+						{
+							"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+							"image_index": 2.0,
+							"message": "B channel contains metallic values; forced_zero policy corrected it",
+							"severity": "review_required"
+						}
+					]
+				},
+				"source_sha256": "3ce6a33df814b5ad3ce4c88d81184ba4b3a72906f9569dd4eefdf983ee1ac108",
+				"status": "completed",
+				"target_triangles": 8000.0,
+				"texture_quality": 0.82,
+				"tool": "scripts/tools/asset_processor_backend.py",
+				"warnings": [
+					{
+						"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+						"image_index": 2.0,
+						"message": "B channel contains metallic values; forced_zero policy corrected it",
+						"severity": "review_required"
+					}
+				]
+			},
+			"errors": [],
+			"exit_code": 0,
+			"ok": true,
+			"output_path": "res://Assets_Game\env\terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_lod2.glb",
+			"report_path": "res://Assets_Game\env\terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_backend_lod2.json",
+			"source_path": "res://tmp/test_assets/task_094/source_glb/terrain_cliff_straight_a_validation_01.glb",
+			"status": "completed",
+			"stdout": "{\"tool\": \"scripts/tools/asset_processor_backend.py\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\assets\\\\source\\\\environment\\\\validation\\\\task_094\\\\source_glb\\\\terrain_cliff_straight_a_validation_01.glb\", \"output\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\Assets_Game\\\\TASK_094\\\\terrain_cliff_straight_a_validation_01\\\\terrain_cliff_straight_a_validation_01_lod2.glb\", \"target_triangles\": 8000, \"max_texture_size\": 2048, \"texture_quality\": 0.82, \"preserve_geometry\": false, \"geometry_method\": \"blender_decimate_collapse_qem\", \"material_policy\": {\"non_metal\": true, \"metallic_policy\": \"forced_zero\", \"roughness_range\": [0.65, 0.9], \"specular_range\": [0.25, 0.5]}, \"status\": \"completed\", \"errors\": [], \"warnings\": [{\"code\": \"NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO\", \"image_index\": 2, \"severity\": \"review_required\", \"message\": \"B channel contains metallic values; forced_zero policy corrected it\"}], \"record\": {\"input\": \"qem_simplified.glb\", \"output\": \"terrain_cliff_straight_a_validation_01_lod2.glb\", \"category\": \"qem\", \"source_bytes\": 29997660, \"output_bytes\": 5816652, \"source_sha256\": \"3ce6a33df814b5ad3ce4c88d81184ba4b3a72906f9569dd4eefdf983ee1ac108\", \"output_sha256\": \"73b9fd00e59434768fa356e3fd07ec6e405cec1d8dfb933438dc9bbdd3ef5141\", \"source_triangles\": 8000, \"output_triangles\": 8000, \"source_vertices\": 7647, \"output_vertices\": 7647, \"target_triangles\": 8000, \"cluster_cell_size\": 0.0, \"geometry_mode\": \"blender_decimate_collapse_qem\", \"material_gate\": {\"status\": \"review_required\", \"violations\": [{\"code\": \"NONMETAL_METALLIC_FACTOR_INVALID\", \"material_index\": 0, \"value\": null}, {\"code\": \"STONE_ROUGHNESS_FACTOR_INVALID\", \"material_index\": 0, \"value\": null}, {\"code\": \"SPECULAR_COLOR_OUT_OF_RANGE\", \"material_index\": 0, \"value\": [2.0, 2.0, 2.0]}, {\"code\": \"NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO\", \"image_index\": 2, \"severity\": \"review_required\", \"message\": \"B channel contains metallic values; forced_zero policy corrected it\"}], \"corrections\": [{\"material_index\": 0, \"metallicFactor\": 0.0, \"roughnessFactor\": 1.0, \"specularFactor\": 0.35, \"specularColorFactor\": [0.5, 0.5, 0.5]}], \"materials\": [{\"material_index\": 0, \"name\": \"Material.001\", \"original\": {\"metallicFactor\": null, \"roughnessFactor\": null, \"specularFactor\": null, \"specularColorFactor\": [2.0, 2.0, 2.0]}, \"corrected\": {\"metallicFactor\": 0.0, \"roughnessFactor\": 1.0, \"specularFactor\": 0.35, \"specularColorFactor\": [0.5, 0.5, 0.5]}}], \"policy\": {\"non_metal\": true, \"metallic_policy\": \"forced_zero\", \"roughness_range\": [0.65, 0.9], \"specular_range\": [0.25, 0.5]}}, \"status\": \"pending_godot_validation\", \"geometry_simplifier\": {\"tool\": \"scripts/tools/blender_qem_decimate.py\", \"method\": \"blender_decimate_collapse_qem\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\assets\\\\source\\\\environment\\\\validation\\\\task_094\\\\source_glb\\\\terrain_cliff_straight_a_validation_01.glb\", \"output\": \"C:\\\\Users\\\\peter\\\\AppData\\\\Local\\\\Temp\\\\task094_qem_j2s6fioy\\\\qem_simplified.glb\", \"target_triangles\": 8000, \"status\": \"completed\", \"errors\": [], \"warnings\": [], \"topology_preservation\": {\"algorithm\": \"quadric_error_metrics_edge_collapse\", \"modifier\": \"DECIMATE/COLLAPSE\", \"protected_boundaries_requested\": [\"NORMAL\", \"MATERIAL\", \"SEAM\", \"UV\"], \"uv_preserved\": true, \"normals_exported\": true, \"material_boundaries_preserved\": true, \"protected_boundaries_applied\": [\"MATERIAL\", \"NORMAL\", \"SEAM\", \"UV\"]}, \"source_triangles\": 50000, \"output_triangles\": 8000, \"geometry_mode\": \"blender_decimate_collapse_qem\", \"target_reached\": true, \"blender_executable\": \"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\blender.exe\", \"stdout_tail\": \"14:54:40 | INFO: Data are loaded, start creating Blender stuff\\n14:54:40 | INFO: Blender create Mesh node node_0\\n14:54:40 | INFO: glTF import finished in 0.25s\\nINFO Draco is available, use library at C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\io_scene_gltf2\\\\bf_intern_draco_bridge.dll\\nINFO MeshOptimizer is available, use library at C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\io_scene_gltf2\\\\bf_intern_meshopt_bridge.dll\\n14:54:41 | INFO: Starting glTF 2.0 export\\n14:54:41 | INFO: Extracting primitive: node_0\\n14:54:43 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.\\n14:54:43 | INFO: Primitives created: 1\\n14:54:43 | INFO: Finished glTF 2.0 export in 1.3991291522979736 s\\n\\n{\\\"tool\\\": \\\"scripts/tools/blender_qem_decimate.py\\\", \\\"method\\\": \\\"blender_decimate_collapse_qem\\\", \\\"input\\\": \\\"E:\\\\\\\\godot\\\\\\\\project\\\\\\\\peter-rpg\\\\\\\\assets\\\\\\\\source\\\\\\\\environment\\\\\\\\validation\\\\\\\\task_094\\\\\\\\source_glb\\\\\\\\terrain_cliff_straight_a_validation_01.glb\\\", \\\"output\\\": \\\"C:\\\\\\\\Users\\\\\\\\peter\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\task094_qem_j2s6fioy\\\\\\\\qem_simplified.glb\\\", \\\"target_triangles\\\": 8000, \\\"status\\\": \\\"completed\\\", \\\"errors\\\": [], \\\"warnings\\\": [], \\\"topology_preservation\\\": {\\\"algorithm\\\": \\\"quadric_error_metrics_edge_collapse\\\", \\\"modifier\\\": \\\"DECIMATE/COLLAPSE\\\", \\\"protected_boundaries_requested\\\": [\\\"NORMAL\\\", \\\"MATERIAL\\\", \\\"SEAM\\\", \\\"UV\\\"], \\\"uv_preserved\\\": true, \\\"normals_exported\\\": true, \\\"material_boundaries_preserved\\\": true, \\\"protected_boundaries_applied\\\": [\\\"MATERIAL\\\", \\\"NORMAL\\\", \\\"SEAM\\\", \\\"UV\\\"]}, \\\"source_triangles\\\": 50000, \\\"output_triangles\\\": 8000, \\\"geometry_mode\\\": \\\"blender_decimate_collapse_qem\\\", \\\"target_reached\\\": true}\\nBlender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)\\n\", \"stderr_tail\": \"\"}, \"source_triangles_before_simplifier\": 50000, \"texture_records\": [{\"image_index\": 0, \"name\": \"texture_pbr_20250901_normal\", \"role\": \"normal\", \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 8154418, \"output_bytes\": 2246825, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 1, \"name\": \"texture_pbr_20250901\", \"role\": \"base_color\", \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 11944350, \"output_bytes\": 3147198, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false}, {\"image_index\": 2, \"name\": \"texture_pbr_20250901_metallic-texture_pbr_20250901_roughness\", \"role\": \"metallic_roughness\", \"source_size\": [4096, 4096], \"output_size\": [2048, 2048], \"source_bytes\": 9481713, \"output_bytes\": 79616, \"format_before\": \"image/png\", \"format_after\": \"image/png\", \"changed\": true, \"has_alpha\": false, \"channel_packing\": {\"packing\": {\"roughness\": \"G\", \"metallic\": \"B\"}, \"roughness_before\": {\"min\": 8, \"max\": 255, \"mean\": 0.9647589907926671}, \"metallic_before\": {\"min\": 0, \"max\": 46, \"mean\": 0.044029463973699834}, \"roughness_after\": {\"min\": 166, \"max\": 229, \"mean\": 0.8925819565268124}, \"metallic_after\": {\"min\": 0, \"max\": 0, \"mean\": 0.0}}}], \"texture_warnings\": [{\"code\": \"NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO\", \"image_index\": 2, \"severity\": \"review_required\", \"message\": \"B channel contains metallic values; forced_zero policy corrected it\"}]}, \"geometry_simplifier\": {\"tool\": \"scripts/tools/blender_qem_decimate.py\", \"method\": \"blender_decimate_collapse_qem\", \"input\": \"E:\\\\godot\\\\project\\\\peter-rpg\\\\assets\\\\source\\\\environment\\\\validation\\\\task_094\\\\source_glb\\\\terrain_cliff_straight_a_validation_01.glb\", \"output\": \"C:\\\\Users\\\\peter\\\\AppData\\\\Local\\\\Temp\\\\task094_qem_j2s6fioy\\\\qem_simplified.glb\", \"target_triangles\": 8000, \"status\": \"completed\", \"errors\": [], \"warnings\": [], \"topology_preservation\": {\"algorithm\": \"quadric_error_metrics_edge_collapse\", \"modifier\": \"DECIMATE/COLLAPSE\", \"protected_boundaries_requested\": [\"NORMAL\", \"MATERIAL\", \"SEAM\", \"UV\"], \"uv_preserved\": true, \"normals_exported\": true, \"material_boundaries_preserved\": true, \"protected_boundaries_applied\": [\"MATERIAL\", \"NORMAL\", \"SEAM\", \"UV\"]}, \"source_triangles\": 50000, \"output_triangles\": 8000, \"geometry_mode\": \"blender_decimate_collapse_qem\", \"target_reached\": true, \"blender_executable\": \"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\blender.exe\", \"stdout_tail\": \"14:54:40 | INFO: Data are loaded, start creating Blender stuff\\n14:54:40 | INFO: Blender create Mesh node node_0\\n14:54:40 | INFO: glTF import finished in 0.25s\\nINFO Draco is available, use library at C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\io_scene_gltf2\\\\bf_intern_draco_bridge.dll\\nINFO MeshOptimizer is available, use library at C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\io_scene_gltf2\\\\bf_intern_meshopt_bridge.dll\\n14:54:41 | INFO: Starting glTF 2.0 export\\n14:54:41 | INFO: Extracting primitive: node_0\\n14:54:43 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.\\n14:54:43 | INFO: Primitives created: 1\\n14:54:43 | INFO: Finished glTF 2.0 export in 1.3991291522979736 s\\n\\n{\\\"tool\\\": \\\"scripts/tools/blender_qem_decimate.py\\\", \\\"method\\\": \\\"blender_decimate_collapse_qem\\\", \\\"input\\\": \\\"E:\\\\\\\\godot\\\\\\\\project\\\\\\\\peter-rpg\\\\\\\\assets\\\\\\\\source\\\\\\\\environment\\\\\\\\validation\\\\\\\\task_094\\\\\\\\source_glb\\\\\\\\terrain_cliff_straight_a_validation_01.glb\\\", \\\"output\\\": \\\"C:\\\\\\\\Users\\\\\\\\peter\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\task094_qem_j2s6fioy\\\\\\\\qem_simplified.glb\\\", \\\"target_triangles\\\": 8000, \\\"status\\\": \\\"completed\\\", \\\"errors\\\": [], \\\"warnings\\\": [], \\\"topology_preservation\\\": {\\\"algorithm\\\": \\\"quadric_error_metrics_edge_collapse\\\", \\\"modifier\\\": \\\"DECIMATE/COLLAPSE\\\", \\\"protected_boundaries_requested\\\": [\\\"NORMAL\\\", \\\"MATERIAL\\\", \\\"SEAM\\\", \\\"UV\\\"], \\\"uv_preserved\\\": true, \\\"normals_exported\\\": true, \\\"material_boundaries_preserved\\\": true, \\\"protected_boundaries_applied\\\": [\\\"MATERIAL\\\", \\\"NORMAL\\\", \\\"SEAM\\\", \\\"UV\\\"]}, \\\"source_triangles\\\": 50000, \\\"output_triangles\\\": 8000, \\\"geometry_mode\\\": \\\"blender_decimate_collapse_qem\\\", \\\"target_reached\\\": true}\\nBlender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)\\n\", \"stderr_tail\": \"\"}, \"source_sha256\": \"3ce6a33df814b5ad3ce4c88d81184ba4b3a72906f9569dd4eefdf983ee1ac108\", \"output_sha256\": \"73b9fd00e59434768fa356e3fd07ec6e405cec1d8dfb933438dc9bbdd3ef5141\"}\r\n",
+			"warnings": [
+				{
+					"code": "NONMETAL_TEXTURE_METALLIC_CHANNEL_NONZERO",
+					"image_index": 2.0,
+					"message": "B channel contains metallic values; forced_zero policy corrected it",
+					"severity": "review_required"
+				}
+			]
+		}
+	],
+	"collision": {
+		"enabled": true,
+		"mode": "mesh",
+		"scene_path": "res://Assets_Game\env\terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_game.tscn",
+		"shape_path": "res://Assets_Game\env\terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_collision.tres"
+	},
+	"contract_lod": {
+		"lod0": 50000.0,
+		"lod1": 20000.0,
+		"lod2": 8000.0
+	},
+	"errors": [],
+	"lod": {
+		"distances_m": [
+			0.0,
+			30.0,
+			80.0
+		],
+		"enabled": true,
+		"paths": {
+			"lod0": "res://Assets_Game\env\terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_game.glb",
+			"lod1": "res://Assets_Game\env\terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_lod1.glb",
+			"lod2": "res://Assets_Game\env\terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_lod2.glb"
+		},
+		"ratios": {
+			"lod0": 1.0,
+			"lod1": 0.5,
+			"lod2": 0.2
+		}
+	},
+	"material_policy": {
+		"material_class": "natural_stone",
+		"metallic_policy": "forced_zero",
+		"roughness_range": [
+			0.65,
+			0.9
+		],
+		"specular_range": [
+			0.25,
+			0.5
+		]
+	},
+	"processor_version": "1.3.0",
+	"profile": {
+		"category": "terrain_cliff",
+		"max_triangles": 50000,
+		"quality": "high",
+		"quality_reduction": 0.3,
+		"texture_max": 2048
+	},
+	"reduction": {
+		"bytes_percent": 77.2,
+		"triangles_percent": 0.0
+	},
+	"schema": "mmorpg_asset_optimization_report",
+	"semantic_category": "environment/terrain/cliff",
+	"source": {
+		"bytes": 30830164,
+		"path": "res://tmp/test_assets/task_094/source_glb/terrain_cliff_straight_a_validation_01.glb",
+		"triangles": 50000,
+		"vertices": 29616
+	},
+	"source_untouched": true,
+	"status": "review_required",
+	"target_dimensions_m": [
+		8.0,
+		4.0,
+		2.5
+	],
+	"texture_records": [
+		{
+			"changed": true,
+			"format_after": "image/png",
+			"format_before": "image/png",
+			"has_alpha": false,
+			"image_index": 0.0,
+			"name": "texture_pbr_20250901_normal",
+			"output_bytes": 2246825.0,
+			"output_size": [
+				2048.0,
+				2048.0
+			],
+			"role": "normal",
+			"source_bytes": 8154418.0,
+			"source_size": [
+				4096.0,
+				4096.0
+			]
+		},
+		{
+			"changed": true,
+			"format_after": "image/png",
+			"format_before": "image/png",
+			"has_alpha": false,
+			"image_index": 1.0,
+			"name": "texture_pbr_20250901",
+			"output_bytes": 3147198.0,
+			"output_size": [
+				2048.0,
+				2048.0
+			],
+			"role": "base_color",
+			"source_bytes": 11944350.0,
+			"source_size": [
+				4096.0,
+				4096.0
+			]
+		},
+		{
+			"changed": true,
+			"channel_packing": {
+				"metallic_after": {
+					"max": 0.0,
+					"mean": 0.0,
+					"min": 0.0
+				},
+				"metallic_before": {
+					"max": 46.0,
+					"mean": 0.0440294639736998,
+					"min": 0.0
+				},
+				"packing": {
+					"metallic": "B",
+					"roughness": "G"
+				},
+				"roughness_after": {
+					"max": 229.0,
+					"mean": 0.892581956526812,
+					"min": 166.0
+				},
+				"roughness_before": {
+					"max": 255.0,
+					"mean": 0.964758990792667,
+					"min": 8.0
+				}
+			},
+			"format_after": "image/png",
+			"format_before": "image/png",
+			"has_alpha": false,
+			"image_index": 2.0,
+			"name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+			"output_bytes": 79616.0,
+			"output_size": [
+				2048.0,
+				2048.0
+			],
+			"role": "metallic_roughness",
+			"source_bytes": 9481713.0,
+			"source_size": [
+				4096.0,
+				4096.0
+			]
+		}
+	],
+	"warnings": [
+		{
+			"code": "COLLISION_MESH_SIMPLIFIED",
+			"message": "原始网格碰撞面数超过 5000，已改用尺寸包围盒降低碰撞开销。",
+			"path": "res://Assets_Game\env\terrain_cliff_straight_a_validation_01/terrain_cliff_straight_a_validation_01_game.glb",
+			"severity": "warning"
+		}
+	]
+}

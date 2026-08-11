@@ -1,0 +1,19 @@
+{
+  "source_sha256": "185483d1b5a304a98ffeb24bec83c2064f492d776e56cb895217fbd3da8481a4",
+  "spec_sha256": "2dbf2011ddfa49ea98a98f91631816cd0bea4485fbcafa1f666e9ff2600adadb",
+  "created_at": "2026-08-07T14:09:38",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.cracked_ground_fwwu\\cracked_ground_fwwu_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.cracked_ground_fwwu\\cracked_ground_fwwu_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.cracked_ground_fwwu\\cracked_ground_fwwu_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.cracked_ground_fwwu\\cracked_ground_fwwu_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.cracked_ground_fwwu\\cracked_ground_fwwu_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.cracked_ground_fwwu\\cracked_ground_fwwu_backend_lod2.json"
+    }
+  ]
+}

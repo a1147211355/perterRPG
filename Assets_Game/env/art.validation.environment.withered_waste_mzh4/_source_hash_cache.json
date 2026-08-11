@@ -1,0 +1,19 @@
+{
+  "source_sha256": "5e50c6f3117545a10a3354eb59f8e5a50f65124cbaae20f4d8ffacfaeaaa89df",
+  "spec_sha256": "5ee2d5c183e5ff318d8ff5e28f63bb9efe12e6bb74567c100d85ead039a6525d",
+  "created_at": "2026-08-07T14:20:33",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.withered_waste_mzh4\\withered_waste_mzh4_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.withered_waste_mzh4\\withered_waste_mzh4_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.withered_waste_mzh4\\withered_waste_mzh4_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.withered_waste_mzh4\\withered_waste_mzh4_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.withered_waste_mzh4\\withered_waste_mzh4_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.withered_waste_mzh4\\withered_waste_mzh4_backend_lod2.json"
+    }
+  ]
+}

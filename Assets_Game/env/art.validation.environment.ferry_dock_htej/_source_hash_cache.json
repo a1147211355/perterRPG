@@ -1,0 +1,19 @@
+{
+  "source_sha256": "570a46a864ff00f8605680bcf85f051cf01f0406b31650db30c2c5d5dfdc9d05",
+  "spec_sha256": "e322c2b05cc650a9d24dfffa2d8c83fc2dc8e7468fe94fd70b8e6ef3336d6895",
+  "created_at": "2026-08-07T14:10:58",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.ferry_dock_htej\\ferry_dock_htej_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.ferry_dock_htej\\ferry_dock_htej_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.ferry_dock_htej\\ferry_dock_htej_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.ferry_dock_htej\\ferry_dock_htej_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.ferry_dock_htej\\ferry_dock_htej_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.ferry_dock_htej\\ferry_dock_htej_backend_lod2.json"
+    }
+  ]
+}

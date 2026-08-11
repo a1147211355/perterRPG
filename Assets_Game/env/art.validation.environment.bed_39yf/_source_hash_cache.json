@@ -1,0 +1,19 @@
+{
+  "source_sha256": "3f50fc30f654a91e4b7d62ff311452edb1fda8fdbf1609c697d0b9a22bfa8621",
+  "spec_sha256": "cfb413efd49797e0b467341c58427a9bbaf8481090575dd98595d9b134e54418",
+  "created_at": "2026-08-07T14:08:15",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.bed_39yf\\bed_39yf_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.bed_39yf\\bed_39yf_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.bed_39yf\\bed_39yf_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.bed_39yf\\bed_39yf_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.bed_39yf\\bed_39yf_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\env\\art.validation.environment.bed_39yf\\bed_39yf_backend_lod2.json"
+    }
+  ]
+}
