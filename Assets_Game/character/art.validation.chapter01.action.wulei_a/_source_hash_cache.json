@@ -1,0 +1,19 @@
+{
+  "source_sha256": "9274e57f8c830c5d3904551320b53bbf4557858e04d116a7c41b46285dca0e64",
+  "spec_sha256": "775ddec907cbf35fd291be35ee68f4672d2e9ea7e51055d2f4442581598a6eb3",
+  "created_at": "2026-08-05T17:39:29",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.wulei_a\\TASK_111_wulei_a_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.wulei_a\\TASK_111_wulei_a_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.wulei_a\\TASK_111_wulei_a_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.wulei_a\\TASK_111_wulei_a_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.wulei_a\\TASK_111_wulei_a_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.wulei_a\\TASK_111_wulei_a_backend_lod2.json"
+    }
+  ]
+}

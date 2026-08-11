@@ -1,0 +1,141 @@
+{
+  "action_index_canonical": {
+    "canonical_digest_sha256": "e2d2ff00b0dbbf5141a08f15e808fd3897a84f96c1c13436530536d0e0f2012b",
+    "definition": [
+      "schema",
+      "task_id",
+      "skeleton_id",
+      "source_glb",
+      "actions（canonical 顺序 idle,walk,run,attack,skill,hit,down）",
+      "resolution.<action>.resolved_animation（七个 canonical 动作）",
+      "animations[].duration_seconds（七个 resolved 动画）"
+    ],
+    "extraction_rule": "确定性扁平 dotted-key 序列化：键排序、固定动作顺序、浮点 %.6f；SHA-256。实现唯一来源 scripts/tools/task_131_action_index_canonical.gd，基线、派生与合同测试共用。",
+    "full_file_hash_audit_sha256": "f2371b6c4f53e62754d3e6d172a9fedef9b9641f63274095c5140fed1904a0b6",
+    "gate_policy": "合同测试门禁 canonical digest；action_index.json 完整文件哈希仅作审计（该文件是 TASK_110 复核通道共管的共享生成 metadata，Codex 第 2 轮架构修正）。",
+    "t110_parallel_library_note": "TASK_110 复核通道在暂停期自行生成了并行原地化库 action_base_in_place_animation_library.tres；TASK_131 不引用、不合并、不删除该库，重复库由 TASK_110 恢复审核处理。"
+  },
+  "action_index_path": "res://Assets_Game\character\fixed_outfit_player_a_source/action_index.json",
+  "clips": {
+    "attack": {
+      "canonical_action": "attack",
+      "derived_animation": "TASK131_attack",
+      "duration_seconds": 2.433,
+      "root_reference_m": [
+        0.00562447216361761,
+        0.568153500556946,
+        0.014868788421154
+      ],
+      "root_translation_tracks_pinned": 1,
+      "source_animation": "attack_remap_Slot 1",
+      "track_count": 207
+    },
+    "down": {
+      "canonical_action": "down",
+      "derived_animation": "TASK131_down",
+      "duration_seconds": 3.067,
+      "root_reference_m": [
+        0.00562447216361761,
+        0.568153500556946,
+        0.014868788421154
+      ],
+      "root_translation_tracks_pinned": 1,
+      "source_animation": "death_remap_Slot 1",
+      "track_count": 207
+    },
+    "hit": {
+      "canonical_action": "hit",
+      "derived_animation": "TASK131_hit",
+      "duration_seconds": 1.867,
+      "root_reference_m": [
+        0.00562447216361761,
+        0.568153500556946,
+        0.014868788421154
+      ],
+      "root_translation_tracks_pinned": 1,
+      "source_animation": "hit_remap_Slot 1",
+      "track_count": 207
+    },
+    "idle": {
+      "canonical_action": "idle",
+      "derived_animation": "TASK131_idle",
+      "duration_seconds": 8.367,
+      "root_reference_m": [
+        0.00562447216361761,
+        0.568153500556946,
+        0.014868788421154
+      ],
+      "root_translation_tracks_pinned": 1,
+      "source_animation": "idle_remap_Slot 1",
+      "track_count": 207
+    },
+    "run": {
+      "canonical_action": "run",
+      "derived_animation": "TASK131_run",
+      "duration_seconds": 0.767,
+      "root_reference_m": [
+        0.00562447216361761,
+        0.568153500556946,
+        0.014868788421154
+      ],
+      "root_translation_tracks_pinned": 1,
+      "source_animation": "run_remap_Slot 1",
+      "track_count": 207
+    },
+    "skill": {
+      "canonical_action": "skill",
+      "derived_animation": "TASK131_skill",
+      "duration_seconds": 2.733,
+      "root_reference_m": [
+        0.00562447216361761,
+        0.568153500556946,
+        0.014868788421154
+      ],
+      "root_translation_tracks_pinned": 1,
+      "source_animation": "cast_remap_Slot 1",
+      "track_count": 207
+    },
+    "walk": {
+      "canonical_action": "walk",
+      "derived_animation": "TASK131_walk",
+      "duration_seconds": 1.2,
+      "root_reference_m": [
+        0.00562447216361761,
+        0.568153500556946,
+        0.014868788421154
+      ],
+      "root_translation_tracks_pinned": 1,
+      "source_animation": "walk_remap_Slot 1",
+      "track_count": 207
+    }
+  },
+  "created": "2026-08-05",
+  "library_path": "res://Assets_Game\character\art.validation.chapter01.humanoid_action_base/task131_derived_actions.tres",
+  "library_resource": "AnimationLibrary",
+  "normalization_policy": {
+    "body_semantics_note": "down 动作的根下降位移在本策略下被固定为 idle 基准；倒地姿态由非根骨骼旋转轨道承担。最终贴地姿态与视觉接地属于 TASK_110 恢复后的 Luna 视觉复验范围，本任务不作视觉判断。",
+    "durations_and_key_times": "preserved",
+    "horizontal_components": "fixed_to_idle_reference",
+    "policy_id": "in_place_root_translation",
+    "reference_action": "idle",
+    "reference_translation_m": [
+      0.00562447216361761,
+      0.568153500556946,
+      0.014868788421154
+    ],
+    "rotation_and_child_bone_tracks": "preserved_bit_for_bit",
+    "source_root_bone": "root.x",
+    "vertical_component": "fixed_to_idle_reference",
+    "world_transform_policy": "animation_tracks_never_advance_character_public_world_transform"
+  },
+  "schema": "task_131_derived_animation_library_v1",
+  "source_glb": "res://Assets_RAW/Source_GLB/TASK_107_fixed_outfit_player_a.glb",
+  "source_scene": "res://Assets_Game\character\fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb",
+  "task_id": "TASK_131",
+  "task132_migration": {
+    "migrated_at": "2026-08-05",
+    "old_source_glb": "res://Assets_RAW/TASK_107/art.validation.chapter01.fixed_outfit_player_a/fixed_outfit_player_a_source.glb",
+    "hash_unchanged": true,
+    "gate_semantics_unchanged": true
+  }
+}

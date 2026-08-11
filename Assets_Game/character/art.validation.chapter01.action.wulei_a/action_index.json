@@ -1,0 +1,89 @@
+{
+	"animation_names": [
+		"attack_remap_Slot 1",
+		"attack_Slot",
+		"cast_remap_Slot 1",
+		"cast_Slot",
+		"charge_attack_remap_Slot 1",
+		"charge_attack_Slot",
+		"charge_cast_remap_Slot 1",
+		"charge_cast_Slot",
+		"death_remap_Slot 1",
+		"death_Slot",
+		"defend_remap_Slot 1",
+		"defend_Slot",
+		"escape_remap_Slot 1",
+		"escape_Slot",
+		"heavy_attack_remap_Slot 1",
+		"heavy_attack_Slot",
+		"hit_remap_Slot 1",
+		"hit_Slot",
+		"idle_remap_Slot 1",
+		"idle_Slot",
+		"jump_remap_Slot 1",
+		"jump_Slot",
+		"rigAction_rig",
+		"run_remap_Slot 1",
+		"run_Slot",
+		"shield_attack_remap_Slot 1",
+		"shield_attack_Slot",
+		"shield_defend_remap_Slot 1",
+		"shield_defend_Slot",
+		"shoot_remap_Slot 1",
+		"shoot_Slot",
+		"walk_remap_Slot 1",
+		"walk_Slot"
+	],
+	"asset_id": "art.validation.chapter01.action.wulei_a",
+	"canonical_actions": {
+		"attack": {
+			"source_animation": "attack_Slot",
+			"status": "resolved"
+		},
+		"cast": {
+			"source_animation": "cast_Slot",
+			"status": "resolved"
+		},
+		"down": {
+			"source_animation": "death_Slot",
+			"status": "resolved"
+		},
+		"hit": {
+			"source_animation": "hit_Slot",
+			"status": "resolved"
+		},
+		"idle": {
+			"source_animation": "idle_Slot",
+			"status": "resolved"
+		},
+		"run": {
+			"source_animation": "run_Slot",
+			"status": "resolved"
+		},
+		"skill": {
+			"source_animation": "cast_Slot",
+			"status": "resolved"
+		},
+		"walk": {
+			"source_animation": "walk_Slot",
+			"status": "resolved"
+		}
+	},
+	"note": "unrecognized animations are listed, never guessed; runtime verification in progress",
+	"pending_review": [
+		"charge_attack (source animation not in contract action set)",
+		"charge_cast (source animation not in contract action set)",
+		"defend (source animation not in contract action set)",
+		"escape (source animation not in contract action set)",
+		"heavy_attack (source animation not in contract action set)",
+		"jump (source animation not in contract action set)",
+		"rigAction_rig (source animation not in contract action set)",
+		"shield_attack (source animation not in contract action set)",
+		"shield_defend (source animation not in contract action set)",
+		"shoot (source animation not in contract action set)"
+	],
+	"schema": "task_111_action_index_v1",
+	"source_animation_count": 33,
+	"source_glb": "res://Assets_RAW/Source_GLB/TASK_111_wulei_a.glb",
+	"task_id": "TASK_111"
+}

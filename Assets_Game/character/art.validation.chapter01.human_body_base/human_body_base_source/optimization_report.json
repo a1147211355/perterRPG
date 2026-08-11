@@ -1,0 +1,161 @@
+{
+	"after": {
+		"bytes": 0,
+		"path": "",
+		"triangles": 0,
+		"vertices": 0
+	},
+	"asset_request": {
+		"asset_id": "art.validation.chapter01.human_body_base",
+		"contract_hash": "1848421800",
+		"path": "res://Assets_RAW/TASK_106/contracts/art.validation.chapter01.human_body_base/asset_request.json",
+		"plan_item_id": "",
+		"plan_source": "",
+		"status": "valid"
+	},
+	"atlas_plan": {},
+	"backend": [],
+	"collision": {
+		"enabled": false,
+		"mode": "capsule",
+		"scene_path": "",
+		"shape_path": ""
+	},
+	"contract_lod": {
+		"lod0": 35000.0,
+		"lod1": 18000.0,
+		"lod2": 7000.0
+	},
+	"errors": [],
+	"lod": {
+		"distances_m": [
+			0.0,
+			30.0,
+			80.0
+		],
+		"enabled": false,
+		"paths": {},
+		"ratios": {
+			"lod0": 1.0,
+			"lod1": 0.5,
+			"lod2": 0.2
+		}
+	},
+	"material_policy": {
+		"material_class": "character_pbr",
+		"metallic_policy": "source_material_semantics",
+		"roughness_range": [],
+		"specular_range": []
+	},
+	"processor_version": "1.4.0",
+	"profile": {
+		"category": "character_humanoid",
+		"max_triangles": 35000,
+		"quality": "medium",
+		"quality_reduction": 0.6,
+		"texture_max": 2048
+	},
+	"reduction": {
+		"bytes_percent": 100.0,
+		"triangles_percent": 100.0
+	},
+	"schema": "mmorpg_asset_optimization_report",
+	"semantic_category": "character/humanoid",
+	"source": {
+		"bytes": 35631996,
+		"path": "res://Assets_RAW/TASK_106/art.validation.chapter01.human_body_base/human_body_base_source.glb",
+		"triangles": 50000,
+		"vertices": 33594
+	},
+	"source_untouched": true,
+	"status": "completed",
+	"target_dimensions_m": [
+		0.45,
+		1.7,
+		0.35
+	],
+	"texture_records": [],
+	"texture_semantics": {},
+	"texture_semantics_contract": [
+		{
+			"allowed_formats": [
+				"PNG",
+				"WebP_after_visual_gate"
+			],
+			"color_space": "srgb",
+			"lossless_required": false,
+			"max_size": 2048.0,
+			"role": "base_color"
+		},
+		{
+			"allowed_formats": [
+				"PNG"
+			],
+			"color_space": "linear",
+			"lossless_required": true,
+			"max_size": 2048.0,
+			"normal_convention": "tangent_space_open_gl",
+			"role": "normal"
+		},
+		{
+			"allowed_formats": [
+				"PNG"
+			],
+			"color_space": "linear",
+			"lossless_required": true,
+			"max_size": 2048.0,
+			"role": "roughness"
+		},
+		{
+			"allowed_formats": [
+				"PNG"
+			],
+			"color_space": "linear",
+			"lossless_required": true,
+			"max_size": 2048.0,
+			"role": "metallic"
+		},
+		{
+			"allowed_formats": [
+				"PNG"
+			],
+			"color_space": "linear",
+			"lossless_required": true,
+			"max_size": 2048.0,
+			"role": "ao"
+		},
+		{
+			"allowed_formats": [
+				"PNG"
+			],
+			"channel_packing": {
+				"ao": "R",
+				"metallic": "B",
+				"roughness": "G"
+			},
+			"color_space": "linear",
+			"lossless_required": true,
+			"max_size": 2048.0,
+			"role": "orm"
+		},
+		{
+			"allowed_formats": [
+				"PNG"
+			],
+			"color_space": "linear",
+			"lossless_required": true,
+			"max_size": 1024.0,
+			"role": "mask"
+		},
+		{
+			"allowed_formats": [
+				"PNG"
+			],
+			"color_space": "linear",
+			"lossless_required": true,
+			"max_size": 1024.0,
+			"role": "opacity"
+		}
+	],
+	"warnings": []
+}

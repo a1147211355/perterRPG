@@ -1,0 +1,19 @@
+{
+  "source_sha256": "ff13a31d5db474716db1dba9413bf49cb0c72453dae8d1a754e5c9adc6255920",
+  "spec_sha256": "ff9591be87cfe47559c637648479ddb8dd7f955fd6b528caa528da21e567be45",
+  "created_at": "2026-08-05T17:41:00",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.zhenjie_a\\TASK_111_zhenjie_a_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.zhenjie_a\\TASK_111_zhenjie_a_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.zhenjie_a\\TASK_111_zhenjie_a_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.zhenjie_a\\TASK_111_zhenjie_a_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.zhenjie_a\\TASK_111_zhenjie_a_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.zhenjie_a\\TASK_111_zhenjie_a_backend_lod2.json"
+    }
+  ]
+}

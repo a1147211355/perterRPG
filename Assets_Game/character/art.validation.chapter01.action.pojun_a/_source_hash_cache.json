@@ -1,0 +1,19 @@
+{
+  "source_sha256": "aad33b695d8c8d567601b23e9df8768b54166905efe93f12201500766bbe93e7",
+  "spec_sha256": "c171235608ed5bf4f30a7ab8574ef1025097a7f138d17d661da5873ba951c75a",
+  "created_at": "2026-08-05T17:38:58",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.pojun_a\\TASK_111_pojun_a_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.pojun_a\\TASK_111_pojun_a_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.pojun_a\\TASK_111_pojun_a_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.pojun_a\\TASK_111_pojun_a_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.pojun_a\\TASK_111_pojun_a_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.pojun_a\\TASK_111_pojun_a_backend_lod2.json"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://Assets_Game/character/fixed_outfit_player_a_source/fixed_outfit_player_a_source_game.glb" id="lod_0"]
+[ext_resource type="PackedScene" path="res://Assets_Game/character/fixed_outfit_player_a_source/fixed_outfit_player_a_source_lod1.glb" id="lod_1"]
+[ext_resource type="PackedScene" path="res://Assets_Game/character/fixed_outfit_player_a_source/fixed_outfit_player_a_source_lod2.glb" id="lod_2"]
+[ext_resource type="Shape3D" path="res://Assets_Game/character/fixed_outfit_player_a_source/fixed_outfit_player_a_source_collision.tres" id="collision_shape"]
+[ext_resource type="Script" path="res://addons/mmorpg_world_editor/asset_processor/asset_lod_switcher.gd" id="lod_script"]
+
+[node name="fixed_outfit_player_a_source_GameAsset" type="Node3D"]
+script = ExtResource("lod_script")
+scale = Vector3(1.451392, 1.451391, 1.451394)
+
+[node name="LOD0" parent="." instance=ExtResource("lod_0")]
+
+[node name="LOD1" parent="." instance=ExtResource("lod_1")]
+
+[node name="LOD2" parent="." instance=ExtResource("lod_2")]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+position = Vector3(0.438231, 0.585645, 0.112565)
+shape = ExtResource("collision_shape")

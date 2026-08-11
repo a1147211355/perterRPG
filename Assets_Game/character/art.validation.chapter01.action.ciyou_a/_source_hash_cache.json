@@ -1,0 +1,19 @@
+{
+  "source_sha256": "20915b95fc3c801a5b13c94af973ebe9867fb8751864641c1893404725344a65",
+  "spec_sha256": "dc52091b266097b27941d7fe6f36f61cf06c6d4db5b60be4b30292e4f8feb5b2",
+  "created_at": "2026-08-05T17:40:32",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.ciyou_a\\TASK_111_ciyou_a_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.ciyou_a\\TASK_111_ciyou_a_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.ciyou_a\\TASK_111_ciyou_a_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.ciyou_a\\TASK_111_ciyou_a_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.ciyou_a\\TASK_111_ciyou_a_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.ciyou_a\\TASK_111_ciyou_a_backend_lod2.json"
+    }
+  ]
+}

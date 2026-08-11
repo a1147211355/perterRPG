@@ -1,0 +1,19 @@
+{
+  "source_sha256": "dbeb28b4779bfa17727d1eec9752042dfbaa8864712fffd2101c302334f65557",
+  "spec_sha256": "0cd1bdc64946de5d805eb41e97b3e5dcb8f14bb2411ee93dac41481e3b14d217",
+  "created_at": "2026-08-04T19:24:36",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_110\\fixed_outfit_player_a_source\\fixed_outfit_player_a_source_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_110\\fixed_outfit_player_a_source\\fixed_outfit_player_a_source_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_110\\fixed_outfit_player_a_source\\fixed_outfit_player_a_source_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_110\\fixed_outfit_player_a_source\\fixed_outfit_player_a_source_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_110\\fixed_outfit_player_a_source\\fixed_outfit_player_a_source_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_110\\fixed_outfit_player_a_source\\fixed_outfit_player_a_source_backend_lod2.json"
+    }
+  ]
+}

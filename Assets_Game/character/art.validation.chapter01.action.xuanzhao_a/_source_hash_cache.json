@@ -1,0 +1,19 @@
+{
+  "source_sha256": "ddb2b78fb941d6ba552f2e4c7c7aa629b8db70ea7650f19a04330bbd2ebf52f5",
+  "spec_sha256": "755e49358cae6178d3d9f7574bb88811f8ecdf833db90baa666bcc0d9066430c",
+  "created_at": "2026-08-05T17:40:01",
+  "levels": [
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.xuanzhao_a\\TASK_111_xuanzhao_a_game.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.xuanzhao_a\\TASK_111_xuanzhao_a_backend_lod0.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.xuanzhao_a\\TASK_111_xuanzhao_a_lod1.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.xuanzhao_a\\TASK_111_xuanzhao_a_backend_lod1.json"
+    },
+    {
+      "output": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.xuanzhao_a\\TASK_111_xuanzhao_a_lod2.glb",
+      "report": "E:\\godot\\project\\peter-rpg\\Assets_Game\\TASK_111\\art.validation.chapter01.action.xuanzhao_a\\TASK_111_xuanzhao_a_backend_lod2.json"
+    }
+  ]
+}
